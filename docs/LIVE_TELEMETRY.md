@@ -77,7 +77,7 @@ The existing `POST /api/v1/sync` route remains the separate HMAC-SHA256 peer rec
 
 For GitHub Actions deployment, add repository secret `FLASH_SYNC_API_TOKEN` (generate a high-entropy value with `openssl rand -base64 48`). The bootstrap stores it as a Worker secret. In local interactive setup, a token is generated automatically when the environment variable is absent and saved to the permission-restricted `worker/.secrets.local`. Never commit that file or expose the token in dashboard source code.
 
-All public API/dashboard responses are sent with no-store caching headers. The sync route is POST-only, requires a shared secret, checks a five-minute timestamp window, caps body size and event count, validates event types and repository ownership, and deduplicates batches and event keys.
+All public API/dashboard responses are sent with no-store caching headers. The federation receiver (`POST /api/v1/sync`) requires the shared secret, checks a five-minute timestamp window, caps body size and event count, validates event types and repository ownership, deduplicates batches and event keys, and only marks outbound events delivered after a valid peer acknowledgement.
 
 ## Deploy the primary GitHub.com node
 
