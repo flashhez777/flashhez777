@@ -162,23 +162,35 @@ async function dispatchOutbox(env){
     const rows=await db.prepare("SELECT event_key,payload,attempts FROM sync_outbox WHERE peer_url=? AND delivered_at IS NULL AND next_attempt_at<=? ORDER BY created_at ASC LIMIT ?")
       .bind(peer,isoNow(),MAX_SYNC_EVENTS).all();
     const batchRows=rows.results||[];
+    let sentRows=[];
     try{
-      if(batchRows.length){
-        const timestamp=String(Math.floor(Date.now()/1000));
-        const envelope={version:1,node_id:nodeId(env),batch_id:crypto.randomUUID(),sent_at:isoNow(),events:batchRows.map(row=>safeParse(row.payload,null)).filter(Boolean)};
-        const body=JSON.stringify(envelope),signature=await hmacSignature(secret,timestamp+"."+body);
-        const response=await fetch(peer+"/api/v1/sync",{method:"POST",headers:{"content-type":"application/json","x-flash-sync-timestamp":timestamp,"x-flash-sync-signature":signature},body,signal:AbortSignal.timeout(15000)});
-        if(!response.ok)throw new Error("Peer returned HTTP "+response.status);
-        const now=isoNow();
-        const updates=batchRows.map(row=>db.prepare("UPDATE sync_outbox SET delivered_at=?,last_error='' WHERE peer_url=? AND event_key=? AND delivered_at IS NULL").bind(now,peer,row.event_key));
-        if(updates.length)await db.batch(updates);
+      const timestamp=String(Math.floor(Date.now()/1000));
+      const base={version:1,node_id:nodeId(env),batch_id:crypto.randomUUID(),sent_at:isoNow()};
+      const selected=[];
+      let body=JSON.stringify({...base,events:[]});
+      for(const row of batchRows){
+        const event=safeParse(row.payload,null);
+        if(!event)continue;
+        const candidate=JSON.stringify({...base,events:[...selected.map(x=>x.event),event]});
+        if(new TextEncoder().encode(candidate).byteLength>MAX_SYNC_BYTES)break;
+        selected.push({row,event});
+        body=candidate;
       }
+      if(batchRows.length&&!selected.length)throw new Error("A queued event exceeds the peer payload limit.");
+      sentRows=selected.map(x=>x.row);
+      const signature=await hmacSignature(secret,timestamp+"."+body);
+      const response=await fetch(peer+"/api/v1/sync",{method:"POST",headers:{"content-type":"application/json","x-flash-sync-timestamp":timestamp,"x-flash-sync-signature":signature},body,signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error("Peer returned HTTP "+response.status);
+      const now=isoNow();
+      const updates=sentRows.map(row=>db.prepare("UPDATE sync_outbox SET delivered_at=?,last_error='' WHERE peer_url=? AND event_key=? AND delivered_at IS NULL").bind(now,peer,row.event_key));
+      if(updates.length)await db.batch(updates);
       const pending=await db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE peer_url=? AND delivered_at IS NULL").bind(peer).first();
       await db.prepare("INSERT INTO sync_peer_state(peer_url,last_attempt,last_success,status,last_error) VALUES(?,?,?,'healthy','') ON CONFLICT(peer_url) DO UPDATE SET last_attempt=excluded.last_attempt,last_success=excluded.last_success,status='healthy',last_error=''")
-        .bind(peer,isoNow(),isoNow()).run();
-      peerResults.push({url:peer,status:"healthy",sent:batchRows.length,pending:Number((pending&&pending.count)||0)});
+        .bind(peer,now,now).run();
+      peerResults.push({url:peer,status:"healthy",sent:sentRows.length,pending:Number((pending&&pending.count)||0)});
     }catch(error){
-      const now=Date.now(),updates=batchRows.map(row=>{
+      const now=Date.now(),attemptRows=sentRows.length?sentRows:batchRows;
+      const updates=attemptRows.map(row=>{
         const attempts=Number(row.attempts||0)+1,delay=Math.min(3600,Math.pow(2,Math.min(attempts,10))*15);
         return db.prepare("UPDATE sync_outbox SET attempts=?,next_attempt_at=?,last_error=? WHERE peer_url=? AND event_key=? AND delivered_at IS NULL")
           .bind(attempts,new Date(now+delay*1000).toISOString(),String(error&&error.message||error).slice(0,500),peer,row.event_key);
