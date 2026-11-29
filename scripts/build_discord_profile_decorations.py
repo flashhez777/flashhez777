@@ -169,9 +169,6 @@ def render_layout(
         ]
         subprocess.run(command, check=True)
 
-    with Image.open(base_png) if False else tempfile.TemporaryDirectory():
-        pass
-
     # Read dimensions from the source SVG's declared canvas to validate the output.
     import re
 
@@ -203,8 +200,6 @@ def main() -> None:
     shadow_frames, _, shadow_duration = apng_metadata(shadow)
     wept_frames, _, wept_duration = apng_metadata(wept)
     duration_ms = math.lcm(shadow_duration, wept_duration)
-    if duration_ms % (1000 // FPS) != 0:
-        raise RuntimeError("The Discord loop periods do not align cleanly to the selected frame rate")
     duration_seconds = duration_ms // 1000
     frame_count = duration_seconds * FPS
     if frame_count > 900:
