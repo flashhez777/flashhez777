@@ -1,0 +1,53 @@
+name: Validate profile telemetry service
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "worker/**"
+      - ".github/workflows/worker-ci.yml"
+  pull_request:
+    paths:
+      - "worker/**"
+      - ".github/workflows/worker-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check worker/src/index.js
+          node --check worker/setup.mjs
+
+      - name: Validate D1 migration
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+
+          db = sqlite3.connect(":memory:")
+          db.executescript(Path("worker/migrations/0001_init.sql").read_text(encoding="utf-8"))
+          expected = {"telemetry_snapshots", "telemetry_events", "webhook_deliveries", "service_state"}
+          actual = {
+              row[0] for row in db.execute(
+                  "SELECT name FROM sqlite_master WHERE type='table'"
+              )
+          }
+          missing = expected - actual
+          if missing:
+              raise SystemExit(f"Missing D1 tables: {sorted(missing)}")
+          print("D1 migration valid; tables:", ", ".join(sorted(expected)))
+          PY
