@@ -33,16 +33,21 @@ All dashboard/API responses are no-store; the browser fetches fresh data rather 
 
 ## Deploy once
 
-Requirements: Node.js 20+, npm, a Cloudflare account with Workers/D1 access, and a GitHub read token.
+**Recommended: deploy from GitHub Actions without editing source files.**
 
-1. Clone this repository and open a terminal in worker/.
-2. Run npm install.
-3. Authenticate Wrangler in the browser with npx wrangler login.
-4. Create a GitHub classic personal access token with only the read:user scope. Do not grant repo, admin:repo_hook, or other write scopes.
-5. Run npm run setup. The bootstrap script creates or reuses the D1 database, writes the local Wrangler config with the real database ID, applies the schema, stores the GitHub token as a Worker secret, generates a random webhook secret, and deploys the Worker.
-6. The deploy output shows the actual workers.dev address. The generated webhook secret is kept locally in worker/.secrets.local. Neither secret file nor generated Cloudflare config should be committed.
+1. In GitHub, open this repository's **Settings → Secrets and variables → Actions**.
+2. Add these repository secrets:
+   - `CLOUDFLARE_API_TOKEN`: a Cloudflare account API token with **Workers Scripts: Admin** (needed because the script creates a new Worker) and **D1: Edit** permissions.
+   - `TELEMETRY_GITHUB_API_TOKEN`: a GitHub classic personal access token with only `read:user`. Do not grant `repo`, `admin:repo_hook`, or other write scopes.
+   - `GITHUB_WEBHOOK_SECRET`: a high-entropy random secret. Use the same value later in each GitHub repository webhook.
+3. Add the repository Actions variable `CLOUDFLARE_ACCOUNT_ID` with your Cloudflare account ID.
+4. Open **Actions → Deploy FLASH Live Telemetry → Run workflow** and start it on `main`.
+5. Open the finished run and find the Worker URL in **Provision D1, store Worker secrets, and deploy**. The public control-room dashboard is at that URL; the health endpoint is `/health`.
+6. Add the GitHub webhooks described below, using the deployed Worker URL plus `/webhooks/github`.
 
-The setup script requires interactive terminal input for the GitHub token when GITHUB_API_TOKEN is not supplied in the environment. The token is sent directly to Wrangler as a secret and is not written to repository source.
+The deploy workflow provisions or reuses the D1 database, applies its migration, stores the GitHub API and webhook secrets as Cloudflare Worker secrets, and deploys the Worker. It never writes secrets to the repository. Cloudflare's documentation specifies that creating a new Worker requires Workers product Admin access; D1 access is required because the setup creates and migrates a database. Choose an account-scoped token restricted to the account that will host this service.
+
+**Local alternative:** Node.js 20+, npm, a Cloudflare account, and a GitHub read token are required. Clone the repository, open `worker/`, run `npm install`, authenticate with `npx wrangler login`, and run `npm run setup`. The script can receive `GITHUB_API_TOKEN` and `GITHUB_WEBHOOK_SECRET` through environment variables; otherwise it prompts for the GitHub token using hidden terminal input and generates the webhook secret itself. Its generated `wrangler.jsonc` and `.secrets.local` files are excluded by the repository's `.gitignore`.
 
 ## Add repository webhooks
 
