@@ -46,8 +46,8 @@ function renderActivityLog(data){
  const privacy=make("div","copyguard-log-privacy");
  privacy.append(make("b","","IDENTITY BOUNDARIES  "),document.createTextNode("IP address: not supplied by fork APIs · MAC address: not transmitted over HTTP · Device fingerprint: not supplied by GitHub · Private email: unavailable · Public email: shown only when the account owner has made it public."));
  list.append(privacy);
- if(!items.length){list.append(make("div","copyguard-log-empty","No post-baseline fork, pull-request, or source-marker events have been observed yet. The initial scan is a baseline, not a claim that no prior activity occurred."));return}
- items.slice(0,100).forEach((item,index)=>{
+ if(!items.length){list.append(make("div","copyguard-log-empty","No post-baseline events have been observed. The initial scan is a baseline, not a claim that no prior activity occurred."))}
+ else items.slice(0,100).forEach((item,index)=>{
   const row=make("article","copyguard-log-row");row.style.setProperty("--log-index",String(index));row.dataset.severity=item.severity||"info";
   const head=make("div","copyguard-log-head"),heading=make("div");
   heading.append(make("div","copyguard-log-title",safeText(item.type,"repository_activity").replace(/_/g," ").toUpperCase()));
@@ -81,6 +81,32 @@ function renderActivityLog(data){
   if(item.severity==="review"){const report=make("a","","REVIEW GITHUB REPORT ↗");report.href=reportUrl;report.target="_blank";report.rel="noopener noreferrer";links.append(report)}
   if(links.childElementCount)row.append(links);
   list.append(row);
+ });
+ const forks=Array.isArray(data.forks)?data.forks:[];
+ const inventoryTitle=make("div","copyguard-log-hero");inventoryTitle.append(make("div","","CURRENT FORK INVENTORY"),make("span","copyguard-log-badge",forks.length+" OBSERVED"));list.append(inventoryTitle);
+ if(!forks.length)list.append(make("div","copyguard-log-empty","No forks are currently present in the returned GitHub API page."));
+ forks.slice(0,60).forEach((fork,index)=>{
+  const row=make("article","copyguard-log-row");row.style.setProperty("--log-index",String(index));row.dataset.severity=fork.risk_level==="review"?"review":"info";
+  const head=make("div","copyguard-log-head"),heading=make("div");heading.append(make("div","copyguard-log-title",safeText(fork.full_name,"Unknown fork")));head.append(heading,make("span","copyguard-log-badge"+(fork.risk_level==="review"?" review":""),fork.risk_level==="review"?"REVIEW SIGNAL":"OBSERVED"));row.append(head);
+  const meta=make("div","copyguard-log-meta");
+  addMeta(meta,"GITHUB USERNAME",fork.owner);
+  addMeta(meta,"PUBLIC DISPLAY NAME",fork.owner_profile&&fork.owner_profile.name);
+  addMeta(meta,"PUBLIC EMAIL",fork.owner_profile&&fork.owner_profile.public_email||"Not publicly disclosed");
+  addMeta(meta,"ACCOUNT CREATED",dateValue(fork.owner_profile&&fork.owner_profile.created_at));
+  addMeta(meta,"ACCOUNT AGE AT FORK",fork.account_age_at_fork_days==null?"Unavailable":fork.account_age_at_fork_days+" days");
+  addMeta(meta,"PUBLIC REPOSITORIES",fork.owner_profile&&fork.owner_profile.public_repos);
+  addMeta(meta,"PUBLIC FOLLOWERS",fork.owner_profile&&fork.owner_profile.followers);
+  addMeta(meta,"FORK CREATED",dateValue(fork.created_at));
+  addMeta(meta,"FORK UPDATED",dateValue(fork.updated_at));
+  addMeta(meta,"DEFAULT BRANCH",fork.default_branch);
+  addMeta(meta,"PROFILE LOOKUP",fork.owner_profile_status||"pending");
+  addMeta(meta,"REVIEW REASON",(fork.risk_reasons||[]).join(" ")||"No rule-based flag");
+  row.append(meta);
+  if(fork.description)row.append(make("p","copyguard-log-summary",fork.description));
+  const links=make("div","copyguard-log-links"),source=safeGitHubUrl(fork.html_url),profile=safeGitHubUrl(fork.owner_profile&&fork.owner_profile.html_url||fork.owner_profile_url);
+  if(source){const a=make("a","","OPEN FORK ↗");a.href=source;a.target="_blank";a.rel="noopener noreferrer";links.append(a)}
+  if(profile){const a=make("a","","OPEN PUBLIC PROFILE ↗");a.href=profile;a.target="_blank";a.rel="noopener noreferrer";links.append(a)}
+  row.append(links);list.append(row);
  });
 }
 async function loadActivityLog(){
