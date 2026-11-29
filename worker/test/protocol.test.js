@@ -11,7 +11,8 @@ import {
   syncApiManifest,
   constantTimeEqual,
   validSyncRequestId,
-  runUnifiedSync
+  runUnifiedSync,
+  deriveSyncHealthStatus
 } from "../src/index.js";
 
 test("peer configuration accepts unique HTTPS endpoints only", () => {
@@ -169,4 +170,19 @@ test("unified sync returns the original run for a previously used idempotency ke
   assert.equal(result.duplicate, true);
   assert.equal(result.busy, false);
   assert.equal(result.run.run_id, "prior-run");
+});
+
+test("FLASH Sync health treats degraded or stale configured peers as service degradation", () => {
+  const healthyFederation = { status: "healthy", nodes: [{ status: "healthy" }] };
+  const pendingFederation = { status: "pending", nodes: [] };
+  const staleNodeFederation = { status: "healthy", nodes: [{ status: "stale" }] };
+  const disabledFederation = { status: "disabled", nodes: [] };
+
+  assert.equal(deriveSyncHealthStatus("healthy", 10, healthyFederation), "healthy");
+  assert.equal(deriveSyncHealthStatus("healthy", 10, pendingFederation), "degraded");
+  assert.equal(deriveSyncHealthStatus("healthy", 10, staleNodeFederation), "degraded");
+  assert.equal(deriveSyncHealthStatus("healthy", 10, disabledFederation), "healthy");
+  assert.equal(deriveSyncHealthStatus("degraded", 10, healthyFederation), "degraded");
+  assert.equal(deriveSyncHealthStatus("healthy", 181, healthyFederation), "stale");
+  assert.equal(deriveSyncHealthStatus("waiting_for_first_sync", null, disabledFederation), "waiting_for_first_sync");
 });
