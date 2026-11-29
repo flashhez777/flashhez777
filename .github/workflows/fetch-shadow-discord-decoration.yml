@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - ".github/workflows/fetch-shadow-discord-decoration.yml"
+      - "scripts/build_discord_profile_decorations.py"
+      - "assets/flash-badgemaxxer-credits.svg"
+      - "assets/flash-badgemaxxer-credits-mobile.svg"
 
 permissions:
   contents: write
