@@ -69,7 +69,7 @@ flowchart TD
   WATCH[GitHub Actions watchdog] --> HEALTH[Health + sync status]
 ```
 
-The versioned contract is exposed by `GET /api/v1/sync/manifest`; `GET /api/v1/sync` combines the contract with current status. `GET /api/v1/sync/status` reports the latest successful collection, freshness of GitHub data sources, webhook receipt, D1 record counts, pending outbox depth and federation state. `GET /api/v1/sync/runs` exposes the recent orchestration history.
+The versioned contract is exposed by `GET /api/v1/sync/manifest`; `GET /api/v1/sync` combines the contract with current status. The complete route/request/authentication schema is also published as the repository's [OpenAPI 3.1 contract](../worker/openapi.yaml), and CI validates its required routes and security schemes. `GET /api/v1/sync/status` reports the latest successful collection, freshness of GitHub data sources, webhook receipt, D1 record counts, pending outbox depth and federation state. `GET /api/v1/sync/runs` exposes the recent orchestration history.
 
 A full manual run is started with `POST /api/v1/sync/run` using `Authorization: Bearer FLASH_SYNC_API_TOKEN`. An optional `Idempotency-Key` prevents a client retry from launching a duplicate. Manual requests have a 30-second cooldown and share a database execution lock with the Cron collector. Run outcomes, source statuses, duration and peer queue counts are persisted in the new `sync_runs` table. The `sync_locks` table prevents concurrent collection runs on one D1 database. Run/idempotency history is retained for 90 days.
 
