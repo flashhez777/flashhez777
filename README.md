@@ -9,14 +9,7 @@
   <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=55534E" alt="GitHub followers" />
 
   <p><sub>badgemaxxer · creator and developer credits</sub></p>
-  <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="shadow in red, wept in silver, and rockykln in blue, each with their own profile image and role" /></p>
-  <table align="center">
-    <tr>
-      <td align="center"><a href="https://github.com/itzshadow999"><img src="./assets/shadow-avatar.webp" width="112" alt="shadow profile image" /></a><br/><sub>shadow · badgemaxxer creator</sub></td>
-      <td align="center"><img src="./assets/wept-avatar.webp" width="112" alt="wept profile image" /><br/><sub>wept · dev · discord: ilostmywing</sub></td>
-      <td align="center"><a href="https://github.com/Rockykln"><img src="./assets/rockykln-avatar.webp" width="112" alt="rockykln profile image" /></a><br/><sub>rockykln · dev</sub></td>
-    </tr>
-  </table>
+  <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Discord-style circular profile portraits with animated red halo for shadow, white halo for wept, and blue halo for rockykln" /></p>
 </div>
 
 <p align="center">
