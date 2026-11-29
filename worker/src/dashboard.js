@@ -341,7 +341,7 @@ export function dashboardHTML(username = "flashhez777") {
         const points = peerRows.map((peer, index) => {
           const count = Math.max(1, peerRows.length);
           const x = 340 + (count === 1 ? 0 : index * (280 / (count - 1)));
-          return { x, y: 292, label: String(peer.node_id || "REMOTE NODE").slice(0, 20), sub: String(peer.status || "unknown").toUpperCase() + " / " + number(peer.events_received) + " EVENTS", remote: true };
+          return { x, y: 260, label: String(peer.node_id || "REMOTE NODE").slice(0, 20), sub: String(peer.status || "unknown").toUpperCase() + " / " + number(peer.events_received) + " EVENTS", remote: true };
         });
         [[left.x, left.y, center.x, center.y], [center.x, center.y, right.x, right.y]].forEach((coords) => {
           svgElement("path", { d: "M " + coords[0] + " " + coords[1] + " Q " + ((coords[0] + coords[2]) / 2) + " " + (Math.min(coords[1], coords[3]) - 58) + " " + coords[2] + " " + coords[3], class: "topo-link active" }, links);
@@ -432,6 +432,7 @@ export function dashboardHTML(username = "flashhez777") {
           lastHistory = Date.now();
         } catch (_) {
           drawHistory([]);
+          lastHistory = Date.now();
         }
       }
 
