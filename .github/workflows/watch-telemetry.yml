@@ -54,3 +54,52 @@ jobs:
               raise SystemExit(f"Last successful sync is stale: {age!r} seconds.")
           print(f"Health check passed; last successful sync was {age} seconds ago.")
           PY
+      - name: Probe FLASH Sync API
+        if: env.TELEMETRY_WORKER_URL != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="${TELEMETRY_WORKER_URL%/}"
+          MANIFEST="$(curl --fail --silent --show-error --max-time 20 "${BASE}/api/v1/sync/manifest")"
+          STATUS="$(curl --fail --silent --show-error --max-time 20 "${BASE}/api/v1/sync/status")"
+          python - "$MANIFEST" "$STATUS" <<'PY'
+          import json
+          import sys
+
+          try:
+              manifest = json.loads(sys.argv[1])
+              sync = json.loads(sys.argv[2])
+          except (IndexError, json.JSONDecodeError) as error:
+              raise SystemExit(f"FLASH Sync API returned invalid JSON: {error}")
+
+          if manifest.get("service") != "FLASH SYNC" or manifest.get("api_version") != "1.0.0":
+              raise SystemExit("FLASH Sync API manifest identity/version mismatch.")
+
+          if sync.get("service") != "flash-sync" or sync.get("api_version") != "1.0.0":
+              raise SystemExit("FLASH Sync status identity/version mismatch.")
+
+          status = sync.get("status")
+          age = sync.get("seconds_since_success")
+          if status != "healthy":
+              raise SystemExit(f"FLASH Sync service status is {status!r}, not healthy.")
+          if not isinstance(age, (int, float)) or age > 180:
+              raise SystemExit(f"FLASH Sync collector freshness is stale: {age!r} seconds.")
+
+          sources = sync.get("sources") or {}
+          for source in ("github_profile", "owned_public_repositories"):
+              if sources.get(source) != "ok":
+                  raise SystemExit(f"FLASH Sync source {source} is {sources.get(source)!r}, not ok.")
+
+          if not (sync.get("manual_trigger") or {}).get("available"):
+              raise SystemExit("FLASH_SYNC_API_TOKEN is not configured in the Worker.")
+
+          node = sync.get("node") or {}
+          if not node.get("id"):
+              raise SystemExit("FLASH Sync node identity is missing.")
+
+          print(
+              "FLASH Sync API healthy: "
+              f"node={node['id']}, freshness={age}s, "
+              f"events={((sync.get('storage') or {}).get('events', 0))}."
+          )
+          PY
