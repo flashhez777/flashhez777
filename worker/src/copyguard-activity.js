@@ -189,3 +189,212 @@ export const COPYGUARD_ACTIVITY_LIMITS = Object.freeze({
   review_flags_are_not_proof: true,
   a_fork_alone_is_not_abuse: true
 });
+
+
+export const CLAUDE_BOT_IDENTITY = Object.freeze({
+  login: "claude[bot]",
+  id: 41898282,
+  identity_source: "Anthropic Claude Code Action defaults",
+  enforcement_scope: "exact GitHub bot identity only"
+});
+
+export function isClaudeBotIdentity(user) {
+  if (!user || typeof user !== "object") return false;
+  return String(user.login || "").toLowerCase() === CLAUDE_BOT_IDENTITY.login ||
+    Number(user.id) === CLAUDE_BOT_IDENTITY.id;
+}
+
+export function inspectClaudeCommit(commit, pullRequest = {}) {
+  const author = commit && commit.author || {};
+  const committer = commit && commit.committer || {};
+  const metadata = commit && commit.commit || {};
+  const authorIsClaude = isClaudeBotIdentity(author);
+  const committerIsClaude = isClaudeBotIdentity(committer);
+  if (!authorIsClaude && !committerIsClaude) return null;
+  const sha = String(commit.sha || "").slice(0, 64);
+  return {
+    id: "claude_commit:" + sha,
+    type: "claude_bot_commit",
+    severity: "blocked_identity",
+    matching_method: authorIsClaude && committerIsClaude
+      ? "github_author_and_committer_identity"
+      : authorIsClaude ? "github_author_identity" : "github_committer_identity",
+    sha,
+    url: String(commit.html_url || ""),
+    message: String(metadata.message || "").split("\n")[0].slice(0, 240),
+    committed_at: metadata.committer && metadata.committer.date || metadata.author && metadata.author.date || null,
+    author: { login: author.login || null, id: author.id || null },
+    committer: { login: committer.login || null, id: committer.id || null },
+    pull_request: {
+      number: Number(pullRequest.number || 0),
+      title: String(pullRequest.title || "").slice(0, 240),
+      url: String(pullRequest.html_url || ""),
+      author: String(pullRequest.user || "")
+    },
+    summary: "A commit is attributed by GitHub to the official Claude Code bot account."
+  };
+}
+
+export function buildClaudeActivity({ commits = [], workflowRuns = [], previous = {}, errors = [], now = new Date().toISOString() } = {}) {
+  const previousEvents = Array.isArray(previous.activity_log) ? previous.activity_log : [];
+  const events = [...previousEvents];
+  const seen = new Set(previousEvents.map(item => item.id));
+  const append = event => {
+    if (!seen.has(event.id)) {
+      seen.add(event.id);
+      events.push({ ...event, detected_at: now });
+    }
+  };
+
+  const commitSignals = commits.map(item => inspectClaudeCommit(item.commit, item.pull_request))
+    .filter(Boolean);
+  for (const signal of commitSignals) append({
+    ...signal,
+    created_at: signal.committed_at || now,
+    actor: CLAUDE_BOT_IDENTITY.login,
+    repository: itemRepository(signal.pull_request.url),
+    url: signal.url || signal.pull_request.url
+  });
+
+  const trackedRuns = workflowRuns.filter(run => {
+    const name = String(run.name || "").toLowerCase();
+    const path = String(run.path || "").toLowerCase();
+    return isClaudeBotIdentity(run.actor) || name.includes("claude") ||
+      path.includes("claude-code-action") || path.includes("/claude");
+  }).slice(0, 50);
+
+  for (const run of trackedRuns) {
+    const botActor = isClaudeBotIdentity(run.actor);
+    append({
+      id: "claude_workflow:" + String(run.id),
+      type: "claude_workflow_run",
+      severity: botActor ? "blocked_identity" : "review",
+      matching_method: botActor ? "github_workflow_actor_identity" : "workflow_name_or_path_match",
+      created_at: run.created_at || now,
+      actor: run.actor && run.actor.login || "unknown",
+      repository: String(run.repository && run.repository.full_name || ""),
+      url: String(run.html_url || ""),
+      workflow: String(run.name || "Claude-related workflow").slice(0, 160),
+      branch: String(run.head_branch || "").slice(0, 160),
+      event: String(run.event || "").slice(0, 80),
+      conclusion: String(run.conclusion || run.status || "unknown").slice(0, 40),
+      summary: botActor
+        ? "A GitHub Actions run was triggered by the official Claude Code bot identity."
+        : "A workflow name or path matches Claude-related automation; verify the workflow before attributing activity to Claude."
+    });
+  }
+
+  const uniquePRs = new Map();
+  for (const signal of commitSignals) {
+    if (signal.pull_request.number) uniquePRs.set(signal.pull_request.number, signal.pull_request);
+  }
+  const sortedEvents = events.sort((a, b) =>
+    (timestamp(b.detected_at || b.created_at) || 0) -
+    (timestamp(a.detected_at || a.created_at) || 0)
+  ).slice(0, 100);
+
+  return {
+    service: "FLASH CLAUDE ACTIVITY GUARD",
+    status: errors.length ? (commitSignals.length || trackedRuns.length ? "partial" : "degraded") : "healthy",
+    agent: "Claude Code",
+    bot_identity: CLAUDE_BOT_IDENTITY,
+    last_checked: now,
+    counts: {
+      bot_commits: commitSignals.length,
+      bot_pull_requests: uniquePRs.size,
+      claude_workflow_runs: trackedRuns.length,
+      retained_events: sortedEvents.length
+    },
+    pull_requests: Array.from(uniquePRs.values()),
+    commits: commitSignals.slice(0, 100),
+    workflow_runs: trackedRuns.map(run => ({
+      id: run.id,
+      name: String(run.name || "").slice(0, 160),
+      path: String(run.path || "").slice(0, 240),
+      actor: run.actor && run.actor.login || "unknown",
+      event: String(run.event || "").slice(0, 80),
+      status: String(run.status || "unknown").slice(0, 40),
+      conclusion: String(run.conclusion || "unknown").slice(0, 40),
+      created_at: run.created_at || null,
+      updated_at: run.updated_at || null,
+      head_branch: String(run.head_branch || "").slice(0, 160),
+      html_url: String(run.html_url || "")
+    })),
+    activity_log: sortedEvents,
+    errors: errors.slice(0, 10),
+    coverage: {
+      pull_request_commits: commits.length ? "scanned_subset" : "no_commits_returned",
+      workflow_runs: workflowRuns.length ? "first_100_observed" : "no_matching_runs_returned"
+    },
+    limitations: [
+      "Only the official claude[bot] GitHub identity and Claude-named workflow metadata can be identified reliably.",
+      "Claude-assisted work committed under a human GitHub identity is not distinguishable from ordinary human work through public Git metadata.",
+      "A workflow name/path match is a review signal, not proof that Anthropic Claude generated the code.",
+      "This monitor does not inspect private prompts, local agent sessions or contributor devices."
+    ]
+  };
+}
+
+function itemRepository(pullRequestUrl) {
+  try {
+    const url = new URL(pullRequestUrl);
+    const match = url.pathname.match(/^\/([^/]+\/[^/]+)\/pull\//);
+    return match ? match[1] : "";
+  } catch {
+    return "";
+  }
+}
+
+export function buildCopyGuardTimeline(previous = [], values = {}, checkedAt = new Date().toISOString()) {
+  const timeline = Array.isArray(previous) ? [...previous] : [];
+  if (timeline.length && timeline[timeline.length - 1].checked_at === checkedAt) return timeline;
+  const metrics = [
+    "forks_total", "forks_observed", "pull_requests_total", "source_matches",
+    "review_flags", "claude_bot_commits", "claude_bot_pull_requests", "claude_workflow_runs"
+  ];
+  const point = { checked_at: checkedAt };
+  for (const key of metrics) point[key] = Math.max(0, Number(values[key] || 0));
+  timeline.push(point);
+  return timeline.slice(-200);
+}
+
+export function compareCopyGuardTimeline(timeline = [], fromIndex = null, toIndex = null) {
+  const points = Array.isArray(timeline) ? timeline : [];
+  if (!points.length) return { available: false, reason: "No tracker timeline has been collected yet.", from: null, to: null, metrics: [] };
+  const last = points.length - 1;
+  const normalizeIndex = (value, fallback) => {
+    const parsed = Number(value);
+    return Number.isInteger(parsed) ? Math.max(0, Math.min(last, parsed)) : fallback;
+  };
+  const startIndex = normalizeIndex(fromIndex, 0);
+  const endIndex = normalizeIndex(toIndex, last);
+  const start = points[startIndex];
+  const end = points[endIndex];
+  const keys = [
+    ["forks_total", "Total forks"],
+    ["forks_observed", "Observed forks"],
+    ["pull_requests_total", "Pull requests"],
+    ["source_matches", "Potential source matches"],
+    ["review_flags", "Review signals"],
+    ["claude_bot_commits", "Claude bot commits"],
+    ["claude_bot_pull_requests", "Claude bot pull requests"],
+    ["claude_workflow_runs", "Claude-related workflow runs"]
+  ];
+  const metrics = keys.map(([key, label]) => {
+    const before = Number(start[key] || 0), after = Number(end[key] || 0);
+    return {
+      key, label, from: before, to: after,
+      delta: after - before,
+      percent_change: before === 0 ? (after === 0 ? 0 : null) : Number(((after - before) / before * 100).toFixed(2))
+    };
+  });
+  return {
+    available: true,
+    from_index: startIndex,
+    to_index: endIndex,
+    from: start,
+    to: end,
+    direction: endIndex >= startIndex ? "forward" : "reverse",
+    metrics
+  };
+}
