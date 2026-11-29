@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="430" viewBox="0 0 1400 430" role="img" aria-labelledby="title desc">
+
+<style>
+@keyframes flashRgbTravel {0%{stroke-dashoffset:0;opacity:.10}45%{opacity:.38}100%{stroke-dashoffset:-1480;opacity:.10}}
+@keyframes flashRgbBreath {0%,100%{opacity:.07}50%{opacity:.20}}
+.rgb-loop{fill:none;stroke:url(#rgbFlow);stroke-width:2.1;stroke-linecap:round;stroke-dasharray:190 420;filter:url(#rgbGlow);animation:flashRgbTravel 36s linear infinite,flashRgbBreath 20s ease-in-out infinite}
+.rgb-wash{fill:none;stroke:url(#rgbFlow);stroke-width:1;opacity:.09;animation:flashRgbBreath 24s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rgb-loop,.rgb-wash{animation:none!important;opacity:.12!important}}
+</style>
 <title id="title">FLASH — The Fallen Angel</title>
 <desc id="desc">An elegant monochrome gothic crest with symmetrical silver feathered wings, a slow rotating celestial halo, drifting stardust, and a refined metallic wordmark.</desc>
 <defs>
@@ -50,6 +58,16 @@
     <path d="M0 0 C-25 -22 -74 -52 -126 -67 C-94 -31 -52 -7 0 0Z" fill="url(#feather)" stroke="#F0EEE8" stroke-opacity=".38" stroke-width="1"/>
     <path d="M-4 -1 C-48 -25 -84 -47 -118 -63" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".9"/>
   </g>
+
+  <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ff647c"/><stop offset="16%" stop-color="#ffb86b"/>
+    <stop offset="32%" stop-color="#f0e78a"/><stop offset="48%" stop-color="#8de0a7"/>
+    <stop offset="64%" stop-color="#80d9e8"/><stop offset="80%" stop-color="#91a8ff"/>
+    <stop offset="100%" stop-color="#d49aff"/>
+  </linearGradient>
+  <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
 </defs>
 <rect width="1400" height="430" rx="26" fill="url(#night)"/>
 <rect x="1" y="1" width="1398" height="428" rx="25" fill="none" stroke="#C9C7C1" stroke-opacity=".16"/>
@@ -57,20 +75,20 @@
 <path d="M46 35 H1354 M46 395 H1354" stroke="#B0ADA5" stroke-opacity=".14"/>
 <path d="M80 47 V383 M1320 47 V383" stroke="#B0ADA5" stroke-opacity=".07"/>
 <g fill="#E6E3DC">
-  <circle cx="112" cy="112" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="6.8s" repeatCount="indefinite"/></circle>
-  <circle cx="218" cy="318" r="1.4"><animate attributeName="opacity" values=".1;.8;.1" dur="8s" repeatCount="indefinite"/></circle>
-  <circle cx="358" cy="74" r="1"><animate attributeName="opacity" values=".1;.7;.1" dur="5.6s" repeatCount="indefinite"/></circle>
-  <circle cx="1080" cy="83" r="1.1"><animate attributeName="opacity" values=".1;.85;.1" dur="7.5s" repeatCount="indefinite"/></circle>
-  <circle cx="1195" cy="292" r="1.3"><animate attributeName="opacity" values=".1;.8;.1" dur="6.1s" repeatCount="indefinite"/></circle>
-  <circle cx="970" cy="350" r="1"><animate attributeName="opacity" values=".1;.65;.1" dur="8.2s" repeatCount="indefinite"/></circle>
+  <circle cx="112" cy="112" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="7.62s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
+  <circle cx="218" cy="318" r="1.4"><animate attributeName="opacity" values=".1;.8;.1" dur="8.96s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
+  <circle cx="358" cy="74" r="1"><animate attributeName="opacity" values=".1;.7;.1" dur="6.27s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
+  <circle cx="1080" cy="83" r="1.1"><animate attributeName="opacity" values=".1;.85;.1" dur="8.4s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
+  <circle cx="1195" cy="292" r="1.3"><animate attributeName="opacity" values=".1;.8;.1" dur="6.83s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
+  <circle cx="970" cy="350" r="1"><animate attributeName="opacity" values=".1;.65;.1" dur="9.18s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
 </g>
 <g fill="none" stroke="#D7D5CF">
   <circle cx="700" cy="154" r="112" stroke-opacity=".14" stroke-width="1"/>
   <circle cx="700" cy="154" r="100" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1 9">
-    <animateTransform attributeName="transform" type="rotate" from="0 700 154" to="360 700 154" dur="80s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 700 154" to="360 700 154" dur="89.6s" repeatCount="indefinite"/>
   </circle>
   <circle cx="700" cy="154" r="88" stroke-opacity=".36" stroke-width="1" stroke-dasharray="48 12 3 12">
-    <animateTransform attributeName="transform" type="rotate" from="360 700 154" to="0 700 154" dur="62s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" from="360 700 154" to="0 700 154" dur="69.44s" repeatCount="indefinite"/>
   </circle>
   <ellipse cx="700" cy="154" rx="127" ry="27" stroke-opacity=".16" transform="rotate(-16 700 154)"/>
   <path d="M700 28 V42 M700 266 V280 M574 154 H588 M812 154 H826" stroke-opacity=".4"/>
@@ -78,7 +96,7 @@
 <ellipse cx="700" cy="160" rx="175" ry="95" fill="#B0ADA5" opacity=".055" filter="url(#aura)"/>
 <g filter="url(#softShadow)">
   <g id="leftWing">
-    <animateTransform attributeName="transform" type="rotate" values="0 600 250;1.4 600 250;0 600 250;-1.1 600 250;0 600 250" dur="13s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 600 250;1.4 600 250;0 600 250;-1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1">
     <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
     <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
     <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
@@ -95,7 +113,7 @@
   </g>
   <g transform="translate(1400 0) scale(-1 1)">
     <g id="rightWing">
-      <animateTransform attributeName="transform" type="rotate" values="0 600 250;-1.4 600 250;0 600 250;1.1 600 250;0 600 250" dur="13s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" values="0 600 250;-1.4 600 250;0 600 250;1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1">
       <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
       <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
       <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
@@ -115,39 +133,40 @@
 <g text-anchor="middle" filter="url(#softShadow)">
   <text x="700" y="219" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="normal" letter-spacing="17" fill="url(#silver)">
     FLASH
-    <animate attributeName="letter-spacing" values="15;18;15" dur="14s" repeatCount="indefinite"/>
+    <animate attributeName="letter-spacing" values="15;18;15" dur="15.68s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1">
   </text>
   <text x="700" y="255" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="8" fill="#D7D5CF">F A L L E N   A N G E L</text>
   <path d="M570 278 H830" stroke="#bcbcbc" stroke-opacity=".34"/>
   <text x="700" y="303" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="4.3" fill="#B0ADA5">NODE.JS  ·  PYTHON  ·  C++</text>
 </g>
 <rect x="-380" y="0" width="210" height="430" fill="url(#sheen)" opacity=".3" transform="skewX(-18)">
-  <animate attributeName="x" values="-380;1580" dur="16s" repeatCount="indefinite"/>
+  <animate attributeName="x" values="-380;1580" dur="17.92s" repeatCount="indefinite"/>
 </rect>
 <text x="700" y="367" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="5" fill="#777671">BUILT IN SILENCE  ·  LET THE WORK SPEAK</text>
 
 <defs>
   <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#90E9EF">
-      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="36s" repeatCount="indefinite"/>
+      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="40.32s" repeatCount="indefinite"/>
     </stop>
     <stop offset="34%" stop-color="#B9A7FF">
-      <animate attributeName="stop-color" values="#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF" dur="36s" begin="-12s" repeatCount="indefinite"/>
+      <animate attributeName="stop-color" values="#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
     </stop>
     <stop offset="68%" stop-color="#F1B6D7">
-      <animate attributeName="stop-color" values="#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF;#F1B6D7" dur="36s" begin="-24s" repeatCount="indefinite"/>
+      <animate attributeName="stop-color" values="#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF;#F1B6D7" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
     </stop>
     <stop offset="100%" stop-color="#90E9EF">
-      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="36s" repeatCount="indefinite"/>
+      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="40.32s" repeatCount="indefinite"/>
     </stop>
   </linearGradient>
 </defs>
 
 <rect x="4" y="4" width="1392" height="422" rx="24" fill="none" stroke="url(#flashRGB)" stroke-width="1.45" opacity=".26">
-  <animate attributeName="opacity" values=".07;.34;.13;.42;.07" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="26s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values=".07;.34;.13;.42;.07" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="29.12s" repeatCount="indefinite"/>
 </rect>
 <path d="M28 22 H1372" fill="none" stroke="url(#flashRGB)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".22">
-  <animate attributeName="stroke-dashoffset" values="1400;0" dur="32s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values=".02;.30;.06;.24;.02" dur="20s" repeatCount="indefinite"/>
+  <animate attributeName="stroke-dashoffset" values="1400;0" dur="35.84s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values=".02;.30;.06;.24;.02" dur="22.4s" repeatCount="indefinite"/>
 </path>
+<rect x="3" y="3" width="1394" height="424" rx="23" class="rgb-wash"/><rect x="3" y="3" width="1394" height="424" rx="23" class="rgb-loop"/>
 </svg>

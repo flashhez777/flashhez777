@@ -269,11 +269,22 @@ def render_svg(data: dict) -> str:
 <defs>
   <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient>
   <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".48" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient>
+  <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ff647c"/><stop offset="16%" stop-color="#ffb86b"/>
+    <stop offset="32%" stop-color="#f0e78a"/><stop offset="48%" stop-color="#8de0a7"/>
+    <stop offset="64%" stop-color="#80d9e8"/><stop offset="80%" stop-color="#91a8ff"/>
+    <stop offset="100%" stop-color="#d49aff"/>
+  </linearGradient>
   <radialGradient id="aura"><stop offset="0" stop-color="#E7E4DC" stop-opacity=".13"/><stop offset="1" stop-color="#E7E4DC" stop-opacity="0"/></radialGradient>
   <filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
 </defs>
 <rect width="1400" height="380" rx="22" fill="url(#background)"/>
 <rect x="1" y="1" width="1398" height="378" rx="21" fill="none" stroke="#A19F96" stroke-opacity=".27"/>
+<rect x="2" y="2" width="1396" height="376" rx="20" fill="none" stroke="url(#rgbFlow)" stroke-width="1" opacity=".11"/>
+<rect x="2" y="2" width="1396" height="376" rx="20" fill="none" stroke="url(#rgbFlow)" stroke-width="2" stroke-dasharray="180 420" opacity=".35">
+<animate attributeName="stroke-dashoffset" values="0;-1600" dur="36s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values=".10;.38;.10" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="20s" repeatCount="indefinite"/>
+</rect>
 <ellipse cx="700" cy="140" rx="580" ry="190" fill="url(#aura)" filter="url(#blur)"/>
 <rect x="-320" y="0" width="190" height="380" fill="#F7F5F0" opacity=".025" transform="skewX(-18)">
   <animate attributeName="x" values="-320;1510" dur="22s" repeatCount="indefinite"/>

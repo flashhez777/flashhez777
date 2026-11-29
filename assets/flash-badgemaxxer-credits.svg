@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="246" viewBox="0 0 1400 246" role="img" aria-labelledby="title desc">
+<title id="title">BadgeMaxxer — Creator and community credits</title>
+<desc id="desc">A calm obsidian and silver credits panel for Shadow, Wept, and RockyKln, with soft fade motion and a slow muted RGB edge loop.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#1b1b1a"/><stop offset="1" stop-color="#070707"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#d0cec7"/><stop offset="1" stop-color="#77756f"/></linearGradient>
+
+  <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#ff647c"/><stop offset="16%" stop-color="#ffb86b"/>
+    <stop offset="32%" stop-color="#f0e78a"/><stop offset="48%" stop-color="#8de0a7"/>
+    <stop offset="64%" stop-color="#80d9e8"/><stop offset="80%" stop-color="#91a8ff"/>
+    <stop offset="100%" stop-color="#d49aff"/>
+  </linearGradient>
+  <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+<filter id="softGlow" x="-25%" y="-35%" width="150%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<style>
+@keyframes rgbTravel{0%{stroke-dashoffset:0;opacity:.10}45%{opacity:.4}100%{stroke-dashoffset:-900;opacity:.10}}
+@keyframes cardBreathe{0%,100%{opacity:.80}50%{opacity:1}}
+.rgb-loop{fill:none;stroke:url(#rgbFlow);stroke-width:2;stroke-dasharray:145 360;stroke-linecap:round;filter:url(#softGlow);animation:rgbTravel 34s linear infinite}
+.card{animation:cardBreathe 18s ease-in-out infinite}.card-two{animation-delay:-6s}.card-three{animation-delay:-12s}
+@media(prefers-reduced-motion:reduce){.rgb-loop,.card{animation:none!important}.rgb-loop{opacity:.13!important}}
+</style>
+<rect width="1400" height="246" rx="22" fill="url(#bg)"/>
+<rect x="1" y="1" width="1398" height="244" rx="21" fill="none" stroke="#b8b5ac" stroke-opacity=".2"/>
+<ellipse cx="700" cy="118" rx="610" ry="125" fill="#d9d5ca" opacity=".055" filter="url(#softGlow)"/>
+<path d="M38 24 H1362 M38 220 H1362" stroke="#b8b5ac" stroke-opacity=".13"/>
+<g class="card">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="14s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
+<rect x="35" y="48" width="425" height="145" rx="17" fill="#111110" stroke="#d7d4cb" stroke-opacity=".34"/>
+<rect x="35" y="48" width="425" height="145" rx="17" class="rgb-loop"/>
+<path d="M58 83 H437" stroke="#f7f5f0" stroke-opacity=".16"/>
+<text x="64" y="73" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3.1" fill="#a19f96">BADGEMAXXER · CREATOR</text>
+<text x="64" y="132" font-family="Georgia,serif" font-size="42" letter-spacing="1.5" fill="url(#silver)">Shadow</text>
+<text x="64" y="163" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="2.1" fill="#aaa69d">@itzshadow999</text>
+</g>
+<g class="card card-two">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="15s" begin="-5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
+<rect x="487" y="48" width="425" height="145" rx="17" fill="#111110" stroke="#d7d4cb" stroke-opacity=".34"/>
+<rect x="487" y="48" width="425" height="145" rx="17" class="rgb-loop"/>
+<path d="M510 83 H889" stroke="#f7f5f0" stroke-opacity=".16"/>
+<text x="516" y="73" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3.1" fill="#a19f96">DISCORD · COMMUNITY</text>
+<text x="516" y="132" font-family="Georgia,serif" font-size="42" letter-spacing="1.5" fill="url(#silver)">Wept</text>
+<text x="516" y="163" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="2.1" fill="#aaa69d">wept · ilostmywing</text>
+</g>
+<g class="card card-three">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="16s" begin="-9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
+<rect x="939" y="48" width="425" height="145" rx="17" fill="#111110" stroke="#d7d4cb" stroke-opacity=".34"/>
+<rect x="939" y="48" width="425" height="145" rx="17" class="rgb-loop"/>
+<path d="M962 83 H1341" stroke="#f7f5f0" stroke-opacity=".16"/>
+<text x="968" y="73" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3.1" fill="#a19f96">GITHUB · COMMUNITY</text>
+<text x="968" y="132" font-family="Georgia,serif" font-size="42" letter-spacing="1.2" fill="url(#silver)">RockyKln</text>
+<text x="968" y="163" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="1.6" fill="#aaa69d">github.com/Rockykln</text>
+</g>
+<text x="700" y="232" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="4.3" fill="#77756f">BADGEMAXXER · BUILDING TOGETHER</text>
+</svg>

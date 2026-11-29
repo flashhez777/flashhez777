@@ -15,6 +15,7 @@
     <img src="https://img.shields.io/badge/DISCORD-WEPT%20%28ilostmywing%29-34343B?style=for-the-badge&logo=discord&logoColor=E8E5EF" alt="Wept on Discord — username wept, handle ilostmywing" />
   </p>
   <p><sub>Shadow — BadgeMaxxer creator · Wept — Discord: <code>wept</code> (<code>ilostmywing</code>) · RockyKln — GitHub</sub></p>
+  <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Animated BadgeMaxxer credits for creator Shadow, Wept on Discord, and RockyKln on GitHub" /></p>
 </div>
 
 <p align="center">
