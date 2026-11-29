@@ -731,7 +731,8 @@ function syncApiManifest(env){
       {id:"copyguard-fork-tracker",kind:"github-rest",cadence:"15-minute-cache",data:["forks","public_account_identity"]},
       {id:"copyguard-activity-audit",kind:"derived-github-events",cadence:"each-fork-tracker-refresh",data:["new_forks","fork_updates","new_pull_requests","source_marker_matches","review_flags"]},
       {id:"copyguard-pull-request-tracker",kind:"github-rest",cadence:"15-minute-cache",data:["pull_requests"]},
-      {id:"copyguard-code-marker-search",kind:"github-code-search",cadence:"15-minute-cache",data:["potential_copy_matches"]}
+      {id:"copyguard-code-marker-search",kind:"github-code-search",cadence:"15-minute-cache",data:["potential_copy_matches"]},
+      {id:"copyguard-claude-activity",kind:"github-pull-request-commits-and-actions",cadence:"15-minute-cache",data:["official_claude_bot_commits","claude_workflow_metadata","ai_activity_timeline"]}
     ],
     sinks:["telemetry_snapshots","telemetry_events","sync_outbox","sync_runs","Fallen Angel desktop","read-only JSON API","SVG dashboard","health endpoint","GitHub Actions watchdog"],
     endpoints:[
