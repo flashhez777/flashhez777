@@ -75,12 +75,12 @@
 <path d="M46 35 H1354 M46 395 H1354" stroke="#B0ADA5" stroke-opacity=".14"/>
 <path d="M80 47 V383 M1320 47 V383" stroke="#B0ADA5" stroke-opacity=".07"/>
 <g fill="#E6E3DC">
-  <circle cx="112" cy="112" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="7.62s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
-  <circle cx="218" cy="318" r="1.4"><animate attributeName="opacity" values=".1;.8;.1" dur="8.96s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
-  <circle cx="358" cy="74" r="1"><animate attributeName="opacity" values=".1;.7;.1" dur="6.27s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
-  <circle cx="1080" cy="83" r="1.1"><animate attributeName="opacity" values=".1;.85;.1" dur="8.4s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
-  <circle cx="1195" cy="292" r="1.3"><animate attributeName="opacity" values=".1;.8;.1" dur="6.83s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
-  <circle cx="970" cy="350" r="1"><animate attributeName="opacity" values=".1;.65;.1" dur="9.18s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"></circle>
+  <circle cx="112" cy="112" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="7.62s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
+  <circle cx="218" cy="318" r="1.4"><animate attributeName="opacity" values=".1;.8;.1" dur="8.96s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
+  <circle cx="358" cy="74" r="1"><animate attributeName="opacity" values=".1;.7;.1" dur="6.27s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
+  <circle cx="1080" cy="83" r="1.1"><animate attributeName="opacity" values=".1;.85;.1" dur="8.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
+  <circle cx="1195" cy="292" r="1.3"><animate attributeName="opacity" values=".1;.8;.1" dur="6.83s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
+  <circle cx="970" cy="350" r="1"><animate attributeName="opacity" values=".1;.65;.1" dur="9.18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
 </g>
 <g fill="none" stroke="#D7D5CF">
   <circle cx="700" cy="154" r="112" stroke-opacity=".14" stroke-width="1"/>
@@ -96,7 +96,7 @@
 <ellipse cx="700" cy="160" rx="175" ry="95" fill="#B0ADA5" opacity=".055" filter="url(#aura)"/>
 <g filter="url(#softShadow)">
   <g id="leftWing">
-    <animateTransform attributeName="transform" type="rotate" values="0 600 250;1.4 600 250;0 600 250;-1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1">
+    <animateTransform attributeName="transform" type="rotate" values="0 600 250;1.4 600 250;0 600 250;-1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
     <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
     <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
     <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
@@ -113,7 +113,7 @@
   </g>
   <g transform="translate(1400 0) scale(-1 1)">
     <g id="rightWing">
-      <animateTransform attributeName="transform" type="rotate" values="0 600 250;-1.4 600 250;0 600 250;1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1">
+      <animateTransform attributeName="transform" type="rotate" values="0 600 250;-1.4 600 250;0 600 250;1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
       <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
       <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
@@ -133,7 +133,7 @@
 <g text-anchor="middle" filter="url(#softShadow)">
   <text x="700" y="219" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="normal" letter-spacing="17" fill="url(#silver)">
     FLASH
-    <animate attributeName="letter-spacing" values="15;18;15" dur="15.68s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1">
+    <animate attributeName="letter-spacing" values="15;18;15" dur="15.68s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
   </text>
   <text x="700" y="255" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="8" fill="#D7D5CF">F A L L E N   A N G E L</text>
   <path d="M570 278 H830" stroke="#bcbcbc" stroke-opacity=".34"/>

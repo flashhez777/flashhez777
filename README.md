@@ -8,14 +8,15 @@
   <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/BADGEMAXXER-COMMUNITY-45443F?style=for-the-badge&logo=discord&logoColor=F7F5F0" alt="BadgeMaxxer Discord community" /></a>
   <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=55534E" alt="GitHub followers" />
 
-  <p>
-    <sub>badgemaxxer · creator credits</sub><br/>
-    <a href="https://github.com/itzshadow999"><img src="https://img.shields.io/badge/badgemaxxer%20creator-shadow-34343B?style=for-the-badge&amp;logo=github&amp;logoColor=E8E5EF" alt="shadow — BadgeMaxxer creator" /></a>
-    <a href="https://github.com/Rockykln"><img src="https://img.shields.io/badge/dev-rockykln-34343B?style=for-the-badge&amp;logo=github&amp;logoColor=E8E5EF" alt="rockykln — dev, GitHub" /></a>
-    <img src="https://img.shields.io/badge/dev-wept-34343B?style=for-the-badge&amp;logo=discord&amp;logoColor=E8E5EF" alt="wept — dev, Discord username wept (ilostmywing)" />
-  </p>
-  <p><sub>shadow · badgemaxxer creator &nbsp; / &nbsp; wept · dev &nbsp; / &nbsp; rockykln · dev</sub></p>
-  <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Animated credits: shadow, BadgeMaxxer creator; wept, dev; rockykln, dev" /></p>
+  <p><sub>badgemaxxer · creator and developer credits</sub></p>
+  <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="shadow in red, wept in silver, and rockykln in blue, each with their own profile image and role" /></p>
+  <table align="center">
+    <tr>
+      <td align="center"><a href="https://github.com/itzshadow999"><img src="./assets/shadow-avatar.webp" width="112" alt="shadow profile image" /></a><br/><sub>shadow · badgemaxxer creator</sub></td>
+      <td align="center"><img src="./assets/wept-avatar.webp" width="112" alt="wept profile image" /><br/><sub>wept · dev · discord: ilostmywing</sub></td>
+      <td align="center"><a href="https://github.com/Rockykln"><img src="./assets/rockykln-avatar.webp" width="112" alt="rockykln profile image" /></a><br/><sub>rockykln · dev</sub></td>
+    </tr>
+  </table>
 </div>
 
 <p align="center">

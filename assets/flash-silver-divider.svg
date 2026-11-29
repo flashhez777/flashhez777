@@ -1,72 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="34" viewBox="0 0 1400 34" role="img" aria-labelledby="title desc">
-
-<style>
-@keyframes flashRgbTravel {0%{stroke-dashoffset:0;opacity:.10}45%{opacity:.38}100%{stroke-dashoffset:-1480;opacity:.10}}
-@keyframes flashRgbBreath {0%,100%{opacity:.07}50%{opacity:.20}}
-.rgb-loop{fill:none;stroke:url(#rgbFlow);stroke-width:2.1;stroke-linecap:round;stroke-dasharray:190 420;filter:url(#rgbGlow);animation:flashRgbTravel 36s linear infinite,flashRgbBreath 20s ease-in-out infinite}
-.rgb-wash{fill:none;stroke:url(#rgbFlow);stroke-width:1;opacity:.09;animation:flashRgbBreath 24s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.rgb-loop,.rgb-wash{animation:none!important;opacity:.12!important}}
-</style>
-<title id="title">Animated silver filigree divider</title>
-<desc id="desc">A fine silver line with a gently moving light glint and a small celestial diamond.</desc>
+<title id="title">flash · animated silver divider</title>
+<desc id="desc">A delicate silver filigree line with a slow, soft pastel RGB light sweep and a gently rotating central diamond.</desc>
 <defs>
-  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#F7F5F0" stop-opacity="0"/>
-    <stop offset=".18" stop-color="#8A877F" stop-opacity=".24"/>
-    <stop offset=".5" stop-color="#E3E0D8" stop-opacity=".64"/>
-    <stop offset=".82" stop-color="#8A877F" stop-opacity=".24"/>
-    <stop offset="1" stop-color="#F7F5F0" stop-opacity="0"/>
+  <linearGradient id="silverLine" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#f4f2ee" stop-opacity="0"/>
+    <stop offset="18%" stop-color="#96939a" stop-opacity=".30"/>
+    <stop offset="50%" stop-color="#eeeaf2" stop-opacity=".78"/>
+    <stop offset="82%" stop-color="#96939a" stop-opacity=".30"/>
+    <stop offset="100%" stop-color="#f4f2ee" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#F7F5F0" stop-opacity="0"/>
-    <stop offset=".5" stop-color="#F7F5F0" stop-opacity=".95"/>
-    <stop offset="1" stop-color="#F7F5F0" stop-opacity="0"/>
-  </linearGradient>
-
   <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#ff647c"/><stop offset="16%" stop-color="#ffb86b"/>
-    <stop offset="32%" stop-color="#f0e78a"/><stop offset="48%" stop-color="#8de0a7"/>
-    <stop offset="64%" stop-color="#80d9e8"/><stop offset="80%" stop-color="#91a8ff"/>
-    <stop offset="100%" stop-color="#d49aff"/>
+    <stop offset="0%" stop-color="#ff778b"/>
+    <stop offset="25%" stop-color="#e6b5d6"/>
+    <stop offset="50%" stop-color="#a8d7e8"/>
+    <stop offset="75%" stop-color="#a9b5f0"/>
+    <stop offset="100%" stop-color="#ff778b"/>
   </linearGradient>
-  <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
-    <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+  <filter id="softGlow" x="-20%" y="-100%" width="140%" height="300%">
+    <feGaussianBlur stdDeviation="2.2"/>
   </filter>
 </defs>
-<path d="M24 17 H1376" stroke="url(#line)" stroke-width="1"/>
-<path d="M580 17 L665 17 L700 9 L735 17 L820 17 L735 17 L700 25 L665 17Z" fill="#B0ADA5" opacity=".22"/>
-<path d="M24 17 H1376" stroke="url(#glint)" stroke-width="1.5" stroke-dasharray="110 1290">
-  <animate attributeName="stroke-dashoffset" values="1400;0" dur="10.08s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values=".18;.85;.18" dur="10.08s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1">
+<path d="M24 17 H1376" fill="none" stroke="url(#silverLine)" stroke-width="1.15"/>
+<path d="M520 17 H665 L700 9 L735 17 H880" fill="none" stroke="#cbc7d2" stroke-opacity=".22" stroke-width=".8"/>
+<path d="M520 17 H665 L700 25 L735 17 H880" fill="none" stroke="#cbc7d2" stroke-opacity=".22" stroke-width=".8"/>
+<path d="M24 17 H1376" fill="none" stroke="url(#rgbFlow)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".10" filter="url(#softGlow)">
+  <animate attributeName="stroke-dashoffset" values="1400;0" dur="34s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values=".03;.20;.05;.16;.03" dur="22s" repeatCount="indefinite"/>
 </path>
-<path d="M700 11 L706 17 L700 23 L694 17Z" fill="#F3F1EB" opacity=".66">
-  <animate attributeName="opacity" values=".25;.8;.25" dur="6.72s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1">
-  <animateTransform attributeName="transform" type="rotate" values="0 700 17;90 700 17;180 700 17;270 700 17;360 700 17" dur="26.88s" repeatCount="indefinite"/ calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1">
+<path d="M24 17 H1376" fill="none" stroke="url(#rgbFlow)" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".20">
+  <animate attributeName="stroke-dashoffset" values="1400;0" dur="34s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values=".06;.34;.08;.26;.06" dur="22s" repeatCount="indefinite"/>
 </path>
-
-<defs>
-  <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#90E9EF">
-      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="40.32s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="34%" stop-color="#B9A7FF">
-      <animate attributeName="stop-color" values="#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="68%" stop-color="#F1B6D7">
-      <animate attributeName="stop-color" values="#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF;#F1B6D7" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="100%" stop-color="#90E9EF">
-      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="40.32s" repeatCount="indefinite"/>
-    </stop>
-  </linearGradient>
-</defs>
-
-<path d="M28 17 H1372" fill="none" stroke="url(#flashRGB)" stroke-width="1.65" stroke-linecap="round" stroke-dasharray="104 1296" opacity=".28">
-  <animate attributeName="stroke-dashoffset" values="1400;0" dur="33.6s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values=".04;.42;.08;.34;.04" dur="20.16s" repeatCount="indefinite"/>
+<path d="M700 10 L707 17 L700 24 L693 17 Z" fill="#e9e5ee" opacity=".62">
+  <animate attributeName="opacity" values=".22;.72;.28;.62;.22" dur="10s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="rotate" values="0 700 17;360 700 17" dur="38s" repeatCount="indefinite"/>
 </path>
-<path d="M700 11 L706 17 L700 23 L694 17Z" fill="url(#flashRGB)" opacity=".34">
-  <animate attributeName="opacity" values=".12;.58;.18;.46;.12" dur="13.44s" repeatCount="indefinite"/>
-</path>
-<path d="M58 17 H1342" class="rgb-wash"/><path d="M58 17 H1342" class="rgb-loop"/>
+<circle cx="700" cy="17" r="2" fill="url(#rgbFlow)" opacity=".72">
+  <animate attributeName="r" values="1.5;2.5;1.5" dur="8s" repeatCount="indefinite"/>
+</circle>
 </svg>
