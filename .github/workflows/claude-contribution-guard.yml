@@ -1,0 +1,102 @@
+name: FLASH Claude Contribution Guard
+
+on:
+  pull_request_target:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: flash-claude-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  claude-bot-contribution-block:
+    name: Claude bot contribution policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identify and block official Claude bot contributions
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const CLAUDE_BOT_LOGIN = "claude[bot]";
+            const CLAUDE_BOT_ID = 41898282;
+            const pr = context.payload.pull_request;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const matchesClaude = (user) =>
+              Boolean(user) &&
+              (String(user.login || "").toLowerCase() === CLAUDE_BOT_LOGIN ||
+                Number(user.id) === CLAUDE_BOT_ID);
+
+            const reasons = [];
+            if (matchesClaude(pr.user)) {
+              reasons.push("the pull request author is the official claude[bot] account");
+            }
+
+            const commits = await github.paginate(
+              github.rest.pulls.listCommits,
+              { owner, repo, pull_number: pr.number, per_page: 100 }
+            );
+
+            const matchedCommits = commits.filter((commit) =>
+              matchesClaude(commit.author) || matchesClaude(commit.committer)
+            );
+
+            for (const commit of matchedCommits) {
+              const sha = String(commit.sha || "").slice(0, 12);
+              const author = commit.author?.login || commit.commit?.author?.name || "unknown";
+              const committer = commit.committer?.login || commit.commit?.committer?.name || "unknown";
+              reasons.push(`commit ${sha} is attributed to Claude (author: ${author}; committer: ${committer})`);
+            }
+
+            if (reasons.length === 0) {
+              core.info("No exact official Claude bot identity was found. Human-authored PRs are not blocked by this identity guard.");
+              return;
+            }
+
+            const marker = "<!-- flash-claude-contribution-guard -->";
+            const comment = [
+              marker,
+              "## FLASH repository policy — Claude bot contribution blocked",
+              "",
+              "This pull request was automatically closed because GitHub attributes its author or at least one commit to the official Claude Code bot identity `claude[bot]` (GitHub user ID `41898282`).",
+              "",
+              "Detected evidence:",
+              ...reasons.map((reason) => `- ${reason}`),
+              "",
+              "This repository does not accept direct contributions authored or committed by the Claude bot. A human maintainer must create and submit any permitted changes under their own authorship and review them independently.",
+              "",
+              "This guard matches the official bot identity only. It cannot reliably identify Claude-assisted work committed under a human GitHub identity."
+            ].join("\n");
+
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number: pr.number, per_page: 100 }
+            );
+            const alreadyCommented = comments.some((item) =>
+              typeof item.body === "string" && item.body.includes(marker)
+            );
+
+            if (!alreadyCommented) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: pr.number, body: comment
+              });
+            }
+
+            if (pr.state !== "closed") {
+              await github.rest.pulls.update({
+                owner, repo, pull_number: pr.number, state: "closed"
+              });
+            }
+
+            core.setFailed("Blocked official Claude bot contribution. The PR was closed by FLASH policy.");
