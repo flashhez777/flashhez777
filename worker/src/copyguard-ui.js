@@ -220,8 +220,8 @@ function renderClaude(list,data){
  const status=panel(list,"Claude identity monitor","FLASH AI GUARD / "+textValue(ai.status,"WAITING").toUpperCase());
  const kv=make("div","copyguard-kv");addKV(kv,"BOT LOGIN",identity.login||"claude[bot]");addKV(kv,"GITHUB USER ID",identity.id||41898282);addKV(kv,"LAST INSPECTION",dateValue(ai.last_checked));addKV(kv,"PR COMMIT COVERAGE",ai.coverage&&ai.coverage.pull_request_commits||"Awaiting scan");status.append(kv);
  const enforcement=make("div","copyguard-note");enforcement.append(make("strong","","ENFORCEMENT  "),document.createTextNode("The GitHub Actions guard closes PRs authored by or containing commits attributed to the exact official Claude bot identity. Branch-level push restrictions still require an active main-branch ruleset."));list.append(enforcement);
- const prs=ai.pull_requests||[],commits=ai.commits||[],runs=ai.workflow_runs||[];
- if(!commits.length&&!runs.length)empty(list,"No exact Claude bot commits or Claude-related workflow runs were returned by the latest scan.");
+ const prs=ai.pull_requests||[],commits=ai.commits||[],runs=ai.workflow_runs||[],webhooks=ai.webhook_events||[];
+ if(!commits.length&&!runs.length&&!webhooks.length&&!prs.length)empty(list,"No exact Claude bot commits, webhook events or Claude-related workflow runs were returned by the latest scan.");
  prs.forEach((pr,index)=>card(list,"Claude-attributed PR #"+pr.number+" · "+pr.title,
   "At least one commit in this PR is attributed to the official Claude bot.",
   [["PR NUMBER",pr.number],["AUTHOR",pr.author],["URL",pr.url]],{index,severity:"blocked_identity",badge:"BOT CONTRIBUTION",badgeKind:"blocked",links:[["OPEN PULL REQUEST",pr.url]]}));
@@ -232,11 +232,16 @@ function renderClaude(list,data){
  runs.forEach((run,index)=>card(list,run.name||"Claude-related workflow",run.conclusion||run.status,
   [["EVIDENCE", "Workflow metadata match only; not proof of Claude authorship."],["ACTOR",run.actor],["EVENT",run.event],["BRANCH",run.head_branch],["PATH",run.path],["UPDATED",dateValue(run.updated_at)]],
   {index,severity:run.actor===identity.login?"blocked_identity":"review",badge:run.actor===identity.login?"BOT ACTOR":"METADATA MATCH",badgeKind:run.actor===identity.login?"blocked":"review",links:[["OPEN WORKFLOW RUN",run.html_url]]}));
+ webhooks.forEach((event,index)=>card(list,"Verified webhook · "+String(event.event_type||"event").replace(/Event$/,""),
+  event.summary||"GitHub webhook actor matched the Claude bot identity.",
+  [["ACTOR",event.actor],["ACTION",event.action],["EVENT TIME",dateValue(event.created_at)],["DELIVERED",dateValue(event.detected_at)],["MATCH",event.matching_method]],
+  {index,severity:"blocked_identity",badge:"REAL-TIME WEBHOOK",badgeKind:"blocked",links:[["OPEN SOURCE",event.url]]}));
  (ai.errors||[]).forEach(error=>list.append(make("div","copyguard-note","Inspection warning: "+error)));
  (ai.limitations||[]).forEach(note=>list.append(make("div","copyguard-note",note)));
 }
 function renderActive(){
  const list=currentList();if(!list||!tracker)return;
+ setActive(activeTab);
  rendering=true;list.replaceChildren();
  const data=tracker;
  if(activeTab==="overview")renderOverview(list,data);
@@ -263,7 +268,14 @@ async function loadTracker(){
   tracker=await trackerResult.value.json();
   if(aiResult.status==="fulfilled"&&aiResult.value.ok){
    const aiPayload=await aiResult.value.json();
-   if(aiPayload.ai_activity)tracker.ai_activity={...aiPayload.ai_activity,last_webhook_event:aiPayload.last_webhook_event};
+   if(aiPayload.ai_activity){
+    tracker.ai_activity={...aiPayload.ai_activity,last_webhook_event:aiPayload.last_webhook_event};
+    const merged=[...(tracker.activity_log||[]),...(aiPayload.ai_activity.activity_log||[])]
+     .reduce((items,item)=>{if(!items.some(existing=>existing.id===item.id))items.push(item);return items;},[])
+     .sort((a,b)=>(Date.parse(b.detected_at||b.created_at||"")||0)-(Date.parse(a.detected_at||a.created_at||"")||0))
+     .slice(0,200);
+    tracker.activity_log=merged;
+   }
   }
   renderActive();
  }catch(error){const list=currentList();if(list)list.replaceChildren(make("div","copyguard-empty","CopyGuard API unavailable: "+String(error&&error.message||error)))}
