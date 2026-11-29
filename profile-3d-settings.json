@@ -1,0 +1,17 @@
+{
+  "type": "normal",
+  "fileName": "profile-fallen-silver.svg",
+  "backgroundColor": "#050505",
+  "foregroundColor": "#f0f0f0",
+  "strongColor": "#ffffff",
+  "weakColor": "#525252",
+  "radarColor": "#bdbdbd",
+  "growingAnimation": true,
+  "contribColors": [
+    "#171717",
+    "#343434",
+    "#5a5a5a",
+    "#929292",
+    "#eeeeee"
+  ]
+}
