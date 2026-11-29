@@ -20,9 +20,9 @@ export function dashboardHTML(username = "flashhez777") {
     body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#d9d4c30a 50%,transparent 100%),radial-gradient(ellipse at 50% 34%,#b5a17a0b,transparent 58%)}
     a{color:inherit;text-decoration:none}
     button{font:inherit}
-    .atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.72}
+    .atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
     .grain{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
-    .shell{width:min(1460px,calc(100% - 48px));margin:0 auto;position:relative}
+    .shell{width:min(1460px,calc(100% - 48px));margin:0 auto;position:relative;z-index:1}
     .topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff19;gap:20px}
     .brand{display:flex;align-items:center;gap:13px;font-size:11px;letter-spacing:.24em;font-weight:700}
     .brand-mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid #d5d0c466;transform:rotate(45deg);box-shadow:0 0 22px #d5d0c414}
@@ -47,7 +47,7 @@ export function dashboardHTML(username = "flashhez777") {
     .hero-meta{display:flex;gap:24px;margin-top:27px;color:#aaa69e;font-size:9px;letter-spacing:.17em;flex-wrap:wrap}
     .hero-meta span{display:flex;gap:8px;align-items:center}
     .hero-meta b{color:#e5e1d8;font-weight:500}
-    .relic-stage{height:315px;position:relative;display:grid;place-items:center;transform-style:preserve-3d;transform:translate3d(calc(var(--mx,0)*-1),calc(var(--my,0)*-1),0) rotateY(var(--ry,0)) rotateX(var(--rx,0));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+    .relic-stage{height:315px;position:relative;display:grid;place-items:center;transform-style:preserve-3d;transform:translate3d(var(--mx,0),var(--my,0),0) rotateY(var(--ry,0)) rotateX(var(--rx,0));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
     .relic-glow{position:absolute;width:min(34vw,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d2c7af1a 0,#a79a7b0b 36%,transparent 70%);filter:blur(10px)}
     .relic{width:min(31vw,330px);aspect-ratio:1;position:relative;transform:translateZ(42px);filter:drop-shadow(0 26px 35px #000b)}
     .relic svg{width:100%;height:100%;overflow:visible}
@@ -508,16 +508,17 @@ export function dashboardHTML(username = "flashhez777") {
         document.addEventListener("pointermove", (event) => {
           const x = (event.clientX / window.innerWidth - .5);
           const y = (event.clientY / window.innerHeight - .5);
-          document.documentElement.style.setProperty("--mx", (x * 12).toFixed(2) + "px");
-          document.documentElement.style.setProperty("--my", (y * 9).toFixed(2) + "px");
+          document.documentElement.style.setProperty("--px", (x * -4).toFixed(2) + "px");
+          document.documentElement.style.setProperty("--py", (y * -3).toFixed(2) + "px");
           stage.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
           stage.style.setProperty("--rx", (y * -6).toFixed(2) + "deg");
-          stage.style.setProperty("--mx", (x * 3).toFixed(2) + "px");
-          stage.style.setProperty("--my", (y * 3).toFixed(2) + "px");
+          stage.style.setProperty("--mx", (x * -3).toFixed(2) + "px");
+          stage.style.setProperty("--my", (y * -3).toFixed(2) + "px");
         }, { passive: true });
       }
 
       $("refresh-now").addEventListener("click", () => { lastHistory = 0; refresh(); });
+      if (reducedMotion) document.querySelectorAll("animate, animateTransform").forEach((node) => node.remove());
       initAtmosphere();
       initParallax();
       refresh();
