@@ -51,9 +51,12 @@ async function getPersistedCopyGuardTimeline(db,repository){
   }catch(_){return [];}
 }
 
-async function getLatestPersistedCopyGuardSnapshot(db){
+async function getLatestPersistedCopyGuardSnapshot(db,repository=null){
   try{
-    const row=await db.prepare("SELECT payload_json FROM copyguard_scans WHERE payload_json<>'' ORDER BY checked_at DESC LIMIT 1").first();
+    const statement=repository
+      ?db.prepare("SELECT payload_json FROM copyguard_scans WHERE repository=? AND payload_json<>'' ORDER BY checked_at DESC LIMIT 1").bind(repository)
+      :db.prepare("SELECT payload_json FROM copyguard_scans WHERE payload_json<>'' ORDER BY checked_at DESC LIMIT 1");
+    const row=await statement.first();
     return row?safeParse(row.payload_json,null):null;
   }catch(_){return null;}
 }
@@ -251,7 +254,8 @@ async function getCopyGuardTracker(db){
   const raw=await getState(db,COPYGUARD_TRACKER_STATE_KEY);
   let snapshot=safeParse(raw,null);
   if(!snapshot||typeof snapshot!=="object")snapshot=null;
-  const persistedSnapshot=await getLatestPersistedCopyGuardSnapshot(db);
+  const persistedRepository=String(snapshot&&snapshot.repository||COPYGUARD_REPOSITORY);
+  const persistedSnapshot=await getLatestPersistedCopyGuardSnapshot(db,persistedRepository);
   const snapshotTime=Date.parse(snapshot&&snapshot.last_checked||"");
   const persistedTime=Date.parse(persistedSnapshot&&persistedSnapshot.last_checked||"");
   if(persistedSnapshot&&typeof persistedSnapshot==="object"&&

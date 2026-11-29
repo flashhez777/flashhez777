@@ -453,10 +453,14 @@ test("CopyGuard tracker prefers a newer durable D1 snapshot when the service-sta
     counts: { forks_total: 8 },
     timeline: [{ checked_at: "2026-11-29T10:15:00Z", forks_total: 8 }]
   };
+  let queriedRepository = null;
   const db = {
     prepare(sql) {
       return {
-        bind() { return this; },
+        bind(...args) {
+          if (sql.includes("payload_json<>''")) queriedRepository = args[0];
+          return this;
+        },
         async first() {
           if (sql.includes("FROM service_state")) return { value: JSON.stringify(staleSnapshot) };
           if (sql.includes("FROM copyguard_scans") && sql.includes("payload_json<>''")) {
@@ -473,6 +477,7 @@ test("CopyGuard tracker prefers a newer durable D1 snapshot when the service-sta
     }
   };
   const result = await getCopyGuardTracker(db);
+  assert.equal(queriedRepository, staleSnapshot.repository);
   assert.equal(result.last_checked, durableSnapshot.last_checked);
   assert.equal(result.status, "healthy");
   assert.equal(result.counts.forks_total, 8);

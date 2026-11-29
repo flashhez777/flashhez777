@@ -1,6 +1,7 @@
 name: Validate profile telemetry, CopyGuard and FLASH Sync
 
 on:
+  workflow_dispatch: {}
   push:
     branches:
       - main
@@ -77,6 +78,12 @@ jobs:
               if not isinstance(parsed, dict) or "jobs" not in parsed:
                   raise SystemExit(f"Invalid workflow structure: {filename}")
               print(f"Valid workflow YAML: {filename}")
+
+          ci_path = Path(".github/workflows/worker-ci.yml")
+          with ci_path.open(encoding="utf-8") as handle:
+              ci_workflow = yaml.load(handle, Loader=yaml.BaseLoader)
+          if "workflow_dispatch" not in ci_workflow.get("on", {}):
+              raise SystemExit("Worker CI must support manual workflow_dispatch runs")
 
           openapi_path = Path("worker/openapi.yaml")
           with openapi_path.open(encoding="utf-8") as handle:
