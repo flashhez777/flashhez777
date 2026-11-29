@@ -12,6 +12,10 @@
 </div>
 
 <p align="center">
+  <sub>© 2026 <a href="https://github.com/flashhez777">flashhez777</a> · Original README text and Owner-created presentation design are proprietary · <a href="./LICENSE">All rights reserved — LICENSE</a></sub>
+</p>
+
+<p align="center">
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=SNAPSHOT" alt="Snapshot tab" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=SYNC%20CI" alt="Sync CI tab" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/watch-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/watch-telemetry.yml?branch=main&style=for-the-badge&label=WATCHDOG" alt="Watchdog tab" /></a>
