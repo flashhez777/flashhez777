@@ -23,6 +23,30 @@ tags:
   - name: Operations
     description: Service health, desktop and webhook ingestion.
 paths:
+  /:
+    get:
+      tags: [Operations]
+      operationId: getFallenAngelDesktop
+      summary: Serve the Fallen Angel hybrid desktop environment.
+      responses:
+        "200":
+          description: HTML desktop interface.
+          content:
+            text/html:
+              schema:
+                type: string
+  /dashboard:
+    get:
+      tags: [Operations]
+      operationId: getDashboardAlias
+      summary: Serve the desktop interface through its dashboard alias.
+      responses:
+        "200":
+          description: HTML desktop interface.
+          content:
+            text/html:
+              schema:
+                type: string
   /api/v1/sync:
     get:
       tags: [Sync]
