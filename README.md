@@ -4,8 +4,12 @@
   <p><em>Curiosity without limits. Precision in every build.</em></p>
 
   <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-191919?style=for-the-badge&logo=github&logoColor=F7F5F0" alt="GitHub profile" /></a>
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=F7F5F0&label=BADGEMAXXER%20COMMUNITY&labelColor=141413&color=77736A" alt="Join the BadgeMaxxer Discord community" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=F7F5F0&label=BADGEMAXXER%20COMMUNITY&labelColor=141413&color=77736A" alt="BadgeMaxxer community" /></a>
   <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=555555" alt="GitHub followers" />
+  <br/>
+  <img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=flat-square&label=SNAPSHOT%20SYNC&logo=githubactions&logoColor=F7F5F0&color=55534E" alt="GitHub telemetry snapshot workflow status" />
+  <img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/profile-3d.yml?branch=main&style=flat-square&label=3D%20GRAPH&logo=githubactions&logoColor=F7F5F0&color=55534E" alt="3D contribution graph workflow status" />
+  <img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=flat-square&label=TELEMETRY%20CI&logo=githubactions&logoColor=F7F5F0&color=55534E" alt="Telemetry Worker CI status" />
 </div>
 
 <p align="center">
@@ -34,7 +38,7 @@ I believe in understanding how things work—not merely making them work once.
   <img src="./assets/flash-3d-badges.svg" width="100%" alt="Floating 3D metallic badges for Node.js, Python, C++, BadgeMaxxer, and GitHub" />
 </div>
 
-| Stack | Focus |
+| Stack | Engineering focus |
 |:--|:--|
 | **Node.js** | Backend systems, APIs, tooling, and automation |
 | **Python** | AI workflows, scripting, applications, and data processing |
@@ -49,21 +53,50 @@ I believe in understanding how things work—not merely making them work once.
   <sub>THREE DISCIPLINES · ONE CONTINUOUS CRAFT</sub>
 </div>
 
-## LIVE SIGNAL · PROFILE TELEMETRY
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
+</p>
+
+## Ⅱ · Live Signal / Telemetry
 
 <div align="center">
-  <img src="./assets/flash-live-telemetry.svg" width="100%" alt="Animated live GitHub telemetry dashboard showing profile metrics, public repository stars and forks, seven-day observed push activity, and latest public event" />
-  <p><sub>AUTOMATED SYNC TARGET · EVERY 30 MINUTES · PUBLIC GITHUB DATA ONLY</sub></p>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/badge/TELEMETRY-LIVE%20SYNC-55534E?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="Open live telemetry workflow" /></a>
-  <a href="https://github.com/flashhez777/flashhez777/blob/main/data/live-telemetry.json"><img src="https://img.shields.io/badge/DATA-JSON%20SNAPSHOT-30302E?style=flat-square&logo=json&logoColor=F7F5F0" alt="View machine-readable telemetry snapshot" /></a>
-  <p><sub>Metrics are refreshed by GitHub Actions. Public event delivery can lag behind the collection time; timestamps show the latest successful snapshot.</sub></p>
+  <img src="./assets/flash-live-telemetry.svg" width="100%" alt="Latest automatically collected GitHub profile metrics, repository totals, seven-day observed push activity, and latest public event" />
+  <p><sub>GITHUB-HOSTED SNAPSHOT · SCHEDULED REFRESH · PUBLIC DATA ONLY</sub></p>
+  <a href="https://github.com/flashhez777/flashhez777/blob/main/docs/LIVE_TELEMETRY.md"><img src="https://img.shields.io/badge/CONTROL%20ROOM-DEPLOY%20GUIDE-4A4944?style=flat-square&logo=cloudflare&logoColor=F7F5F0" alt="Live telemetry control room deployment guide" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/blob/main/data/live-telemetry.json"><img src="https://img.shields.io/badge/SNAPSHOT-JSON%20DATA-30302E?style=flat-square&logo=json&logoColor=F7F5F0" alt="Machine-readable telemetry snapshot" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/badge/AUTOMATION-GITHUB%20ACTIONS-55534E?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="GitHub Actions snapshot automation" /></a>
 </div>
+
+The profile repository includes a deployable Cloudflare Worker + D1 observability service:
+
+- One-minute scheduled collection of public GitHub profile, repository, and event data.
+- Signed GitHub webhooks for repository activity, with HMAC-SHA256 validation and delivery de-duplication.
+- A responsive control-room dashboard that refreshes its API view every five seconds.
+- JSON, SVG, event trace, history, and health endpoints.
+- 30-day metric history, 90-day event retention, and health/error state.
+
+**Activation status:** the Worker source, database migration, bootstrap script, and deployment guide are in the repository. The Cloudflare service still requires one-time deployment through your Cloudflare account and webhook configuration on your repositories. Until that is done, the GitHub Actions snapshot remains the active README fallback. This separation is intentional: a README image alone cannot run a permanent process or poll an API continuously.
 
 <p align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
 </p>
 
-## Ⅱ · Fields of Exploration
+## Ⅲ · ComfyUI Visual Pipeline
+
+<div align="center">
+  <img src="./assets/flash-skill-insignia.svg" width="100%" alt="Silver angelic insignia used as the visual direction for the ComfyUI profile art pipeline" />
+  <p><sub>COMFYUI · GENERATIVE ART DIRECTION · OBSIDIAN / PLATINUM</sub></p>
+  <a href="https://www.comfy.org/workflows/image_minimax_h3_image_t2i"><img src="https://img.shields.io/badge/COMFYUI-MINIMAX%20H3%20IMAGE-45443F?style=flat-square" alt="ComfyUI MiniMax H3 Image workflow" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/blob/main/comfyui/README.md"><img src="https://img.shields.io/badge/ART%20DIRECTION-PROMPT%20%26%20SETTINGS-30302E?style=flat-square" alt="ComfyUI art direction and prompt" /></a>
+</div>
+
+The visual pipeline is designed around a cinematic 16:9 monochrome background plate, generated separately from the crisp animated SVG title, crest, and typography. This keeps the visual identity reproducible while preserving sharp vector details.
+
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
+</p>
+
+## Ⅳ · Fields of Exploration
 
 <table>
   <tr>
@@ -71,7 +104,7 @@ I believe in understanding how things work—not merely making them work once.
     <td width="50%"><strong>02 / Systems Engineering</strong><br/>Desktop applications, backend architecture, networking, diagnostics, and reliable builds.</td>
   </tr>
   <tr>
-    <td width="50%"><strong>03 / Automation & Telemetry</strong><br/>Scripting, OCR, data processing, API integrations, and efficient workflows.</td>
+    <td width="50%"><strong>03 / Automation & Telemetry</strong><br/>Scripting, OCR, data processing, API integrations, observability, and workflow automation.</td>
     <td width="50%"><strong>04 / Digital Experiences</strong><br/>Web technology, interface design, deployment, infrastructure, and visual systems.</td>
   </tr>
 </table>
@@ -80,7 +113,7 @@ I believe in understanding how things work—not merely making them work once.
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
 </p>
 
-## Ⅲ · Arsenal
+## Ⅴ · Arsenal
 
 <div align="center">
   <p><strong>LANGUAGES & DEVELOPMENT</strong></p>
@@ -93,7 +126,7 @@ I believe in understanding how things work—not merely making them work once.
   <img src="https://img.shields.io/badge/CSS3-76736B?style=flat-square&logo=css3&logoColor=F7F5F0" alt="CSS3" />
   <img src="https://img.shields.io/badge/SQLite-30302E?style=flat-square&logo=sqlite&logoColor=F7F5F0" alt="SQLite" />
   <br/><br/>
-  <p><strong>PLATFORMS & TOOLING</strong></p>
+  <p><strong>PLATFORMS & OBSERVABILITY</strong></p>
   <img src="https://img.shields.io/badge/Git-191919?style=flat-square&logo=git&logoColor=F7F5F0" alt="Git" />
   <img src="https://img.shields.io/badge/GitHub-30302E?style=flat-square&logo=github&logoColor=F7F5F0" alt="GitHub" />
   <img src="https://img.shields.io/badge/Linux-45443F?style=flat-square&logo=linux&logoColor=F7F5F0" alt="Linux" />
@@ -101,25 +134,26 @@ I believe in understanding how things work—not merely making them work once.
   <img src="https://img.shields.io/badge/VS_Code-30302E?style=flat-square&logo=visualstudiocode&logoColor=F7F5F0" alt="Visual Studio Code" />
   <img src="https://img.shields.io/badge/ComfyUI-191919?style=flat-square" alt="ComfyUI" />
   <img src="https://img.shields.io/badge/Cloudflare-45443F?style=flat-square&logo=cloudflare&logoColor=F7F5F0" alt="Cloudflare" />
+  <img src="https://img.shields.io/badge/Cloudflare_D1-30302E?style=flat-square" alt="Cloudflare D1" />
 </div>
 
 <p align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
 </p>
 
-## Ⅳ · Contribution Sculpture
+## Ⅵ · Contribution Sculpture
 
 <div align="center">
   <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Animated 3D GitHub contribution graph in silver and charcoal" />
-  <p><sub>A 3D rendering of contribution activity · Updated automatically</sub></p>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/badge/CONTRIBUTIONS-AUTO--RENDER-4A4944?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="Automated contribution graph workflow" /></a>
+  <p><sub>3D CONTRIBUTION RENDER · AUTOMATICALLY REGENERATED</sub></p>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/badge/GRAPH-DAILY%20REGENERATION-4A4944?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="Daily graph regeneration workflow" /></a>
 </div>
 
 <p align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
 </p>
 
-## Ⅴ · Engineering Doctrine
+## Ⅶ · Engineering Doctrine
 
 | Principle | Practice |
 |:--|:--|
@@ -136,7 +170,7 @@ I believe in understanding how things work—not merely making them work once.
 
 <div align="center">
 
-## Ⅵ · Fallen Angel
+## Ⅷ · Fallen Angel
 
 *The unknown is not a boundary. It is an invitation.*
 
