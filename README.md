@@ -11,11 +11,11 @@
   <p><sub>badgemaxxer · creator and developer credits</sub></p>
   <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Discord-style circular profile portraits with animated red halo for shadow, white halo for wept, and blue halo for rockykln" /></p>
   <p align="center">
-    <a href="https://github.com/itzshadow999"><strong>shadow</strong></a> · owner / badgemaxxer creator
-    &nbsp; / &nbsp;
-    wept · dev · Discord: <code>wept</code> (<code>ilostmywing</code>)
-    &nbsp; / &nbsp;
-    <a href="https://github.com/Rockykln"><strong>rockykln</strong></a> · dev
+    <a href="https://github.com/itzshadow999"><strong>shadow</strong></a> · owner
+    &nbsp; • &nbsp;
+    wept · Discord: <code>wept</code> (<code>ilostmywing</code>)
+    &nbsp; • &nbsp;
+    <a href="https://github.com/Rockykln"><strong>rockykln</strong></a>
   </p>
 </div>
 
