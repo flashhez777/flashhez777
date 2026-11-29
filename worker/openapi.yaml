@@ -1,0 +1,570 @@
+openapi: 3.1.0
+info:
+  title: FLASH Sync API
+  version: 1.0.0
+  summary: Unified GitHub, telemetry, D1 history, webhook and federation API.
+  description: >-
+    A versioned API for public GitHub profile and repository telemetry,
+    signed repository webhooks, normalized activity events, SQLite-compatible
+    D1 history, Worker-to-Worker federation, service health and the Fallen
+    Angel desktop. Manual full sync is bearer-protected. Federation and
+    GitHub webhook ingestion use separate HMAC secrets.
+servers:
+  - url: https://{worker}.workers.dev
+    description: Cloudflare Workers deployment
+    variables:
+      worker:
+        default: flash-live-telemetry
+tags:
+  - name: Sync
+    description: FLASH Sync orchestration, manifest, run history and federation.
+  - name: Telemetry
+    description: Public GitHub profile metrics and normalized event history.
+  - name: Operations
+    description: Service health, desktop and webhook ingestion.
+paths:
+  /api/v1/sync:
+    get:
+      tags: [Sync]
+      operationId: getFlashSyncOverview
+      summary: Get the FLASH Sync manifest and current status.
+      responses:
+        "200":
+          description: Versioned API manifest with live sync status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncOverview"
+        "500":
+          $ref: "#/components/responses/InternalError"
+    post:
+      tags: [Sync]
+      operationId: receiveFederationBatch
+      summary: Receive an authenticated federation batch from a peer Worker.
+      description: >-
+        Requires an HMAC-SHA256 signature over the exact request body and
+        timestamp. This endpoint is not the manual sync trigger.
+      security:
+        - PeerSyncSignature: []
+      parameters:
+        - $ref: "#/components/parameters/FlashSyncTimestamp"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SyncBatch"
+      responses:
+        "202":
+          description: Batch accepted or recognized as a duplicate.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncAcknowledgement"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "413":
+          description: Payload exceeds the 256 KiB peer batch limit.
+        "503":
+          description: Federation is not configured on this node.
+  /api/v1/sync/manifest:
+    get:
+      tags: [Sync]
+      operationId: getFlashSyncManifest
+      summary: Get the versioned API contract and pipeline map.
+      responses:
+        "200":
+          description: Sync API manifest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncManifest"
+  /api/v1/sync/status:
+    get:
+      tags: [Sync]
+      operationId: getFlashSyncStatus
+      summary: Get GitHub source freshness, storage, run and federation status.
+      responses:
+        "200":
+          description: Current orchestration status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncStatus"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/sync/runs:
+    get:
+      tags: [Sync]
+      operationId: listFlashSyncRuns
+      summary: List recent Cron and manual orchestration runs.
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: Recent sync runs, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [runs]
+                properties:
+                  runs:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/SyncRun"
+  /api/v1/sync/run:
+    post:
+      tags: [Sync]
+      operationId: triggerFlashFullSync
+      summary: Trigger a full GitHub collection and federation outbox dispatch.
+      description: >-
+        Requires FLASH_SYNC_API_TOKEN. Manual runs have a 30-second cooldown,
+        share a D1 execution lock with Cron collection, and are recorded in
+        sync_runs. Reusing the same idempotency key returns the original run.
+      security:
+        - FlashSyncBearer: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                mode:
+                  type: string
+                  const: full
+                  default: full
+      responses:
+        "200":
+          description: Run accepted, completed, or returned from idempotency history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncRunResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          description: Another Cron or manual run currently owns the D1 execution lock.
+        "429":
+          description: Manual sync cooldown is active.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+        "503":
+          description: FLASH_SYNC_API_TOKEN has not been configured.
+  /api/v1/telemetry:
+    get:
+      tags: [Telemetry]
+      operationId: getTelemetry
+      summary: Get current public GitHub profile, repository and activity telemetry.
+      responses:
+        "200":
+          description: Latest telemetry snapshot, event trace and federation state.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /api/v1/events:
+    get:
+      tags: [Telemetry]
+      operationId: listTelemetryEvents
+      summary: List normalized GitHub events.
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: type
+          in: query
+          schema:
+            type: string
+            maxLength: 80
+      responses:
+        "200":
+          description: Recent normalized events.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [events]
+                properties:
+                  events:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TelemetryEvent"
+  /api/v1/history:
+    get:
+      tags: [Telemetry]
+      operationId: getTelemetryHistory
+      summary: Get persisted metric snapshots from D1.
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 120
+      responses:
+        "200":
+          description: Historical snapshots, oldest first within the requested window.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [history]
+                properties:
+                  history:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+  /health:
+    get:
+      tags: [Operations]
+      operationId: getWorkerHealth
+      summary: Get collector freshness, health and peer watchdog state.
+      responses:
+        "200":
+          description: Worker health and federation details.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /dashboard.svg:
+    get:
+      tags: [Operations]
+      operationId: getTelemetrySvg
+      summary: Get the server-rendered SVG telemetry panel.
+      responses:
+        "200":
+          description: SVG telemetry artwork.
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+  /webhooks/github:
+    post:
+      tags: [Operations]
+      operationId: receiveGitHubWebhook
+      summary: Receive and verify GitHub repository webhook deliveries.
+      security:
+        - GitHubWebhookSignature: []
+      parameters:
+        - name: X-GitHub-Event
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-GitHub-Delivery
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "202":
+          description: Event accepted or duplicate delivery recognized.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Repository owner is outside the configured allow-list.
+        "413":
+          description: Payload exceeds the webhook body limit.
+
+components:
+  securitySchemes:
+    FlashSyncBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: FLASH_SYNC_API_TOKEN Worker secret.
+    PeerSyncSignature:
+      type: apiKey
+      in: header
+      name: X-Flash-Sync-Signature
+      description: >-
+        HMAC-SHA256 signature over timestamp + "." + exact UTF-8 request body.
+        Pair with X-Flash-Sync-Timestamp and SYNC_SHARED_SECRET.
+    GitHubWebhookSignature:
+      type: apiKey
+      in: header
+      name: X-Hub-Signature-256
+      description: GitHub SHA-256 webhook HMAC using GITHUB_WEBHOOK_SECRET.
+  parameters:
+    FlashSyncTimestamp:
+      name: X-Flash-Sync-Timestamp
+      in: header
+      required: true
+      description: Unix timestamp in seconds; accepted within a five-minute window.
+      schema:
+        type: string
+        pattern: "^[0-9]+$"
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Unique client request ID; 8–100 allowed ASCII characters.
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 100
+        pattern: "^[A-Za-z0-9._:-]+$"
+  responses:
+    BadRequest:
+      description: Invalid request or payload.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Authentication failed or signature expired.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    InternalError:
+      description: Internal service error.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    SyncManifest:
+      type: object
+      required: [service, api_version, protocol_version, node, sources, sinks, endpoints, authentication, cadence]
+      properties:
+        service:
+          const: FLASH SYNC
+        api_version:
+          const: 1.0.0
+        protocol_version:
+          const: 1
+        generated_at:
+          type: string
+          format: date-time
+        node:
+          type: object
+          additionalProperties: true
+        sources:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        sinks:
+          type: array
+          items:
+            type: string
+        endpoints:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        authentication:
+          type: object
+          additionalProperties: true
+        cadence:
+          type: object
+          additionalProperties: true
+    SyncOverview:
+      allOf:
+        - $ref: "#/components/schemas/SyncManifest"
+        - type: object
+          required: [status]
+          properties:
+            status:
+              $ref: "#/components/schemas/SyncStatus"
+    SyncStatus:
+      type: object
+      required: [service, api_version, generated_at, node, status, sources, storage, manual_trigger, federation]
+      properties:
+        service:
+          const: flash-sync
+        api_version:
+          const: 1.0.0
+        generated_at:
+          type: string
+          format: date-time
+        node:
+          type: object
+          additionalProperties: true
+        status:
+          type: string
+          enum: [healthy, degraded, stale, waiting_for_first_sync]
+        seconds_since_success:
+          type: [integer, "null"]
+        sources:
+          type: object
+          additionalProperties:
+            type: string
+        storage:
+          type: object
+          additionalProperties:
+            type: integer
+        manual_trigger:
+          type: object
+          required: [available, cooldown_seconds]
+          properties:
+            available:
+              type: boolean
+            cooldown_seconds:
+              type: integer
+        latest_run:
+          oneOf:
+            - $ref: "#/components/schemas/SyncRun"
+            - type: "null"
+        federation:
+          type: object
+          additionalProperties: true
+    SyncRun:
+      type: object
+      required: [run_id, trigger, started_at, status]
+      properties:
+        run_id:
+          type: string
+        request_id:
+          type: [string, "null"]
+        trigger:
+          type: string
+          enum: [cron, api]
+        started_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: [string, "null"]
+          format: date-time
+        status:
+          type: string
+          enum: [running, healthy, degraded, stale]
+        duration_ms:
+          type: [integer, "null"]
+        events_7d:
+          type: integer
+        pushes_7d:
+          type: integer
+        configured_peers:
+          type: integer
+        pending_events:
+          type: integer
+        error_summary:
+          type: string
+    SyncRunResponse:
+      type: object
+      required: [api, accepted, duplicate, run]
+      properties:
+        api:
+          const: flash-sync
+        accepted:
+          type: boolean
+        duplicate:
+          type: boolean
+        busy:
+          type: boolean
+        run:
+          type: object
+          additionalProperties: true
+        federation:
+          type: [object, "null"]
+          additionalProperties: true
+    SyncBatch:
+      type: object
+      required: [version, node_id, batch_id, sent_at, events]
+      properties:
+        version:
+          const: 1
+        node_id:
+          type: string
+          minLength: 3
+          maxLength: 80
+        batch_id:
+          type: string
+          maxLength: 100
+        sent_at:
+          type: string
+          format: date-time
+        events:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/TelemetryEvent"
+    SyncAcknowledgement:
+      type: object
+      required: [accepted, duplicate, received]
+      properties:
+        accepted:
+          const: true
+        duplicate:
+          type: boolean
+        received:
+          type: integer
+          minimum: 0
+        node_id:
+          type: string
+    TelemetryEvent:
+      type: object
+      required: [event_key, event_type, repository, created_at, summary]
+      properties:
+        event_key:
+          type: string
+          pattern: "^[a-fA-F0-9]{64}$"
+        event_type:
+          type: string
+        action:
+          type: string
+        repository:
+          type: string
+        actor:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        summary:
+          type: string
+          maxLength: 500
+        url:
+          type: string
+          format: uri
+        instance_url:
+          type: string
+          format: uri
+        origin_node:
+          type: string
