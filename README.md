@@ -10,3 +10,35 @@
     <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Circular profile portraits with animated red halo for shadow, white halo for wept, and blue halo for rockykln" />
   </picture>
 </div>
+
+<p align="center">
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=SNAPSHOT" alt="Snapshot tab" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=SYNC%20CI" alt="Sync CI tab" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/watch-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/watch-telemetry.yml?branch=main&style=for-the-badge&label=WATCHDOG" alt="Watchdog tab" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/deploy-telemetry-worker.yml"><img src="https://img.shields.io/badge/WORKER-DEPLOY-45443F?style=for-the-badge&logo=cloudflare&logoColor=F7F5F0" alt="Worker deployment tab" /></a>
+  <a href="./docs/LIVE_TELEMETRY.md"><img src="https://img.shields.io/badge/TELEMETRY-PIPELINE-45443F?style=for-the-badge&logo=githubactions&logoColor=F7F5F0" alt="Telemetry pipeline tab" /></a>
+  <a href="./worker/openapi.yaml"><img src="https://img.shields.io/badge/FLASH_SYNC-API_3.1-45443F?style=for-the-badge&logo=cloudflare&logoColor=F7F5F0" alt="FLASH Sync API tab" /></a>
+  <a href="./data/live-telemetry.json"><img src="https://img.shields.io/badge/TELEMETRY-JSON-45443F?style=for-the-badge&logo=json&logoColor=F7F5F0" alt="Telemetry JSON tab" /></a>
+  <a href="./worker/README.md"><img src="https://img.shields.io/badge/WORKER-D1_SQLITE-45443F?style=for-the-badge&logo=sqlite&logoColor=F7F5F0" alt="Worker and D1 tab" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/profile-3d.yml?branch=main&style=for-the-badge&label=ACTIVITY%203D" alt="3D activity tab" /></a>
+</p>
+
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Silver ornamental divider" />
+</p>
+
+<p align="center">
+  <img src="./assets/flash-live-telemetry.svg" width="100%" alt="GitHub profile, repository, stars, forks, push activity and recent public event telemetry snapshot" />
+</p>
+
+<p align="center">
+  <a href="./data/live-telemetry.json"><img src="https://img.shields.io/badge/PROFILE-METRICS-45443F?style=for-the-badge" alt="Profile metrics tab" /></a>
+  <a href="./worker/openapi.yaml"><img src="https://img.shields.io/badge/EVENTS-API-45443F?style=for-the-badge" alt="Events API tab" /></a>
+  <a href="./worker/openapi.yaml"><img src="https://img.shields.io/badge/HISTORY-API-45443F?style=for-the-badge" alt="History API tab" /></a>
+  <a href="./worker/openapi.yaml"><img src="https://img.shields.io/badge/HEALTH-API-45443F?style=for-the-badge" alt="Health API tab" /></a>
+  <a href="./docs/LIVE_TELEMETRY.md"><img src="https://img.shields.io/badge/FEDERATION-SYNC-45443F?style=for-the-badge" alt="Federation sync tab" /></a>
+</p>
+
+<p align="center">
+  <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Animated three-dimensional contribution and repository activity graph" />
+</p>
