@@ -836,6 +836,7 @@ async function route(request,env){
       counts:snapshot.counts,
       activity_log:(snapshot.activity_log||[]).slice(0,limit),
       unusual_activity:(snapshot.unusual_activity||[]).slice(0,limit),
+      forks:(snapshot.forks||[]).slice(0,100),
       identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS
     });
   }
