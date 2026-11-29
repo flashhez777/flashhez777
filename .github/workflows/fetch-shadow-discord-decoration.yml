@@ -14,17 +14,22 @@ jobs:
   fetch-decoration:
     runs-on: ubuntu-latest
     steps:
+      - name: Check out profile assets
+        uses: actions/checkout@v4
       - name: Fetch Discord animated avatar decoration
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p artifact
+          cp assets/flash-badgemaxxer-credits.svg artifact/
+          cp assets/flash-badgemaxxer-credits-mobile.svg artifact/
           curl --fail --location --silent --show-error --retry 4 \
             "https://cdn.discordapp.com/media/v1/collectibles-shop/1144058844004233369/animated" \
-            --output shadow-discord-decoration.png
+            --output artifact/shadow-discord-decoration.png
           python3 - <<'PY'
           from pathlib import Path
           import struct
-          data = Path("shadow-discord-decoration.png").read_bytes()
+          data = Path("artifact/shadow-discord-decoration.png").read_bytes()
           if data[:8] != bytes((137, 80, 78, 71, 13, 10, 26, 10)):
               raise SystemExit("Discord decoration response is not a PNG/APNG")
           offset = 8
@@ -50,6 +55,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shadow-discord-decoration
-          path: shadow-discord-decoration.png
+          path: artifact/
           if-no-files-found: error
           retention-days: 1
