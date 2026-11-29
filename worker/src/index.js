@@ -339,7 +339,8 @@ async function collectTelemetry(env){
       db.prepare("DELETE FROM telemetry_snapshots WHERE collected_at<?").bind(new Date(Date.now()-30*86400000).toISOString()),
       db.prepare("DELETE FROM webhook_deliveries WHERE received_at<?").bind(new Date(Date.now()-90*86400000).toISOString()),
       db.prepare("DELETE FROM sync_batches WHERE received_at<?").bind(new Date(Date.now()-90*86400000).toISOString()),
-      db.prepare("DELETE FROM sync_outbox WHERE delivered_at IS NOT NULL AND delivered_at<?").bind(new Date(Date.now()-14*86400000).toISOString())
+      db.prepare("DELETE FROM sync_outbox WHERE delivered_at IS NOT NULL AND delivered_at<?").bind(new Date(Date.now()-14*86400000).toISOString()),
+      db.prepare("DELETE FROM sync_runs WHERE started_at<? AND status!='running'").bind(new Date(Date.now()-90*86400000).toISOString())
     ]);
   }
   return snapshot;
