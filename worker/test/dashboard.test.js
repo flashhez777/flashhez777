@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { dashboardHTML } from "../src/dashboard.js";
+import { Script } from "node:vm";
 
 test("hybrid desktop renders the Fallen Angel Windows and Linux-inspired shell", () => {
   const html = dashboardHTML("flashhez777");
@@ -96,4 +97,14 @@ test("desktop exposes the animated FLASH CopyGuard forks, PR and source-match tr
   assert.match(html, /copyguardSheen/);
   assert.match(html, /api\/v1\/copyguard\/tracker/);
   assert.match(html, /UNVERIFIED MATCH/);
+});
+
+
+test("generated desktop and CopyGuard browser scripts parse as valid JavaScript", () => {
+  const html = dashboardHTML();
+  const scripts = Array.from(html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g), match => match[1]);
+  assert.ok(scripts.length >= 2, "expected desktop and CopyGuard scripts");
+  scripts.forEach((source, index) => {
+    assert.doesNotThrow(() => new Script(source), "inline script " + index + " must parse");
+  });
 });
