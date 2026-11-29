@@ -83,6 +83,8 @@ jobs:
           required_columns = {"instance_url", "origin_node"}
           if required_columns - columns:
               raise SystemExit(f"Missing telemetry event columns: {sorted(required_columns - columns)}")
-          db.execute("PRAGMA integrity_check").fetchone()
+          integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
+          if integrity != "ok":
+              raise SystemExit(f"SQLite integrity check failed: {integrity}")
           print("SQLite/D1 migrations valid; tables:", ", ".join(sorted(expected)))
           PY
