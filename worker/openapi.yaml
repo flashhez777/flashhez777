@@ -304,6 +304,73 @@ paths:
                     tdm-reservation:
                       type: integer
                       const: 1
+  /api/v1/copyguard/ai-activity:
+    get:
+      tags: [Operations]
+      operationId: getCopyGuardClaudeActivity
+      summary: Get exact Claude Code bot identity and related workflow activity.
+      description: >-
+        Detects the official claude[bot] identity in PR authors and GitHub-linked
+        commit author/committer metadata. Workflow name/path matches are review
+        signals only. Human-authored Claude-assisted work cannot be reliably
+        identified by Git metadata.
+      responses:
+        "200":
+          description: Cached Claude bot identity and workflow activity report.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, repository, ai_activity, enforcement]
+                properties:
+                  service:
+                    const: FLASH CLAUDE ACTIVITY GUARD
+                  repository:
+                    type: string
+                  last_checked:
+                    type: [string, "null"]
+                  ai_activity:
+                    type: object
+                    additionalProperties: true
+                  enforcement:
+                    type: object
+                    additionalProperties: true
+  /api/v1/copyguard/compare:
+    get:
+      tags: [Operations]
+      operationId: compareCopyGuardTimeline
+      summary: Compare two CopyGuard scan points and calculate metric deltas.
+      parameters:
+        - name: from_index
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 199
+        - name: to_index
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 199
+      responses:
+        "200":
+          description: Timeline endpoints, scan timestamps and signed metric deltas.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, repository, comparison]
+                properties:
+                  service:
+                    const: FLASH COPYGUARD TIMELINE COMPARISON
+                  repository:
+                    type: string
+                  comparison:
+                    type: object
+                    additionalProperties: true
   /api/v1/copyguard/activity:
     get:
       tags: [Operations]
