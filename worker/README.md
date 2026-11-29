@@ -86,7 +86,7 @@ The public GET endpoints expose public-data telemetry and operational metadata o
 
 ### Provision the manual-sync token
 
-The setup script creates a high-entropy token when `FLASH_SYNC_API_TOKEN` is not supplied and saves it with restricted permissions in `worker/.secrets.local`. Keep that file private and out of Git. For GitHub Actions deployment, configure repository secret `FLASH_SYNC_API_TOKEN`; the deploy workflow requires it and stores it in the Worker secret store.
+The setup script creates a high-entropy token when `FLASH_SYNC_API_TOKEN` is not supplied and saves it with restricted permissions in `worker/.secrets.local`. Keep that file private and out of Git. For GitHub Actions deployment, configure repository secret `FLASH_SYNC_API_TOKEN`; the deploy workflow requires it and stores it in the Worker secret store. Keep the original value in a password manager or another private local secret store because GitHub does not reveal saved secret values. The desktop Sync console accepts that same token in its password field and clears the field after each request.
 
 A token can be generated with:
 
