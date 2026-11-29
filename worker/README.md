@@ -52,7 +52,7 @@ The fallen-angel art direction uses an obsidian wallpaper, silver insignia, subt
 
 ### Desktop applications
 
-Desktop shortcuts, the applications menu and taskbar launch the Explorer, Network Operations, System Monitor, Control Panel, About and Terminal windows. App windows support focus, drag and maximize/close controls. The main telemetry window can be minimized and restored from the taskbar.
+Desktop shortcuts, the applications menu and taskbar launch the Explorer, Network Operations, System Monitor, Control Panel, About and Terminal windows. The Start launcher includes Windows 8-inspired live tiles bound to the actual follower, repository, star and observed-peer values. Accent palettes can be changed from the Control Panel. App windows support focus, drag and maximize/close controls. The main telemetry window can be minimized and restored from the taskbar.
 
 The Arch/Kali-inspired terminal is deliberately a **read-only browser console**, not a host shell. Its allow-listed commands are `help`, `status`, `metrics`, `peers`, `events`, `fastfetch`, `uname`, `date`, `whoami`, and `clear`. It never executes arbitrary commands, shell scripts, `sudo`, or host processes.
 
