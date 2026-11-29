@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="340" viewBox="0 0 1400 340" role="img" aria-labelledby="title desc">
-<title id="title">badgemaxxer · creator and developer credits</title>
-<desc id="desc">Three Discord-style circular profile portraits with individually rotating and breathing overlay rings: red for shadow, white for wept, and blue for rockykln.</desc>
+<title id="title">badgemaxxer · credits</title>
+<desc id="desc">Three circular profile portraits with individually rotating and breathing overlay rings: red for shadow, white for wept, and blue for rockykln.</desc>
 <defs>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#090a0d"/><stop offset=".52" stop-color="#1b1b22"/><stop offset="1" stop-color="#08090c"/>
@@ -22,7 +22,7 @@
 <rect x="1" y="1" width="1398" height="338" rx="25" fill="none" stroke="#d3cfdb" stroke-opacity=".18"/>
 <ellipse cx="700" cy="160" rx="610" ry="155" fill="#c7c1d9" opacity=".07" filter="url(#haze)"/>
 <path d="M38 43 H1362" stroke="#d8d4df" stroke-opacity=".14"/>
-<text x="700" y="29" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="4" fill="#aaa6b4">badgemaxxer / creator &amp; dev circle</text>
+<text x="700" y="29" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="4" fill="#aaa6b4">badgemaxxer / profile credits</text>
 
 <g>
   <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="18s" repeatCount="indefinite"/>
@@ -44,10 +44,10 @@
     <animate attributeName="opacity" values=".12;.42;.12" dur="7s" repeatCount="indefinite"/>
   </circle>
   <path d="M218 111 H430" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <text x="218" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">badgemaxxer · creator</text>
+  <text x="218" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">owner</text>
   <text x="218" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="#ff647b">shadow</text>
-  <text x="218" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.3" fill="#c3a0a8">github.com/itzshadow999</text>
-  <text x="218" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">creator · badgemaxxer</text>
+  <text x="218" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.3" fill="#c3a0a8">github.com/ItzMeShadow999</text>
+  <text x="218" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">owner</text>
 </g>
 
 <g>
@@ -70,10 +70,10 @@
     <animate attributeName="opacity" values=".12;.40;.12" dur="8s" repeatCount="indefinite"/>
   </circle>
   <path d="M670 111 H882" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <text x="670" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">discord · dev</text>
+  <text x="670" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">profile</text>
   <text x="670" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="url(#silver)">wept</text>
-  <text x="670" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.3" fill="#c4c0cc">wept · ilostmywing</text>
-  <text x="670" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">developer · discord</text>
+  <text x="670" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.3" fill="#c4c0cc">wept</text>
+  <text x="670" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">profile</text>
 </g>
 
 <g>
@@ -96,10 +96,10 @@
     <animate attributeName="opacity" values=".12;.42;.12" dur="7.5s" repeatCount="indefinite"/>
   </circle>
   <path d="M1122 111 H1334" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <text x="1122" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">github · dev</text>
+  <text x="1122" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">profile</text>
   <text x="1122" y="164" font-family="Georgia,serif" font-size="43" letter-spacing=".8" fill="#69b7ff">rockykln</text>
   <text x="1122" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.05" fill="#9fc9ec">github.com/Rockykln</text>
-  <text x="1122" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">developer · github</text>
+  <text x="1122" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">profile</text>
 </g>
 <path d="M150 314 H1250" stroke="url(#rgb)" stroke-width="1" stroke-opacity=".24"><animate attributeName="stroke-opacity" values=".06;.28;.08;.22;.06" dur="20s" repeatCount="indefinite"/></path>
 <text x="700" y="330" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="4" fill="#777580">quiet craft · shared momentum · continuous refinement</text>
