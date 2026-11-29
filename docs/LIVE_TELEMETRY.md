@@ -46,7 +46,36 @@ The service is public-data-only by default. It does not collect private reposito
 | `/api/v1/history?limit=120` | Historical metric snapshots |
 | `/dashboard.svg` | Dynamically rendered monochrome SVG |
 | `/webhooks/github` | HMAC-SHA256 authenticated GitHub webhook receiver |
-| `/api/v1/sync` | HMAC-SHA256 authenticated Worker-to-Worker replication |
+| `/api/v1/sync` | GET: unified API manifest/status · POST: HMAC-SHA256 peer batch receiver |
+| `/api/v1/sync/manifest` | Versioned FLASH Sync API contract and pipeline map |
+| `/api/v1/sync/status` | GitHub source freshness, D1 counts, latest run and peer state |
+| `/api/v1/sync/runs?limit=20` | Recent Cron/manual orchestration history |
+| `/api/v1/sync/run` | Bearer-authenticated full GitHub collection and peer dispatch trigger |
+
+### Unified FLASH Sync API
+
+FLASH Sync is the orchestration layer across every implemented telemetry component:
+
+```mermaid
+flowchart TD
+  GH[GitHub REST profile + repositories] --> ORCH[FLASH Sync orchestrator]
+  WH[Signed GitHub webhooks] --> EVT[Normalized event pipeline]
+  ORCH --> EVT
+  EVT --> DB[(SQLite-compatible D1)]
+  DB --> OUT[Durable peer outbox]
+  OUT --> PEER[HMAC-authenticated Worker peers]
+  ORCH --> RUNS[sync_runs / execution lock]
+  DB --> UI[Fallen Angel desktop / API / SVG]
+  WATCH[GitHub Actions watchdog] --> HEALTH[Health + sync status]
+```
+
+The versioned contract is exposed by `GET /api/v1/sync/manifest`; `GET /api/v1/sync` combines the contract with current status. `GET /api/v1/sync/status` reports the latest successful collection, freshness of GitHub data sources, webhook receipt, D1 record counts, pending outbox depth and federation state. `GET /api/v1/sync/runs` exposes the recent orchestration history.
+
+A full manual run is started with `POST /api/v1/sync/run` using `Authorization: Bearer FLASH_SYNC_API_TOKEN`. An optional `Idempotency-Key` prevents a client retry from launching a duplicate. Manual requests have a 30-second cooldown and share a database execution lock with the Cron collector. Run outcomes, source statuses, duration and peer queue counts are persisted in the new `sync_runs` table. The `sync_locks` table prevents concurrent collection runs on one D1 database.
+
+The existing `POST /api/v1/sync` route remains the separate HMAC-SHA256 peer receiver. Do not reuse the manual bearer token as the federation secret: peer authentication uses `SYNC_SHARED_SECRET`, while GitHub webhook authentication uses `GITHUB_WEBHOOK_SECRET`.
+
+For GitHub Actions deployment, add repository secret `FLASH_SYNC_API_TOKEN` (generate a high-entropy value with `openssl rand -base64 48`). The bootstrap stores it as a Worker secret. In local interactive setup, a token is generated automatically when the environment variable is absent and saved to the permission-restricted `worker/.secrets.local`. Never commit that file or expose the token in dashboard source code.
 
 All public API/dashboard responses are sent with no-store caching headers. The sync route is POST-only, requires a shared secret, checks a five-minute timestamp window, caps body size and event count, validates event types and repository ownership, and deduplicates batches and event keys.
 
@@ -58,6 +87,7 @@ All public API/dashboard responses are sent with no-store caching headers. The s
 - `CLOUDFLARE_API_TOKEN`: account-scoped Cloudflare token with Workers Scripts Admin and D1 Edit permissions for the target account.
 - `TELEMETRY_GITHUB_API_TOKEN`: GitHub read-only token for profile/API polling.
 - `GITHUB_WEBHOOK_SECRET`: high-entropy secret used by the GitHub repository webhooks.
+- `FLASH_SYNC_API_TOKEN`: high-entropy bearer token required by the manual full-sync API route.
 
 **Required repository variable**
 - `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
