@@ -1,6 +1,69 @@
 {
   "schema_version": 1,
   "username": "flashhez777",
-  "status": "awaiting_first_sync",
-  "note": "This placeholder is replaced after the first successful live-telemetry workflow run. No metric values are fabricated."
+  "visibility": "public_only",
+  "generated_at": "2026-11-29T03:47:50Z",
+  "profile": {
+    "followers": 0,
+    "public_repositories": 2,
+    "following": 5
+  },
+  "owned_public_repository_totals": {
+    "repositories_observed": 2,
+    "stars": 1,
+    "forks": 0,
+    "pagination_capped": false
+  },
+  "public_activity": {
+    "events_observed_30d": 39,
+    "events_observed_7d": 39,
+    "pushes_observed_7d": 25,
+    "commits_in_observed_pushes_7d": 0,
+    "event_timeline_capped_at_300": false,
+    "latest": {
+      "type": "PushEvent",
+      "label": "PUSHED COMMITS",
+      "repository": "flashhez777/DIscord-Server-Status",
+      "created_at": "2026-11-28T14:28:10Z",
+      "relative": "13h AGO"
+    },
+    "pushes_by_day_7d": [
+      {
+        "day": "MON",
+        "date": "2026-11-23",
+        "pushes": 0
+      },
+      {
+        "day": "TUE",
+        "date": "2026-11-24",
+        "pushes": 0
+      },
+      {
+        "day": "WED",
+        "date": "2026-11-25",
+        "pushes": 0
+      },
+      {
+        "day": "THU",
+        "date": "2026-11-26",
+        "pushes": 2
+      },
+      {
+        "day": "FRI",
+        "date": "2026-11-27",
+        "pushes": 5
+      },
+      {
+        "day": "SAT",
+        "date": "2026-11-28",
+        "pushes": 18
+      },
+      {
+        "day": "SUN",
+        "date": "2026-11-29",
+        "pushes": 0
+      }
+    ]
+  },
+  "source": "GitHub REST API public profile, owned public repositories, and public user event timeline"
 }
