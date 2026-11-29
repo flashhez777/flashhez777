@@ -49,10 +49,10 @@
     <animate attributeName="opacity" values=".12;.42;.12" dur="7s" repeatCount="indefinite"/>
   </circle>
   <path d="M218 111 H430" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <rect x="218" y="80" width="66" height="23" rx="11.5" fill="#800000" fill-opacity=".12" stroke="#800000" stroke-opacity=".62" stroke-width="1"/>
-  <text x="251" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2" fill="#f0c4ca">OWNER</text>
-  <text x="218" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="#800000">Shadow</text>
-  <text x="218" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.3" fill="#c3a0a8">github.com/ItzMeShadow999</text>
+  <rect x="291" y="80" width="66" height="23" rx="11.5" fill="#800000" fill-opacity=".12" stroke="#800000" stroke-opacity=".62" stroke-width="1"/>
+  <text x="324" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2" fill="#f0c4ca">OWNER</text>
+  <text x="324" y="164" text-anchor="middle" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="#800000">Shadow</text>
+  <text x="324" y="194" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.3" fill="#c3a0a8">github.com/ItzMeShadow999</text>
   </g>
 
 <g>
@@ -80,9 +80,9 @@
     <animate attributeName="opacity" values=".12;.40;.12" dur="8s" repeatCount="indefinite"/>
   </circle>
   <path d="M670 111 H882" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <rect x="670" y="80" width="48" height="23" rx="11.5" fill="#f7f5fb" fill-opacity=".15" stroke="#f7f5fb" stroke-opacity=".72" stroke-width="1"/>
-  <text x="694" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#f7f5fb">DEV</text>
-  <text x="670" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="url(#silver)">wept</text>
+  <rect x="752" y="80" width="48" height="23" rx="11.5" fill="#f7f5fb" fill-opacity=".15" stroke="#f7f5fb" stroke-opacity=".72" stroke-width="1"/>
+  <text x="776" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#f7f5fb">DEV</text>
+  <text x="776" y="164" text-anchor="middle" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="url(#silver)">wept</text>
   
   </g>
 
@@ -111,9 +111,9 @@
     <animate attributeName="opacity" values=".12;.42;.12" dur="7.5s" repeatCount="indefinite"/>
   </circle>
   <path d="M1122 111 H1334" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <rect x="1122" y="80" width="48" height="23" rx="11.5" fill="#1d9af7" fill-opacity=".17" stroke="#1d9af7" stroke-opacity=".78" stroke-width="1"/>
-  <text x="1146" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#b9e2ff">DEV</text>
-  <text x="1122" y="164" font-family="Georgia,serif" font-size="43" letter-spacing=".8" fill="#1d9af7">rockykln</text>
-  <text x="1122" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.05" fill="#1d9af7">github.com/Rockykln</text>
+  <rect x="1204" y="80" width="48" height="23" rx="11.5" fill="#1d9af7" fill-opacity=".17" stroke="#1d9af7" stroke-opacity=".78" stroke-width="1"/>
+  <text x="1228" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#b9e2ff">DEV</text>
+  <text x="1228" y="164" text-anchor="middle" font-family="Georgia,serif" font-size="43" letter-spacing=".8" fill="#1d9af7">rockykln</text>
+  <text x="1228" y="194" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.05" fill="#1d9af7">github.com/Rockykln</text>
   </g>
 </svg>
