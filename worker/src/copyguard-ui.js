@@ -1,138 +1,294 @@
-const COPYGUARD_TAB_ANCHOR = '<button class="copyguard-tab" type="button" data-copyguard-tab="potential_copies">CODE MATCHES<span id="copyguard-matches-tab">—</span></button>';
+const COPYGUARD_FIRST_TAB = '<button class="copyguard-tab" type="button" data-copyguard-tab="forks">FORKS<span id="copyguard-forks-tab">—</span></button>';
+const COPYGUARD_CODE_TAB = '<button class="copyguard-tab" type="button" data-copyguard-tab="potential_copies">CODE MATCHES<span id="copyguard-matches-tab">—</span></button>';
 
-const COPYGUARD_LOG_STYLES = `
-.copyguard-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.copyguard-log-hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;margin:0 0 10px;border:1px solid #c5b48a36;border-radius:5px;background:linear-gradient(120deg,#d7c49b12,#ffffff04)}
-.copyguard-log-hero strong{display:block;color:#e5dfd3;font:14px Georgia,serif}
-.copyguard-log-hero small{display:block;margin-top:5px;color:#958e80;font:8px/1.6 Consolas,monospace}
-.copyguard-log-privacy{margin:0 0 10px;padding:9px 10px;border:1px solid #ffffff15;background:#00000022;color:#969083;font:8px/1.7 Consolas,monospace}
-.copyguard-log-privacy b{color:#d7c9ae;font-weight:500}
-.copyguard-log-row{position:relative;margin:0 0 8px;padding:11px 12px 12px;border:1px solid #ffffff16;border-left:2px solid #a48f6d;border-radius:4px;background:linear-gradient(120deg,#ffffff09,#ffffff02);animation:copyguardLogEnter .32s ease both;animation-delay:calc(var(--log-index,0)*24ms)}
-.copyguard-log-row[data-severity="review"]{border-left-color:#c49a76}
-.copyguard-log-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.copyguard-log-title{color:#e8e2d7;font-size:10px;font-weight:600;line-height:1.55}
-.copyguard-log-time{color:#8a8479;font:8px Consolas,monospace;text-align:right}
-.copyguard-log-summary{margin:7px 0;color:#b8b1a4;font-size:9px;line-height:1.6}
-.copyguard-log-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
-.copyguard-log-meta div{padding:7px;border:1px solid #ffffff10;background:#0000001c;min-width:0}
-.copyguard-log-meta span{display:block;color:#888275;font:7px Consolas,monospace;letter-spacing:.1em}
-.copyguard-log-meta b{display:block;margin-top:4px;color:#d9d2c5;font:9px/1.5 Consolas,monospace;overflow-wrap:anywhere;font-weight:400}
-.copyguard-log-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px}
-.copyguard-log-links a{color:#d0c0a0;font-size:8px;border-bottom:1px solid #c6b28a55}
-.copyguard-log-badge{display:inline-block;padding:4px 6px;border:1px solid #ffffff20;border-radius:3px;color:#bdb5a8;font:7px Consolas,monospace;letter-spacing:.1em;white-space:nowrap}
-.copyguard-log-badge.review{border-color:#c49a7655;color:#e0b995}
-.copyguard-log-empty{padding:18px 10px;text-align:center;color:#8e887c;font-size:9px;line-height:1.7}
-@keyframes copyguardLogEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.copyguard-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.copyguard-log-meta{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.copyguard-log-row{animation:none}}
+const COPYGUARD_STYLES = `
+.copyguard-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.copyguard-tab{position:relative;min-height:39px;border-color:#c7b99530;background:linear-gradient(130deg,#ffffff08,#ffffff02);transition:transform .22s,border-color .22s,background .22s,color .22s;isolation:isolate}
+.copyguard-tab:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 15%,#e9d8b526 50%,transparent 85%);transform:translateX(-120%);transition:transform .55s}
+.copyguard-tab:hover:before{transform:translateX(120%)}
+.copyguard-tab:hover{transform:translateY(-1px);border-color:#d6c6a566;color:#eee8dd}
+.copyguard-tab.active{border-color:#d8c8a47a;background:linear-gradient(140deg,#cbb58a20,#ffffff08);color:#f1e9db;box-shadow:inset 0 1px #ffffff18,0 5px 16px #0004}
+.copyguard-tab.active:after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,#ddcba5,transparent);animation:cgaTabGlow 2.6s ease-in-out infinite}
+.copyguard-workspace{display:grid;gap:10px;animation:cgaPanelEnter .3s ease both}
+.copyguard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.copyguard-stat{min-width:0;padding:11px 12px;border:1px solid #ffffff16;border-radius:4px;background:linear-gradient(145deg,#ffffff0d,#ffffff03);box-shadow:inset 0 1px #ffffff0c}
+.copyguard-stat span{display:block;color:#9b9487;font:8px Consolas,monospace;letter-spacing:.13em}
+.copyguard-stat strong{display:block;margin-top:8px;color:#f0eade;font:22px Georgia,serif;overflow-wrap:anywhere}
+.copyguard-stat small{display:block;margin-top:4px;color:#777165;font:7px Consolas,monospace}
+.copyguard-surface{padding:12px;border:1px solid #ffffff16;border-radius:5px;background:linear-gradient(145deg,#ffffff08,#ffffff02);min-width:0}
+.copyguard-surface-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;color:#e5dfd3;font:14px Georgia,serif}
+.copyguard-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.copyguard-kv div{min-width:0;padding:8px;border:1px solid #ffffff10;background:#0000001c}
+.copyguard-kv span{display:block;color:#898274;font:7px Consolas,monospace;letter-spacing:.1em}
+.copyguard-kv b{display:block;margin-top:5px;color:#d9d2c5;font:9px/1.5 Consolas,monospace;font-weight:400;overflow-wrap:anywhere}
+.copyguard-card{position:relative;padding:11px 12px;margin:0 0 8px;border:1px solid #ffffff16;border-left:2px solid #a48f6d;border-radius:4px;background:linear-gradient(120deg,#ffffff09,#ffffff02);animation:cgaCardEnter .28s ease both;animation-delay:calc(var(--cga-index,0)*18ms);min-width:0}
+.copyguard-card[data-severity="blocked_identity"]{border-left-color:#c17969}
+.copyguard-card[data-severity="review"]{border-left-color:#c49a76}
+.copyguard-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.copyguard-card-title{color:#e8e2d7;font-size:10px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+.copyguard-card-copy{margin:7px 0;color:#b8b1a4;font-size:9px;line-height:1.65;overflow-wrap:anywhere}
+.copyguard-badge{display:inline-block;padding:4px 6px;border:1px solid #ffffff20;border-radius:3px;color:#bdb5a8;font:7px Consolas,monospace;letter-spacing:.1em;white-space:nowrap}
+.copyguard-badge.review{border-color:#c49a7655;color:#e0b995}
+.copyguard-badge.blocked{border-color:#c1796966;color:#e1a79a}
+.copyguard-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px}
+.copyguard-links a{color:#d0c0a0;font-size:8px;border-bottom:1px solid #c6b28a55}
+.copyguard-timeline{display:flex;align-items:flex-end;gap:4px;min-height:178px;padding:12px 8px 26px;border:1px solid #ffffff13;background:linear-gradient(180deg,#ffffff05,#00000022);overflow-x:auto}
+.copyguard-tick{position:relative;flex:1 0 16px;min-width:16px;height:138px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.copyguard-bar{width:42%;min-height:2px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#e1d3b5,#8c7958);box-shadow:0 0 9px #bda98226;transition:height .3s ease}
+.copyguard-bar.secondary{background:linear-gradient(180deg,#b99f9a,#7f5550)}
+.copyguard-tick small{position:absolute;top:145px;left:50%;transform:translateX(-50%);color:#817a6e;font:7px Consolas,monospace;white-space:nowrap}
+.copyguard-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:9px;color:#938b7f;font:8px Consolas,monospace}
+.copyguard-legend i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:2px;background:#cdbb98}
+.copyguard-legend i.secondary{background:#a77b76}
+.copyguard-compare-controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px;margin-bottom:10px}
+.copyguard-select{width:100%;min-width:0;padding:8px;border:1px solid #b5aa914d;border-radius:4px;background:#161613;color:#e3ddcf;font:9px Consolas,monospace}
+.copyguard-compare-controls label{display:grid;gap:5px;color:#918a7f;font:7px Consolas,monospace;letter-spacing:.1em}
+.copyguard-action{padding:8px 11px;border:1px solid #c5b99c55;border-radius:4px;background:#ffffff0a;color:#e6dfd1;font:8px Consolas,monospace;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.copyguard-action:hover{background:#ffffff16;border-color:#dfc99e}
+.copyguard-delta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.copyguard-delta article{padding:9px;border:1px solid #ffffff14;background:#0000001b}
+.copyguard-delta span{display:block;color:#918a7e;font:7px Consolas,monospace}
+.copyguard-delta b{display:block;margin-top:6px;color:#e8e1d5;font:16px Georgia,serif}
+.copyguard-delta small{display:block;margin-top:4px;color:#a89c83;font:8px Consolas,monospace}
+.copyguard-note{padding:10px 11px;border:1px solid #ffffff15;background:#00000022;color:#969083;font:8px/1.7 Consolas,monospace}
+.copyguard-note strong{color:#d7c9ae;font-weight:500}
+.copyguard-empty{padding:18px 10px;text-align:center;color:#8e887c;font-size:9px;line-height:1.7}
+@keyframes cgaTabGlow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes cgaPanelEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cgaCardEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){.copyguard-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.copyguard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.copyguard-compare-controls{grid-template-columns:1fr 1fr}.copyguard-compare-controls button{grid-column:1/-1}.copyguard-delta{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.copyguard-tab,.copyguard-card,.copyguard-workspace{animation:none;transition:none}.copyguard-tab:before,.copyguard-tab.active:after{animation:none}}
 `;
 
-const COPYGUARD_LOG_SCRIPT = `(()=>{"use strict";
-let activityTabActive=false,activityLogBusy=false;
-const reportUrl="https://support.github.com/contact/report-abuse?category=report-abuse&report=other&report_type=unspecified";
-const safeText=(value,fallback="—")=>value===null||value===undefined||value===""?fallback:String(value);
-const make=(tag,cls,value)=>{const element=document.createElement(tag);if(cls)element.className=cls;if(value!==undefined)element.textContent=value;return element};
-const safeGitHubUrl=value=>{try{const url=new URL(String(value||""));return url.protocol==="https:"&&url.hostname==="github.com"?url.href:""}catch(_){return""}};
-const dateValue=value=>{const parsed=Date.parse(value||"");return Number.isFinite(parsed)?new Date(parsed).toLocaleString():"TIME UNKNOWN"};
-function addMeta(grid,label,value){const cell=make("div");cell.append(make("span","",label),make("b","",safeText(value)));grid.append(cell)}
-function renderActivityLog(data){
- const list=document.getElementById("copyguard-list");if(!list)return;
- const items=Array.isArray(data.activity_log)?data.activity_log:[];
- const count=document.getElementById("copyguard-log-count");if(count)count.textContent=String(items.length);
- list.replaceChildren();
- const hero=make("div","copyguard-log-hero");
- const copy=make("div");copy.append(make("strong","","ACTIVITY / AUDIT TRAIL"),make("small","",items.length+" RETAINED EVENTS · "+safeText(data.last_checked,"AWAITING SCAN")));
- const action=make("a","mini-action","OPEN GITHUB SUPPORT FORM ↗");action.href=reportUrl;action.target="_blank";action.rel="noopener noreferrer";hero.append(copy,action);list.append(hero);
- const privacy=make("div","copyguard-log-privacy");
- privacy.append(make("b","","IDENTITY BOUNDARIES  "),document.createTextNode("IP address: not supplied by fork APIs · MAC address: not transmitted over HTTP · Device fingerprint: not supplied by GitHub · Private email: unavailable · Public email: shown only when the account owner has made it public."));
- list.append(privacy);
- if(!items.length){list.append(make("div","copyguard-log-empty","No post-baseline events have been observed. The initial scan is a baseline, not a claim that no prior activity occurred."))}
- else items.slice(0,100).forEach((item,index)=>{
-  const row=make("article","copyguard-log-row");row.style.setProperty("--log-index",String(index));row.dataset.severity=item.severity||"info";
-  const head=make("div","copyguard-log-head"),heading=make("div");
-  heading.append(make("div","copyguard-log-title",safeText(item.type,"repository_activity").replace(/_/g," ").toUpperCase()));
-  const badge=make("span","copyguard-log-badge"+(item.severity==="review"?" review":""),item.severity==="review"?"REVIEW SIGNAL":"INFORMATION");
-  head.append(heading,badge);row.append(head);
-  row.append(make("p","copyguard-log-summary",safeText(item.summary)));
-  const meta=make("div","copyguard-log-meta");
-  addMeta(meta,"ACTOR / USERNAME",item.actor);
-  addMeta(meta,"REPOSITORY",item.repository);
-  addMeta(meta,"SOURCE EVENT TIME",dateValue(item.created_at));
-  addMeta(meta,"FIRST DETECTED",dateValue(item.detected_at));
-  if(item.account){
-   addMeta(meta,"PUBLIC DISPLAY NAME",item.account.name);
-   addMeta(meta,"PUBLIC EMAIL",item.account.public_email||"Not publicly disclosed");
-   addMeta(meta,"ACCOUNT CREATED",dateValue(item.account.created_at));
-   addMeta(meta,"ACCOUNT AGE AT FORK",item.details&&item.details.account_age_at_fork_days!=null?item.details.account_age_at_fork_days+" days":"Unavailable");
-   addMeta(meta,"PUBLIC REPOSITORIES",item.account.public_repos);
-   addMeta(meta,"PUBLIC FOLLOWERS",item.account.followers);
-  }
-  if(item.details){
-   if(item.details.default_branch)addMeta(meta,"DEFAULT BRANCH",item.details.default_branch);
-   if(item.details.updated_at)addMeta(meta,"FORK UPDATED",dateValue(item.details.updated_at));
-   if(item.details.path)addMeta(meta,"MATCHED FILE",item.details.path);
-   if(item.details.observed_new_forks!=null)addMeta(meta,"FORKS IN SCAN WINDOW",item.details.observed_new_forks);
-   if(Array.isArray(item.details.risk_reasons)&&item.details.risk_reasons.length)addMeta(meta,"REVIEW REASON",item.details.risk_reasons.join(" "));
-  }
-  row.append(meta);
-  const links=make("div","copyguard-log-links");
-  const source=safeGitHubUrl(item.url);if(source){const a=make("a","","OPEN SOURCE ↗");a.href=source;a.target="_blank";a.rel="noopener noreferrer";links.append(a)}
-  const profile=safeGitHubUrl(item.account&&item.account.html_url||"https://github.com/"+encodeURIComponent(item.actor||""));if(profile){const a=make("a","","OPEN PROFILE ↗");a.href=profile;a.target="_blank";a.rel="noopener noreferrer";links.append(a)}
-  if(item.severity==="review"){const report=make("a","","REVIEW GITHUB REPORT ↗");report.href=reportUrl;report.target="_blank";report.rel="noopener noreferrer";links.append(report)}
-  if(links.childElementCount)row.append(links);
-  list.append(row);
- });
+const COPYGUARD_SCRIPT = `(()=>{"use strict";
+const REPORT_URL="https://support.github.com/contact/report-abuse?category=report-abuse&report=other&report_type=unspecified";
+const SAFE_GITHUB_HOSTS=new Set(["github.com","support.github.com"]);
+let activeTab="overview",tracker=null,loading=false,compareResult=null,compareLoading=false,rendering=false;
+window.__FLASH_COPYGUARD_EXTERNAL_TABS=true;
+const byId=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{const element=document.createElement(tag);if(cls)element.className=cls;if(text!==undefined&&text!==null)element.textContent=String(text);return element};
+const safeUrl=value=>{try{const url=new URL(String(value||""));return url.protocol==="https:"&&SAFE_GITHUB_HOSTS.has(url.hostname)?url.href:""}catch(_){return""}};
+const dateValue=value=>{const time=Date.parse(value||"");return Number.isFinite(time)?new Date(time).toLocaleString():"Unavailable"};
+const fmt=value=>Number(value||0).toLocaleString();
+const textValue=(value,fallback="Unavailable")=>value===undefined||value===null||value===""?fallback:String(value);
+function setActive(tab){activeTab=tab;document.querySelectorAll("[data-copyguard-tab]").forEach(button=>button.classList.toggle("active",button.dataset.copyguardTab===tab))}
+function currentList(){return byId("copyguard-list")}
+function addLink(parent,label,url){const href=safeUrl(url);if(!href)return;const link=make("a","",label+" ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";parent.append(link)}
+function addKV(grid,label,value){const cell=make("div");cell.append(make("span","",label),make("b","",textValue(value)));grid.append(cell)}
+function badge(parent,label,kind=""){parent.append(make("span","copyguard-badge"+(kind?" "+kind:""),label))}
+function card(parent,title,summary,meta=[],options={}){
+ const row=make("article","copyguard-card");row.style.setProperty("--cga-index",String(options.index||0));row.dataset.severity=options.severity||"info";
+ const head=make("div","copyguard-card-head"),heading=make("div","copyguard-card-title",title);head.append(heading);if(options.badge)badge(head,options.badge,options.badgeKind||"");row.append(head);
+ if(summary)row.append(make("p","copyguard-card-copy",summary));
+ if(meta.length){const grid=make("div","copyguard-kv");meta.forEach(item=>addKV(grid,item[0],item[1]));row.append(grid)}
+ const links=make("div","copyguard-links");(options.links||[]).forEach(item=>addLink(links,item[0],item[1]));if(links.childElementCount)row.append(links);
+ parent.append(row);return row;
+}
+function stat(label,value,note){const box=make("article","copyguard-stat");box.append(make("span","",label),make("strong","",fmt(value)),make("small","",note||"CURRENT SNAPSHOT"));return box}
+function panel(parent,title,code){const section=make("section","copyguard-surface");const heading=make("div","copyguard-surface-title");heading.append(make("span","",title),make("small","panel-code",code||""));section.append(heading);parent.append(section);return section}
+function empty(parent,message){parent.append(make("div","copyguard-empty",message))}
+function getTimeline(){return tracker&&Array.isArray(tracker.timeline)?tracker.timeline:[]}
+function renderOverview(list,data){
+ const c=data.counts||{},ai=data.ai_activity||{},grid=make("div","copyguard-grid");
+ grid.append(stat("TOTAL FORKS",c.forks_total,"GITHUB REPOSITORY TOTAL"));
+ grid.append(stat("PULL REQUESTS",c.pull_requests_total,"ALL STATES / SEARCH COUNT"));
+ grid.append(stat("SOURCE MATCHES",c.potential_copy_matches,"UNVERIFIED CANDIDATES"));
+ grid.append(stat("CLAUDE BOT COMMITS",ai.counts&&ai.counts.bot_commits,"EXACT BOT IDENTITY"));
+ grid.append(stat("REVIEW SIGNALS",c.unusual_activity,"HEURISTIC TRIAGE"));
+ grid.append(stat("ACTIVITY EVENTS",c.activity_log_events,"RETAINED AUDIT TRAIL"));
+ grid.append(stat("CLAUDE BOT PRS",ai.counts&&ai.counts.bot_pull_requests,"EXACT BOT IDENTITY"));
+ grid.append(stat("CLAUDE WORKFLOWS",ai.counts&&ai.counts.claude_workflow_runs,"NAME / PATH / ACTOR MATCH"));
+ list.append(grid);
+ const summary=panel(list,"CopyGuard control plane","SCAN / "+textValue(data.status,"WAITING").toUpperCase());
+ const values=make("div","copyguard-kv");
+ addKV(values,"TARGET REPOSITORY",data.repository);addKV(values,"LAST TRACKER SCAN",dateValue(data.last_checked));
+ addKV(values,"CACHE AGE",data.cache_age_seconds==null?"Awaiting first scan":fmt(data.cache_age_seconds)+" seconds");
+ addKV(values,"NEXT TRACKER WINDOW","15-minute cache");
+ addKV(values,"AI MONITOR STATUS",textValue(ai.status,"Waiting").toUpperCase());
+ addKV(values,"TIMELINE POINTS",getTimeline().length);
+ summary.append(values);
+ const plot=panel(list,"Recent scan timeline","FORKS / CLAUDE");
+ drawTimeline(plot,getTimeline());
+ const note=make("div","copyguard-note");note.append(make("strong","","Signal interpretation  "),document.createTextNode("A review flag is a lead for human inspection, not proof of misconduct. Claude attribution is limited to the exact official bot account and Claude-related workflow metadata."));list.append(note);
+}
+function renderForks(list,data){
  const forks=Array.isArray(data.forks)?data.forks:[];
- const inventoryTitle=make("div","copyguard-log-hero");inventoryTitle.append(make("div","","CURRENT FORK INVENTORY"),make("span","copyguard-log-badge",forks.length+" OBSERVED"));list.append(inventoryTitle);
- if(!forks.length)list.append(make("div","copyguard-log-empty","No forks are currently present in the returned GitHub API page."));
- forks.slice(0,60).forEach((fork,index)=>{
-  const row=make("article","copyguard-log-row");row.style.setProperty("--log-index",String(index));row.dataset.severity=fork.risk_level==="review"?"review":"info";
-  const head=make("div","copyguard-log-head"),heading=make("div");heading.append(make("div","copyguard-log-title",safeText(fork.full_name,"Unknown fork")));head.append(heading,make("span","copyguard-log-badge"+(fork.risk_level==="review"?" review":""),fork.risk_level==="review"?"REVIEW SIGNAL":"OBSERVED"));row.append(head);
-  const meta=make("div","copyguard-log-meta");
-  addMeta(meta,"GITHUB USER ID",fork.owner_profile&&fork.owner_profile.id);
-  addMeta(meta,"GITHUB USERNAME",fork.owner);
-  addMeta(meta,"PUBLIC DISPLAY NAME",fork.owner_profile&&fork.owner_profile.name);
-  addMeta(meta,"ACCOUNT TYPE",fork.owner_profile&&fork.owner_profile.type);
-  addMeta(meta,"PUBLIC EMAIL",fork.owner_profile&&fork.owner_profile.public_email||"Not publicly disclosed");
-  addMeta(meta,"ACCOUNT CREATED",dateValue(fork.owner_profile&&fork.owner_profile.created_at));
-  addMeta(meta,"ACCOUNT AGE AT FORK",fork.account_age_at_fork_days==null?"Unavailable":fork.account_age_at_fork_days+" days");
-  addMeta(meta,"PUBLIC REPOSITORIES",fork.owner_profile&&fork.owner_profile.public_repos);
-  addMeta(meta,"PUBLIC FOLLOWERS",fork.owner_profile&&fork.owner_profile.followers);
-  addMeta(meta,"FORK CREATED",dateValue(fork.created_at));
-  addMeta(meta,"FORK UPDATED",dateValue(fork.updated_at));
-  addMeta(meta,"DEFAULT BRANCH",fork.default_branch);
-  addMeta(meta,"PROFILE LOOKUP",fork.owner_profile_status||"pending");
-  addMeta(meta,"REVIEW REASON",(fork.risk_reasons||[]).join(" ")||"No rule-based flag");
-  row.append(meta);
-  if(fork.description)row.append(make("p","copyguard-log-summary",fork.description));
-  const links=make("div","copyguard-log-links"),source=safeGitHubUrl(fork.html_url),profile=safeGitHubUrl(fork.owner_profile&&fork.owner_profile.html_url||fork.owner_profile_url);
-  if(source){const a=make("a","","OPEN FORK ↗");a.href=source;a.target="_blank";a.rel="noopener noreferrer";links.append(a)}
-  if(profile){const a=make("a","","OPEN PUBLIC PROFILE ↗");a.href=profile;a.target="_blank";a.rel="noopener noreferrer";links.append(a)}
-  row.append(links);list.append(row);
+ const grid=make("div","copyguard-grid");grid.append(stat("OBSERVED FORKS",forks.length,"CURRENT API PAGE"),stat("NEWLY SEEN",forks.filter(x=>x.newly_seen).length,"THIS BASELINE"),stat("REVIEW FLAGS",forks.filter(x=>x.risk_level==="review").length,"RECENT ACCOUNT AGE"),stat("PROFILE DATA",forks.filter(x=>x.owner_profile).length,"PUBLIC PROFILES LOADED"));list.append(grid);
+ if(!forks.length){empty(list,"No forks are currently present in the returned GitHub API page.");return}
+ forks.forEach((fork,index)=>{
+  const profile=fork.owner_profile||{};
+  const meta=[
+   ["GITHUB USER ID",profile.id||fork.owner_id],["USERNAME",fork.owner],
+   ["PUBLIC DISPLAY NAME",profile.name],["ACCOUNT TYPE",profile.type||fork.owner_type],
+   ["PUBLIC EMAIL",profile.public_email||"Not publicly disclosed"],
+   ["ACCOUNT CREATED",dateValue(profile.created_at)],
+   ["ACCOUNT AGE AT FORK",fork.account_age_at_fork_days==null?"Unavailable":fork.account_age_at_fork_days+" days"],
+   ["PUBLIC REPOSITORIES",profile.public_repos],["PUBLIC FOLLOWERS",profile.followers],
+   ["FORK CREATED",dateValue(fork.created_at)],["FORK UPDATED",dateValue(fork.updated_at)],
+   ["DEFAULT BRANCH",fork.default_branch],["PROFILE LOOKUP",fork.owner_profile_status||"pending"],
+   ["REVIEW REASON",(fork.risk_reasons||[]).join(" ")||"No rule-based flag"]
+  ];
+  card(list,fork.full_name,fork.description,meta,{index,severity:fork.risk_level==="review"?"review":"info",badge:fork.risk_level==="review"?"REVIEW SIGNAL":fork.newly_seen?"NEWLY OBSERVED":"OBSERVED",badgeKind:fork.risk_level==="review"?"review":"",links:[["OPEN FORK",fork.html_url],["OPEN PUBLIC PROFILE",profile.html_url||fork.owner_profile_url]]});
+ });
+ const note=make("div","copyguard-note");note.append(make("strong","","Privacy limits  "),document.createTextNode("GitHub fork metadata does not disclose IP addresses, MAC addresses, device fingerprints or private email addresses."));list.append(note);
+}
+function renderPullRequests(list,data){
+ const prs=Array.isArray(data.pull_requests)?data.pull_requests:[];
+ const ai=data.ai_activity||{},claudePRs=new Set((ai.pull_requests||[]).map(x=>Number(x.number)));
+ if(!prs.length){empty(list,"No pull requests are present in the current GitHub result window.");return}
+ prs.forEach((pr,index)=>{
+  const blocked=String(pr.user||"").toLowerCase()==="claude[bot]"||claudePRs.has(Number(pr.number));
+  card("#"+pr.number+" · "+pr.title,(pr.state||"unknown").toUpperCase()+(pr.merged?" / MERGED":"")+(pr.draft?" / DRAFT":""),
+   "Author @"+textValue(pr.user,"unknown")+" · "+textValue(pr.head,"?")+" → "+textValue(pr.base,"?"),
+   [["CREATED",dateValue(pr.created_at)],["UPDATED",dateValue(pr.updated_at)],["MERGED",dateValue(pr.merged_at)],["CLAUDE BOT ATTRIBUTION",blocked?"MATCHED":"NOT OBSERVED"]],
+   {index,severity:blocked?"blocked_identity":"info",badge:blocked?"CLAUDE BOT MATCH":pr.state.toUpperCase(),badgeKind:blocked?"blocked":"",links:[["OPEN PULL REQUEST",pr.html_url]]});
  });
 }
-async function loadActivityLog(){
- if(activityLogBusy)return;activityLogBusy=true;
- const list=document.getElementById("copyguard-list");if(list&&!list.childElementCount)list.append(make("div","copyguard-log-empty","Loading FLASH activity records…"));
- try{const response=await fetch("/api/v1/copyguard/activity?limit=100",{cache:"no-store"});if(!response.ok)throw new Error("CopyGuard API HTTP "+response.status);const data=await response.json();renderActivityLog(data)}
- catch(error){if(list)list.replaceChildren(make("div","copyguard-log-empty","Activity API unavailable: "+String(error&&error.message||error)))}
- finally{activityLogBusy=false}
+function renderMatches(list,data){
+ const matches=Array.isArray(data.potential_copies)?data.potential_copies:[];
+ if(!matches.length){empty(list,"No external repository currently matches the unique source marker. This does not prove that no copies exist.");return}
+ matches.forEach((match,index)=>card(match.full_name||"Potential source match","Exact source marker found at "+textValue(match.path),
+ "Search match requiring manual verification. It is not proof of unauthorized copying.",
+ [["REPOSITORY",match.full_name],["PATH",match.path],["MARKER",match.matched_marker],["FIRST OBSERVED",dateValue(match.first_seen_at)]],
+ {index,severity:"review",badge:"UNVERIFIED MATCH",badgeKind:"review",links:[["OPEN MATCH",match.html_url||match.repository_url]]}));
+}
+function renderActivity(list,data){
+ const events=Array.isArray(data.activity_log)?data.activity_log:[];
+ const hero=panel(list,"Unified repository activity","FORKS / PRS / SOURCE / AI");const grid=make("div","copyguard-kv");
+ addKV(grid,"RETAINED EVENTS",events.length);addKV(grid,"LAST SCAN",dateValue(data.last_checked));hero.append(grid);
+ if(!events.length)empty(list,"No post-baseline events have been observed yet. The initial scan is a baseline.");
+ events.forEach((item,index)=>card(String(item.type||"activity").replace(/_/g," ").toUpperCase()+" · "+textValue(item.actor,"unknown"),
+  item.summary||"Repository activity observed.",textValue(item.repository),
+  [["EVENT TIME",dateValue(item.created_at)],["FIRST DETECTED",dateValue(item.detected_at)],["MATCH METHOD",item.matching_method||"GitHub repository metadata"],["SEVERITY",item.severity||"info"]],
+  {index,severity:item.severity,badge:item.severity==="blocked_identity"?"CLAUDE BOT":item.severity==="review"?"REVIEW":"LOGGED",badgeKind:item.severity==="blocked_identity"?"blocked":item.severity==="review"?"review":"",links:[["OPEN SOURCE",item.url]]}));
+ const support=make("div","copyguard-note");support.append(make("strong","","Reporting route  "),document.createTextNode("Review evidence before submitting a report. A normal repository fork or an AI workflow name alone is not proof of abuse."));const actions=make("div","copyguard-links");addLink(actions,"OPEN GITHUB REPORT FORM",REPORT_URL);support.append(actions);list.append(support);
+}
+function drawTimeline(parent,points){
+ const plot=make("div","copyguard-timeline");const samples=points.slice(-36);
+ if(!samples.length){empty(parent,"Timeline collection starts with the first successful CopyGuard scan.");return}
+ const max=Math.max(1,...samples.flatMap(point=>[Number(point.forks_total||0),Number(point.claude_bot_commits||0)]));
+ samples.forEach(point=>{
+  const tick=make("div","copyguard-tick");tick.title=dateValue(point.checked_at)+" · forks "+fmt(point.forks_total)+" · Claude commits "+fmt(point.claude_bot_commits);
+  const forks=make("div","copyguard-bar"),claude=make("div","copyguard-bar secondary");
+  forks.style.height=Math.max(2,Number(point.forks_total||0)/max*132)+"px";
+  claude.style.height=Math.max(2,Number(point.claude_bot_commits||0)/max*132)+"px";
+  tick.append(forks,claude,make("small","",new Date(point.checked_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})));
+  plot.append(tick);
+ });
+ parent.append(plot);
+ const legend=make("div","copyguard-legend");legend.append(make("span","","◼ Fork count"),make("span","","◼ Claude bot commits"));legend.children[1].firstChild.className="secondary";parent.append(legend);
+}
+function renderTimeline(list,data){
+ const points=getTimeline();const head=panel(list,"Scan history / time series","UP TO 200 POINTS");
+ const k=make("div","copyguard-kv");addKV(k,"FIRST SCAN",dateValue(points[0]&&points[0].checked_at));addKV(k,"LATEST SCAN",dateValue(points[points.length-1]&&points[points.length-1].checked_at));addKV(k,"POINTS RETAINED",points.length);addKV(k,"RETENTION","Last 200 scans");head.append(k);drawTimeline(head,points);
+ const rows=panel(list,"Timeline samples","OLDEST → NEWEST");points.slice(-12).reverse().forEach((point,index)=>card(dateValue(point.checked_at),
+  "Forks "+fmt(point.forks_total)+" · PRs "+fmt(point.pull_requests_total),
+  "Claude commits "+fmt(point.claude_bot_commits)+" · review flags "+fmt(point.review_flags),
+  [["SOURCE MATCHES",point.source_matches],["OBSERVED FORKS",point.forks_observed],["CLAUDE BOT PRS",point.claude_bot_pull_requests],["CLAUDE WORKFLOWS",point.claude_workflow_runs]],
+  {index,badge:"SCAN POINT"}));
+}
+function addOptions(select,points,defaultIndex){
+ points.forEach((point,index)=>{const option=make("option","",dateValue(point.checked_at));option.value=String(index);if(index===defaultIndex)option.selected=true;select.append(option)});
+}
+async function renderComparison(list,data){
+ const points=getTimeline();
+ if(points.length<2){empty(list,"At least two successful tracker scans are needed for a meaningful timeline comparison.");return}
+ const controls=make("div","copyguard-compare-controls"),fromLabel=make("label","","BASELINE SCAN"),toLabel=make("label","","COMPARISON SCAN");
+ const from=make("select","copyguard-select"),to=make("select","copyguard-select");
+ addOptions(from,points,0);addOptions(to,points,points.length-1);
+ fromLabel.append(from);toLabel.append(to);
+ const button=make("button","copyguard-action","COMPARE TIMELINES");button.type="button";
+ controls.append(fromLabel,toLabel,button);list.append(controls);
+ const output=make("div","copyguard-workspace");list.append(output);
+ async function compare(){
+  if(compareLoading)return;compareLoading=true;button.disabled=true;button.textContent="COMPARING…";
+  try{
+   const url="/api/v1/copyguard/compare?from_index="+encodeURIComponent(from.value)+"&to_index="+encodeURIComponent(to.value);
+   const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("Comparison API HTTP "+response.status);
+   compareResult=(await response.json()).comparison;
+   output.replaceChildren();
+   const summary=panel(output,"Selected scan interval","DELTA ANALYSIS");
+   const kv=make("div","copyguard-kv");addKV(kv,"FROM",dateValue(compareResult.from&&compareResult.from.checked_at));addKV(kv,"TO",dateValue(compareResult.to&&compareResult.to.checked_at));addKV(kv,"DIRECTION",compareResult.direction);summary.append(kv);
+   const deltas=make("div","copyguard-delta");
+   (compareResult.metrics||[]).forEach(metric=>{const box=make("article");box.append(make("span","",metric.label),make("b","",(metric.delta>0?"+":"")+fmt(metric.delta)),make("small","",fmt(metric.from)+" → "+fmt(metric.to)+(metric.percent_change===null?" · baseline 0":" · "+metric.percent_change+"%")));deltas.append(box)});
+   output.append(deltas);
+  }catch(error){output.replaceChildren(make("div","copyguard-empty","Timeline comparison unavailable: "+String(error&&error.message||error)))}
+  finally{compareLoading=false;button.disabled=false;button.textContent="COMPARE TIMELINES"}
+ }
+ button.addEventListener("click",compare);compare();
+}
+function renderClaude(list,data){
+ const ai=data.ai_activity||{},counts=ai.counts||{},identity=ai.bot_identity||{};
+ const grid=make("div","copyguard-grid");grid.append(stat("BOT COMMITS",counts.bot_commits,"EXACT GITHUB ATTRIBUTION"),stat("BOT PULL REQUESTS",counts.bot_pull_requests,"AUTHORED OR COMMITTED"),stat("WORKFLOW RUNS",counts.claude_workflow_runs,"CLAUDE METADATA MATCH"),stat("RETAINED AI EVENTS",counts.retained_events,"AUDIT HISTORY"));list.append(grid);
+ const status=panel(list,"Claude identity monitor","FLASH AI GUARD / "+textValue(ai.status,"WAITING").toUpperCase());
+ const kv=make("div","copyguard-kv");addKV(kv,"BOT LOGIN",identity.login||"claude[bot]");addKV(kv,"GITHUB USER ID",identity.id||41898282);addKV(kv,"LAST INSPECTION",dateValue(ai.last_checked));addKV(kv,"PR COMMIT COVERAGE",ai.coverage&&ai.coverage.pull_request_commits||"Awaiting scan");status.append(kv);
+ const enforcement=make("div","copyguard-note");enforcement.append(make("strong","","ENFORCEMENT  "),document.createTextNode("The GitHub Actions guard closes PRs authored by or containing commits attributed to the exact official Claude bot identity. Branch-level push restrictions still require an active main-branch ruleset."));list.append(enforcement);
+ const prs=ai.pull_requests||[],commits=ai.commits||[],runs=ai.workflow_runs||[];
+ if(!commits.length&&!runs.length)empty(list,"No exact Claude bot commits or Claude-related workflow runs were returned by the latest scan.");
+ prs.forEach((pr,index)=>card("Claude-attributed PR #"+pr.number+" · "+pr.title,
+  "At least one commit in this PR is attributed to the official Claude bot.",pr.author,
+  [["PR NUMBER",pr.number],["AUTHOR",pr.author],["URL",pr.url]],{index,severity:"blocked_identity",badge:"BOT CONTRIBUTION",badgeKind:"blocked",links:[["OPEN PULL REQUEST",pr.url]]}));
+ commits.forEach((commit,index)=>card("Claude bot commit · "+String(commit.sha||"").slice(0,12),commit.message,
+  "Matching method: "+commit.matching_method+" · committed "+dateValue(commit.committed_at),
+  [["AUTHOR",commit.author&&commit.author.login],["COMMITTER",commit.committer&&commit.committer.login],["PULL REQUEST","#"+(commit.pull_request&&commit.pull_request.number)]],
+  {index,severity:"blocked_identity",badge:"EXACT BOT ID",badgeKind:"blocked",links:[["OPEN COMMIT",commit.url],["OPEN PULL REQUEST",commit.pull_request&&commit.pull_request.url]]}));
+ runs.forEach((run,index)=>card(run.name||"Claude-related workflow",run.conclusion||run.status,
+  "Workflow metadata match. This does not prove that the resulting code was authored by Claude.",
+  [["ACTOR",run.actor],["EVENT",run.event],["BRANCH",run.head_branch],["PATH",run.path],["UPDATED",dateValue(run.updated_at)]],
+  {index,severity:run.actor===identity.login?"blocked_identity":"review",badge:run.actor===identity.login?"BOT ACTOR":"METADATA MATCH",badgeKind:run.actor===identity.login?"blocked":"review",links:[["OPEN WORKFLOW RUN",run.html_url]]}));
+ (ai.errors||[]).forEach(error=>list.append(make("div","copyguard-note","Inspection warning: "+error)));
+ (ai.limitations||[]).forEach(note=>list.append(make("div","copyguard-note",note)));
+}
+function renderActive(){
+ const list=currentList();if(!list||!tracker)return;
+ rendering=true;list.replaceChildren();
+ const data=tracker;
+ if(activeTab==="overview")renderOverview(list,data);
+ else if(activeTab==="forks")renderForks(list,data);
+ else if(activeTab==="pull_requests")renderPullRequests(list,data);
+ else if(activeTab==="potential_copies")renderMatches(list,data);
+ else if(activeTab==="activity_log")renderActivity(list,data);
+ else if(activeTab==="timeline")renderTimeline(list,data);
+ else if(activeTab==="compare")renderComparison(list,data);
+ else if(activeTab==="claude_ai")renderClaude(list,data);
+ rendering=false;
+ const status=byId("copyguard-status");if(status)status.textContent=String(data.status||"UNKNOWN").replace(/_/g," ").toUpperCase();
+ const freshness=byId("copyguard-freshness");if(freshness)freshness.textContent=data.cache_age_seconds==null?"WAITING":fmt(data.cache_age_seconds)+"s";
+}
+async function loadTracker(){
+ if(loading)return;loading=true;
+ const status=byId("copyguard-status");if(status)status.textContent="SYNCING TRACKER";
+ try{
+  const response=await fetch("/api/v1/copyguard/tracker",{cache:"no-store"});
+  if(!response.ok)throw new Error("CopyGuard API HTTP "+response.status);
+  tracker=await response.json();
+  renderActive();
+ }catch(error){const list=currentList();if(list)list.replaceChildren(make("div","copyguard-empty","CopyGuard API unavailable: "+String(error&&error.message||error)))}
+ finally{loading=false}
 }
 document.addEventListener("click",event=>{
- const tab=event.target&&event.target.closest?event.target.closest('[data-copyguard-tab="activity_log"]'):null;
- if(tab){event.preventDefault();event.stopImmediatePropagation();activityTabActive=true;document.querySelectorAll("[data-copyguard-tab]").forEach(button=>button.classList.toggle("active",button===tab));loadActivityLog();return}
+ const tab=event.target&&event.target.closest?event.target.closest("[data-copyguard-tab]"):null;
+ if(tab){event.preventDefault();event.stopImmediatePropagation();setActive(tab.dataset.copyguardTab);if(tracker)renderActive();else loadTracker();return}
  const refresh=event.target&&event.target.closest?event.target.closest("#copyguard-refresh"):null;
- if(refresh&&activityTabActive)setTimeout(loadActivityLog,450);
- const other=event.target&&event.target.closest?event.target.closest("[data-copyguard-tab]"):null;
- if(other&&other.dataset.copyguardTab!=="activity_log")activityTabActive=false;
+ if(refresh){event.preventDefault();event.stopImmediatePropagation();loadTracker();return}
+ const launcher=event.target&&event.target.closest?event.target.closest('[data-app="copyguard"]'):null;
+ if(launcher){setTimeout(()=>{if(document.querySelector('.mini-window[data-name="copyguard"]'))loadTracker()},40)}
 },true);
+setInterval(()=>{if(document.querySelector('.mini-window[data-name="copyguard"]'))loadTracker()},60000);
 })();`;
 
 export function enhanceDashboardHTML(html) {
-  const tab = '<button class="copyguard-tab" type="button" data-copyguard-tab="activity_log">ACTIVITY LOG<span id="copyguard-log-count">—</span></button>';
-  if (!html.includes(COPYGUARD_TAB_ANCHOR)) throw new Error("CopyGuard tab anchor was not found in the desktop template.");
-  let output = html.replace(COPYGUARD_TAB_ANCHOR, COPYGUARD_TAB_ANCHOR + tab);
-  output = output.replace("</style>", COPYGUARD_LOG_STYLES + "</style>");
-  output = output.replace("</body>", "<script>" + COPYGUARD_LOG_SCRIPT + "</script></body>");
+  const overview = '<button class="copyguard-tab active" type="button" data-copyguard-tab="overview">OVERVIEW<span>LIVE</span></button>';
+  const activity = '<button class="copyguard-tab" type="button" data-copyguard-tab="activity_log">ACTIVITY LOG<span id="copyguard-log-count">—</span></button>';
+  const timeline = '<button class="copyguard-tab" type="button" data-copyguard-tab="timeline">TIMELINE<span>200</span></button>';
+  const compare = '<button class="copyguard-tab" type="button" data-copyguard-tab="compare">COMPARE<span>Δ</span></button>';
+  const claude = '<button class="copyguard-tab" type="button" data-copyguard-tab="claude_ai">CLAUDE / AI<span>GUARD</span></button>';
+  if (!html.includes(COPYGUARD_FIRST_TAB) || !html.includes(COPYGUARD_CODE_TAB)) {
+    throw new Error("CopyGuard tab anchors were not found in the desktop template.");
+  }
+  let output = html.replace(COPYGUARD_FIRST_TAB, overview + COPYGUARD_FIRST_TAB);
+  output = output.replace(COPYGUARD_CODE_TAB, COPYGUARD_CODE_TAB + activity + timeline + compare + claude);
+  output = output.replace("</style>", COPYGUARD_STYLES + "</style>");
+  output = output.replace("</body>", "<script>" + COPYGUARD_SCRIPT + "</script></body>");
   return output;
 }
