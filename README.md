@@ -1,126 +1,72 @@
 <div align="center">
-
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,25:101010,55:292929,80:555555,100:858585&height=250&section=header&text=F%20L%20A%20S%20H&fontSize=76&fontColor=F5F5F5&fontAlignY=38&desc=F A L L E N   A N G E L&descSize=15&descAlignY=62&animation=fadeIn"
-    width="100%"
-    alt="Flash — Fallen Angel"
-  />
-
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,25:141414,55:303030,80:626262,100:969696&height=240&section=header&text=F%20L%20A%20S%20H&fontSize=76&fontColor=F5F5F5&fontAlignY=38&desc=FALLEN%20ANGEL%20%7C%20DARK%20BY%20DESIGN&descSize=14&descAlignY=62&animation=fadeIn" width="100%" alt="Flash — Fallen Angel" />
   <h2>Fallen from heaven. Built beyond the ordinary.</h2>
-
+  <p><em>Software engineering · Artificial intelligence · Systems · Creative technology</em></p>
   <p>
-    <i>Software engineering · Artificial intelligence · Systems · Creative technology</i>
+    <img src="https://img.shields.io/badge/LEARN-111111?style=for-the-badge&labelColor=050505&color=333333" alt="Learn" />
+    <img src="https://img.shields.io/badge/BUILD-333333?style=for-the-badge&labelColor=050505&color=555555" alt="Build" />
+    <img src="https://img.shields.io/badge/REFINE-666666?style=for-the-badge&labelColor=050505&color=888888" alt="Refine" />
   </p>
-
   <p>
-    <img src="https://img.shields.io/badge/LEARN-111111?style=for-the-badge&logoColor=FFFFFF" alt="Learn" />
-    <img src="https://img.shields.io/badge/BUILD-333333?style=for-the-badge&logoColor=FFFFFF" alt="Build" />
-    <img src="https://img.shields.io/badge/REFINE-666666?style=for-the-badge&logoColor=FFFFFF" alt="Refine" />
+    <img src="https://img.shields.io/badge/PRIMARY-NODE.JS-171717?style=flat-square&logo=nodedotjs&logoColor=FFFFFF" alt="Primary language: Node.js" />
+    <img src="https://img.shields.io/badge/PRIMARY-PYTHON-333333?style=flat-square&logo=python&logoColor=FFFFFF" alt="Primary language: Python" />
+    <img src="https://img.shields.io/badge/PRIMARY-C%2B%2B-555555?style=flat-square&logo=cplusplus&logoColor=FFFFFF" alt="Primary language: C++" />
   </p>
-
-  <p>
-    <img src="https://img.shields.io/badge/NODE.JS-111111?style=flat-square&logo=nodedotjs&logoColor=FFFFFF" alt="Node.js" />
-    <img src="https://img.shields.io/badge/PYTHON-333333?style=flat-square&logo=python&logoColor=FFFFFF" alt="Python" />
-    <img src="https://img.shields.io/badge/C%2B%2B-555555?style=flat-square&logo=cplusplus&logoColor=FFFFFF" alt="C++" />
-  </p>
-
 </div>
 
 ---
 
+## ✦ About
+
+I am driven by curiosity, complex systems, and the challenge of turning ambitious ideas into working technology. My interests sit at the intersection of software engineering, artificial intelligence, automation, infrastructure, and digital design.
+
+I believe in understanding how things work, questioning assumptions, experimenting without fear of failure, and refining every result through evidence and iteration.
+
+**My approach:** understand deeply, build carefully, test honestly, and keep improving.
+
+## ✦ Primary Languages
+
 <div align="center">
-
-  <h2>✦ THE MIND BEHIND THE CODE ✦</h2>
-
-  <p>
-    I am driven by curiosity, complex systems, and the challenge of turning ambitious ideas into working technology.
-    My interests sit at the intersection of software engineering, AI, automation, infrastructure, and digital design.
-  </p>
-
-  <p>
-    I believe in understanding how things work, questioning assumptions, experimenting without fear of failure,
-    and refining every result through evidence and iteration.
-  </p>
-
+  <img src="https://img.shields.io/badge/Node.js-111111?style=for-the-badge&logo=nodedotjs&logoColor=FFFFFF" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Python-333333?style=for-the-badge&logo=python&logoColor=FFFFFF" alt="Python" />
+  <img src="https://img.shields.io/badge/C%2B%2B-555555?style=for-the-badge&logo=cplusplus&logoColor=FFFFFF" alt="C++" />
 </div>
 
-## 01 / Primary Languages
+| Language | Focus |
+|:--|:--|
+| **Node.js** | Backend systems, APIs, tooling, and automation |
+| **Python** | AI workflows, scripting, applications, and data |
+| **C++** | Systems programming, performance, and native software |
+
+## ✦ Areas of Exploration
+
+| Discipline | What interests me |
+|:--|:--|
+| **Artificial intelligence** | Generative models, diffusion systems, local AI tooling, model pipelines, and creative workflows |
+| **Systems engineering** | Desktop software, backend architecture, networking, performance, diagnostics, and reliable builds |
+| **Automation & telemetry** | Scripting, OCR, data processing, API integrations, and reducing repetitive work |
+| **Digital experiences** | Web technologies, interface design, deployment, infrastructure, and distinctive visual identities |
+
+## ✦ Technology Arsenal
 
 <div align="center">
-
-| <img src="https://img.shields.io/badge/01-111111?style=for-the-badge" alt="01" /> | Language | Main areas |
-|:--:|:--|:--|
-| <img src="https://img.shields.io/badge/-111111?style=flat-square&logo=nodedotjs&logoColor=FFFFFF" alt="Node.js" /> | **Node.js** | Backend systems · APIs · Tooling · Automation |
-| <img src="https://img.shields.io/badge/-333333?style=flat-square&logo=python&logoColor=FFFFFF" alt="Python" /> | **Python** | AI workflows · Scripting · Applications · Data |
-| <img src="https://img.shields.io/badge/-555555?style=flat-square&logo=cplusplus&logoColor=FFFFFF" alt="C++" /> | **C++** | Systems programming · Performance · Native software |
-
-</div>
-
-## 02 / Areas of Exploration
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
-### Artificial Intelligence
-
-Generative models, diffusion systems, local AI tooling, model pipelines, and creative workflows.
-
-    </td>
-    <td width="50%" valign="top">
-
-### Systems Engineering
-
-Desktop software, backend architecture, networking, performance, diagnostics, and reliable builds.
-
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-### Automation & Intelligence
-
-Scripting, OCR, telemetry, data processing, API integrations, and removing repetitive work.
-
-    </td>
-    <td width="50%" valign="top">
-
-### Digital Experiences
-
-Web technologies, interface design, deployment, infrastructure, and distinctive visual identities.
-
-    </td>
-  </tr>
-</table>
-
-## 03 / Technology Arsenal
-
-<div align="center">
-
-  <p><strong>CORE DEVELOPMENT</strong></p>
-
-  <img src="https://img.shields.io/badge/Node.js-171717?style=for-the-badge&logo=nodedotjs&logoColor=FFFFFF" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Python-292929?style=for-the-badge&logo=python&logoColor=FFFFFF" alt="Python" />
-  <img src="https://img.shields.io/badge/C%2B%2B-3D3D3D?style=for-the-badge&logo=cplusplus&logoColor=FFFFFF" alt="C++" />
-  <img src="https://img.shields.io/badge/JavaScript-171717?style=for-the-badge&logo=javascript&logoColor=FFFFFF" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-292929?style=for-the-badge&logo=typescript&logoColor=FFFFFF" alt="TypeScript" />
-
-  <br/><br/>
-
+  <p><strong>DEVELOPMENT</strong></p>
+  <img src="https://img.shields.io/badge/JavaScript-171717?style=flat-square&logo=javascript&logoColor=FFFFFF" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-292929?style=flat-square&logo=typescript&logoColor=FFFFFF" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/HTML5-3D3D3D?style=flat-square&logo=html5&logoColor=FFFFFF" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-555555?style=flat-square&logo=css3&logoColor=FFFFFF" alt="CSS3" />
+  <img src="https://img.shields.io/badge/SQLite-292929?style=flat-square&logo=sqlite&logoColor=FFFFFF" alt="SQLite" />
   <p><strong>TOOLS & ENVIRONMENTS</strong></p>
-
-  <img src="https://img.shields.io/badge/Git-171717?style=for-the-badge&logo=git&logoColor=FFFFFF" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub-292929?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Linux-3D3D3D?style=for-the-badge&logo=linux&logoColor=FFFFFF" alt="Linux" />
-  <img src="https://img.shields.io/badge/Windows-171717?style=for-the-badge&logo=windows&logoColor=FFFFFF" alt="Windows" />
-  <img src="https://img.shields.io/badge/VS_Code-292929?style=for-the-badge&logo=visualstudiocode&logoColor=FFFFFF" alt="Visual Studio Code" />
-  <img src="https://img.shields.io/badge/SQLite-3D3D3D?style=for-the-badge&logo=sqlite&logoColor=FFFFFF" alt="SQLite" />
-  <img src="https://img.shields.io/badge/ComfyUI-171717?style=for-the-badge" alt="ComfyUI" />
-  <img src="https://img.shields.io/badge/Cloudflare-292929?style=for-the-badge&logo=cloudflare&logoColor=FFFFFF" alt="Cloudflare" />
-
+  <img src="https://img.shields.io/badge/Git-171717?style=flat-square&logo=git&logoColor=FFFFFF" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub-292929?style=flat-square&logo=github&logoColor=FFFFFF" alt="GitHub" />
+  <img src="https://img.shields.io/badge/Linux-3D3D3D?style=flat-square&logo=linux&logoColor=FFFFFF" alt="Linux" />
+  <img src="https://img.shields.io/badge/Windows-555555?style=flat-square&logo=windows&logoColor=FFFFFF" alt="Windows" />
+  <img src="https://img.shields.io/badge/VS_Code-292929?style=flat-square&logo=visualstudiocode&logoColor=FFFFFF" alt="Visual Studio Code" />
+  <img src="https://img.shields.io/badge/ComfyUI-171717?style=flat-square" alt="ComfyUI" />
+  <img src="https://img.shields.io/badge/Cloudflare-3D3D3D?style=flat-square&logo=cloudflare&logoColor=FFFFFF" alt="Cloudflare" />
 </div>
 
-## 04 / Engineering Principles
+## ✦ Engineering Principles
 
 | Principle | Standard |
 |:--|:--|
@@ -131,44 +77,16 @@ Web technologies, interface design, deployment, infrastructure, and distinctive 
 | **Reproducibility** | Keep builds, dependencies, and setup steps clear and repeatable. |
 | **Continuous evolution** | Learn from mistakes and make every iteration stronger. |
 
-## 05 / Beyond the Ordinary
+## ✦ The Fallen Angel Philosophy
+
+A darker aesthetic, a curious mind, and a builder's mentality. I am interested in the unknown, the difficult, and the ideas that sit just beyond the edge of what has already been made.
+
+I do not chase perfection on the first attempt. I chase understanding, progress, and the next breakthrough.
 
 <div align="center">
-
-  <p>
-    <i>
-      Drawn to the unknown. Driven to understand.  
-      Creating what does not exist yet.
-    </i>
-  </p>
-
   <h3>“Even fallen wings can learn to fly.”</h3>
-
-  <p>
-    I don't chase perfection in the first attempt.
-    I chase understanding, progress, and the next breakthrough.
-  </p>
-
-  <br/>
-
-  <img
-    src="https://capsule-render.vercel.app/api?type=rect&color=0:050505,35:171717,70:454545,100:777777&height=2&section=footer"
-    width="100%"
-    alt=""
-  />
-
-  <p>
-    <sub>F L A S H</sub>
-    <br/>
-    <sub>NODE.JS · PYTHON · C++</sub>
-    <br/>
-    <sub>BLACK / ASH / SILVER</sub>
-  </p>
-
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=0:777777,35:454545,70:171717,100:050505&height=135&section=footer"
-    width="100%"
-    alt="Monochrome gothic footer"
-  />
-
+  <p><em>Build in silence. Let the work speak.</em></p>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:969696,30:555555,65:202020,100:050505&height=135&section=footer&text=F%20L%20A%20S%20H&fontSize=30&fontColor=F5F5F5&fontAlignY=65" width="100%" alt="Flash — Fallen Angel footer" />
+  <p><strong>NODE.JS · PYTHON · C++</strong></p>
+  <p><sub>BLACK · CHARCOAL · ASH · SILVER</sub></p>
 </div>
