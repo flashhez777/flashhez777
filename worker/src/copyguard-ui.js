@@ -219,7 +219,7 @@ async function renderComparison(list,data){
 }
 function renderClaude(list,data){
  const ai=data.ai_activity||{},counts=ai.counts||{},identity=ai.bot_identity||{};
- const grid=make("div","copyguard-grid");grid.append(stat("BOT COMMITS",counts.bot_commits,"EXACT GITHUB ATTRIBUTION"),stat("BOT PULL REQUESTS",counts.bot_pull_requests,"AUTHORED OR COMMITTED"),stat("WORKFLOW RUNS",counts.claude_workflow_runs,"CLAUDE METADATA MATCH"),stat("RETAINED AI EVENTS",counts.retained_events,"AUDIT HISTORY"));list.append(grid);
+ const grid=make("div","copyguard-grid");grid.append(stat("BOT COMMITS",counts.bot_commits,"EXACT GITHUB ATTRIBUTION"),stat("BOT PULL REQUESTS",counts.bot_pull_requests,"AUTHORED OR COMMITTED"),stat("WORKFLOW RUNS",counts.claude_workflow_runs,"CLAUDE METADATA MATCH"),stat("WEBHOOK EVENTS",counts.webhook_events,"EVENT-DRIVEN SIGNALS"));list.append(grid);
  const status=panel(list,"Claude identity monitor","FLASH AI GUARD / "+textValue(ai.status,"WAITING").toUpperCase());
  const kv=make("div","copyguard-kv");addKV(kv,"BOT LOGIN",identity.login||"claude[bot]");addKV(kv,"GITHUB USER ID",identity.id||41898282);addKV(kv,"LAST INSPECTION",dateValue(ai.last_checked));addKV(kv,"PR COMMIT COVERAGE",ai.coverage&&ai.coverage.pull_request_commits||"Awaiting scan");status.append(kv);
  const enforcement=make("div","copyguard-note");enforcement.append(make("strong","","ENFORCEMENT  "),document.createTextNode("The GitHub Actions guard closes PRs authored by or containing commits attributed to the exact official Claude bot identity. Branch-level push restrictions still require an active main-branch ruleset."));list.append(enforcement);
@@ -259,9 +259,16 @@ async function loadTracker(){
  if(loading)return;loading=true;
  const status=byId("copyguard-status");if(status)status.textContent="SYNCING TRACKER";
  try{
-  const response=await fetch("/api/v1/copyguard/tracker",{cache:"no-store"});
-  if(!response.ok)throw new Error("CopyGuard API HTTP "+response.status);
-  tracker=await response.json();
+  const [trackerResult,aiResult]=await Promise.allSettled([
+   fetch("/api/v1/copyguard/tracker",{cache:"no-store"}),
+   fetch("/api/v1/copyguard/ai-activity",{cache:"no-store"})
+  ]);
+  if(trackerResult.status!=="fulfilled"||!trackerResult.value.ok)throw new Error("CopyGuard tracker API unavailable");
+  tracker=await trackerResult.value.json();
+  if(aiResult.status==="fulfilled"&&aiResult.value.ok){
+   const aiPayload=await aiResult.value.json();
+   if(aiPayload.ai_activity)tracker.ai_activity={...aiPayload.ai_activity,last_webhook_event:aiPayload.last_webhook_event};
+  }
   renderActive();
  }catch(error){const list=currentList();if(list)list.replaceChildren(make("div","copyguard-empty","CopyGuard API unavailable: "+String(error&&error.message||error)))}
  finally{loading=false}
