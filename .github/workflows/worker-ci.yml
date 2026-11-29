@@ -13,6 +13,8 @@ on:
     paths:
       - "worker/**"
       - ".github/workflows/worker-ci.yml"
+      - ".github/workflows/deploy-telemetry-worker.yml"
+      - ".github/workflows/watch-telemetry.yml"
 
 permissions:
   contents: read
