@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=flat-square&label=SNAPSHOT%20SYNC&logo=githubactions&logoColor=F7F5F0&color=55534E" alt="GitHub telemetry snapshot workflow status" />
   <img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/profile-3d.yml?branch=main&style=flat-square&label=3D%20GRAPH&logo=githubactions&logoColor=F7F5F0&color=55534E" alt="3D contribution graph workflow status" />
   <img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=flat-square&label=TELEMETRY%20CI&logo=githubactions&logoColor=F7F5F0&color=55534E" alt="Telemetry Worker CI status" />
+  <img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/watch-telemetry.yml?branch=main&style=flat-square&label=LIVE%20WATCH&logo=githubactions&logoColor=F7F5F0&color=55534E" alt="Live telemetry health watcher status" />
 </div>
 
 <p align="center">
@@ -65,17 +66,19 @@ I believe in understanding how things work—not merely making them work once.
   <a href="https://github.com/flashhez777/flashhez777/blob/main/docs/LIVE_TELEMETRY.md"><img src="https://img.shields.io/badge/CONTROL%20ROOM-DEPLOY%20GUIDE-4A4944?style=flat-square&logo=cloudflare&logoColor=F7F5F0" alt="Live telemetry control room deployment guide" /></a>
   <a href="https://github.com/flashhez777/flashhez777/blob/main/data/live-telemetry.json"><img src="https://img.shields.io/badge/SNAPSHOT-JSON%20DATA-30302E?style=flat-square&logo=json&logoColor=F7F5F0" alt="Machine-readable telemetry snapshot" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/badge/AUTOMATION-GITHUB%20ACTIONS-55534E?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="GitHub Actions snapshot automation" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/deploy-telemetry-worker.yml"><img src="https://img.shields.io/badge/DEPLOY-24%2F7%20WORKER-45443F?style=flat-square&logo=cloudflare&logoColor=F7F5F0" alt="Deploy the always-on telemetry service" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/watch-telemetry.yml"><img src="https://img.shields.io/badge/WATCH-HEALTH%20CHECKS-30302E?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="Open independent telemetry health checks" /></a>
 </div>
 
 The profile repository includes a deployable Cloudflare Worker + D1 observability service:
 
-- One-minute scheduled collection of public GitHub profile, repository, and event data.
+- One-minute collection of public profile and repository metrics, with a five-minute public event-feed refresh.
 - Signed GitHub webhooks for repository activity, with HMAC-SHA256 validation and delivery de-duplication.
 - A responsive control-room dashboard that refreshes its API view every five seconds.
 - JSON, SVG, event trace, history, and health endpoints.
 - 30-day metric history, 90-day event retention, and health/error state.
 
-**Activation status:** the Worker source, database migration, bootstrap script, and deployment guide are in the repository. The Cloudflare service still requires one-time deployment through your Cloudflare account and webhook configuration on your repositories. Until that is done, the GitHub Actions snapshot remains the active README fallback. This separation is intentional: a README image alone cannot run a permanent process or poll an API continuously.
+**Activation status:** the Worker source, database migration, bootstrap script, one-click deployment workflow, and independent health watcher are in the repository. The Cloudflare service still requires one-time deployment through your Cloudflare account, four GitHub Actions settings, and webhook configuration on your repositories. Until that is done, the GitHub Actions snapshot remains the active README fallback. This separation is intentional: a README image alone cannot run a permanent process or poll an API continuously.
 
 <p align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
