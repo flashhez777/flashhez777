@@ -2,29 +2,47 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { dashboardHTML } from "../src/dashboard.js";
 
-test("dashboard renders the cinematic command environment without external assets", () => {
+test("hybrid desktop renders the Fallen Angel Windows and Linux-inspired shell", () => {
   const html = dashboardHTML("flashhez777");
-  assert.match(html, /Obsidian Command Environment/);
-  assert.match(html, /Network \/ System Topology/);
-  assert.match(html, /history-chart/);
-  assert.match(html, /atmosphere/);
-  assert.match(html, /prefers-reduced-motion/);
-  assert.match(html, /\/api\/v1\/telemetry/);
-  assert.match(html, /\/api\/v1\/history/);
-  assert.doesNotMatch(html, /https:\/\/cdn\./i);
-  assert.doesNotMatch(html, /https:\/\/fonts\./i);
+  assert.match(html, /FALLEN ANGEL/);
+  assert.match(html, /FALLEN ANGEL — SYSTEM EXPLORER/);
+  assert.match(html, /DESKTOP ENVIRONMENT/);
+  assert.match(html, /start-menu/);
+  assert.match(html, /taskbar/);
+  assert.match(html, /desktop-icons/);
+  assert.match(html, /Windows 7 Aero glass/);
+  assert.match(html, /Windows 8 live tiles/);
+  assert.match(html, /Windows 10 desktop workflow/);
+  assert.match(html, /Windows 11 Fluent acrylic/);
+  assert.match(html, /Windows 12-inspired concept/);
+  assert.match(html, /Arch-inspired/);
+  assert.match(html, /Kali-inspired/);
 });
 
-test("dashboard escapes operator text before placing it in markup", () => {
+test("desktop keeps live telemetry, network, history and terminal interfaces", () => {
+  const html = dashboardHTML();
+  assert.match(html, /Network \/ System Topology/);
+  assert.match(html, /topology-links/);
+  assert.match(html, /history-chart/);
+  assert.match(html, /api\/v1\/telemetry/);
+  assert.match(html, /api\/v1\/history/);
+  assert.match(html, /terminalCommand/);
+  assert.match(html, /fastfetch/);
+  assert.match(html, /NO REMOTE PEERS CONFIGURED/);
+  assert.match(html, /prefers-reduced-motion/);
+});
+
+test("dashboard has no third-party runtime CDN and safely escapes operator text", () => {
   const html = dashboardHTML('flash<script>alert("x")</script>');
+  assert.doesNotMatch(html, /https:\/\/cdn\./i);
+  assert.doesNotMatch(html, /https:\/\/fonts\./i);
   assert.match(html, /FLASH&lt;SCRIPT&gt;ALERT\(&quot;X&quot;\)&lt;\/SCRIPT&gt;/);
   assert.doesNotMatch(html, /<script>alert\("x"\)<\/script>/i);
 });
 
-test("dashboard exposes a real authenticated-peer view instead of fabricated nodes", () => {
+test("desktop terminal is read-only and refuses host-level sudo execution", () => {
   const html = dashboardHTML();
-  assert.match(html, /AUTHENTICATED PEER/);
-  assert.match(html, /NO REMOTE PEERS CONFIGURED/);
-  assert.match(html, /GITHUB API/);
-  assert.match(html, /D1 \/ SQLITE/);
+  assert.match(html, /browser telemetry console, not a host shell/);
+  assert.match(html, /sudo/);
+  assert.match(html, /read-only commands/);
 });
