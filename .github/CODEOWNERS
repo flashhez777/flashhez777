@@ -2,5 +2,5 @@
 * @flashhez777
 
 # Protect the policy and automation files themselves.
- /.github/ @flashhez777
+/.github/ @flashhez777
 /.github/CODEOWNERS @flashhez777
