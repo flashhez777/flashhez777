@@ -10,6 +10,11 @@ test("hybrid desktop renders the Fallen Angel Windows and Linux-inspired shell",
   assert.match(html, /start-menu/);
   assert.match(html, /taskbar/);
   assert.match(html, /desktop-icons/);
+  assert.match(html, /LIVE TILES \/ WINDOWS 8 WORKSPACE/);
+  assert.match(html, /tile-followers/);
+  assert.match(html, /tile-nodes/);
+  assert.match(html, /Fallen silver/);
+  assert.match(html, /Kali crimson/);
   assert.match(html, /Windows 7 Aero glass/);
   assert.match(html, /Windows 8 live tiles/);
   assert.match(html, /Windows 10 desktop workflow/);
