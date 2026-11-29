@@ -18,6 +18,10 @@ function text(body,type="text/plain; charset=utf-8",status=200) {
 }
 function isoNow(){return new Date().toISOString();}
 function safeParse(value,fallback=null){try{return JSON.parse(value);}catch{return fallback;}}
+function boundedInteger(value,fallback,min,max){
+  const parsed=Number(value);
+  return Number.isFinite(parsed)?Math.min(max,Math.max(min,Math.trunc(parsed))):fallback;
+}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 async function getState(db,key){
@@ -263,7 +267,8 @@ async function collectTelemetry(env){
   let profile=previous?previous.profile:{followers:0,public_repositories:0,following:0};
   let repositories=previous?previous.repositories:{observed:0,stars:0,forks:0,capped:false};
   const lastPublicFeedPoll=await getState(db,"last_public_feed_poll");
-  const pollPublicFeed=!lastPublicFeedPoll || (Date.now()-Date.parse(lastPublicFeedPoll)>=5*60*1000);
+  const lastPublicFeedAt=Date.parse(lastPublicFeedPoll||"");
+  const pollPublicFeed=!Number.isFinite(lastPublicFeedAt) || (Date.now()-lastPublicFeedAt>=5*60*1000);
   const results=await Promise.allSettled([
     githubFetch(env,"/users/"+encodeURIComponent(username)),
     listOwnedRepositories(env,username),
@@ -413,9 +418,9 @@ async function route(request,env){
     return json({service:"flash-live-telemetry",status,last_attempt:state.last_attempt||null,last_successful_sync:last,seconds_since_success:age,errors:state.errors||[],federation,cron_target:"every minute",dashboard_refresh_target:"every 5 seconds"});
   }
   if(url.pathname==="/api/v1/telemetry"){const data=await getTelemetry(env.DB,env);data.daily_pushes=await getDailyPushes(env.DB);return json(data);}
-  if(url.pathname==="/api/v1/history"){const limit=Math.min(500,Math.max(1,Number(url.searchParams.get("limit")||120)));return json({history:await getHistory(env.DB,limit)});}
+  if(url.pathname==="/api/v1/history"){const limit=boundedInteger(url.searchParams.get("limit"),120,1,500);return json({history:await getHistory(env.DB,limit)});}
   if(url.pathname==="/api/v1/events"){
-    const limit=Math.min(100,Math.max(1,Number(url.searchParams.get("limit")||50))),type=url.searchParams.get("type");
+    const limit=boundedInteger(url.searchParams.get("limit"),50,1,100),rawType=url.searchParams.get("type"),type=rawType?rawType.slice(0,80):null;
     const result=await env.DB.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events WHERE (? IS NULL OR event_type=?) ORDER BY created_at DESC LIMIT ?").bind(type,type,limit).all();
     return json({events:result.results||[]});
   }
