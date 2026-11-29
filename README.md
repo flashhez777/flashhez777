@@ -120,7 +120,7 @@ I do not chase perfection on the first attempt. I chase understanding, progress,
 <div align="center">
   <h2>“Even fallen wings can learn to fly.”</h2>
   <p><em>Build in silence. Let the work speak.</em></p>
-  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="Animated silver Fallen Angel wings and FLASH signature footer" />
+  <img src="./assets/flash-fallen-footer.svg" width="100%" alt="Animated silver Fallen Angel signature footer" />
   <p><strong>NODE.JS · PYTHON · C++</strong></p>
   <p><sub>BLACK · CHARCOAL · ASH · SILVER</sub></p>
 </div>
