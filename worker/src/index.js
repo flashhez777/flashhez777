@@ -459,13 +459,15 @@ function syncApiManifest(env){
       webhook_ingestion:"event-driven",
       peer_outbox_dispatch:"each collector run",
       dashboard_refresh:"5 seconds",
-      manual_trigger_cooldown_seconds:30
+      manual_trigger_cooldown_seconds:30,
+      run_history_retention_days:90
     },
     guarantees:[
       "event fingerprints and delivery IDs are deduplicated",
       "federation batches require signed, fresh requests",
       "peer outbox delivery requires a valid acknowledgement",
       "manual sync runs are recorded and globally serialized per D1 database",
+      "run and idempotency history is retained for 90 days",
       "public data only; private repository content is not fetched"
     ]
   };
