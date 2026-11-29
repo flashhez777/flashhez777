@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-labelledby="title desc">
+<title id="title">FLASH — Fallen Angel signature footer</title>
+<desc id="desc">A subtle animated monochrome gothic footer with a drifting silver halo, wing-like lines, and the Flash signature.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#181818"/>
+    <stop offset=".5" stop-color="#090909"/>
+    <stop offset="1" stop-color="#030303"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff"/>
+    <stop offset=".5" stop-color="#bdbdbd"/>
+    <stop offset="1" stop-color="#666"/>
+  </linearGradient>
+  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1200" height="150" rx="18" fill="url(#bg)"/>
+<ellipse cx="600" cy="68" rx="360" ry="80" fill="#aaa" opacity=".09" filter="url(#soft)"/>
+<g fill="none" stroke="#aaa" stroke-opacity=".35">
+  <path d="M75 110 C230 23 330 25 470 85 C520 105 552 110 600 92 C648 110 680 105 730 85 C870 25 970 23 1125 110" stroke-width="1.2"/>
+  <path d="M100 121 C260 49 360 44 485 91 M1100 121 C940 49 840 44 715 91" stroke-opacity=".2"/>
+  <ellipse cx="600" cy="53" rx="40" ry="40" stroke="#ddd" stroke-width="1.2" stroke-dasharray="2 7">
+    <animateTransform attributeName="transform" type="rotate" from="0 600 53" to="360 600 53" dur="40s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="600" cy="53" rx="52" ry="13" stroke-opacity=".24" transform="rotate(-18 600 53)"/>
+</g>
+<g fill="#e7e7e7">
+  <circle cx="185" cy="43" r="1.3"><animate attributeName="opacity" values=".1;.85;.1" dur="5s" repeatCount="indefinite"/></circle>
+  <circle cx="312" cy="94" r="1.2"><animate attributeName="opacity" values=".1;.7;.1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle cx="912" cy="54" r="1.4"><animate attributeName="opacity" values=".1;.9;.1" dur="5.5s" repeatCount="indefinite"/></circle>
+  <circle cx="1040" cy="95" r="1.1"><animate attributeName="opacity" values=".1;.75;.1" dur="4.8s" repeatCount="indefinite"/></circle>
+</g>
+<g text-anchor="middle" font-family="Georgia,serif">
+  <text x="600" y="75" font-size="35" letter-spacing="12" font-weight="bold" fill="url(#silver)">F L A S H</text>
+  <text x="600" y="101" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="5" fill="#999">BUILT BEYOND THE ORDINARY</text>
+</g>
+<path d="M90 130 H1110" stroke="#888" stroke-opacity=".2"/>
+<path d="M90 130 H1110" stroke="url(#glint)" stroke-width="1.5" stroke-dasharray="100 920">
+  <animate attributeName="stroke-dashoffset" values="1020;0" dur="8s" repeatCount="indefinite"/>
+</path>
+</svg>
