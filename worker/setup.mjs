@@ -42,6 +42,13 @@ async function hiddenPrompt(label){
   input.on("data",onData);
  });
 }
+function buildWorker(){
+ const result=spawnSync(process.execPath,["build.mjs"],{cwd:ROOT,encoding:"utf8",stdio:["inherit","pipe","pipe"]});
+ if(result.error)throw result.error;
+ if(result.stdout)process.stdout.write(result.stdout);
+ if(result.stderr)process.stderr.write(result.stderr);
+ if(result.status!==0)throw new Error("FLASH Worker obfuscation build failed: "+(result.stderr||result.stdout||"unknown build error"));
+}
 async function putSecret(name,value){
  const result=spawnSync(WRANGLER,["wrangler","secret","put",name,"--config",CONFIG_PATH],{cwd:ROOT,encoding:"utf8",shell:process.platform==="win32",input:value+"\n"});
  if(result.error||result.status!==0)throw new Error("Could not store Worker secret "+name+":\n"+(result.stderr||result.stdout||result.error));
@@ -60,7 +67,7 @@ async function main(){
  if(!databaseId){listing=parseJson(run(["d1","list","--json"]));databaseId=findId(listing,DB_NAME);}
  if(!databaseId)throw new Error("D1 database ID could not be resolved. Check Wrangler D1 list output.");
  const config={
-  "$schema":"node_modules/wrangler/config-schema.json",name:WORKER_NAME,main:"src/index.js",
+  "$schema":"node_modules/wrangler/config-schema.json",name:WORKER_NAME,main:"dist/worker.js",
   compatibility_date:"2026-11-29",workers_dev:true,observability:{enabled:true},
   vars:{
    GITHUB_USERNAME:process.env.GITHUB_USERNAME||"flashhez777",
@@ -96,6 +103,9 @@ async function main(){
   await putSecret("SYNC_SHARED_SECRET",process.env.SYNC_SHARED_SECRET.trim());
  }
  console.log("\n8. Deploying the Worker and one-minute Cron Trigger…");
+ console.log("\n8. Bundling and obfuscating all first-party Worker modules…");
+ buildWorker();
+ console.log("\n9. Deploying the obfuscated Worker and one-minute Cron Trigger…");
  const output=run(["deploy","--config",CONFIG_PATH]);
  const match=output.match(/https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)?\.workers\.dev/i);
  if(match){
