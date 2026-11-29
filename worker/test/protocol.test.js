@@ -82,6 +82,7 @@ test("FLASH Sync API manifest describes the complete GitHub-to-D1 pipeline", () 
   assert.ok(manifest.sinks.includes("telemetry_snapshots"));
   assert.ok(manifest.sinks.includes("sync_runs"));
   assert.ok(manifest.sinks.includes("Fallen Angel desktop"));
+  assert.equal(manifest.cadence.run_history_retention_days, 90);
   assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/api/v1/telemetry"));
   assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/api/v1/history?limit=120"));
   assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/dashboard.svg"));
