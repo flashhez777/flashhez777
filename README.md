@@ -58,11 +58,13 @@ The observability stack is built around **Cloudflare Workers + SQLite-compatible
 - Durable SQLite tables for metric history, normalized events, delivery de-duplication, peer state, and a retryable sync outbox.
 - Optional HMAC-authenticated Worker-to-Worker federation for event synchronization across separate GitHub instances.
 - Fallen Angel hybrid desktop: Windows Aero/Fluent-inspired glass, classic taskbar and launcher, live telemetry tiles, movable utilities, Arch/Kali-inspired read-only terminal, and a dynamic network map.
+- Unified, versioned **FLASH Sync API** joining GitHub REST polling, signed webhooks, D1 history, normalized event storage, federated peers, and watchdog health.
+- Protected full-sync trigger with bearer authentication, idempotency keys, shared execution lock, run history, and source/peer outcomes.
 - JSON/SVG endpoints, service and federation health, historical activity, and a five-minute GitHub Actions watchdog.
 
-**Deployment state:** the repository contains the Worker, numbered database migrations, bootstrap flow, federation protocol, and CI. The Cloudflare Worker still needs account credentials and a first deployment; repository webhooks and optional peer nodes must then be configured. Until that is done, the scheduled GitHub Actions snapshot above remains the active profile fallback.
+**Deployment state:** the repository contains the Worker, numbered database migrations, bootstrap flow, federation protocol, and CI. The Cloudflare Worker still needs account credentials and a first deployment; configure the `FLASH_SYNC_API_TOKEN` repository secret before deploying, then add repository webhooks and optional peer nodes. Until that is done, the scheduled GitHub Actions snapshot above remains the active profile fallback.
 
-**Explore:** [Telemetry architecture and activation](./docs/LIVE_TELEMETRY.md) · [Fallen Angel desktop source](./worker/src/desktop.js) · [Worker, SQLite schema and peer sync](./worker/README.md) · [Machine-readable snapshot](./data/live-telemetry.json)
+**Explore:** [Telemetry architecture and FLASH Sync API](./docs/LIVE_TELEMETRY.md) · [Fallen Angel desktop source](./worker/src/desktop.js) · [Worker, API routes and SQLite schema](./worker/README.md) · [Machine-readable snapshot](./data/live-telemetry.json)
 
 ## 04 / The silver sigil
 
