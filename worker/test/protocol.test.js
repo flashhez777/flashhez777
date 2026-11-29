@@ -81,6 +81,10 @@ test("FLASH Sync API manifest describes the complete GitHub-to-D1 pipeline", () 
   assert.ok(manifest.sources.some(source => source.id === "federation-peers"));
   assert.ok(manifest.sinks.includes("telemetry_snapshots"));
   assert.ok(manifest.sinks.includes("sync_runs"));
+  assert.ok(manifest.sinks.includes("Fallen Angel desktop"));
+  assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/api/v1/telemetry"));
+  assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/api/v1/history?limit=120"));
+  assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/dashboard.svg"));
   assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/api/v1/sync/run" && endpoint.auth === "bearer-token"));
 });
 
