@@ -102,7 +102,7 @@ test("desktop exposes the animated FLASH CopyGuard forks, PR and source-match tr
 
 test("generated desktop and CopyGuard browser scripts parse as valid JavaScript", () => {
   const html = dashboardHTML();
-  const scripts = Array.from(html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g), match => match[1]);
+  const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), match => match[1]);
   assert.ok(scripts.length >= 2, "expected desktop and CopyGuard scripts");
   scripts.forEach((source, index) => {
     assert.doesNotThrow(() => new Script(source), "inline script " + index + " must parse");
