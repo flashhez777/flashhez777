@@ -4,7 +4,8 @@ import { chmod, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
-const DB_NAME="flash-live-telemetry";
+const DB_NAME=process.env.D1_DATABASE_NAME||"flash-live-telemetry";
+const WORKER_NAME=process.env.WORKER_NAME||"flash-live-telemetry";
 const CONFIG_PATH=path.join(ROOT,"wrangler.jsonc");
 const SECRET_PATH=path.join(ROOT,".secrets.local");
 const WRANGLER=process.platform==="win32"?"npx.cmd":"npx";
@@ -59,7 +60,7 @@ async function main(){
  if(!databaseId){listing=parseJson(run(["d1","list","--json"]));databaseId=findId(listing,DB_NAME);}
  if(!databaseId)throw new Error("D1 database ID could not be resolved. Check Wrangler D1 list output.");
  const config={
-  "$schema":"node_modules/wrangler/config-schema.json",name:"flash-live-telemetry",main:"src/index.js",
+  "$schema":"node_modules/wrangler/config-schema.json",name:WORKER_NAME,main:"src/index.js",
   compatibility_date:"2026-11-29",workers_dev:true,observability:{enabled:true},
   vars:{
    GITHUB_USERNAME:process.env.GITHUB_USERNAME||"flashhez777",
@@ -82,7 +83,7 @@ async function main(){
  console.log("\n5. Creating webhook signature secret…");
  const webhookSecret=process.env.GITHUB_WEBHOOK_SECRET||randomBytes(32).toString("hex");
  await putSecret("GITHUB_WEBHOOK_SECRET",webhookSecret);
- await writeFile(SECRET_PATH,"GITHUB_WEBHOOK_SECRET="+webhookSecret+"\nWORKER_NAME=flash-live-telemetry\n",{encoding:"utf8",mode:0o600});
+ await writeFile(SECRET_PATH,"GITHUB_WEBHOOK_SECRET="+webhookSecret+"\nWORKER_NAME="+WORKER_NAME+"\nD1_DATABASE_NAME="+DB_NAME+"\n",{encoding:"utf8",mode:0o600});
  try{await chmod(SECRET_PATH,0o600);}catch{}
  if(process.env.SYNC_PEERS&&process.env.SYNC_PEERS.trim()!=="[]"&&!process.env.SYNC_SHARED_SECRET)throw new Error("SYNC_SHARED_SECRET is required when SYNC_PEERS is configured.");
  if(process.env.SYNC_SHARED_SECRET&&process.env.SYNC_SHARED_SECRET.trim()){
