@@ -79,7 +79,14 @@ test("desktop exposes the animated FLASH CopyGuard forks, PR and source-match tr
   assert.match(html, /data-copyguard-tab="forks"/);
   assert.match(html, /data-copyguard-tab="pull_requests"/);
   assert.match(html, /data-copyguard-tab="potential_copies"/);
+  assert.match(html, /data-copyguard-tab="overview"/);
   assert.match(html, /data-copyguard-tab="activity_log"/);
+  assert.match(html, /data-copyguard-tab="timeline"/);
+  assert.match(html, /data-copyguard-tab="compare"/);
+  assert.match(html, /data-copyguard-tab="claude_ai"/);
+  assert.match(html, /COMPARE TIMELINES/);
+  assert.match(html, /CLAUDE BOT COMMITS/);
+  assert.match(html, /copyguard-timeline/);
   assert.match(html, /ACTIVITY LOG/);
   assert.match(html, /OPEN GITHUB SUPPORT FORM/);
   assert.match(html, /GITHUB USER ID/);
