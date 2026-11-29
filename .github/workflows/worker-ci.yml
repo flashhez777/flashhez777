@@ -59,6 +59,25 @@ jobs:
               if not isinstance(parsed, dict) or "jobs" not in parsed:
                   raise SystemExit(f"Invalid workflow structure: {filename}")
               print(f"Valid workflow YAML: {filename}")
+
+          openapi_path = Path("worker/openapi.yaml")
+          with openapi_path.open(encoding="utf-8") as handle:
+              openapi = yaml.safe_load(handle)
+          if not isinstance(openapi, dict) or openapi.get("openapi") != "3.1.0":
+              raise SystemExit("worker/openapi.yaml must be a valid OpenAPI 3.1.0 document")
+          required_paths = {
+              "/", "/dashboard", "/health", "/api/v1/sync", "/api/v1/sync/manifest",
+              "/api/v1/sync/status", "/api/v1/sync/runs", "/api/v1/sync/run",
+              "/api/v1/telemetry", "/api/v1/events", "/api/v1/history",
+              "/dashboard.svg", "/webhooks/github",
+          }
+          missing_paths = required_paths - set((openapi.get("paths") or {}).keys())
+          if missing_paths:
+              raise SystemExit(f"OpenAPI contract is missing routes: {sorted(missing_paths)}")
+          security = openapi.get("components", {}).get("securitySchemes", {})
+          if not {"FlashSyncBearer", "PeerSyncSignature", "GitHubWebhookSignature"}.issubset(security):
+              raise SystemExit("OpenAPI contract is missing one or more authentication schemes")
+          print("Valid OpenAPI 3.1.0 contract: worker/openapi.yaml")
           PY
 
       - name: Validate D1 migration
