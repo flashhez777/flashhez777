@@ -7,12 +7,18 @@ on:
     paths:
       - "worker/**"
       - ".github/workflows/worker-ci.yml"
+      - ".github/workflows/claude-contribution-guard.yml"
+      - ".github/CODEOWNERS"
+      - ".github/CLAUDE-CONTRIBUTION-POLICY.md"
       - ".github/workflows/deploy-telemetry-worker.yml"
       - ".github/workflows/watch-telemetry.yml"
   pull_request:
     paths:
       - "worker/**"
       - ".github/workflows/worker-ci.yml"
+      - ".github/workflows/claude-contribution-guard.yml"
+      - ".github/CODEOWNERS"
+      - ".github/CLAUDE-CONTRIBUTION-POLICY.md"
       - ".github/workflows/deploy-telemetry-worker.yml"
       - ".github/workflows/watch-telemetry.yml"
 
@@ -92,6 +98,15 @@ jobs:
           security = openapi.get("components", {}).get("securitySchemes", {})
           if not {"FlashSyncBearer", "PeerSyncSignature", "GitHubWebhookSignature"}.issubset(security):
               raise SystemExit("OpenAPI contract is missing one or more authentication schemes")
+          claude_workflow_path = Path(".github/workflows/claude-contribution-guard.yml")
+          with claude_workflow_path.open(encoding="utf-8") as handle:
+              claude_workflow = yaml.load(handle, Loader=yaml.BaseLoader)
+          if "pull_request_target" not in claude_workflow.get("on", {}):
+              raise SystemExit("Claude contribution guard must run on pull_request_target")
+          if "pull-requests" not in claude_workflow.get("permissions", {}):
+              raise SystemExit("Claude contribution guard requires pull-request permissions")
+          if any(step.get("uses", "").startswith("actions/checkout@") for job in claude_workflow["jobs"].values() for step in job.get("steps", [])):
+              raise SystemExit("Claude pull_request_target guard must not check out untrusted PR code")
           codeowners = Path(".github/CODEOWNERS").read_text(encoding="utf-8")
           if "@flashhez777" not in codeowners:
               raise SystemExit("CODEOWNERS must assign repository ownership to @flashhez777")
