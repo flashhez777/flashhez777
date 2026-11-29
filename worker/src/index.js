@@ -1,5 +1,8 @@
 const API = "https://api.github.com";
 const MAX_WEBHOOK_BYTES = 1_000_000;
+const MAX_SYNC_BYTES = 256_000;
+const MAX_SYNC_EVENTS = 100;
+const MAX_SYNC_PEERS = 8;
 const ALLOWED_EVENTS = new Set(["push","pull_request","issues","issue_comment","release","create","delete","star","fork","workflow_run"]);
 const API_TO_EVENT = { push:"PushEvent", pull_request:"PullRequestEvent", issues:"IssuesEvent", issue_comment:"IssueCommentEvent", release:"ReleaseEvent", create:"CreateEvent", delete:"DeleteEvent", star:"WatchEvent", fork:"ForkEvent", workflow_run:"WorkflowRunEvent" };
 
@@ -30,15 +33,18 @@ async function latestSnapshot(db){
   return row?safeParse(row.payload,null):null;
 }
 async function githubFetch(env,path){
+  const apiBase=String(env.GITHUB_API_URL||API).replace(/\\/+$/,"");
+  const parsedBase=new URL(apiBase);
+  if(parsedBase.protocol!=="https:"&&parsedBase.hostname!=="localhost")throw new Error("GITHUB_API_URL must use HTTPS.");
   const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"flash-profile-telemetry"};
   if(env.GITHUB_API_TOKEN) headers.Authorization="Bearer "+env.GITHUB_API_TOKEN;
-  const response=await fetch(API+path,{headers,signal:AbortSignal.timeout(20000)});
+  const response=await fetch(apiBase+path,{headers,signal:AbortSignal.timeout(20000)});
   if(!response.ok) throw new Error("GitHub API "+response.status+" for "+path+": "+(await response.text()).slice(0,350));
   return response.json();
 }
 async function listOwnedRepositories(env,username){
   const all=[];
-  for(let page=1;page<=3;page++){
+  for(let page=1;page<=10;page++){
     const batch=await githubFetch(env,"/users/"+encodeURIComponent(username)+"/repos?type=owner&sort=updated&per_page=100&page="+page);
     if(!Array.isArray(batch)) throw new Error("Unexpected repository API response");
     all.push(...batch);
@@ -46,7 +52,10 @@ async function listOwnedRepositories(env,username){
   }
   return {repositories:all,capped:true};
 }
-function apiEventParts(event){
+function instanceOrigin(value,fallback="https://github.com"){
+  try{return new URL(value||fallback).origin;}catch{return "https://github.com";}
+}
+function apiEventParts(event,instanceUrl=API){
   const p=event.payload||{},type=event.type||"UnknownEvent",repo=(event.repo&&event.repo.name)||"",actor=(event.actor&&event.actor.login)||"",action=p.action||"";
   let summary=type.replace(/Event$/,"").replace(/([a-z])([A-Z])/g,"$1 $2"),url="";
   if(type==="PushEvent") summary="Pushed updates to "+repo;
@@ -54,9 +63,9 @@ function apiEventParts(event){
   if(type==="IssuesEvent"){summary="Issue "+(action||"activity")+" in "+repo;url=(p.issue&&p.issue.html_url)||"";}
   if(type==="IssueCommentEvent"){summary="Commented on an issue in "+repo;url=(p.comment&&p.comment.html_url)||"";}
   if(type==="ReleaseEvent"){summary="Published a release in "+repo;url=(p.release&&p.release.html_url)||"";}
-  return {type,action,repository:repo,actor,createdAt:event.created_at||isoNow(),summary,url,payload:p};
+  return {type,action,repository:repo,actor,createdAt:event.created_at||isoNow(),summary,url,payload:p,instance_url:instanceOrigin(instanceUrl)};
 }
-function webhookEventParts(name,b){
+function webhookEventParts(name,b,env){
   const repo=(b.repository&&b.repository.full_name)||"",actor=(b.sender&&b.sender.login)||"",action=b.action||"",type=API_TO_EVENT[name]||name;
   let createdAt=b.created_at||b.updated_at||isoNow(),summary=type.replace(/Event$/,"").replace(/([a-z])([A-Z])/g,"$1 $2"),url="";
   if(name==="push"){createdAt=(b.head_commit&&b.head_commit.timestamp)||createdAt;summary="Pushed updates to "+repo+" ("+String(b.ref||"").replace("refs/heads/","")+")";}
@@ -68,7 +77,7 @@ function webhookEventParts(name,b){
   else if(name==="star") summary="Star "+(action||"activity")+" in "+repo;
   else if(name==="fork") summary="Forked "+repo;
   else if(name==="create"||name==="delete") summary=name+"d "+(b.ref_type||"ref")+" in "+repo;
-  return {type,action,repository:repo,actor,createdAt,summary,url,payload:b};
+  return {type,action,repository:repo,actor,createdAt,summary,url,payload:b,instance_url:instanceOrigin(b.repository&&b.repository.html_url,env.GITHUB_WEB_URL||"https://github.com")};
 }
 async function digestHex(value){
   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
@@ -83,13 +92,151 @@ async function eventFingerprint(parts,fallbackId){
   else if(type==="IssueCommentEvent") stable=[type,repo,(p.comment&&p.comment.id)||"",parts.action].join("|");
   else if(type==="ReleaseEvent") stable=[type,repo,(p.release&&p.release.id)||"",parts.action].join("|");
   else stable=[type,repo,parts.actor,parts.action,p.ref||"",p.ref_type||"",parts.createdAt,fallbackId||""].join("|");
-  return digestHex(stable);
+  return digestHex((parts.instance_url||"")+"|"+stable);
 }
-async function eventStatement(db,parts,source,deliveryId=null,fallbackId=""){
-  const key=await eventFingerprint(parts,fallbackId);
-  return db.prepare("INSERT OR IGNORE INTO telemetry_events(event_key,delivery_id,event_type,action,repository,actor,created_at,received_at,summary,url,source) VALUES(?,?,?,?,?,?,?,?,?,?,?)")
-    .bind(key,deliveryId,parts.type,parts.action||"",parts.repository||"",parts.actor||"",parts.createdAt||isoNow(),isoNow(),parts.summary||parts.type,parts.url||"",source);
+function configuredOwners(env){
+  const raw=String(env.GITHUB_ALLOWED_OWNERS||env.GITHUB_USERNAME||"flashhez777");
+  return raw.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
 }
+function repositoryAllowed(env,repository){
+  if(typeof repository!=="string"||! /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository))return false;
+  return configuredOwners(env).includes(repository.split("/")[0].toLowerCase());
+}
+function configuredPeers(env){
+  const raw=env.SYNC_PEERS||"[]";
+  let values;
+  try{values=Array.isArray(raw)?raw:JSON.parse(raw);}catch{values=String(raw).split(",").map(x=>x.trim()).filter(Boolean);}
+  if(!Array.isArray(values))return [];
+  const peers=[];
+  for(const value of values){
+    try{
+      const url=new URL(String(value));
+      if(url.protocol!=="https:"||url.username||url.password||url.search||url.hash)continue;
+      const clean=(url.origin+url.pathname).replace(/\\/+$/,"");
+      if(clean&&!peers.includes(clean))peers.push(clean);
+    }catch{}
+    if(peers.length>=MAX_SYNC_PEERS)break;
+  }
+  return peers;
+}
+function nodeId(env){return String(env.SYNC_NODE_ID||env.GITHUB_USERNAME||"flashhez777-primary").slice(0,80);}
+async function eventStatements(db,parts,source,deliveryId=null,fallbackId="",env=null){
+  const key=await eventFingerprint(parts,fallbackId),origin=nodeId(env||{});
+  const payload={
+    event_key:key,event_type:String(parts.type||"UnknownEvent").slice(0,80),action:String(parts.action||"").slice(0,80),
+    repository:String(parts.repository||"").slice(0,200),actor:String(parts.actor||"").slice(0,100),
+    created_at:parts.createdAt||isoNow(),summary:String(parts.summary||parts.type||"Event").slice(0,500),
+    url:String(parts.url||"").slice(0,2000),instance_url:instanceOrigin(parts.instance_url,"https://github.com"),origin_node:origin
+  };
+  const statements=[db.prepare("INSERT OR IGNORE INTO telemetry_events(event_key,delivery_id,event_type,action,repository,actor,created_at,received_at,summary,url,source,instance_url,origin_node) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(key,deliveryId,payload.event_type,payload.action,payload.repository,payload.actor,payload.created_at,isoNow(),payload.summary,payload.url,source,payload.instance_url,origin)];
+  if(env&&source!=="federation"){
+    const serialized=JSON.stringify(payload),now=isoNow();
+    for(const peer of configuredPeers(env)){
+      statements.push(db.prepare("INSERT OR IGNORE INTO sync_outbox(peer_url,event_key,payload,attempts,next_attempt_at,last_error,delivered_at,created_at) VALUES(?,?,?,0,?,'',NULL,?)")
+        .bind(peer,key,serialized,now,now));
+    }
+  }
+  return statements;
+}
+async function hmacSignature(secret,message){
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const digest=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(message));
+  return "sha256="+Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function verifySyncSignature(secret,timestamp,raw,signature,nowSeconds=Math.floor(Date.now()/1000)){
+  if(!secret||!timestamp||!signature||!/^\\d+$/.test(timestamp)||!signature.startsWith("sha256="))return false;
+  const seconds=Number(timestamp),hex=signature.slice(7);
+  if(!Number.isSafeInteger(seconds)||Math.abs(nowSeconds-seconds)>300||! /^[a-f0-9]{64}$/i.test(hex))return false;
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
+  const supplied=new Uint8Array(hex.match(/.{2}/g).map(x=>parseInt(x,16)));
+  const body=new TextDecoder().decode(raw);
+  return crypto.subtle.verify("HMAC",key,supplied,new TextEncoder().encode(timestamp+"."+body));
+}
+async function dispatchOutbox(env){
+  const peers=configuredPeers(env),secret=env.SYNC_SHARED_SECRET,db=env.DB;
+  if(!peers.length)return {enabled:false,configured_peers:0,pending_events:0,peers:[]};
+  if(!secret)return {enabled:false,misconfigured:true,configured_peers:peers.length,pending_events:0,peers:[]};
+  const peerResults=[];
+  for(const peer of peers){
+    const rows=await db.prepare("SELECT event_key,payload,attempts FROM sync_outbox WHERE peer_url=? AND delivered_at IS NULL AND next_attempt_at<=? ORDER BY created_at ASC LIMIT ?")
+      .bind(peer,isoNow(),MAX_SYNC_EVENTS).all();
+    const batchRows=rows.results||[];
+    try{
+      if(batchRows.length){
+        const timestamp=String(Math.floor(Date.now()/1000));
+        const envelope={version:1,node_id:nodeId(env),batch_id:crypto.randomUUID(),sent_at:isoNow(),events:batchRows.map(row=>safeParse(row.payload,null)).filter(Boolean)};
+        const body=JSON.stringify(envelope),signature=await hmacSignature(secret,timestamp+"."+body);
+        const response=await fetch(peer+"/api/v1/sync",{method:"POST",headers:{"content-type":"application/json","x-flash-sync-timestamp":timestamp,"x-flash-sync-signature":signature},body,signal:AbortSignal.timeout(15000)});
+        if(!response.ok)throw new Error("Peer returned HTTP "+response.status);
+        const now=isoNow();
+        const updates=batchRows.map(row=>db.prepare("UPDATE sync_outbox SET delivered_at=?,last_error='' WHERE peer_url=? AND event_key=? AND delivered_at IS NULL").bind(now,peer,row.event_key));
+        if(updates.length)await db.batch(updates);
+      }
+      const pending=await db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE peer_url=? AND delivered_at IS NULL").bind(peer).first();
+      await db.prepare("INSERT INTO sync_peer_state(peer_url,last_attempt,last_success,status,last_error) VALUES(?,?,?,'healthy','') ON CONFLICT(peer_url) DO UPDATE SET last_attempt=excluded.last_attempt,last_success=excluded.last_success,status='healthy',last_error=''")
+        .bind(peer,isoNow(),isoNow()).run();
+      peerResults.push({url:peer,status:"healthy",sent:batchRows.length,pending:Number((pending&&pending.count)||0)});
+    }catch(error){
+      const now=Date.now(),updates=batchRows.map(row=>{
+        const attempts=Number(row.attempts||0)+1,delay=Math.min(3600,Math.pow(2,Math.min(attempts,10))*15);
+        return db.prepare("UPDATE sync_outbox SET attempts=?,next_attempt_at=?,last_error=? WHERE peer_url=? AND event_key=? AND delivered_at IS NULL")
+          .bind(attempts,new Date(now+delay*1000).toISOString(),String(error&&error.message||error).slice(0,500),peer,row.event_key);
+      });
+      if(updates.length)await db.batch(updates);
+      await db.prepare("INSERT INTO sync_peer_state(peer_url,last_attempt,last_success,status,last_error) VALUES(?,?,NULL,'degraded',?) ON CONFLICT(peer_url) DO UPDATE SET last_attempt=excluded.last_attempt,status='degraded',last_error=excluded.last_error")
+        .bind(peer,isoNow(),String(error&&error.message||error).slice(0,500)).run();
+      const pending=await db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE peer_url=? AND delivered_at IS NULL").bind(peer).first();
+      peerResults.push({url:peer,status:"degraded",sent:0,pending:Number((pending&&pending.count)||0),error:String(error&&error.message||error).slice(0,160)});
+    }
+  }
+  const total=await db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE delivered_at IS NULL").first();
+  return {enabled:true,configured_peers:peers.length,pending_events:Number((total&&total.count)||0),peers:peerResults};
+}
+async function federationHealth(db,env){
+  const peers=configuredPeers(env);
+  if(!peers.length)return {enabled:false,configured_peers:0,pending_events:0,status:"disabled",peers:[]};
+  if(!env.SYNC_SHARED_SECRET)return {enabled:false,misconfigured:true,configured_peers:peers.length,pending_events:0,status:"misconfigured",peers:[]};
+  const states=await db.prepare("SELECT peer_url,last_attempt,last_success,status,last_error FROM sync_peer_state").all();
+  const stateMap=new Map((states.results||[]).map(x=>[x.peer_url,x]));
+  const peersWithCounts=await Promise.all(peers.map(async peer=>{
+    const row=await db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE peer_url=? AND delivered_at IS NULL").bind(peer).first();
+    const state=stateMap.get(peer)||{};
+    return {url:peer,status:state.status||"pending",last_attempt:state.last_attempt||null,last_success:state.last_success||null,pending:Number((row&&row.count)||0),last_error:state.last_error||""};
+  }));
+  const pending=peersWithCounts.reduce((sum,x)=>sum+x.pending,0);
+  const status=peersWithCounts.some(x=>x.status==="degraded")?"degraded":"healthy";
+  return {enabled:true,configured_peers:peers.length,pending_events:pending,status,peers:peersWithCounts};
+}
+async function handleSync(request,env){
+  if(request.method!=="POST")return json({error:"POST required"},405);
+  if(!env.SYNC_SHARED_SECRET)return json({error:"Federated sync is not enabled on this node"},503);
+  const length=Number(request.headers.get("content-length")||0);
+  if(length>MAX_SYNC_BYTES)return json({error:"Payload too large"},413);
+  const raw=await request.arrayBuffer();
+  if(raw.byteLength>MAX_SYNC_BYTES)return json({error:"Payload too large"},413);
+  const timestamp=request.headers.get("x-flash-sync-timestamp")||"",signature=request.headers.get("x-flash-sync-signature")||"";
+  if(!await verifySyncSignature(env.SYNC_SHARED_SECRET,timestamp,raw,signature))return json({error:"Invalid or expired sync signature"},401);
+  const envelope=safeParse(new TextDecoder().decode(raw),null);
+  if(!envelope||envelope.version!==1||typeof envelope.node_id!=="string"||envelope.node_id.length<3||envelope.node_id.length>80||envelope.node_id===nodeId(env)||!Array.isArray(envelope.events)||envelope.events.length>MAX_SYNC_EVENTS||typeof envelope.batch_id!=="string"||envelope.batch_id.length>100)return json({error:"Invalid sync envelope"},400);
+  const seen=await env.DB.prepare("SELECT batch_id FROM sync_batches WHERE batch_id=?").bind(envelope.batch_id).first();
+  if(seen)return json({accepted:true,duplicate:true,received:0},202);
+  const statements=[];
+  for(const event of envelope.events){
+    if(!event||typeof event.event_key!=="string"||! /^[a-f0-9]{64}$/i.test(event.event_key)||!ALLOWED_NORMALIZED_TYPES.has(event.event_type)||!repositoryAllowed(env,event.repository)||typeof event.created_at!=="string"||!Number.isFinite(Date.parse(event.created_at))||typeof event.summary!=="string"||event.summary.length>500)return json({error:"Invalid event in sync batch"},400);
+    const instance=instanceOrigin(event.instance_url,env.GITHUB_WEB_URL||"https://github.com");
+    const safeUrl=event.url?String(event.url).slice(0,2000):"";
+    if(safeUrl&&!safeUrl.startsWith("https://"))return json({error:"Event URL must use HTTPS"},400);
+    statements.push(env.DB.prepare("INSERT OR IGNORE INTO telemetry_events(event_key,delivery_id,event_type,action,repository,actor,created_at,received_at,summary,url,source,instance_url,origin_node) VALUES(?,NULL,?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(event.event_key,event.event_type,String(event.action||"").slice(0,80),event.repository,String(event.actor||"").slice(0,100),event.created_at,isoNow(),event.summary,safeUrl,"federation",instance,envelope.node_id));
+  }
+  statements.push(env.DB.prepare("INSERT INTO sync_batches(batch_id,node_id,received_at,event_count) VALUES(?,?,?,?)").bind(envelope.batch_id,envelope.node_id,isoNow(),envelope.events.length));
+  statements.push(env.DB.prepare("INSERT INTO sync_nodes(node_id,last_seen_at,events_received,last_batch_id,last_error) VALUES(?,?,? ,?,'') ON CONFLICT(node_id) DO UPDATE SET last_seen_at=excluded.last_seen_at,events_received=sync_nodes.events_received+excluded.events_received,last_batch_id=excluded.last_batch_id,last_error=''")
+    .bind(envelope.node_id,isoNow(),envelope.events.length,envelope.batch_id));
+  await env.DB.batch(statements);
+  return json({accepted:true,duplicate:false,received:envelope.events.length,node_id:nodeId(env)},202);
+}
+const ALLOWED_NORMALIZED_TYPES=new Set(["PushEvent","PullRequestEvent","IssuesEvent","IssueCommentEvent","ReleaseEvent","CreateEvent","DeleteEvent","WatchEvent","ForkEvent","WorkflowRunEvent"]);
 function relativeTime(value){
   if(!value) return "NO PUBLIC ACTIVITY RECORDED";
   const sec=Math.max(0,Math.floor((Date.now()-new Date(value).getTime())/1000));
@@ -118,7 +265,8 @@ async function collectTelemetry(env){
   }else errors.push("repositories: "+String(results[1].reason));
   if(results[2].status==="fulfilled"&&Array.isArray(results[2].value)){
     const statements=[];
-    for(const event of results[2].value) statements.push(await eventStatement(db,apiEventParts(event),"github-public-events",null,event.id||""));
+    const apiBase=String(env.GITHUB_API_URL||API).replace(/\\/+$/,"");
+    for(const event of results[2].value) statements.push(...await eventStatements(db,apiEventParts(event,apiBase),"github-public-events",null,event.id||"",env));
     for(let i=0;i<statements.length;i+=50) await db.batch(statements.slice(i,i+50));
     await setState(db,"last_public_feed_poll",isoNow());
   }else if(results[2].status!=="fulfilled"){
@@ -158,7 +306,10 @@ async function collectTelemetry(env){
   if(minute===0&&hour%6===0){
     await db.batch([
       db.prepare("DELETE FROM telemetry_events WHERE created_at<?").bind(new Date(Date.now()-90*86400000).toISOString()),
-      db.prepare("DELETE FROM telemetry_snapshots WHERE collected_at<?").bind(new Date(Date.now()-30*86400000).toISOString())
+      db.prepare("DELETE FROM telemetry_snapshots WHERE collected_at<?").bind(new Date(Date.now()-30*86400000).toISOString()),
+      db.prepare("DELETE FROM webhook_deliveries WHERE received_at<?").bind(new Date(Date.now()-90*86400000).toISOString()),
+      db.prepare("DELETE FROM sync_batches WHERE received_at<?").bind(new Date(Date.now()-90*86400000).toISOString()),
+      db.prepare("DELETE FROM sync_outbox WHERE delivered_at IS NOT NULL AND delivered_at<?").bind(new Date(Date.now()-14*86400000).toISOString())
     ]);
   }
   return snapshot;
@@ -181,21 +332,19 @@ async function handleWebhook(request,env){
   if(!delivery||delivery.length>128)return json({error:"Missing or invalid delivery id"},400);
   const body=safeParse(new TextDecoder().decode(raw),null);
   if(!body||typeof body!=="object")return json({error:"Invalid JSON payload"},400);
-  const repo=(body.repository&&body.repository.full_name)||"",owner=repo.split("/")[0].toLowerCase();
-  if(owner!==String(env.GITHUB_USERNAME||"flashhez777").toLowerCase())return json({error:"Repository owner is not allowed"},403);
+  const repo=(body.repository&&body.repository.full_name)||"";
+  if(!repositoryAllowed(env,repo))return json({error:"Repository owner is not allowed"},403);
   const existing=await env.DB.prepare("SELECT delivery_id FROM webhook_deliveries WHERE delivery_id=?").bind(delivery).first();
   if(existing)return json({accepted:true,duplicate:true},202);
-  const parts=webhookEventParts(name,body);
-  await env.DB.batch([
-    env.DB.prepare("INSERT OR IGNORE INTO webhook_deliveries(delivery_id,event_name,received_at) VALUES(?,?,?)").bind(delivery,name,isoNow()),
-    await eventStatement(env.DB,parts,"github-webhook",delivery,delivery)
-  ]);
+  const parts=webhookEventParts(name,body,env);
+  const statements=[env.DB.prepare("INSERT OR IGNORE INTO webhook_deliveries(delivery_id,event_name,received_at) VALUES(?,?,?)").bind(delivery,name,isoNow()),...await eventStatements(env.DB,parts,"github-webhook",delivery,delivery,env)];
+  await env.DB.batch(statements);
   return json({accepted:true,event:name,repository:repo},202);
 }
-async function getTelemetry(db){
-  const snapshot=await latestSnapshot(db),health=safeParse(await getState(db,"sync_health"),{status:"waiting_for_first_sync"});
+async function getTelemetry(db,env){
+  const snapshot=await latestSnapshot(db),health=safeParse(await getState(db,"sync_health"),{status:"waiting_for_first_sync"}),federation=await federationHealth(db,env);
   const events=await db.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events ORDER BY created_at DESC LIMIT 20").all();
-  return {service:{status:health.status||"waiting_for_first_sync",last_attempt:health.last_attempt||null,last_successful_sync:health.last_successful_sync||null,errors:health.errors||[]},snapshot,events:events.results||[]};
+  return {service:{status:health.status||"waiting_for_first_sync",last_attempt:health.last_attempt||null,last_successful_sync:health.last_successful_sync||null,errors:health.errors||[],federation},snapshot,events:events.results||[]};
 }
 async function getHistory(db,limit){
   const rows=await db.prepare("SELECT collected_at,followers,public_repositories,stars,forks,events_7d,pushes_7d,status FROM telemetry_snapshots ORDER BY id DESC LIMIT ?").bind(limit).all();
@@ -235,33 +384,40 @@ function dashboardHTML(username){
 }
 async function route(request,env){
   const url=new URL(request.url);
-  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-hub-signature-256,x-github-event,x-github-delivery"}});
+  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
   if(url.pathname==="/webhooks/github")return handleWebhook(request,env);
+  if(url.pathname==="/api/v1/sync")return handleSync(request,env);
   if(request.method!=="GET")return json({error:"Method not allowed"},405);
   if(url.pathname==="/"||url.pathname==="/dashboard")return text(dashboardHTML(env.GITHUB_USERNAME||"flashhez777"),"text/html; charset=utf-8");
   if(url.pathname==="/health"){
     const state=safeParse(await getState(env.DB,"sync_health"),{}),last=state.last_successful_sync||null;
     const age=last?Math.max(0,Math.floor((Date.now()-new Date(last).getTime())/1000)):null;
-    const status=age===null?"waiting_for_first_sync":age>180?"stale":state.status||"healthy";
-    return json({service:"flash-live-telemetry",status,last_attempt:state.last_attempt||null,last_successful_sync:last,seconds_since_success:age,errors:state.errors||[],cron_target:"every minute",dashboard_refresh_target:"every 5 seconds"});
+    const federation=await federationHealth(env.DB,env);
+    const pollStatus=age===null?"waiting_for_first_sync":age>180?"stale":state.status||"healthy";
+    const status=pollStatus==="healthy"&&federation.status==="degraded"?"degraded":pollStatus;
+    return json({service:"flash-live-telemetry",status,last_attempt:state.last_attempt||null,last_successful_sync:last,seconds_since_success:age,errors:state.errors||[],federation,cron_target:"every minute",dashboard_refresh_target:"every 5 seconds"});
   }
-  if(url.pathname==="/api/v1/telemetry"){const data=await getTelemetry(env.DB);data.daily_pushes=await getDailyPushes(env.DB);return json(data);}
+  if(url.pathname==="/api/v1/telemetry"){const data=await getTelemetry(env.DB,env);data.daily_pushes=await getDailyPushes(env.DB);return json(data);}
   if(url.pathname==="/api/v1/history"){const limit=Math.min(500,Math.max(1,Number(url.searchParams.get("limit")||120)));return json({history:await getHistory(env.DB,limit)});}
   if(url.pathname==="/api/v1/events"){
     const limit=Math.min(100,Math.max(1,Number(url.searchParams.get("limit")||50))),type=url.searchParams.get("type");
     const result=await env.DB.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events WHERE (? IS NULL OR event_type=?) ORDER BY created_at DESC LIMIT ?").bind(type,type,limit).all();
     return json({events:result.results||[]});
   }
-  if(url.pathname==="/dashboard.svg")return text(renderSVG(await getTelemetry(env.DB)),"image/svg+xml; charset=utf-8");
-  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github"]},404);
+  if(url.pathname==="/dashboard.svg")return text(renderSVG(await getTelemetry(env.DB,env)),"image/svg+xml; charset=utf-8");
+  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github","/api/v1/sync"]},404);
 }
 export default {
   async fetch(request,env){try{return await route(request,env);}catch(error){console.error("Request failed:",error&&error.message?error.message:String(error));return json({error:"Internal telemetry service error"},500);}},
   async scheduled(controller,env,ctx){
-    ctx.waitUntil(collectTelemetry(env).catch(async error=>{
-      console.error("Scheduled collection failed:",error&&error.message?error.message:String(error));
-      await setState(env.DB,"sync_health",JSON.stringify({status:"degraded",last_attempt:isoNow(),last_successful_sync:await getState(env.DB,"last_successful_sync"),errors:[String(error)]}));
-      await setState(env.DB,"last_error",String(error));
-    }));
+    ctx.waitUntil((async()=>{
+      try{await collectTelemetry(env);await dispatchOutbox(env);}
+      catch(error){
+        console.error("Scheduled collection or peer sync failed:",error&&error.message?error.message:String(error));
+        await setState(env.DB,"sync_health",JSON.stringify({status:"degraded",last_attempt:isoNow(),last_successful_sync:await getState(env.DB,"last_successful_sync"),errors:[String(error)]}));
+        await setState(env.DB,"last_error",String(error));
+      }
+    })());
   }
 };
+export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox};
