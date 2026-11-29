@@ -58,6 +58,15 @@ async function getLatestPersistedCopyGuardSnapshot(db){
   }catch(_){return null;}
 }
 
+async function getPersistedCopyGuardActivity(db,repository,limit=200){
+  try{
+    const bounded=boundedInteger(limit,200,1,200);
+    const rows=await db.prepare("SELECT event_id,payload_json FROM copyguard_activity_events WHERE repository=? ORDER BY detected_at DESC LIMIT ?")
+      .bind(repository,bounded).all();
+    return (rows.results||[]).map(row=>safeParse(row.payload_json,null)).filter(item=>item&&item.id);
+  }catch(_){return [];}
+}
+
 async function persistCopyGuardSnapshot(db,snapshot){
   if(!db||!snapshot||!snapshot.repository||!snapshot.last_checked)return {scans:0,events:0};
   const timeline=Array.isArray(snapshot.timeline)?snapshot.timeline:[];
@@ -207,17 +216,6 @@ async function getCopyGuardActivity(db,limit=100){
   const rows=await db.prepare("SELECT event_key,actor,created_at,received_at,summary,url,source FROM telemetry_events WHERE event_type='ForkEvent' AND repository=? ORDER BY created_at DESC LIMIT ?")
     .bind(snapshot.repository,bounded).all();
   const log=[...(snapshot.activity_log||[])];
-  const seenIds=new Set(log.map(item=>String(item.id||"")));
-  try{
-    const durable=await db.prepare("SELECT event_id,payload_json FROM copyguard_activity_events WHERE repository=? ORDER BY detected_at DESC LIMIT ?")
-      .bind(snapshot.repository,bounded).all();
-    for(const row of durable.results||[]){
-      const item=safeParse(row.payload_json,null);
-      if(!item||!item.id||seenIds.has(String(item.id)))continue;
-      seenIds.add(String(item.id));
-      log.push(item);
-    }
-  }catch(_){}
   const seen=new Set(log.map(item=>String(item.actor||"")+"|"+String(item.created_at||"")+"|"+String(item.url||"")));
   for(const row of rows.results||[]){
     const key=String(row.actor||"")+"|"+String(row.created_at||"")+"|"+String(row.url||"");
@@ -254,12 +252,22 @@ async function getCopyGuardTracker(db){
   let snapshot=safeParse(raw,null);
   if(!snapshot||typeof snapshot!=="object")snapshot=await getLatestPersistedCopyGuardSnapshot(db);
   if(snapshot&&typeof snapshot==="object"){
-    const persistedTimeline=await getPersistedCopyGuardTimeline(db,snapshot.repository);
+    const [persistedTimeline,persistedActivity]=await Promise.all([
+      getPersistedCopyGuardTimeline(db,snapshot.repository),
+      getPersistedCopyGuardActivity(db,snapshot.repository,200)
+    ]);
+    const activityById=new Map();
+    for(const item of [...persistedActivity,...(Array.isArray(snapshot.activity_log)?snapshot.activity_log:[])]){
+      if(item&&item.id)activityById.set(String(item.id),item);
+    }
+    const activityLog=Array.from(activityById.values())
+      .sort((a,b)=>(Date.parse(b.detected_at||b.created_at||"")||0)-(Date.parse(a.detected_at||a.created_at||"")||0))
+      .slice(0,200);
     const age=Math.max(0,Date.now()-Date.parse(snapshot.last_checked||0));
     return {
       ...snapshot,
       counts:{forks_total:0,forks_observed:0,pull_requests_total:0,pull_requests_observed:0,potential_copy_matches:0,unusual_activity:0,activity_log_events:0,...(snapshot.counts||{})},
-      activity_log:Array.isArray(snapshot.activity_log)?snapshot.activity_log:[],
+      activity_log:activityLog,
       unusual_activity:Array.isArray(snapshot.unusual_activity)?snapshot.unusual_activity:[],
       ai_activity:snapshot.ai_activity||{service:"FLASH CLAUDE ACTIVITY GUARD",status:"waiting_for_first_scan",counts:{bot_commits:0,bot_pull_requests:0,claude_workflow_runs:0},pull_requests:[],commits:[],workflow_runs:[],activity_log:[],errors:[],limitations:["Only the official claude[bot] identity can be reliably attributed."]},
       timeline:persistedTimeline.length?persistedTimeline:(Array.isArray(snapshot.timeline)?snapshot.timeline:[]),
@@ -289,7 +297,7 @@ async function getCopyGuardTracker(db){
 async function getCopyGuardAIActivity(db){
   const snapshot=await getCopyGuardTracker(db);
   const rows=await db.prepare(
-    "SELECT event_key,event_type,action,actor,created_at,received_at,summary,url,source " +
+    "SELECT event_key,event_type,action,repository,actor,created_at,received_at,summary,url,source " +
     "FROM telemetry_events WHERE repository=? AND LOWER(actor)=? " +
     "AND event_type IN ('PullRequestEvent','PushEvent','IssueCommentEvent','WorkflowRunEvent') " +
     "ORDER BY created_at DESC LIMIT ?"
@@ -1010,6 +1018,7 @@ async function runUnifiedSync(env,{trigger="cron",requestId=null}={}){
   try{
     await db.prepare("INSERT INTO sync_runs(run_id,request_id,trigger,started_at,status) VALUES(?,?,?,?,'running')")
       .bind(runId,requestId,trigger,started).run();
+    const lastSuccessfulBeforeRun=await getState(db,"last_successful_sync");
     let snapshot=null,copyguardSnapshot=null,copyguardStatus="pending",copyguardError="",dispatch={enabled:false,configured_peers:0,pending_events:0,peers:[]},errors=[];
     try{
       snapshot=await collectTelemetry(env);
@@ -1032,13 +1041,12 @@ async function runUnifiedSync(env,{trigger="cron",requestId=null}={}){
       for(const peer of dispatch.peers||[])if(peer.status==="degraded")errors.push("Peer "+peer.url+": "+(peer.error||"delivery failed"));
     }catch(error){
       errors.push(String(error&&error.message||error).slice(0,500));
-      await setState(db,"sync_health",JSON.stringify({status:"degraded",last_attempt:started,last_successful_sync:await getState(db,"last_successful_sync"),errors}));
+      await setState(db,"sync_health",JSON.stringify({status:"degraded",last_attempt:started,last_successful_sync:lastSuccessfulBeforeRun||null,errors}));
       await setState(db,"last_error",errors.join(" | "));
     }
     const healthy=Boolean(snapshot&&snapshot.status==="healthy"&&errors.length===0);
     const status=healthy?"healthy":"degraded",finished=isoNow(),duration=Date.now()-startedMs;
-    const previousHealth=safeParse(await getState(db,"sync_health"),{});
-    const lastSuccessful=healthy?finished:(previousHealth.last_successful_sync||(snapshot&&snapshot.last_successful_sync)||null);
+    const lastSuccessful=healthy?finished:(lastSuccessfulBeforeRun||null);
     await setState(db,"sync_health",JSON.stringify({status,last_attempt:finished,last_successful_sync:lastSuccessful,errors}));
     if(healthy){await setState(db,"last_successful_sync",finished);await setState(db,"last_error","");}
     else await setState(db,"last_error",errors.join(" | ").slice(0,1500));

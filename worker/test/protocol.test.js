@@ -16,6 +16,7 @@ import {
   deriveSyncHealthStatus,
   getCopyGuardActivity,
   getCopyGuardTracker,
+  getCopyGuardAIActivity,
   persistCopyGuardSnapshot
 } from "../src/index.js";
 
@@ -404,6 +405,19 @@ test("CopyGuard tracker recovers its timeline from durable SQL rows", async () =
               timeline_point_json: JSON.stringify(durablePoint)
             }] };
           }
+          if (sql.includes("FROM copyguard_activity_events")) {
+            return { results: [{
+              event_id: "claude_webhook:delivery-1",
+              payload_json: JSON.stringify({
+                id: "claude_webhook:delivery-1",
+                type: "claude_github_webhook",
+                actor: "claude[bot]",
+                repository: "flashhez777/flashhez777",
+                created_at: durablePoint.checked_at,
+                detected_at: durablePoint.checked_at
+              })
+            }] };
+          }
           return { results: [] };
         }
       };
@@ -414,4 +428,51 @@ test("CopyGuard tracker recovers its timeline from durable SQL rows", async () =
   assert.equal(result.timeline[0].pull_requests_total, 2);
   assert.equal(result.timeline[0].checked_at, durablePoint.checked_at);
   assert.equal(result.persistence.scan_history, "d1");
+  assert.equal(result.activity_log.length, 1);
+  assert.equal(result.activity_log[0].id, "claude_webhook:delivery-1");
+});
+
+test("Claude webhook activity retains its repository from the SQL row", async () => {
+  const snapshot = {
+    service: "FLASH COPYGUARD TRACKER",
+    status: "healthy",
+    repository: "flashhez777/flashhez777",
+    last_checked: "2026-11-29T10:15:00Z",
+    counts: {},
+    timeline: [],
+    activity_log: [],
+    ai_activity: { activity_log: [] }
+  };
+  let query = "";
+  const db = {
+    prepare(sql) {
+      query = sql;
+      return {
+        bind() { return this; },
+        async first() {
+          if (sql.includes("FROM service_state")) return { value: JSON.stringify(snapshot) };
+          return null;
+        },
+        async all() {
+          if (sql.includes("FROM copyguard_scans") || sql.includes("FROM copyguard_activity_events")) return { results: [] };
+          if (sql.includes("FROM telemetry_events")) return { results: [{
+            event_key: "delivery-1",
+            event_type: "PullRequestEvent",
+            action: "opened",
+            repository: "flashhez777/flashhez777",
+            actor: "claude[bot]",
+            created_at: "2026-11-29T10:15:00Z",
+            received_at: "2026-11-29T10:15:01Z",
+            summary: "Claude bot opened a PR",
+            url: "https://github.com/flashhez777/flashhez777/pull/42",
+            source: "github-webhook"
+          }] };
+          return { results: [] };
+        }
+      };
+    }
+  };
+  const result = await getCopyGuardAIActivity(db);
+  assert.match(query, /repository/);
+  assert.equal(result.ai_activity.webhook_events[0].repository, "flashhez777/flashhez777");
 });
