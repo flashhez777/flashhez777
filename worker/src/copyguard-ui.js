@@ -179,7 +179,7 @@ function drawTimeline(parent,points){
 function renderTimeline(list,data){
  const points=getTimeline();const head=panel(list,"Scan history / time series","UP TO 200 POINTS");
  const k=make("div","copyguard-kv");addKV(k,"FIRST SCAN",dateValue(points[0]&&points[0].checked_at));addKV(k,"LATEST SCAN",dateValue(points[points.length-1]&&points[points.length-1].checked_at));addKV(k,"POINTS RETAINED",points.length);addKV(k,"RETENTION","Last 200 scans");head.append(k);drawTimeline(head,points);
- const rows=panel(list,"Timeline samples","OLDEST → NEWEST");points.slice(-12).reverse().forEach((point,index)=>card(list,dateValue(point.checked_at),
+ const rows=panel(list,"Timeline samples","OLDEST → NEWEST");points.slice(-12).reverse().forEach((point,index)=>card(rows,dateValue(point.checked_at),
   "Forks "+fmt(point.forks_total)+" · PRs "+fmt(point.pull_requests_total)+" · Claude commits "+fmt(point.claude_bot_commits)+" · review flags "+fmt(point.review_flags),
   [["SOURCE MATCHES",point.source_matches],["OBSERVED FORKS",point.forks_observed],["CLAUDE BOT PRS",point.claude_bot_pull_requests],["CLAUDE WORKFLOWS",point.claude_workflow_runs]],
   {index,badge:"SCAN POINT"}));
