@@ -33,7 +33,7 @@ async function latestSnapshot(db){
   return row?safeParse(row.payload,null):null;
 }
 async function githubFetch(env,path){
-  const apiBase=String(env.GITHUB_API_URL||API).replace(/\\/+$/,"");
+  const apiBase=String(env.GITHUB_API_URL||API).replace(/\/+$/,"");
   const parsedBase=new URL(apiBase);
   if(parsedBase.protocol!=="https:"&&parsedBase.hostname!=="localhost")throw new Error("GITHUB_API_URL must use HTTPS.");
   const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"flash-profile-telemetry"};
@@ -112,7 +112,7 @@ function configuredPeers(env){
     try{
       const url=new URL(String(value));
       if(url.protocol!=="https:"||url.username||url.password||url.search||url.hash)continue;
-      const clean=(url.origin+url.pathname).replace(/\\/+$/,"");
+      const clean=(url.origin+url.pathname).replace(/\/+$/,"");
       if(clean&&!peers.includes(clean))peers.push(clean);
     }catch{}
     if(peers.length>=MAX_SYNC_PEERS)break;
@@ -145,7 +145,7 @@ async function hmacSignature(secret,message){
   return "sha256="+Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");
 }
 async function verifySyncSignature(secret,timestamp,raw,signature,nowSeconds=Math.floor(Date.now()/1000)){
-  if(!secret||!timestamp||!signature||!/^\\d+$/.test(timestamp)||!signature.startsWith("sha256="))return false;
+  if(!secret||!timestamp||!signature||!/^\d+$/.test(timestamp)||!signature.startsWith("sha256="))return false;
   const seconds=Number(timestamp),hex=signature.slice(7);
   if(!Number.isSafeInteger(seconds)||Math.abs(nowSeconds-seconds)>300||! /^[a-f0-9]{64}$/i.test(hex))return false;
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
@@ -265,8 +265,8 @@ async function collectTelemetry(env){
   }else errors.push("repositories: "+String(results[1].reason));
   if(results[2].status==="fulfilled"&&Array.isArray(results[2].value)){
     const statements=[];
-    const apiBase=String(env.GITHUB_API_URL||API).replace(/\\/+$/,"");
-    for(const event of results[2].value) statements.push(...await eventStatements(db,apiEventParts(event,apiBase),"github-public-events",null,event.id||"",env));
+    const apiBase=String(env.GITHUB_API_URL||API).replace(/\/+$/,"");
+    for(const event of results[2].value) statements.push(...await eventStatements(db,apiEventParts(event,env.GITHUB_WEB_URL||"https://github.com"),"github-public-events",null,event.id||"",env));
     for(let i=0;i<statements.length;i+=50) await db.batch(statements.slice(i,i+50));
     await setState(db,"last_public_feed_poll",isoNow());
   }else if(results[2].status!=="fulfilled"){
