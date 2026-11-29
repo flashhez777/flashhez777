@@ -594,9 +594,21 @@ async function handleManualSync(request,env){
 
 async function route(request,env){
   const url=new URL(request.url);
-  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
+  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,authorization,idempotency-key,x-flash-request-id,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
   if(url.pathname==="/webhooks/github")return handleWebhook(request,env);
-  if(url.pathname==="/api/v1/sync")return handleSync(request,env);
+  if(url.pathname==="/api/v1/sync"){
+    if(request.method==="POST")return handleSync(request,env);
+    if(request.method==="GET")return json({...syncApiManifest(env),status:await getSyncStatus(env.DB,env)});
+    return json({error:"GET or POST required"},405);
+  }
+  if(url.pathname==="/api/v1/sync/manifest")return request.method==="GET"?json(syncApiManifest(env)):json({error:"GET required"},405);
+  if(url.pathname==="/api/v1/sync/status")return request.method==="GET"?json(await getSyncStatus(env.DB,env)):json({error:"GET required"},405);
+  if(url.pathname==="/api/v1/sync/runs"){
+    if(request.method!=="GET")return json({error:"GET required"},405);
+    const limit=boundedInteger(url.searchParams.get("limit"),20,1,100);
+    return json({runs:await getSyncRuns(env.DB,limit)});
+  }
+  if(url.pathname==="/api/v1/sync/run")return request.method==="POST"?handleManualSync(request,env):json({error:"POST required"},405);
   if(request.method!=="GET")return json({error:"Method not allowed"},405);
   if(url.pathname==="/"||url.pathname==="/dashboard")return text(dashboardHTML(env.GITHUB_USERNAME||"flashhez777"),"text/html; charset=utf-8",200,{"content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'","x-content-type-options":"nosniff","referrer-policy":"no-referrer","permissions-policy":"camera=(), microphone=(), geolocation=()","x-frame-options":"DENY"});
   if(url.pathname==="/health"){
@@ -617,13 +629,13 @@ async function route(request,env){
     return json({events:result.results||[]});
   }
   if(url.pathname==="/dashboard.svg")return text(renderSVG(await getTelemetry(env.DB,env)),"image/svg+xml; charset=utf-8");
-  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github","/api/v1/sync"]},404);
+  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github","/api/v1/sync","/api/v1/sync/manifest","/api/v1/sync/status","/api/v1/sync/runs","/api/v1/sync/run"]},404);
 }
 export default {
   async fetch(request,env){try{return await route(request,env);}catch(error){console.error("Request failed:",error&&error.message?error.message:String(error));return json({error:"Internal telemetry service error"},500);}},
   async scheduled(controller,env,ctx){
     ctx.waitUntil((async()=>{
-      try{await collectTelemetry(env);await dispatchOutbox(env);}
+      try{const result=await runUnifiedSync(env,{trigger:"cron"});if(result.busy)console.log("FLASH SYNC collector skipped: another run owns the execution lock.");}
       catch(error){
         console.error("Scheduled collection or peer sync failed:",error&&error.message?error.message:String(error));
         await setState(env.DB,"sync_health",JSON.stringify({status:"degraded",last_attempt:isoNow(),last_successful_sync:await getState(env.DB,"last_successful_sync"),errors:[String(error)]}));
