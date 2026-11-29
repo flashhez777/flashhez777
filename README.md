@@ -9,13 +9,13 @@
   <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=55534E" alt="GitHub followers" />
 
   <p>
-    <sub>BADGEMAXXER · CREATOR CREDITS</sub><br/>
-    <a href="https://github.com/itzshadow999"><img src="https://img.shields.io/badge/SHADOW-BADGEMAXXER%20CREATOR-34343B?style=for-the-badge&logo=github&logoColor=E8E5EF" alt="Shadow — BadgeMaxxer creator, GitHub itzshadow999" /></a>
-    <a href="https://github.com/Rockykln"><img src="https://img.shields.io/badge/ROCKYKLN-GITHUB-34343B?style=for-the-badge&logo=github&logoColor=E8E5EF" alt="RockyKln GitHub profile" /></a>
-    <img src="https://img.shields.io/badge/DISCORD-WEPT%20%28ilostmywing%29-34343B?style=for-the-badge&logo=discord&logoColor=E8E5EF" alt="Wept on Discord — username wept, handle ilostmywing" />
+    <sub>badgemaxxer · creator credits</sub><br/>
+    <a href="https://github.com/itzshadow999"><img src="https://img.shields.io/badge/badgemaxxer%20creator-shadow-34343B?style=for-the-badge&amp;logo=github&amp;logoColor=E8E5EF" alt="shadow — BadgeMaxxer creator" /></a>
+    <a href="https://github.com/Rockykln"><img src="https://img.shields.io/badge/dev-rockykln-34343B?style=for-the-badge&amp;logo=github&amp;logoColor=E8E5EF" alt="rockykln — dev, GitHub" /></a>
+    <img src="https://img.shields.io/badge/dev-wept-34343B?style=for-the-badge&amp;logo=discord&amp;logoColor=E8E5EF" alt="wept — dev, Discord username wept (ilostmywing)" />
   </p>
-  <p><sub>Shadow — BadgeMaxxer creator · Wept — Discord: <code>wept</code> (<code>ilostmywing</code>) · RockyKln — GitHub</sub></p>
-  <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Animated BadgeMaxxer credits for creator Shadow, Wept on Discord, and RockyKln on GitHub" /></p>
+  <p><sub>shadow · badgemaxxer creator &nbsp; / &nbsp; wept · dev &nbsp; / &nbsp; rockykln · dev</sub></p>
+  <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Animated credits: shadow, BadgeMaxxer creator; wept, dev; rockykln, dev" /></p>
 </div>
 
 <p align="center">
