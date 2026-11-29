@@ -191,6 +191,7 @@ def render_layout(
     output_dir: Path,
     duration_ms: int,
     frame_count: int,
+    playback_factors: dict[str, float],
 ) -> None:
     svg_path = ASSETS / layout["svg"]
     if not svg_path.is_file():
@@ -225,9 +226,9 @@ def render_layout(
             "-stream_loop", "-1", "-i", str(ring_apng),
             "-filter_complex",
             (
-                f"[1:v]scale={shadow_size}:{shadow_size}:flags=lanczos[shadow];"
-                f"[2:v]scale={wept_size}:{wept_size}:flags=lanczos[wept];"
-                f"[3:v]scale={rocky_size}:{rocky_size}:flags=lanczos[rocky];"
+                f"[1:v]setpts=PTS*{playback_factors['Shadow']:.9f},scale={shadow_size}:{shadow_size}:flags=lanczos[shadow];"
+                f"[2:v]setpts=PTS*{playback_factors['wept']:.9f},scale={wept_size}:{wept_size}:flags=lanczos[wept];"
+                f"[3:v]setpts=PTS*{playback_factors['rockykln']:.9f},scale={rocky_size}:{rocky_size}:flags=lanczos[rocky];"
                 f"[4:v]scale={ring_size}:{ring_size}:flags=lanczos,format=rgba[ring];"
                 f"[0:v][shadow]overlay=x={shadow_x}:y={shadow_y}[a];"
                 f"[a][wept]overlay=x={wept_x}:y={wept_y}[b];"
@@ -273,7 +274,29 @@ def main() -> None:
     for name, (frames, loops, duration, width, height) in metadata.items():
         print(f"{name} source: {frames} frames / {duration} ms / {width}x{height} / infinite loop")
 
-    duration_ms = math.lcm(*(info[2] for info in metadata.values()))
+    # Discord's APNGs may differ by a few milliseconds despite visually
+    # identical 5-second loop timing. Normalize each source to the nearest
+    # 100 ms only when the correction is <=1%; this avoids multi-minute LCMs.
+    playback_factors = {}
+    normalized_durations = {}
+    for name, info in metadata.items():
+        actual_ms = info[2]
+        normalized_ms = round(actual_ms / 100) * 100
+        correction = abs(normalized_ms - actual_ms) / actual_ms
+        if correction > 0.01:
+            raise RuntimeError(
+                f"{name} loop duration {actual_ms} ms is too far from a 100 ms boundary "
+                "to normalize safely (maximum adjustment is 1%)."
+            )
+        normalized_durations[name] = normalized_ms
+        playback_factors[name] = normalized_ms / actual_ms
+        if normalized_ms != actual_ms:
+            print(
+                f"{name}: timing normalized {actual_ms} ms -> {normalized_ms} ms "
+                f"({playback_factors[name]:.4%} playback multiplier)"
+            )
+
+    duration_ms = math.lcm(*normalized_durations.values())
     exact_frames = duration_ms * FPS
     if exact_frames % 1000:
         raise RuntimeError("The synchronized source loops do not align to whole 30 fps frames")
@@ -292,6 +315,7 @@ def main() -> None:
             args.output_dir,
             duration_ms,
             frame_count,
+            playback_factors,
         )
 
 
