@@ -57,11 +57,12 @@ The observability stack is built around **Cloudflare Workers + SQLite-compatible
 - Signed GitHub webhooks for event-driven repository activity.
 - Durable SQLite tables for metric history, normalized events, delivery de-duplication, peer state, and a retryable sync outbox.
 - Optional HMAC-authenticated Worker-to-Worker federation for event synchronization across separate GitHub instances.
-- Responsive dashboard, JSON/SVG endpoints, health state, and a five-minute GitHub Actions watchdog.
+- Fallen Angel hybrid desktop: Windows Aero/Fluent-inspired glass, classic taskbar and launcher, live telemetry tiles, movable utilities, Arch/Kali-inspired read-only terminal, and a dynamic network map.
+- JSON/SVG endpoints, service and federation health, historical activity, and a five-minute GitHub Actions watchdog.
 
 **Deployment state:** the repository contains the Worker, numbered database migrations, bootstrap flow, federation protocol, and CI. The Cloudflare Worker still needs account credentials and a first deployment; repository webhooks and optional peer nodes must then be configured. Until that is done, the scheduled GitHub Actions snapshot above remains the active profile fallback.
 
-**Explore:** [Telemetry architecture and activation](./docs/LIVE_TELEMETRY.md) · [Worker, SQLite schema and peer sync](./worker/README.md) · [Machine-readable snapshot](./data/live-telemetry.json)
+**Explore:** [Telemetry architecture and activation](./docs/LIVE_TELEMETRY.md) · [Fallen Angel desktop source](./worker/src/desktop.js) · [Worker, SQLite schema and peer sync](./worker/README.md) · [Machine-readable snapshot](./data/live-telemetry.json)
 
 ## 04 / The silver sigil
 
