@@ -162,16 +162,6 @@ def build_snapshot():
     recent_7d = [(created, event) for created, event in parsed_events if created >= cutoff_7d]
     pushes_7d = [(created, event) for created, event in recent_7d if event.get("type") == "PushEvent"]
 
-    pushed_commits = 0
-    for _, event in pushes_7d:
-        payload = event.get("payload") or {}
-        size = payload.get("size")
-        commits = payload.get("commits")
-        try:
-            pushed_commits += int(size) if size is not None else len(commits or [])
-        except (TypeError, ValueError):
-            pushed_commits += len(commits or [])
-
     push_by_date = collections.Counter()
     for created, event in recent_7d:
         if event.get("type") == "PushEvent":
@@ -244,7 +234,7 @@ def render_svg(data: dict) -> str:
     totals = data["owned_public_repository_totals"]
     activity = data["public_activity"]
     latest = activity["latest"]
-    capped_note = " · API WINDOW CAPPED" if activity["event_timeline_capped_at_300"] else ""
+    capped_note = " · 300-EVENT API LIMIT REACHED" if activity["event_timeline_capped_at_300"] else ""
     repo_note = " · REPO PAGE CAP" if totals["pagination_capped"] else ""
     cards = "".join([
         metric_card(54, "FOLLOWERS", f"{profile['followers']:,}", "PUBLIC PROFILE"),
@@ -261,7 +251,9 @@ def render_svg(data: dict) -> str:
         height = max(4, int(53 * item["pushes"] / maximum)) if item["pushes"] else 4
         y = 321 - height
         chart.append(
-            f'<rect x="{x}" y="{y}" width="27" height="{height}" rx="4" fill="url(#silver)" opacity=".86"/>'
+            f'<rect x="{x}" y="{y}" width="27" height="{height}" rx="4" fill="url(#silver)" opacity=".86">'
+            f'<animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-{index * 0.37}s" repeatCount="indefinite"/>'
+            f'</rect>'
             f'<text x="{x+13}" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8">{esc(item["day"])}</text>'
         )
     chart_svg = "\n".join(chart)
@@ -283,6 +275,9 @@ def render_svg(data: dict) -> str:
 <rect width="1400" height="380" rx="22" fill="url(#background)"/>
 <rect x="1" y="1" width="1398" height="378" rx="21" fill="none" stroke="#A19F96" stroke-opacity=".27"/>
 <ellipse cx="700" cy="140" rx="580" ry="190" fill="url(#aura)" filter="url(#blur)"/>
+<rect x="-320" y="0" width="190" height="380" fill="#F7F5F0" opacity=".025" transform="skewX(-18)">
+  <animate attributeName="x" values="-320;1510" dur="22s" repeatCount="indefinite"/>
+</rect>
 <path d="M34 66 H1366 M34 355 H1366" stroke="#A19F96" stroke-opacity=".15"/>
 <g font-family="Arial,Helvetica,sans-serif">
   <circle cx="64" cy="39" r="5" fill="#E7E4DC">
@@ -293,7 +288,7 @@ def render_svg(data: dict) -> str:
   <text x="1342" y="42" text-anchor="end" fill="#A19F96" font-size="9" letter-spacing="2">PUBLIC DATA ONLY · 30-MINUTE SYNC TARGET</text>
   {cards}
   <text x="62" y="238" fill="#E7E4DC" font-size="10" letter-spacing="2.2">7-DAY PUSH ACTIVITY</text>
-  <text x="62" y="258" fill="#77756F" font-size="9" letter-spacing="1.3">{activity['pushes_observed_7d']:,} PUSH EVENTS · {activity['commits_in_observed_pushes_7d']:,} COMMITS IN OBSERVED PUSHES</text>
+  <text x="62" y="258" fill="#77756F" font-size="9" letter-spacing="1.3">{activity['pushes_observed_7d']:,} PUSH EVENTS · {activity['events_observed_7d']:,} PUBLIC EVENTS OBSERVED</text>
   <path d="M92 321 H660" stroke="#77756F" stroke-opacity=".42"/>
   {chart_svg}
   <path d="M728 228 V341" stroke="#77756F" stroke-opacity=".32"/>
