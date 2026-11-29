@@ -1,4 +1,4 @@
-name: Validate profile telemetry service
+name: Validate profile telemetry, CopyGuard and FLASH Sync
 
 on:
   push:
