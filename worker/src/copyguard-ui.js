@@ -38,6 +38,7 @@ function addMeta(grid,label,value){const cell=make("div");cell.append(make("span
 function renderActivityLog(data){
  const list=document.getElementById("copyguard-list");if(!list)return;
  const items=Array.isArray(data.activity_log)?data.activity_log:[];
+ const count=document.getElementById("copyguard-log-count");if(count)count.textContent=String(items.length);
  list.replaceChildren();
  const hero=make("div","copyguard-log-hero");
  const copy=make("div");copy.append(make("strong","","ACTIVITY / AUDIT TRAIL"),make("small","",items.length+" RETAINED EVENTS · "+safeText(data.last_checked,"AWAITING SCAN")));
@@ -85,7 +86,7 @@ function renderActivityLog(data){
 async function loadActivityLog(){
  if(activityLogBusy)return;activityLogBusy=true;
  const list=document.getElementById("copyguard-list");if(list&&!list.childElementCount)list.append(make("div","copyguard-log-empty","Loading FLASH activity records…"));
- try{const response=await fetch("/api/v1/copyguard/tracker",{cache:"no-store"});if(!response.ok)throw new Error("CopyGuard API HTTP "+response.status);const data=await response.json();renderActivityLog(data)}
+ try{const response=await fetch("/api/v1/copyguard/activity?limit=100",{cache:"no-store"});if(!response.ok)throw new Error("CopyGuard API HTTP "+response.status);const data=await response.json();renderActivityLog(data)}
  catch(error){if(list)list.replaceChildren(make("div","copyguard-log-empty","Activity API unavailable: "+String(error&&error.message||error)))}
  finally{activityLogBusy=false}
 }
