@@ -12,7 +12,7 @@
 </div>
 
 <p align="center">
-  <sub>© 2026 <a href="https://github.com/flashhez777">flashhez777</a> · Original README text and Owner-created presentation design are proprietary · <a href="./LICENSE">All rights reserved — LICENSE</a></sub>
+  <sub>© 2026 <a href="https://github.com/flashhez777">flashhez777</a> · Original source, README, FLASH API and Owner-created designs are proprietary · AI / TDM rights reserved · <a href="./LICENSE">Proprietary License</a> · <a href="./AI-USAGE-POLICY.md">AI Usage Policy</a></sub>
 </p>
 
 <p align="center">

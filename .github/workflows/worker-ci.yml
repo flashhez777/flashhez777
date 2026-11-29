@@ -38,6 +38,15 @@ jobs:
           node --check worker/src/desktop.js
           node --check worker/setup.mjs
           node --test worker/test/*.test.js
+      - name: Install Worker build dependencies
+        working-directory: worker
+        run: npm install --no-audit --no-fund
+      - name: Build and verify obfuscated Worker bundle
+        working-directory: worker
+        run: |
+          npm run build
+          node --check dist/worker.js
+          test -s dist/worker.js
 
       - name: Validate GitHub Actions workflow YAML
         run: |
@@ -69,7 +78,8 @@ jobs:
               "/", "/dashboard", "/health", "/api/v1/sync", "/api/v1/sync/manifest",
               "/api/v1/sync/status", "/api/v1/sync/runs", "/api/v1/sync/run",
               "/api/v1/telemetry", "/api/v1/events", "/api/v1/history",
-              "/dashboard.svg", "/webhooks/github",
+              "/dashboard.svg", "/webhooks/github", "/api/v1/copyguard/tracker",
+              "/robots.txt", "/.well-known/tdmrep.json",
           }
           missing_paths = required_paths - set((openapi.get("paths") or {}).keys())
           if missing_paths:

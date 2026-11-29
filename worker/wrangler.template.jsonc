@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "flash-live-telemetry",
-  "main": "src/index.js",
+  "main": "dist/worker.js",
   "compatibility_date": "2026-11-29",
   "workers_dev": true,
   "observability": {
@@ -12,6 +12,7 @@
     "GITHUB_API_URL": "https://api.github.com",
     "GITHUB_WEB_URL": "https://github.com",
     "GITHUB_ALLOWED_OWNERS": "flashhez777",
+    "GITHUB_TRACKER_REPOSITORY": "flashhez777/flashhez777",
     "SYNC_NODE_ID": "flashhez777-primary",
     "SYNC_PEERS": "[]"
   },

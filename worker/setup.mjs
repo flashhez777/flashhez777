@@ -67,6 +67,7 @@ async function main(){
    GITHUB_API_URL:process.env.GITHUB_API_URL||"https://api.github.com",
    GITHUB_WEB_URL:process.env.GITHUB_WEB_URL||"https://github.com",
    GITHUB_ALLOWED_OWNERS:process.env.GITHUB_ALLOWED_OWNERS||process.env.GITHUB_USERNAME||"flashhez777",
+   GITHUB_TRACKER_REPOSITORY:process.env.GITHUB_TRACKER_REPOSITORY||"flashhez777/flashhez777",
    SYNC_NODE_ID:process.env.SYNC_NODE_ID||"flashhez777-primary",
    SYNC_PEERS:process.env.SYNC_PEERS||"[]"
   },triggers:{crons:["* * * * *"]},

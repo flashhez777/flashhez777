@@ -25,6 +25,7 @@ jobs:
       GITHUB_API_URL: ${{ vars.GITHUB_API_URL }}
       GITHUB_WEB_URL: ${{ vars.GITHUB_WEB_URL }}
       GITHUB_ALLOWED_OWNERS: ${{ vars.GITHUB_ALLOWED_OWNERS }}
+      GITHUB_TRACKER_REPOSITORY: ${{ vars.GITHUB_TRACKER_REPOSITORY }}
       SYNC_NODE_ID: ${{ vars.SYNC_NODE_ID }}
       SYNC_PEERS: ${{ vars.SYNC_PEERS }}
       WORKER_NAME: ${{ vars.WORKER_NAME }}

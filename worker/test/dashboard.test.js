@@ -70,3 +70,16 @@ test("Fallen Angel desktop has a complete adaptive motion system", () => {
   assert.match(html, /valuePulse/);
   assert.match(html, /prefers-reduced-motion/);
 });
+
+
+test("desktop exposes the animated FLASH CopyGuard forks, PR and source-match tracker", () => {
+  const html = dashboardHTML();
+  assert.match(html, /CopyGuard Tracker/);
+  assert.match(html, /data-app="copyguard"/);
+  assert.match(html, /data-copyguard-tab="forks"/);
+  assert.match(html, /data-copyguard-tab="pull_requests"/);
+  assert.match(html, /data-copyguard-tab="potential_copies"/);
+  assert.match(html, /copyguardSheen/);
+  assert.match(html, /api\/v1\/copyguard\/tracker/);
+  assert.match(html, /UNVERIFIED MATCH/);
+});

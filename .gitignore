@@ -5,3 +5,4 @@ worker/worker-url.txt
 worker/.dev.vars
 worker/node_modules/
 worker/.wrangler/
+worker/dist/

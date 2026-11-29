@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import worker from "../src/index.js";
+import { isAICrawlerUserAgent, TDMREP_RULES } from "../src/copyguard.js";
 import {
   configuredPeers,
   configuredOwners,
@@ -185,4 +186,60 @@ test("FLASH Sync health treats degraded or stale configured peers as service deg
   assert.equal(deriveSyncHealthStatus("degraded", 10, healthyFederation), "degraded");
   assert.equal(deriveSyncHealthStatus("healthy", 181, healthyFederation), "stale");
   assert.equal(deriveSyncHealthStatus("waiting_for_first_sync", null, disabledFederation), "waiting_for_first_sync");
+});
+
+test("FLASH CopyGuard identifies common AI crawlers and leaves ordinary browsers alone", () => {
+  assert.equal(isAICrawlerUserAgent("Mozilla/5.0 compatible; GPTBot/1.2"), true);
+  assert.equal(isAICrawlerUserAgent("ClaudeBot/1.0"), true);
+  assert.equal(isAICrawlerUserAgent("PerplexityBot"), true);
+  assert.equal(isAICrawlerUserAgent("CCBot/2.0"), true);
+  assert.equal(isAICrawlerUserAgent("Mozilla/5.0 Chrome/158.0.0.0 Safari/537.36"), false);
+  assert.equal(isAICrawlerUserAgent(""), false);
+});
+
+test("FLASH CopyGuard publishes TDM reservation and blocks recognized crawler requests", async () => {
+  const blocked = await worker.fetch(new Request("https://flash.example/api/v1/sync/manifest", {
+    headers: { "user-agent": "GPTBot/1.2" }
+  }), {});
+  assert.equal(blocked.status, 403);
+  assert.equal(blocked.headers.get("tdm-reservation"), "1");
+  assert.equal(blocked.headers.get("x-flash-copyguard"), "rights-reserved");
+  assert.equal((await blocked.json()).code, "FLASH_COPYGUARD_AI_CRAWLER_BLOCKED");
+
+  const disclosure = await worker.fetch(new Request("https://flash.example/.well-known/tdmrep.json", {
+    headers: { "user-agent": "GPTBot/1.2" }
+  }), {});
+  assert.equal(disclosure.status, 200);
+  assert.deepEqual(await disclosure.json(), TDMREP_RULES);
+
+  const robots = await worker.fetch(new Request("https://flash.example/robots.txt"), {});
+  const robotsBody = await robots.text();
+  assert.match(robotsBody, /User-agent: gptbot/);
+  assert.match(robotsBody, /Disallow: \//);
+
+  const ordinary = await worker.fetch(new Request("https://flash.example/api/v1/sync/manifest", {
+    headers: { "user-agent": "Mozilla/5.0 Chrome/158.0.0.0 Safari/537.36" }
+  }), { GITHUB_USERNAME: "flashhez777" });
+  assert.equal(ordinary.status, 200);
+  assert.equal(ordinary.headers.get("tdm-reservation"), "1");
+
+  const head = await worker.fetch(new Request("https://flash.example/api/v1/sync/manifest", {
+    method: "HEAD",
+    headers: { "user-agent": "GPTBot/1.2" }
+  }), {});
+  assert.equal(head.status, 403);
+  assert.equal(head.headers.get("tdm-reservation"), "1");
+});
+
+test("FLASH CopyGuard tracker responds with an explicit not-yet-scanned cache state", async () => {
+  const db = { prepare() { return { bind() { return this; }, async first() { return null; } }; } };
+  const response = await worker.fetch(new Request("https://flash.example/api/v1/copyguard/tracker"), { DB: db });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.service, "FLASH COPYGUARD TRACKER");
+  assert.equal(result.status, "waiting_for_first_scan");
+  assert.equal(result.repository, "flashhez777/flashhez777");
+  assert.deepEqual(result.forks, []);
+  assert.deepEqual(result.pull_requests, []);
+  assert.deepEqual(result.potential_copies, []);
 });

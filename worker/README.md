@@ -66,6 +66,40 @@ The topology displays the local GitHub API → Worker → D1 path and only remot
 
 The page route sets a restrictive Content Security Policy, anti-framing headers, no-referrer policy and permissions policy. The UI respects `prefers-reduced-motion`, pauses the ambient canvas when the browser tab is hidden, and adapts to narrow screens. The top-panel fullscreen control uses the browser Fullscreen API; Control Panel provides a separate fullscreen scale preference (`auto`, `match`, or 85–125%). Fullscreen scale is persisted independently as `fullscreen_scaling_value` and recalculated on fullscreen, viewport, visual-viewport and orientation changes.
 
+## FLASH API CopyGuard and repository tracking
+
+FLASH Sync now also publishes the cached **CopyGuard Tracker** at
+`GET /api/v1/copyguard/tracker`. The collector refreshes it at most once
+every 15 minutes using the configured GitHub API token.
+
+The tracker reports the repository's fork total and observed forks, the
+pull-request total and latest observed PRs, and external repositories that
+match the unique source fingerprint. Potential code matches are **unverified
+candidates**, not proof of copying. GitHub code search may be unavailable
+depending on token permissions or API limits. Private repositories, unmarked
+copies and off-GitHub copies are not discoverable through this endpoint.
+
+The Worker implements FLASH API CopyGuard:
+- `/.well-known/tdmrep.json` declares `tdm-reservation: 1`.
+- GET and HEAD responses include the `tdm-reservation: 1` header.
+- `/robots.txt` disallows recognized AI / dataset crawlers.
+- Requests using recognized AI crawler user-agent tokens receive HTTP 403.
+
+This is best-effort. User-agent strings can be changed, unknown crawlers may
+not identify themselves, and this policy does not stop visitors or AI systems
+from reading source code in this public GitHub repository. For confidentiality,
+the Worker source must be moved to a private repository; deployment obfuscation
+does not make the public source secret.
+
+### Obfuscated deployment build
+
+The editable source remains in `src/` for owner maintenance and CI testing.
+`npm run build` bundles all first-party Worker modules (including the full
+desktop UI) and obfuscates the production output into `dist/worker.js`.
+Source maps are disabled and the generated `dist/` directory is ignored by Git.
+Wrangler deployments use the obfuscated bundle. This increases reverse-
+engineering effort but is not encryption or a guarantee against deobfuscation.
+
 ## FLASH Sync API
 
 The machine-readable **OpenAPI 3.1** contract is maintained at [`openapi.yaml`](./openapi.yaml). It describes the complete Worker route set, request/response shapes, bearer authorization, peer HMAC headers and GitHub webhook signatures. CI validates the contract version, required routes and security schemes.
@@ -146,6 +180,7 @@ Default GitHub.com values:
 | `GITHUB_API_URL` | `https://api.github.com` |
 | `GITHUB_WEB_URL` | `https://github.com` |
 | `GITHUB_ALLOWED_OWNERS` | Comma-separated repository owners allowed to send webhooks/sync events |
+| `GITHUB_TRACKER_REPOSITORY` | Repository owner/name scanned for forks, PRs and source-marker matches; default `flashhez777/flashhez777` |
 | `SYNC_NODE_ID` | Unique name for this Worker node |
 | `SYNC_PEERS` | JSON array of HTTPS peer Worker root URLs; default `[]` |
 | `WORKER_NAME` | Unique Cloudflare Worker resource name; default `flash-live-telemetry` |

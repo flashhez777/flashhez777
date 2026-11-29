@@ -261,6 +261,104 @@ paths:
                     items:
                       type: object
                       additionalProperties: true
+  /robots.txt:
+    get:
+      tags: [Operations]
+      operationId: getCrawlerPolicy
+      summary: Get the FLASH CopyGuard AI crawler policy.
+      responses:
+        "200":
+          description: Robots Exclusion Protocol policy for recognized AI crawlers.
+          headers:
+            tdm-reservation:
+              schema:
+                type: string
+                const: "1"
+          content:
+            text/plain:
+              schema:
+                type: string
+  /.well-known/tdmrep.json:
+    get:
+      tags: [Operations]
+      operationId: getTdmRightsReservation
+      summary: Get the machine-readable TDM rights reservation.
+      responses:
+        "200":
+          description: TDMRep rights-reservation rules for this Worker origin.
+          headers:
+            tdm-reservation:
+              schema:
+                type: string
+                const: "1"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [location, tdm-reservation]
+                  properties:
+                    location:
+                      type: string
+                    tdm-reservation:
+                      type: integer
+                      const: 1
+  /api/v1/copyguard/tracker:
+    get:
+      tags: [Operations]
+      operationId: getCopyGuardTracker
+      summary: Get cached forks, pull requests and potential source-marker matches.
+      responses:
+        "200":
+          description: Cached CopyGuard tracker snapshot, counts and scan coverage.
+          headers:
+            tdm-reservation:
+              schema:
+                type: string
+                const: "1"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, status, repository, counts, forks, pull_requests, potential_copies, coverage]
+                properties:
+                  service:
+                    const: FLASH COPYGUARD TRACKER
+                  status:
+                    type: string
+                    enum: [healthy, partial, degraded, waiting_for_first_scan]
+                  repository:
+                    type: string
+                  last_checked:
+                    type: [string, "null"]
+                  counts:
+                    type: object
+                    additionalProperties:
+                      type: integer
+                  forks:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  pull_requests:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  potential_copies:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  coverage:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
   /health:
     get:
       tags: [Operations]
