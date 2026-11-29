@@ -448,7 +448,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [service, status, repository, counts, forks, pull_requests, potential_copies, activity_log, identity_limits, coverage]
+                required: [service, status, repository, counts, forks, pull_requests, potential_copies, activity_log, ai_activity, timeline, identity_limits, coverage]
                 properties:
                   service:
                     const: FLASH COPYGUARD TRACKER
@@ -474,6 +474,19 @@ paths:
                       type: object
                       additionalProperties: true
                   potential_copies:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  activity_log:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  ai_activity:
+                    type: object
+                    additionalProperties: true
+                  timeline:
                     type: array
                     items:
                       type: object
