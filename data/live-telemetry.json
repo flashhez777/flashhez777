@@ -2,7 +2,7 @@
   "schema_version": 1,
   "username": "flashhez777",
   "visibility": "public_only",
-  "generated_at": "2026-11-29T03:47:50Z",
+  "generated_at": "2026-11-29T03:48:56Z",
   "profile": {
     "followers": 0,
     "public_repositories": 2,
@@ -18,7 +18,6 @@
     "events_observed_30d": 39,
     "events_observed_7d": 39,
     "pushes_observed_7d": 25,
-    "commits_in_observed_pushes_7d": 0,
     "event_timeline_capped_at_300": false,
     "latest": {
       "type": "PushEvent",
