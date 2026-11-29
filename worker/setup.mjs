@@ -51,7 +51,11 @@ async function main(){
  run(["whoami"]);
  console.log("\n2. Finding or creating the D1 database…");
  let listing=parseJson(run(["d1","list","--json"])),databaseId=findId(listing,DB_NAME);
- if(!databaseId){const created=parseJson(run(["d1","create",DB_NAME,"--json"]));databaseId=findId(created,DB_NAME);}
+ if(!databaseId){
+  const createdOutput=run(["d1","create",DB_NAME]);
+  const uuid=createdOutput.match(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i);
+  databaseId=uuid?uuid[0]:null;
+ }
  if(!databaseId){listing=parseJson(run(["d1","list","--json"]));databaseId=findId(listing,DB_NAME);}
  if(!databaseId)throw new Error("D1 database ID could not be resolved. Check Wrangler D1 list output.");
  const config={
