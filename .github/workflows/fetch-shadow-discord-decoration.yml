@@ -1,0 +1,55 @@
+name: Fetch Shadow Discord avatar decoration
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/fetch-shadow-discord-decoration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-decoration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Discord animated avatar decoration
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 4 \
+            "https://cdn.discordapp.com/media/v1/collectibles-shop/1144058844004233369/animated" \
+            --output shadow-discord-decoration.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          data = Path("shadow-discord-decoration.png").read_bytes()
+          if data[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+              raise SystemExit("Discord decoration response is not a PNG/APNG")
+          offset = 8
+          chunks = []
+          width = height = None
+          while offset + 12 <= len(data):
+              size = struct.unpack(">I", data[offset:offset+4])[0]
+              kind = data[offset+4:offset+8]
+              payload = data[offset+8:offset+8+size]
+              if kind == b"IHDR":
+                  width, height = struct.unpack(">II", payload[:8])
+              if kind == b"acTL":
+                  frames, loops = struct.unpack(">II", payload[:8])
+                  chunks.append(("APNG", frames, loops))
+              offset += size + 12
+              if kind == b"IEND":
+                  break
+          print(f"Downloaded {len(data)} bytes; dimensions={width}x{height}; animation={chunks or 'not declared'}")
+          if not any(item[0] == "APNG" for item in chunks):
+              raise SystemExit("The /animated endpoint did not return an APNG animation.")
+          PY
+      - name: Upload source animation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-discord-decoration
+          path: shadow-discord-decoration.png
+          if-no-files-found: error
+          retention-days: 1
