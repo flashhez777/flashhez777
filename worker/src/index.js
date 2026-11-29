@@ -11,7 +11,7 @@ function json(data,status=200,extra={}) {
   return new Response(JSON.stringify(data,null,2),{status,headers:{
     "content-type":"application/json; charset=utf-8","cache-control":"no-store, max-age=0",
     "access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS",
-    "access-control-allow-headers":"content-type, authorization, x-hub-signature-256, x-github-event, x-github-delivery",...extra
+    "access-control-allow-headers":"content-type, authorization, idempotency-key, x-flash-request-id, x-hub-signature-256, x-github-event, x-github-delivery, x-flash-sync-timestamp, x-flash-sync-signature",...extra
   }});
 }
 function text(body,type="text/plain; charset=utf-8",status=200,extra={}) {
@@ -644,4 +644,4 @@ export default {
     })());
   }
 };
-export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox};
+export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync};
