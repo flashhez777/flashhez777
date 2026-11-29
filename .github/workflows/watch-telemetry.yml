@@ -1,0 +1,56 @@
+name: Watch FLASH Live Telemetry
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flash-telemetry-watch
+  cancel-in-progress: true
+
+jobs:
+  health-check:
+    name: Verify live telemetry service
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      TELEMETRY_WORKER_URL: ${{ vars.TELEMETRY_WORKER_URL }}
+    steps:
+      - name: Check that the Worker URL is configured
+        shell: bash
+        run: |
+          if [ -z "$TELEMETRY_WORKER_URL" ]; then
+            echo "TELEMETRY_WORKER_URL is not configured yet."
+            echo "Deploy the Worker, then add its workers.dev root URL as a repository Actions variable."
+            exit 0
+          fi
+
+      - name: Probe health endpoint
+        if: env.TELEMETRY_WORKER_URL != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="${TELEMETRY_WORKER_URL%/}/health"
+          RESPONSE="$(curl --fail --silent --show-error --max-time 20 "$URL")"
+          printf '%s\n' "$RESPONSE"
+          python - "$RESPONSE" <<'PY'
+          import json
+          import sys
+
+          try:
+              health = json.loads(sys.argv[1])
+          except (IndexError, json.JSONDecodeError) as error:
+              raise SystemExit(f"Health endpoint returned invalid JSON: {error}")
+
+          status = health.get("status")
+          age = health.get("seconds_since_success")
+          if status != "healthy":
+              raise SystemExit(f"Telemetry service status is {status!r}, not healthy.")
+          if not isinstance(age, (int, float)) or age > 180:
+              raise SystemExit(f"Last successful sync is stale: {age!r} seconds.")
+          print(f"Health check passed; last successful sync was {age} seconds ago.")
+          PY
