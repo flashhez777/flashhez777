@@ -83,7 +83,11 @@ async function main(){
  console.log("\n5. Creating webhook signature secret…");
  const webhookSecret=process.env.GITHUB_WEBHOOK_SECRET||randomBytes(32).toString("hex");
  await putSecret("GITHUB_WEBHOOK_SECRET",webhookSecret);
- await writeFile(SECRET_PATH,"GITHUB_WEBHOOK_SECRET="+webhookSecret+"\nWORKER_NAME="+WORKER_NAME+"\nD1_DATABASE_NAME="+DB_NAME+"\n",{encoding:"utf8",mode:0o600});
+ console.log("\n6. Provisioning FLASH Sync API bearer token…");
+ const syncApiToken=process.env.FLASH_SYNC_API_TOKEN||randomBytes(32).toString("base64url");
+ if(syncApiToken.length<32)throw new Error("FLASH_SYNC_API_TOKEN must contain at least 32 characters.");
+ await putSecret("FLASH_SYNC_API_TOKEN",syncApiToken);
+ await writeFile(SECRET_PATH,"GITHUB_WEBHOOK_SECRET="+webhookSecret+"\nFLASH_SYNC_API_TOKEN="+syncApiToken+"\nWORKER_NAME="+WORKER_NAME+"\nD1_DATABASE_NAME="+DB_NAME+"\n",{encoding:"utf8",mode:0o600});
  try{await chmod(SECRET_PATH,0o600);}catch{}
  if(process.env.SYNC_PEERS&&process.env.SYNC_PEERS.trim()!=="[]"&&!process.env.SYNC_SHARED_SECRET)throw new Error("SYNC_SHARED_SECRET is required when SYNC_PEERS is configured.");
  if(process.env.SYNC_SHARED_SECRET&&process.env.SYNC_SHARED_SECRET.trim()){
