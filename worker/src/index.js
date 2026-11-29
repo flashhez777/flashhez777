@@ -419,7 +419,9 @@ async function route(request,env){
     const age=last?Math.max(0,Math.floor((Date.now()-new Date(last).getTime())/1000)):null;
     const federation=await federationHealth(env.DB,env);
     const pollStatus=age===null?"waiting_for_first_sync":age>180?"stale":state.status||"healthy";
-    const status=pollStatus==="healthy"&&["degraded","misconfigured"].includes(federation.status)?"degraded":pollStatus;
+    const staleNode=(federation.nodes||[]).some(node=>node.status==="stale");
+    const peerProblem=["degraded","misconfigured","pending"].includes(federation.status)||staleNode;
+    const status=pollStatus==="healthy"&&peerProblem?"degraded":pollStatus;
     return json({service:"flash-live-telemetry",status,last_attempt:state.last_attempt||null,last_successful_sync:last,seconds_since_success:age,errors:state.errors||[],federation,cron_target:"every minute",dashboard_refresh_target:"every 5 seconds"});
   }
   if(url.pathname==="/api/v1/telemetry"){const data=await getTelemetry(env.DB,env);data.daily_pushes=await getDailyPushes(env.DB);return json(data);}
