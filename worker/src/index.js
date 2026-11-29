@@ -202,6 +202,54 @@ async function getCopyGuardTracker(db){
   };
 }
 
+async function getCopyGuardAIActivity(db){
+  const snapshot=await getCopyGuardTracker(db);
+  const rows=await db.prepare(
+    "SELECT event_key,event_type,action,actor,created_at,received_at,summary,url,source " +
+    "FROM telemetry_events WHERE repository=? AND LOWER(actor)=? " +
+    "AND event_type IN ('PullRequestEvent','PushEvent','IssueCommentEvent','WorkflowRunEvent') " +
+    "ORDER BY created_at DESC LIMIT ?"
+  ).bind(snapshot.repository,"claude[bot]",100).all();
+  const webhookEvents=(rows.results||[]).map(row=>({
+    id:"claude_webhook:"+String(row.event_key||""),
+    type:"claude_github_webhook",
+    severity:"blocked_identity",
+    matching_method:"verified_repository_webhook_actor",
+    created_at:row.created_at,
+    detected_at:row.received_at,
+    actor:row.actor,
+    repository:row.repository||snapshot.repository,
+    url:row.url||"",
+    event_type:row.event_type,
+    action:row.action||"",
+    source:row.source||"github-webhook",
+    summary:row.summary||"A verified GitHub webhook was attributed to claude[bot]."
+  }));
+  const ai=snapshot.ai_activity||{};
+  const merged=[...(ai.activity_log||[]),...webhookEvents]
+    .reduce((items,item)=>{if(!items.some(existing=>existing.id===item.id))items.push(item);return items;},[])
+    .sort((a,b)=>(Date.parse(b.detected_at||b.created_at||"")||0)-(Date.parse(a.detected_at||a.created_at||"")||0))
+    .slice(0,100);
+  return {
+    service:"FLASH CLAUDE ACTIVITY GUARD",
+    repository:snapshot.repository,
+    last_checked:ai.last_checked||snapshot.last_checked,
+    last_webhook_event:webhookEvents[0]&&webhookEvents[0].detected_at||null,
+    ai_activity:{
+      ...ai,
+      activity_log:merged,
+      webhook_events:webhookEvents,
+      counts:{...(ai.counts||{}),webhook_events:webhookEvents.length,retained_events:merged.length}
+    },
+    enforcement:{
+      target_identity:"claude[bot]",
+      action:"close PRs authored by or containing commits authored/committed by the exact official bot identity",
+      workflow:"/.github/workflows/claude-contribution-guard.yml",
+      direct_push_protection:"requires the repository main-branch ruleset; not currently configured"
+    }
+  };
+}
+
 async function enrichForkOwners(env,forks,previousForks){
   const previous=new Map((previousForks||[]).map(item=>[item.full_name,item]));
   const now=Date.now(),checkedAt=isoNow();
@@ -668,6 +716,9 @@ async function handleWebhook(request,env){
   const existing=await env.DB.prepare("SELECT delivery_id FROM webhook_deliveries WHERE delivery_id=?").bind(delivery).first();
   if(existing)return json({accepted:true,duplicate:true},202);
   const parts=webhookEventParts(name,body,env);
+  if(name==="pull_request"&&body.pull_request&&body.pull_request.user&&body.pull_request.user.login){
+    parts.actor=String(body.pull_request.user.login).slice(0,100);
+  }
   const statements=[env.DB.prepare("INSERT OR IGNORE INTO webhook_deliveries(delivery_id,event_name,received_at) VALUES(?,?,?)").bind(delivery,name,isoNow()),...await eventStatements(env.DB,parts,"github-webhook",delivery,delivery,env)];
   await env.DB.batch(statements);
   return json({accepted:true,event:name,repository:repo},202);
@@ -943,19 +994,7 @@ async function route(request,env){
     return json(await getCopyGuardActivity(env.DB,limit));
   }
   if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/ai-activity"){
-    const snapshot=await getCopyGuardTracker(env.DB);
-    return json({
-      service:"FLASH CLAUDE ACTIVITY GUARD",
-      repository:snapshot.repository,
-      last_checked:snapshot.last_checked,
-      ai_activity:snapshot.ai_activity||{},
-      enforcement:{
-        target_identity:"claude[bot]",
-        action:"close PRs authored by or containing commits authored/committed by the exact official bot identity",
-        workflow:"/.github/workflows/claude-contribution-guard.yml",
-        direct_push_protection:"requires the repository main-branch ruleset; not currently configured"
-      }
-    });
+    return json(await getCopyGuardAIActivity(env.DB));
   }
   if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/compare"){
     const snapshot=await getCopyGuardTracker(env.DB);
@@ -1028,4 +1067,4 @@ export default {
     })());
   }
 };
-export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,refreshCopyGuardTracker};
+export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,refreshCopyGuardTracker};
