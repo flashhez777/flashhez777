@@ -1,36 +1,29 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,25:141414,55:303030,80:626262,100:969696&height=245&section=header&text=F%20L%20A%20S%20H&fontSize=76&fontColor=F5F5F5&fontAlignY=38&desc=FALLEN%20ANGEL%20%7C%20DARK%20BY%20DESIGN&descSize=14&descAlignY=62&animation=twinkling" width="100%" alt="Animated Flash Fallen Angel header" />
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=600&size=16&duration=2600&pause=800&color=D0D0D0&background=00000000&center=true&vCenter=true&width=850&height=42&lines=SOFTWARE+ENGINEERING;ARTIFICIAL+INTELLIGENCE;AUTOMATION+%26+SYSTEMS;NODE.JS+%2F+PYTHON+%2F+C%2B%2B&repeat=true" alt="Animated role and language display" />
-  <br/>
-  <img src="https://media3.giphy.com/media/ulOgzpPlkVov4pbiJJ/giphy.gif" width="96" alt="Looping monochrome feather" />
-  <br/>
-  <sub>FALLEN ANGEL — BUILT BEYOND THE ORDINARY</sub>
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="Animated silver Fallen Angel wings, rotating halo, and FLASH title" />
+  <p><em>Curiosity without limits. Precision in every build.</em></p>
+  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-171717?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub profile" /></a>
+  <a href="https://discord.com/app"><img src="https://img.shields.io/badge/DISCORD-OPEN%20APP-333333?style=for-the-badge&logo=discord&logoColor=FFFFFF" alt="Open Discord" /></a>
+  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=FFFFFF&label=FOLLOWERS&color=555555" alt="GitHub followers" />
   <br/><br/>
-  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-181818?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub profile" /></a>
-  <a href="https://discord.com/app"><img src="https://img.shields.io/badge/DISCORD-OPEN%20APP-444444?style=for-the-badge&logo=discord&logoColor=FFFFFF" alt="Open Discord" /></a>
-  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=FFFFFF&label=FOLLOWERS&color=333333" alt="GitHub followers" />
-  <img src="https://img.shields.io/github/stars/flashhez777/flashhez777?style=for-the-badge&logo=github&logoColor=FFFFFF&label=PROFILE%20STARS&color=555555" alt="Profile repository stars" />
-  <br/><br/>
-  <img src="https://img.shields.io/badge/LEARN-111111?style=for-the-badge&labelColor=050505&color=333333" alt="Learn" />
-  <img src="https://img.shields.io/badge/BUILD-333333?style=for-the-badge&labelColor=050505&color=555555" alt="Build" />
-  <img src="https://img.shields.io/badge/REFINE-666666?style=for-the-badge&labelColor=050505&color=888888" alt="Refine" />
+  <img src="https://img.shields.io/badge/NODE.JS-PRIMARY-171717?style=flat-square&logo=nodedotjs&logoColor=FFFFFF" alt="Node.js primary language" />
+  <img src="https://img.shields.io/badge/PYTHON-PRIMARY-333333?style=flat-square&logo=python&logoColor=FFFFFF" alt="Python primary language" />
+  <img src="https://img.shields.io/badge/C%2B%2B-PRIMARY-555555?style=flat-square&logo=cplusplus&logoColor=FFFFFF" alt="C++ primary language" />
 </div>
 
----
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Slowly moving silver light divider" />
+</p>
 
-## ✦ 3D Identity Badges
+## ✦ 3D Identity
 
 <div align="center">
-  <img src="./assets/flash-3d-badges.svg" width="100%" alt="Flash's metallic 3D identity badges: Node.js, Python, C++, Discord, GitHub" />
+  <img src="./assets/flash-3d-badges.svg" width="100%" alt="Animated floating metallic 3D badges for Node.js, Python, C++, Discord, and GitHub" />
+  <p><sub>METALLIC · BEVELED · FLOATING · MONOCHROME</sub></p>
 </div>
 
-<div align="center">
-  <img src="https://img.shields.io/badge/PRIMARY_NODE.JS-111111?style=flat-square&logo=nodedotjs&logoColor=FFFFFF" alt="Node.js" />
-  <img src="https://img.shields.io/badge/PRIMARY_PYTHON-333333?style=flat-square&logo=python&logoColor=FFFFFF" alt="Python" />
-  <img src="https://img.shields.io/badge/PRIMARY_C%2B%2B-555555?style=flat-square&logo=cplusplus&logoColor=FFFFFF" alt="C++" />
-  <img src="https://img.shields.io/badge/AI_EXPLORER-444444?style=flat-square&logo=openai&logoColor=FFFFFF" alt="AI explorer" />
-  <img src="https://img.shields.io/badge/SYSTEMS_BUILDER-666666?style=flat-square&logo=linux&logoColor=FFFFFF" alt="Systems builder" />
-</div>
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver divider" />
+</p>
 
 ## ✦ About
 
@@ -39,6 +32,10 @@ I am driven by curiosity, complex systems, and the challenge of turning ambitiou
 I believe in understanding how things work, questioning assumptions, experimenting without fear of failure, and refining every result through evidence and iteration.
 
 **My approach:** understand deeply, build carefully, test honestly, and keep improving.
+
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver divider" />
+</p>
 
 ## ✦ Primary Languages
 
@@ -61,10 +58,14 @@ I believe in understanding how things work, questioning assumptions, experimenti
 </p>
 
 <p align="center">
-  <sub>Three-dimensional contribution sculpture · Silver-on-charcoal theme · Automatically refreshed every day</sub>
+  <sub>A three-dimensional contribution sculpture in silver and charcoal, automatically regenerated every day.</sub>
+  <br/>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/badge/3D_GRAPH-AUTO--UPDATED-333333?style=flat-square&logo=githubactions&logoColor=FFFFFF" alt="3D graph auto-updated by GitHub Actions" /></a>
 </p>
 
-> The first graph is generated automatically by GitHub Actions after this workflow is committed. You can also launch it manually from <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml">the 3D profile workflow</a>.
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver divider" />
+</p>
 
 ## ✦ Areas of Exploration
 
@@ -95,6 +96,10 @@ I believe in understanding how things work, questioning assumptions, experimenti
   <img src="https://img.shields.io/badge/Cloudflare-3D3D3D?style=flat-square&logo=cloudflare&logoColor=FFFFFF" alt="Cloudflare" />
 </div>
 
+<p align="center">
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver divider" />
+</p>
+
 ## ✦ Engineering Principles
 
 | Principle | Standard |
@@ -113,9 +118,9 @@ A darker aesthetic, a curious mind, and a builder's mentality. I am interested i
 I do not chase perfection on the first attempt. I chase understanding, progress, and the next breakthrough.
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=1200&color=D0D0D0&background=00000000&center=true&vCenter=true&width=700&height=44&lines=EVEN+FALLEN+WINGS+CAN+LEARN+TO+FLY;BUILD+IN+SILENCE.+LET+THE+WORK+SPEAK.&repeat=true" alt="Animated Fallen Angel closing quote" />
-  <br/>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:969696,30:555555,65:202020,100:050505&height=145&section=footer&text=F%20L%20A%20S%20H&fontSize=30&fontColor=F5F5F5&fontAlignY=65&animation=twinkling" width="100%" alt="Animated monochrome Fallen Angel footer" />
+  <h2>“Even fallen wings can learn to fly.”</h2>
+  <p><em>Build in silence. Let the work speak.</em></p>
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="Animated silver Fallen Angel wings and FLASH signature footer" />
   <p><strong>NODE.JS · PYTHON · C++</strong></p>
   <p><sub>BLACK · CHARCOAL · ASH · SILVER</sub></p>
 </div>
