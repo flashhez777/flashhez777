@@ -26,6 +26,8 @@ SYNC_PEERS=[]
 
 Do not commit `.dev.vars`. For local webhook/federation testing, also set the required webhook and sync secrets through Wrangler local secret configuration or your local environment.
 
+For local `wrangler dev`, include a private `FLASH_SYNC_API_TOKEN` in `.dev.vars` as well. Generate a high-entropy value with `openssl rand -base64 48`. The interactive bootstrap generates a token automatically when this variable is omitted and saves it to `worker/.secrets.local` with restricted file permissions.
+
 Local Wrangler state is persisted under `.wrangler/state` and is ignored by Git. The local Worker uses the same SQL migrations as production.
 
 For deployment, configure the variables and secrets described below, then run:
