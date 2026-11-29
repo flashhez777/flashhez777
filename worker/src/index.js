@@ -472,6 +472,12 @@ function syncApiManifest(env){
     ]
   };
 }
+function deriveSyncHealthStatus(collectorStatus,secondsSinceSuccess,federation){
+  const pollStatus=secondsSinceSuccess===null?"waiting_for_first_sync":secondsSinceSuccess>180?"stale":collectorStatus||"healthy";
+  const peerProblem=["degraded","misconfigured","pending"].includes(federation&&federation.status)||
+    (federation&&Array.isArray(federation.nodes)&&federation.nodes.some(node=>node.status==="stale"));
+  return pollStatus==="healthy"&&peerProblem?"degraded":pollStatus;
+}
 async function getSyncStatus(db,env){
   const [healthValue,lastRun,eventCount,snapshotCount,webhookRow,pendingCount,lastPublicFeedPoll]=await Promise.all([
     getState(db,"sync_health"),
@@ -487,7 +493,7 @@ async function getSyncStatus(db,env){
   const federation=await federationHealth(db,env);
   const lastSuccess=health.last_successful_sync||null;
   const age=lastSuccess?Math.max(0,Math.floor((Date.now()-Date.parse(lastSuccess))/1000)):null;
-  const status=health.status==="healthy"&&["degraded","misconfigured","pending"].includes(federation.status)?"degraded":(age!==null&&age>180?"stale":health.status||"waiting_for_first_sync");
+  const status=deriveSyncHealthStatus(health.status,age,federation);
   const collection=snapshot&&snapshot.collection||{};
   return {
     service:"flash-sync",
@@ -625,10 +631,7 @@ async function route(request,env){
     const state=safeParse(await getState(env.DB,"sync_health"),{}),last=state.last_successful_sync||null;
     const age=last?Math.max(0,Math.floor((Date.now()-new Date(last).getTime())/1000)):null;
     const federation=await federationHealth(env.DB,env);
-    const pollStatus=age===null?"waiting_for_first_sync":age>180?"stale":state.status||"healthy";
-    const staleNode=(federation.nodes||[]).some(node=>node.status==="stale");
-    const peerProblem=["degraded","misconfigured","pending"].includes(federation.status)||staleNode;
-    const status=pollStatus==="healthy"&&peerProblem?"degraded":pollStatus;
+    const status=deriveSyncHealthStatus(state.status,age,federation);
     return json({service:"flash-live-telemetry",status,last_attempt:state.last_attempt||null,last_successful_sync:last,seconds_since_success:age,errors:state.errors||[],federation,cron_target:"every minute",dashboard_refresh_target:"every 5 seconds"});
   }
   if(url.pathname==="/api/v1/telemetry"){const data=await getTelemetry(env.DB,env);data.daily_pushes=await getDailyPushes(env.DB);return json(data);}
@@ -654,4 +657,4 @@ export default {
     })());
   }
 };
-export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync};
+export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync};
