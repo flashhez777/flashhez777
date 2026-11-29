@@ -35,4 +35,29 @@
 <path d="M170 158 H1230" stroke="url(#light)" stroke-width="1.4" stroke-dasharray="90 970">
   <animate attributeName="stroke-dashoffset" values="1060;0" dur="11s" repeatCount="indefinite"/>
 </path>
+
+<defs>
+  <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#90E9EF">
+      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="36s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="34%" stop-color="#B9A7FF">
+      <animate attributeName="stop-color" values="#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF" dur="36s" begin="-12s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="68%" stop-color="#F1B6D7">
+      <animate attributeName="stop-color" values="#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF;#F1B6D7" dur="36s" begin="-24s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="100%" stop-color="#90E9EF">
+      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="36s" repeatCount="indefinite"/>
+    </stop>
+  </linearGradient>
+</defs>
+
+<rect x="4" y="4" width="1392" height="188" rx="18" fill="none" stroke="url(#flashRGB)" stroke-width="1.45" opacity=".26">
+  <animate attributeName="opacity" values=".07;.34;.13;.42;.07" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="26s" repeatCount="indefinite"/>
+</rect>
+<path d="M28 14.7 H1372" fill="none" stroke="url(#flashRGB)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".22">
+  <animate attributeName="stroke-dashoffset" values="1400;0" dur="32s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values=".02;.30;.06;.24;.02" dur="20s" repeatCount="indefinite"/>
+</path>
 </svg>
