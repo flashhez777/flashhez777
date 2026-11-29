@@ -3,7 +3,7 @@ const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => 
 }[char]));
 
 export function dashboardHTML(username = "flashhez777") {
-  const safeUsername = escapeHTML(username).toUpperCase();
+  const safeUsername = escapeHTML(String(username ?? "").toUpperCase());
   return `<!doctype html>
 <html lang="en">
 <head>
