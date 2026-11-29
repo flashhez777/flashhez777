@@ -364,6 +364,7 @@ test("CopyGuard snapshot persists scan points and deduplicated activity into D1"
   assert.deepEqual(result, { scans: 1, events: 1 });
   assert.ok(calls.some(call => call.sql.includes("INSERT INTO copyguard_scans")));
   assert.ok(calls.some(call => call.sql.includes("INSERT INTO copyguard_activity_events")));
+  assert.ok(calls.some(call => call.sql.includes("UPDATE copyguard_scans SET payload_json")));
   assert.ok(calls.some(call => call.sql.includes("DELETE FROM copyguard_scans")));
   assert.ok(calls.some(call => call.sql.includes("DELETE FROM copyguard_activity_events")));
 });

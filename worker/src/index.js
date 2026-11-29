@@ -53,7 +53,7 @@ async function getPersistedCopyGuardTimeline(db,repository){
 
 async function getLatestPersistedCopyGuardSnapshot(db){
   try{
-    const row=await db.prepare("SELECT payload_json FROM copyguard_scans ORDER BY id DESC LIMIT 1").first();
+    const row=await db.prepare("SELECT payload_json FROM copyguard_scans WHERE payload_json<>'' ORDER BY checked_at DESC LIMIT 1").first();
     return row?safeParse(row.payload_json,null):null;
   }catch(_){return null;}
 }
@@ -69,6 +69,8 @@ async function persistCopyGuardSnapshot(db,snapshot){
     snapshot.repository,snapshot.last_checked,String(snapshot.status||"unknown"),
     JSON.stringify(snapshot.counts||{}),JSON.stringify(latestPoint),JSON.stringify(snapshot)
   ).run();
+  await db.prepare("UPDATE copyguard_scans SET payload_json='' WHERE repository=? AND checked_at<>? AND payload_json<>''")
+    .bind(snapshot.repository,snapshot.last_checked).run();
 
   const events=new Map();
   for(const item of [...(snapshot.activity_log||[]),...((snapshot.ai_activity&&snapshot.ai_activity.activity_log)||[])]){
@@ -884,10 +886,10 @@ function syncApiManifest(env){
       {method:"GET",path:"/api/v1/copyguard/activity?limit=100",auth:"public",purpose:"Bounded fork and repository activity audit log with public-profile-only identity metadata"},
       {method:"GET",path:"/api/v1/copyguard/ai-activity",auth:"public",purpose:"Exact Claude Code bot identity and Claude-related workflow activity metadata"},
       {method:"GET",path:"/api/v1/copyguard/compare?from_index=0&to_index=20",auth:"public",purpose:"Compare two persisted CopyGuard scan timeline points and metric deltas"},
-      {method:"GET",path:"/api/v1/sync/status",auth:"public",purpose:"Collector, GitHub sources, storage, webhook and federation status"},
+      {method:"GET",path:"/api/v1/sync/status",auth:"public",purpose:"Collector, CopyGuard, GitHub sources, storage, webhook and federation status"},
       {method:"GET",path:"/api/v1/sync/runs?limit=20",auth:"public",purpose:"Recent Cron and manual orchestration run history"},
       {method:"POST",path:"/webhooks/github",auth:"github-hmac-sha256",purpose:"Receive verified repository webhooks"},
-      {method:"POST",path:"/api/v1/sync/run",auth:"bearer-token",purpose:"Trigger full GitHub collection and federation outbox dispatch"},
+      {method:"POST",path:"/api/v1/sync/run",auth:"bearer-token",purpose:"Trigger GitHub telemetry, CopyGuard scan and federation outbox dispatch"},
       {method:"POST",path:"/api/v1/sync",auth:"hmac-sha256-peer",purpose:"Receive authenticated and deduplicated federation batches"}
     ],
     authentication:{
@@ -905,6 +907,9 @@ function syncApiManifest(env){
       dashboard_refresh:"5 seconds",
       manual_trigger_cooldown_seconds:30,
       copyguard_tracker_refresh_seconds:900,
+      copyguard_scan_history_points:200,
+      copyguard_activity_retention_days:90,
+      copyguard_activity_limit_per_repository:10000,
       run_history_retention_days:90
     },
     guarantees:[
@@ -912,6 +917,7 @@ function syncApiManifest(env){
       "federation batches require signed, fresh requests",
       "peer outbox delivery requires a valid acknowledgement",
       "manual sync runs are recorded and globally serialized per D1 database",
+      "CopyGuard timeline points and activity events are persisted in D1 with bounded retention",
       "run and idempotency history is retained for 90 days",
       "public data only; private repository content is not fetched"
     ]
