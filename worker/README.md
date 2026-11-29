@@ -12,6 +12,20 @@ npm run db:local:apply
 npm run dev
 ```
 
+For authenticated local polling, create `.dev.vars` in the `worker/` directory (this file is ignored by Git):
+
+```dotenv
+GITHUB_USERNAME=flashhez777
+GITHUB_API_TOKEN=YOUR_READ_ONLY_GITHUB_TOKEN
+GITHUB_API_URL=https://api.github.com
+GITHUB_WEB_URL=https://github.com
+GITHUB_ALLOWED_OWNERS=flashhez777
+SYNC_NODE_ID=flashhez777-local
+SYNC_PEERS=[]
+```
+
+Do not commit `.dev.vars`. For local webhook/federation testing, also set the required webhook and sync secrets through Wrangler local secret configuration or your local environment.
+
 Local Wrangler state is persisted under `.wrangler/state` and is ignored by Git. The local Worker uses the same SQL migrations as production.
 
 For deployment, configure the variables and secrets described below, then run:
