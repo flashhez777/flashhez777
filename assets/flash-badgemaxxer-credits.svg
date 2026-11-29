@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="340" viewBox="0 0 1400 340" role="img" aria-labelledby="title desc">
 <title id="title">badgemaxxer · creator and developer credits</title>
-<desc id="desc">Three image-backed profile cards: shadow, BadgeMaxxer creator, in red; wept, dev, in silver; and rockykln, dev, in blue. Each card has soft slow RGB edge motion.</desc>
+<desc id="desc">Three Discord-style circular profile portraits with individually rotating and breathing overlay rings: red for shadow, white for wept, and blue for rockykln.</desc>
 <defs>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#090a0d"/><stop offset=".52" stop-color="#1b1b22"/><stop offset="1" stop-color="#08090c"/>
@@ -31,6 +31,18 @@
   <circle cx="132" cy="166" r="65" fill="#ff647b" opacity=".12" filter="url(#haze)"><animate attributeName="opacity" values=".06;.19;.08;.16;.06" dur="16s" repeatCount="indefinite"/></circle>
   <circle cx="132" cy="166" r="59" fill="none" stroke="#ff778b" stroke-opacity=".62" stroke-width="1.3"/>
   <image href="shadow-avatar.webp" x="75" y="109" width="114" height="114" preserveAspectRatio="xMidYMid slice" clip-path="url(#shadowClip)"/>
+
+  <circle cx="132" cy="166" r="61" fill="none" stroke="#ff647b" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 9 5 9" opacity=".92">
+    <animateTransform attributeName="transform" type="rotate" from="0 132 166" to="360 132 166" dur="18s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".48;1;.62;1;.48" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="132" cy="166" r="64" fill="none" stroke="#ff647b" stroke-width="1" stroke-dasharray="2 13" opacity=".48">
+    <animateTransform attributeName="transform" type="rotate" from="360 132 166" to="0 132 166" dur="27s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="132" cy="166" r="60" fill="none" stroke="#ff647b" stroke-width=".8" opacity=".30">
+    <animate attributeName="r" values="59;62;59" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".12;.42;.12" dur="7s" repeatCount="indefinite"/>
+  </circle>
   <path d="M218 111 H430" stroke="#f4f1f7" stroke-opacity=".13"/>
   <text x="218" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">badgemaxxer · creator</text>
   <text x="218" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="#ff647b">shadow</text>
@@ -45,6 +57,18 @@
   <circle cx="584" cy="166" r="65" fill="#d9d5e2" opacity=".11" filter="url(#haze)"><animate attributeName="opacity" values=".05;.15;.06;.13;.05" dur="17s" repeatCount="indefinite"/></circle>
   <circle cx="584" cy="166" r="59" fill="none" stroke="#d8d5df" stroke-opacity=".68" stroke-width="1.3"/>
   <image href="wept-avatar.webp" x="527" y="109" width="114" height="114" preserveAspectRatio="xMidYMid slice" clip-path="url(#weptClip)"/>
+
+  <circle cx="584" cy="166" r="61" fill="none" stroke="#f7f5fb" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 9 5 9" opacity=".94">
+    <animateTransform attributeName="transform" type="rotate" from="0 584 166" to="360 584 166" dur="20s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".50;1;.66;1;.50" dur="9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="584" cy="166" r="64" fill="none" stroke="#e9e5f0" stroke-width="1" stroke-dasharray="2 13" opacity=".46">
+    <animateTransform attributeName="transform" type="rotate" from="360 584 166" to="0 584 166" dur="29s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="584" cy="166" r="60" fill="none" stroke="#ffffff" stroke-width=".8" opacity=".28">
+    <animate attributeName="r" values="59;62;59" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".12;.40;.12" dur="8s" repeatCount="indefinite"/>
+  </circle>
   <path d="M670 111 H882" stroke="#f4f1f7" stroke-opacity=".13"/>
   <text x="670" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">discord · dev</text>
   <text x="670" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="url(#silver)">wept</text>
@@ -59,6 +83,18 @@
   <circle cx="1036" cy="166" r="65" fill="#59a9ff" opacity=".12" filter="url(#haze)"><animate attributeName="opacity" values=".06;.19;.08;.16;.06" dur="16s" repeatCount="indefinite"/></circle>
   <circle cx="1036" cy="166" r="59" fill="none" stroke="#72bfff" stroke-opacity=".7" stroke-width="1.3"/>
   <image href="rockykln-avatar.webp" x="979" y="109" width="114" height="114" preserveAspectRatio="xMidYMid slice" clip-path="url(#rockyClip)"/>
+
+  <circle cx="1036" cy="166" r="61" fill="none" stroke="#69b7ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 9 5 9" opacity=".94">
+    <animateTransform attributeName="transform" type="rotate" from="0 1036 166" to="360 1036 166" dur="19s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".48;1;.64;1;.48" dur="8.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1036" cy="166" r="64" fill="none" stroke="#69b7ff" stroke-width="1" stroke-dasharray="2 13" opacity=".50">
+    <animateTransform attributeName="transform" type="rotate" from="360 1036 166" to="0 1036 166" dur="28s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1036" cy="166" r="60" fill="none" stroke="#9bd1ff" stroke-width=".8" opacity=".30">
+    <animate attributeName="r" values="59;62;59" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".12;.42;.12" dur="7.5s" repeatCount="indefinite"/>
+  </circle>
   <path d="M1122 111 H1334" stroke="#f4f1f7" stroke-opacity=".13"/>
   <text x="1122" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">github · dev</text>
   <text x="1122" y="164" font-family="Georgia,serif" font-size="43" letter-spacing=".8" fill="#69b7ff">rockykln</text>
