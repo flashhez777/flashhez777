@@ -251,7 +251,7 @@ Configure a GitHub webhook on every repository whose activity should arrive with
 - Secret: `GITHUB_WEBHOOK_SECRET`
 - SSL verification: enabled
 
-Supported events: push, pull request, issues, issue comments, releases, create, delete, stars, forks, and workflow runs. The public GitHub Events API is also polled as a delayed discovery fallback, but GitHub may delay or truncate that feed. Webhooks are what provide per-repository event delivery between polls.
+Supported events: push, pull request, issues, issue comments, releases, create, delete, stars, forks, and workflow runs. For fork activity, enable the repository **Forks** event when creating or editing the webhook; the Worker persists verified fork deliveries in the CopyGuard Activity Log. Without that webhook, the fork inventory and audit fallback update on the tracker's 15-minute scan cadence. The public GitHub Events API is also polled as a delayed discovery fallback, but GitHub may delay or truncate that feed. Webhooks are what provide per-repository event delivery between polls.
 
 ## Service API
 
