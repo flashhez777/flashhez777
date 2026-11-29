@@ -1,6 +1,9 @@
 import { dashboardHTML } from "./dashboard.js";
 import { isAICrawlerRequest, isCopyGuardDisclosurePath, robotsTxtBody, TDMREP_RULES, withTDMReservation, COPYGUARD_SOURCE_FINGERPRINT } from "./copyguard.js";
-import { assessForkActivity, buildCopyGuardActivityLog, COPYGUARD_IDENTITY_LIMITS } from "./copyguard-activity.js";
+import {
+  assessForkActivity, buildCopyGuardActivityLog, COPYGUARD_IDENTITY_LIMITS,
+  buildClaudeActivity, buildCopyGuardTimeline, compareCopyGuardTimeline
+} from "./copyguard-activity.js";
 const API = "https://api.github.com";
 const MAX_WEBHOOK_BYTES = 1_000_000;
 const MAX_SYNC_BYTES = 256_000;
@@ -159,6 +162,8 @@ async function getCopyGuardActivity(db,limit=100){
     counts:snapshot.counts,activity_log:log.slice(0,bounded),
     unusual_activity:(snapshot.unusual_activity||[]).slice(0,bounded),
     forks:(snapshot.forks||[]).slice(0,100),
+    timeline:snapshot.timeline||[],
+    ai_activity:snapshot.ai_activity||{},
     identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS
   };
 }
@@ -173,6 +178,8 @@ async function getCopyGuardTracker(db){
       counts:{forks_total:0,forks_observed:0,pull_requests_total:0,pull_requests_observed:0,potential_copy_matches:0,unusual_activity:0,activity_log_events:0,...(snapshot.counts||{})},
       activity_log:Array.isArray(snapshot.activity_log)?snapshot.activity_log:[],
       unusual_activity:Array.isArray(snapshot.unusual_activity)?snapshot.unusual_activity:[],
+      ai_activity:snapshot.ai_activity||{service:"FLASH CLAUDE ACTIVITY GUARD",status:"waiting_for_first_scan",counts:{bot_commits:0,bot_pull_requests:0,claude_workflow_runs:0},pull_requests:[],commits:[],workflow_runs:[],activity_log:[],errors:[],limitations:["Only the official claude[bot] identity can be reliably attributed."]},
+      timeline:Array.isArray(snapshot.timeline)?snapshot.timeline:[],
       identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS,
       cache_age_seconds:Number.isFinite(age)?Math.floor(age/1000):null,
       cache_ttl_seconds:Math.floor(COPYGUARD_TRACKER_TTL_MS/1000)
@@ -187,6 +194,8 @@ async function getCopyGuardTracker(db){
     cache_ttl_seconds:Math.floor(COPYGUARD_TRACKER_TTL_MS/1000),
     counts:{forks_total:0,forks_observed:0,pull_requests_total:0,pull_requests_observed:0,potential_copy_matches:0,unusual_activity:0,activity_log_events:0},
     forks:[],pull_requests:[],potential_copies:[],activity_log:[],unusual_activity:[],
+    ai_activity:{service:"FLASH CLAUDE ACTIVITY GUARD",status:"waiting_for_first_scan",agent:"Claude Code",counts:{bot_commits:0,bot_pull_requests:0,claude_workflow_runs:0,retained_events:0},pull_requests:[],commits:[],workflow_runs:[],activity_log:[],errors:[],limitations:["Only the official claude[bot] identity can be reliably attributed."]},
+    timeline:[],
     identity_limits:COPYGUARD_IDENTITY_LIMITS,
     coverage:{forks:"waiting",pull_requests:"waiting",code_search:"waiting"},
     errors:[]
@@ -239,6 +248,39 @@ async function enrichForkOwners(env,forks,previousForks){
     fork.owner_profile_status="public_profile_loaded";
   }
   return enriched;
+}
+
+async function inspectClaudeActivity(env,target,pullRequests,previousState){
+  const candidates=(pullRequests||[]).slice(0,20);
+  const commitCalls=candidates.map(pr=>githubFetch(env,"/repos/"+target+"/pulls/"+pr.number+"/commits?per_page=100"));
+  const calls=await Promise.allSettled([
+    ...commitCalls,
+    githubFetch(env,"/repos/"+target+"/actions/runs?per_page=100")
+  ]);
+  const errors=[];
+  const commits=[];
+  for(let index=0;index<candidates.length;index++){
+    const result=calls[index],pr=candidates[index];
+    if(result.status==="rejected"){
+      errors.push("PR #"+pr.number+" commit inspection: "+String(result.reason&&result.reason.message||result.reason).slice(0,140));
+      continue;
+    }
+    if(!Array.isArray(result.value)){
+      errors.push("PR #"+pr.number+" commit inspection returned an unexpected response.");
+      continue;
+    }
+    for(const commit of result.value)commits.push({commit,pull_request:pr});
+  }
+  const runResult=calls[candidates.length];
+  let workflowRuns=[];
+  if(runResult.status==="fulfilled"&&Array.isArray(runResult.value&&runResult.value.workflow_runs)){
+    workflowRuns=runResult.value.workflow_runs;
+  }else if(runResult.status==="rejected"){
+    errors.push("Workflow-run inspection: "+String(runResult.reason&&runResult.reason.message||runResult.reason).slice(0,160));
+  }else{
+    errors.push("Workflow-run inspection returned an unexpected response.");
+  }
+  return buildClaudeActivity({commits,workflowRuns,previous:previousState||{},errors,now:isoNow()});
 }
 
 async function refreshCopyGuardTracker(env){
@@ -313,6 +355,11 @@ async function refreshCopyGuardTracker(env){
     potentialCopies:trackedCopies,
     now
   });
+  const aiActivity=await inspectClaudeActivity(env,target,trackedPulls,previous.ai_activity);
+  const unifiedActivityLog=[...activityLog,...(aiActivity.activity_log||[])]
+    .reduce((items,item)=>{if(!items.some(existing=>existing.id===item.id))items.push(item);return items;},[])
+    .sort((a,b)=>(Date.parse(b.detected_at||b.created_at||"")||0)-(Date.parse(a.detected_at||a.created_at||"")||0))
+    .slice(0,200);
   const pullTotal=pullCountResult.status==="fulfilled"&&Number.isFinite(Number(pullCountResult.value&&pullCountResult.value.total_count))
     ?Number(pullCountResult.value.total_count):Number(previous.counts&&previous.counts.pull_requests_total||pullRequests.length);
   const status=errors.length===0?"healthy":(meta||forks.length||pullRequests.length?"partial":"degraded");
@@ -326,12 +373,26 @@ async function refreshCopyGuardTracker(env){
       pull_requests_observed:trackedPulls.length,
       potential_copy_matches:copyResult.status==="fulfilled"?trackedCopies.length:Number(previous.counts&&previous.counts.potential_copy_matches||trackedCopies.length),
       unusual_activity:activityLog.filter(item=>item.severity==="review").length,
-      activity_log_events:activityLog.length
+      activity_log_events:unifiedActivityLog.length,
+      claude_bot_commits:aiActivity.counts.bot_commits,
+      claude_bot_pull_requests:aiActivity.counts.bot_pull_requests,
+      claude_workflow_runs:aiActivity.counts.claude_workflow_runs
     },
     forks:trackedForks.slice(0,100),
     pull_requests:trackedPulls.slice(0,100),
     potential_copies:(copyResult.status==="fulfilled"?trackedCopies:(previous.potential_copies||[])).slice(0,100),
-    activity_log:activityLog,
+    activity_log:unifiedActivityLog,
+    ai_activity:aiActivity,
+    timeline:buildCopyGuardTimeline(previous.timeline||[],{
+      forks_total:meta&&Number.isFinite(Number(meta.forks_count))?Number(meta.forks_count):Number(previous.counts&&previous.counts.forks_total||forks.length),
+      forks_observed:trackedForks.length,
+      pull_requests_total:pullTotal,
+      source_matches:copyResult.status==="fulfilled"?trackedCopies.length:Number(previous.counts&&previous.counts.potential_copy_matches||trackedCopies.length),
+      review_flags:activityLog.filter(item=>item.severity==="review").length,
+      claude_bot_commits:aiActivity.counts.bot_commits,
+      claude_bot_pull_requests:aiActivity.counts.bot_pull_requests,
+      claude_workflow_runs:aiActivity.counts.claude_workflow_runs
+    },now),
     unusual_activity:activityLog.filter(item=>item.severity==="review"),
     identity_limits:COPYGUARD_IDENTITY_LIMITS,
     coverage:{
@@ -685,6 +746,8 @@ function syncApiManifest(env){
       {method:"GET",path:"/api/v1/sync/manifest",auth:"public",purpose:"Versioned API contract, data sources, sinks and route map"},
       {method:"GET",path:"/api/v1/copyguard/tracker",auth:"public",purpose:"Cached fork, pull-request and possible source-copy tracking"},
       {method:"GET",path:"/api/v1/copyguard/activity?limit=100",auth:"public",purpose:"Bounded fork and repository activity audit log with public-profile-only identity metadata"},
+      {method:"GET",path:"/api/v1/copyguard/ai-activity",auth:"public",purpose:"Exact Claude Code bot identity and Claude-related workflow activity metadata"},
+      {method:"GET",path:"/api/v1/copyguard/compare?from_index=0&to_index=20",auth:"public",purpose:"Compare two persisted CopyGuard scan timeline points and metric deltas"},
       {method:"GET",path:"/api/v1/sync/status",auth:"public",purpose:"Collector, GitHub sources, storage, webhook and federation status"},
       {method:"GET",path:"/api/v1/sync/runs?limit=20",auth:"public",purpose:"Recent Cron and manual orchestration run history"},
       {method:"POST",path:"/webhooks/github",auth:"github-hmac-sha256",purpose:"Receive verified repository webhooks"},
@@ -878,6 +941,32 @@ async function route(request,env){
     const limit=boundedInteger(url.searchParams.get("limit"),100,1,200);
     return json(await getCopyGuardActivity(env.DB,limit));
   }
+  if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/ai-activity"){
+    const snapshot=await getCopyGuardTracker(env.DB);
+    return json({
+      service:"FLASH CLAUDE ACTIVITY GUARD",
+      repository:snapshot.repository,
+      last_checked:snapshot.last_checked,
+      ai_activity:snapshot.ai_activity||{},
+      enforcement:{
+        target_identity:"claude[bot]",
+        action:"close PRs authored by or containing commits authored/committed by the exact official bot identity",
+        workflow:"/.github/workflows/claude-contribution-guard.yml",
+        direct_push_protection:"requires the repository main-branch ruleset; not currently configured"
+      }
+    });
+  }
+  if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/compare"){
+    const snapshot=await getCopyGuardTracker(env.DB);
+    const fromRaw=url.searchParams.get("from_index"),toRaw=url.searchParams.get("to_index");
+    const fromIndex=fromRaw===null?null:boundedInteger(fromRaw,null,0,199);
+    const toIndex=toRaw===null?null:boundedInteger(toRaw,null,0,199);
+    return json({
+      service:"FLASH COPYGUARD TIMELINE COMPARISON",
+      repository:snapshot.repository,
+      comparison:compareCopyGuardTimeline(snapshot.timeline||[],fromIndex,toIndex)
+    });
+  }
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,authorization,idempotency-key,x-flash-request-id,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
   if(url.pathname==="/webhooks/github")return handleWebhook(request,env);
   if(url.pathname==="/api/v1/sync"){
@@ -910,7 +999,7 @@ async function route(request,env){
     return json({events:result.results||[]});
   }
   if(url.pathname==="/dashboard.svg")return text(renderSVG(await getTelemetry(env.DB,env)),"image/svg+xml; charset=utf-8");
-  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github","/api/v1/sync","/api/v1/sync/manifest","/api/v1/sync/status","/api/v1/sync/runs","/api/v1/sync/run","/api/v1/copyguard/tracker","/api/v1/copyguard/activity"]},404);
+  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github","/api/v1/sync","/api/v1/sync/manifest","/api/v1/sync/status","/api/v1/sync/runs","/api/v1/sync/run","/api/v1/copyguard/tracker","/api/v1/copyguard/activity","/api/v1/copyguard/ai-activity","/api/v1/copyguard/compare"]},404);
 }
 export default {
   async fetch(request,env){
