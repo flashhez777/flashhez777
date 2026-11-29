@@ -73,7 +73,7 @@ async function main(){
  if(!token.trim())throw new Error("GitHub read token is required for minute-level API polling.");
  await putSecret("GITHUB_API_TOKEN",token.trim());
  console.log("\n5. Creating webhook signature secret…");
- const webhookSecret=randomBytes(32).toString("hex");
+ const webhookSecret=process.env.GITHUB_WEBHOOK_SECRET||randomBytes(32).toString("hex");
  await putSecret("GITHUB_WEBHOOK_SECRET",webhookSecret);
  await writeFile(SECRET_PATH,"GITHUB_WEBHOOK_SECRET="+webhookSecret+"\nWORKER_NAME=flash-live-telemetry\n",{encoding:"utf8",mode:0o600});
  try{await chmod(SECRET_PATH,0o600);}catch{}
