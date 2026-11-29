@@ -64,6 +64,59 @@ The topology displays the local GitHub API → Worker → D1 path and only remot
 
 The page route sets a restrictive Content Security Policy, anti-framing headers, no-referrer policy and permissions policy. The UI respects `prefers-reduced-motion`, pauses the ambient canvas when the browser tab is hidden, and adapts to narrow screens.
 
+## FLASH Sync API
+
+**FLASH Sync** is the unified, versioned orchestration surface for all telemetry components. GitHub REST polling, signed repository webhooks, normalized event storage, D1 snapshots/history, the peer outbox, federated Worker nodes, the dashboard and watchdog health all converge on this API.
+
+| Method | Route | Authentication | Purpose |
+|---|---|---|---|
+| GET | `/api/v1/sync` | Public | API manifest plus live sync status |
+| GET | `/api/v1/sync/manifest` | Public | Versioned contract, sources, sinks and cadence |
+| GET | `/api/v1/sync/status` | Public | GitHub source freshness, storage counts, last run and federation health |
+| GET | `/api/v1/sync/runs?limit=20` | Public | Recent orchestration history |
+| POST | `/api/v1/sync/run` | Bearer token | Trigger a full GitHub collection and peer outbox dispatch |
+| POST | `/api/v1/sync` | HMAC peer signature | Receive a signed federation batch |
+| POST | `/webhooks/github` | GitHub HMAC signature | Ingest repository webhook events |
+
+The public GET endpoints expose public-data telemetry and operational metadata only. They never expose access tokens, webhook secrets or federation shared secrets. The manual trigger uses the Worker secret `FLASH_SYNC_API_TOKEN`; it is not embedded in the desktop JavaScript and is never stored in browser local storage.
+
+### Provision the manual-sync token
+
+The setup script creates a high-entropy token when `FLASH_SYNC_API_TOKEN` is not supplied and saves it with restricted permissions in `worker/.secrets.local`. Keep that file private and out of Git. For GitHub Actions deployment, configure repository secret `FLASH_SYNC_API_TOKEN`; the deploy workflow requires it and stores it in the Worker secret store.
+
+A token can be generated with:
+
+```bash
+openssl rand -base64 48
+```
+
+### Trigger a full sync
+
+Read status and the machine-readable contract:
+
+```bash
+curl --fail-with-body "$FLASH_WORKER_URL/api/v1/sync"
+curl --fail-with-body "$FLASH_WORKER_URL/api/v1/sync/status"
+curl --fail-with-body "$FLASH_WORKER_URL/api/v1/sync/runs?limit=20"
+```
+
+Start a full collection using the bearer token. A unique idempotency key prevents an accidental repeated request from starting a second run:
+
+```bash
+curl --fail-with-body \
+  -X POST "$FLASH_WORKER_URL/api/v1/sync/run" \
+  -H "Authorization: Bearer $FLASH_SYNC_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: desktop-manual-run-0001" \
+  --data '{"mode":"full"}'
+```
+
+Manual requests have a 30-second cooldown and share a ten-minute renewable-by-expiry execution lock with Cron collection. A competing run receives HTTP 409; a cooldown response is HTTP 429 with `Retry-After`. The current implementation records each run in `sync_runs`, including source outcomes, duration, seven-day event totals, peer count, pending queue size and a bounded error summary. Request IDs are unique in D1, so retries with the same idempotency key return the original result. Cron-triggered runs and manual runs use the same orchestration function.
+
+The full run performs GitHub profile and owned-repository polling, refreshes the public event fallback when due, persists the normalized event/snapshot data, and dispatches the durable peer outbox. The public GitHub event feed can be delayed or incomplete; repository webhooks remain the preferred event-driven path. The collector target is once per minute, the public-event fallback is five minutes, and the dashboard view refreshes every five seconds.
+
+**Peer protocol remains separate:** `POST /api/v1/sync` still requires HMAC-SHA256 headers and `SYNC_SHARED_SECRET`. Do not send the manual bearer token to peer nodes. GitHub webhooks continue to use `GITHUB_WEBHOOK_SECRET`.
+
 ## Storage model
 
 | Table | Purpose |
