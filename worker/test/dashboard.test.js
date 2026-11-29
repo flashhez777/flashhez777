@@ -57,3 +57,16 @@ test("desktop terminal is read-only and refuses host-level sudo execution", () =
   assert.match(html, /sudo/);
   assert.match(html, /read-only commands/);
 });
+
+
+test("Fallen Angel desktop has a complete adaptive motion system", () => {
+  const html = dashboardHTML();
+  assert.match(html, /motionSuite/);
+  assert.match(html, /motion-reveal/);
+  assert.match(html, /IntersectionObserver/);
+  assert.match(html, /pointermove/);
+  assert.match(html, /radarSweep/);
+  assert.match(html, /sheenSweep/);
+  assert.match(html, /valuePulse/);
+  assert.match(html, /prefers-reduced-motion/);
+});
