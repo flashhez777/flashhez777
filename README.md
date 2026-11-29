@@ -7,7 +7,7 @@
 
   <picture>
     <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile.svg" />
-    <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Circular profile portraits with animated red halo for shadow, white halo for wept, and blue halo for rockykln" />
+    <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Three full-bleed circular portraits with atmospheric red fire and fog for Shadow, silver-white fire and fog for wept, and blue fire and fog for rockykln" />
   </picture>
 </div>
 
