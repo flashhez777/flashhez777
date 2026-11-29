@@ -1,4 +1,4 @@
-const COPYGUARD_FIRST_TAB = '<button class="copyguard-tab" type="button" data-copyguard-tab="forks">FORKS<span id="copyguard-forks-tab">—</span></button>';
+const COPYGUARD_FIRST_TAB = '<button class="copyguard-tab active" type="button" data-copyguard-tab="forks">FORKS<span id="copyguard-forks-tab">—</span></button>';
 const COPYGUARD_CODE_TAB = '<button class="copyguard-tab" type="button" data-copyguard-tab="potential_copies">CODE MATCHES<span id="copyguard-matches-tab">—</span></button>';
 
 const COPYGUARD_STYLES = `
