@@ -1,58 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="246" viewBox="0 0 1400 246" role="img" aria-labelledby="title desc">
-<title id="title">BadgeMaxxer — Creator and community credits</title>
-<desc id="desc">A calm obsidian and silver credits panel for Shadow, Wept, and RockyKln, with soft fade motion and a slow muted RGB edge loop.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="300" viewBox="0 0 1400 300" role="img" aria-labelledby="title desc">
+<title id="title">badgemaxxer · creator and developer credits</title>
+<desc id="desc">A refined obsidian glass credit panel for shadow, badgemaxxer creator; wept, dev; and rockykln, dev. Muted pastel RGB light travels slowly around the panels with gentle fade and float motion.</desc>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#1b1b1a"/><stop offset="1" stop-color="#070707"/></linearGradient>
-<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#d0cec7"/><stop offset="1" stop-color="#77756f"/></linearGradient>
-
-  <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#ff647c"/><stop offset="16%" stop-color="#ffb86b"/>
-    <stop offset="32%" stop-color="#f0e78a"/><stop offset="48%" stop-color="#8de0a7"/>
-    <stop offset="64%" stop-color="#80d9e8"/><stop offset="80%" stop-color="#91a8ff"/>
-    <stop offset="100%" stop-color="#d49aff"/>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#08090c"/>
+    <stop offset=".48" stop-color="#17181d"/>
+    <stop offset="1" stop-color="#09090c"/>
   </linearGradient>
-  <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
-    <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff"/>
+    <stop offset=".48" stop-color="#d4d1dc"/>
+    <stop offset="1" stop-color="#777580"/>
+  </linearGradient>
+  <linearGradient id="rgb" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#9edfdc">
+      <animate attributeName="stop-color" values="#9edfdc;#b8b0ef;#e8b8d3;#b5d8c3;#9edfdc" dur="42s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="35%" stop-color="#b8b0ef">
+      <animate attributeName="stop-color" values="#b8b0ef;#e8b8d3;#b5d8c3;#9edfdc;#b8b0ef" dur="42s" begin="-10.5s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="68%" stop-color="#e8b8d3">
+      <animate attributeName="stop-color" values="#e8b8d3;#b5d8c3;#9edfdc;#b8b0ef;#e8b8d3" dur="42s" begin="-21s" repeatCount="indefinite"/>
+    </stop>
+    <stop offset="100%" stop-color="#b5d8c3">
+      <animate attributeName="stop-color" values="#b5d8c3;#9edfdc;#b8b0ef;#e8b8d3;#b5d8c3" dur="42s" begin="-31.5s" repeatCount="indefinite"/>
+    </stop>
+  </linearGradient>
+  <radialGradient id="haze">
+    <stop offset="0" stop-color="#c9c4da" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#c9c4da" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="softBlur" x="-35%" y="-70%" width="170%" height="240%">
+    <feGaussianBlur stdDeviation="18"/>
   </filter>
-<filter id="softGlow" x="-25%" y="-35%" width="150%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="shadow" x="-20%" y="-25%" width="140%" height="170%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+    <feOffset dy="6" result="offset"/>
+    <feComponentTransfer in="offset" result="shadow">
+      <feFuncA type="linear" slope=".38"/>
+    </feComponentTransfer>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
 </defs>
-<style>
-@keyframes rgbTravel{0%{stroke-dashoffset:0;opacity:.10}45%{opacity:.4}100%{stroke-dashoffset:-900;opacity:.10}}
-@keyframes cardBreathe{0%,100%{opacity:.80}50%{opacity:1}}
-.rgb-loop{fill:none;stroke:url(#rgbFlow);stroke-width:2;stroke-dasharray:145 360;stroke-linecap:round;filter:url(#softGlow);animation:rgbTravel 34s linear infinite}
-.card{animation:cardBreathe 18s ease-in-out infinite}.card-two{animation-delay:-6s}.card-three{animation-delay:-12s}
-@media(prefers-reduced-motion:reduce){.rgb-loop,.card{animation:none!important}.rgb-loop{opacity:.13!important}}
-</style>
-<rect width="1400" height="246" rx="22" fill="url(#bg)"/>
-<rect x="1" y="1" width="1398" height="244" rx="21" fill="none" stroke="#b8b5ac" stroke-opacity=".2"/>
-<ellipse cx="700" cy="118" rx="610" ry="125" fill="#d9d5ca" opacity=".055" filter="url(#softGlow)"/>
-<path d="M38 24 H1362 M38 220 H1362" stroke="#b8b5ac" stroke-opacity=".13"/>
-<g class="card">
-<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="14s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
-<rect x="35" y="48" width="425" height="145" rx="17" fill="#111110" stroke="#d7d4cb" stroke-opacity=".34"/>
-<rect x="35" y="48" width="425" height="145" rx="17" class="rgb-loop"/>
-<path d="M58 83 H437" stroke="#f7f5f0" stroke-opacity=".16"/>
-<text x="64" y="73" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3.1" fill="#a19f96">BADGEMAXXER · CREATOR</text>
-<text x="64" y="132" font-family="Georgia,serif" font-size="42" letter-spacing="1.5" fill="url(#silver)">Shadow</text>
-<text x="64" y="163" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="2.1" fill="#aaa69d">@itzshadow999</text>
+
+<rect width="1400" height="300" rx="25" fill="url(#night)"/>
+<rect x="1" y="1" width="1398" height="298" rx="24" fill="none" stroke="#cbc7d2" stroke-opacity=".16"/>
+<ellipse cx="700" cy="145" rx="610" ry="145" fill="url(#haze)" filter="url(#softBlur)"/>
+<g fill="#e6e2ec">
+  <circle cx="92" cy="48" r="1.2"><animate attributeName="opacity" values=".12;.58;.12" dur="8s" repeatCount="indefinite"/></circle>
+  <circle cx="1308" cy="250" r="1.2"><animate attributeName="opacity" values=".10;.48;.10" dur="9s" begin="-3s" repeatCount="indefinite"/></circle>
+  <circle cx="690" cy="44" r="1"><animate attributeName="opacity" values=".08;.42;.08" dur="7s" begin="-2s" repeatCount="indefinite"/></circle>
 </g>
-<g class="card card-two">
-<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="15s" begin="-5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
-<rect x="487" y="48" width="425" height="145" rx="17" fill="#111110" stroke="#d7d4cb" stroke-opacity=".34"/>
-<rect x="487" y="48" width="425" height="145" rx="17" class="rgb-loop"/>
-<path d="M510 83 H889" stroke="#f7f5f0" stroke-opacity=".16"/>
-<text x="516" y="73" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3.1" fill="#a19f96">DISCORD · COMMUNITY</text>
-<text x="516" y="132" font-family="Georgia,serif" font-size="42" letter-spacing="1.5" fill="url(#silver)">Wept</text>
-<text x="516" y="163" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="2.1" fill="#aaa69d">wept · ilostmywing</text>
+<path d="M38 43 H1362" stroke="#d4d1dc" stroke-opacity=".13"/>
+<text x="700" y="29" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="4" fill="#aaa7b2">badgemaxxer  /  creator &amp; developer circle</text>
+
+<g filter="url(#shadow)">
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="17s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+    <rect x="38" y="62" width="420" height="186" rx="18" fill="#101115" stroke="#d1ced8" stroke-opacity=".25"/>
+    <rect x="39" y="63" width="418" height="184" rx="17" fill="none" stroke="url(#rgb)" stroke-width="1.5" opacity=".44">
+      <animate attributeName="opacity" values=".12;.42;.18;.36;.12" dur="22s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M66 107 H430" stroke="#f4f1f7" stroke-opacity=".13"/>
+    <circle cx="420" cy="86" r="3" fill="url(#rgb)" opacity=".72"><animate attributeName="opacity" values=".22;.8;.22" dur="8s" repeatCount="indefinite"/></circle>
+    <text x="68" y="91" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3" fill="#aaa7b2">badgemaxxer · creator</text>
+    <text x="66" y="165" font-family="Georgia,serif" font-size="48" letter-spacing="1.2" fill="url(#silver)">shadow</text>
+    <text x="68" y="204" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="2.1" fill="#aaa7b2">github.com/itzshadow999</text>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="18s" begin="-5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+    <rect x="490" y="62" width="420" height="186" rx="18" fill="#101115" stroke="#d1ced8" stroke-opacity=".25"/>
+    <rect x="491" y="63" width="418" height="184" rx="17" fill="none" stroke="url(#rgb)" stroke-width="1.5" opacity=".44">
+      <animate attributeName="opacity" values=".12;.42;.18;.36;.12" dur="22s" begin="-7s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M518 107 H882" stroke="#f4f1f7" stroke-opacity=".13"/>
+    <circle cx="872" cy="86" r="3" fill="url(#rgb)" opacity=".72"><animate attributeName="opacity" values=".22;.8;.22" dur="8s" begin="-2s" repeatCount="indefinite"/></circle>
+    <text x="520" y="91" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3" fill="#aaa7b2">developer · discord</text>
+    <text x="518" y="165" font-family="Georgia,serif" font-size="48" letter-spacing="1.2" fill="url(#silver)">wept</text>
+    <text x="520" y="204" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="2.1" fill="#aaa7b2">wept · ilostmywing</text>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="19s" begin="-9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+    <rect x="942" y="62" width="420" height="186" rx="18" fill="#101115" stroke="#d1ced8" stroke-opacity=".25"/>
+    <rect x="943" y="63" width="418" height="184" rx="17" fill="none" stroke="url(#rgb)" stroke-width="1.5" opacity=".44">
+      <animate attributeName="opacity" values=".12;.42;.18;.36;.12" dur="22s" begin="-14s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M970 107 H1334" stroke="#f4f1f7" stroke-opacity=".13"/>
+    <circle cx="1324" cy="86" r="3" fill="url(#rgb)" opacity=".72"><animate attributeName="opacity" values=".22;.8;.22" dur="8s" begin="-4s" repeatCount="indefinite"/></circle>
+    <text x="972" y="91" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3" fill="#aaa7b2">developer · github</text>
+    <text x="970" y="165" font-family="Georgia,serif" font-size="48" letter-spacing="1.2" fill="url(#silver)">rockykln</text>
+    <text x="972" y="204" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="2.1" fill="#aaa7b2">github.com/Rockykln</text>
+  </g>
 </g>
-<g class="card card-three">
-<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="16s" begin="-9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
-<rect x="939" y="48" width="425" height="145" rx="17" fill="#111110" stroke="#d7d4cb" stroke-opacity=".34"/>
-<rect x="939" y="48" width="425" height="145" rx="17" class="rgb-loop"/>
-<path d="M962 83 H1341" stroke="#f7f5f0" stroke-opacity=".16"/>
-<text x="968" y="73" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="3.1" fill="#a19f96">GITHUB · COMMUNITY</text>
-<text x="968" y="132" font-family="Georgia,serif" font-size="42" letter-spacing="1.2" fill="url(#silver)">RockyKln</text>
-<text x="968" y="163" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing="1.6" fill="#aaa69d">github.com/Rockykln</text>
-</g>
-<text x="700" y="232" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="4.3" fill="#77756f">BADGEMAXXER · BUILDING TOGETHER</text>
+
+<path d="M150 270 H1250" stroke="url(#rgb)" stroke-width="1" stroke-opacity=".24">
+  <animate attributeName="stroke-opacity" values=".08;.32;.08" dur="18s" repeatCount="indefinite"/>
+</path>
+<text x="700" y="286" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="4" fill="#777580">quiet craft · shared momentum · continuous refinement</text>
 </svg>
