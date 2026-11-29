@@ -1,5 +1,5 @@
 FLASHHEZ777 PROPRIETARY README & VISUAL IDENTITY LICENSE
-Version 1.0
+Version 1.1
 Copyright (c) 2026 flashhez777 (GitHub account: @flashhez777).
 All rights reserved.
 
@@ -51,7 +51,8 @@ no permission is granted to any person other than the Owner to:
       Covered Material outside the permitted GitHub platform use;
 
   (b) modify, adapt, translate, remix, customize, or prepare derivative
-      works from the Covered Material;
+      works from the Covered Material outside the limited permissions
+      granted by GitHub's Terms of Service;
 
   (c) use the README, its original wording, visual composition, or
       Owner-created presentation assets as a template, starter project,
@@ -63,7 +64,8 @@ no permission is granted to any person other than the Owner to:
   (e) remove or obscure an applicable copyright or ownership notice.
 
 These restrictions apply to commercial and non-commercial use alike,
-to the extent permitted by applicable law.
+to the extent permitted by applicable law and subject to the platform
+permissions described in Section 5.
 
 4. EXCLUSIVE OWNER CUSTOMIZATION RIGHT
 
@@ -71,34 +73,44 @@ The Owner, @flashhez777, retains the exclusive permission under this License
 to fork, copy, edit, customize, adapt, redesign, and create derivative
 versions of the Covered Material without restriction.
 
-No other person receives that permission under this License. Any additional
-permission must be granted by the Owner in a separate, explicit written
-authorization.
+No other person receives that separate copyright permission under this
+License. Any additional permission must be granted by the Owner in a
+separate, explicit written authorization. This Section does not override
+the limited GitHub platform permissions described in Section 5.
 
 5. GITHUB PUBLIC-REPOSITORY PLATFORM NOTICE
 
-This repository is public. GitHub's Terms of Service grant GitHub users
-certain platform-level permissions to view and fork public repositories
-through GitHub. Those permissions arise from the agreement with GitHub,
-not from this License.
+This repository is public. Under Section D.5 of GitHub's Terms of Service,
+by making a repository public, the Owner agrees to allow other GitHub users
+to view and fork the repository. GitHub describes a fork as a copy made
+within the GitHub Service in a repository controlled by the user.
 
-This License does not claim to disable GitHub's fork functionality, override
-GitHub's Terms of Service, or revoke permissions GitHub grants to its users.
-Consequently, other users may still be able to create a GitHub-hosted fork
-of this public repository.
+GitHub's Terms also grant users a nonexclusive, worldwide permission to use,
+display, perform, and reproduce public repository content through the
+GitHub Service as permitted by GitHub functionality, including forking.
+Those platform permissions are granted under the GitHub Terms of Service
+and cannot be disabled or narrowed by this custom License.
 
-The platform permission to fork must not be interpreted as a general license
-from the Owner to republish, mirror, reuse, or exploit the Covered Material
-outside the scope allowed by GitHub's Terms of Service. The exact platform
-permissions are governed by the current GitHub Terms of Service:
+Accordingly, other GitHub users may still be able to create a GitHub-hosted
+fork of this public repository. This License does not disable GitHub's fork
+button, prevent platform-level copies, or make the act of forking exclusive
+to the Owner.
+
+Outside the permissions that GitHub's Terms of Service provide within the
+GitHub Service, this License grants no additional right to republish,
+mirror, rehost, or reuse the Covered Material. The Owner's exclusive
+customization permission in Section 4 is subject to those platform rights.
+
+The current GitHub Terms of Service are available at:
 https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 
 6. NO IMPLIED PERMISSION
 
 No permission is granted by implication, estoppel, silence, repository
-visibility, attribution, or the absence of a watermark. Linking to this
-repository is permitted as ordinary reference; copying its Covered Material
-for reuse is not.
+visibility, attribution, or the absence of a watermark, except for the
+platform permissions described in Section 5. Linking to this repository
+as an ordinary reference is permitted; copying its Covered Material for
+reuse outside those platform permissions is not.
 
 7. THIRD-PARTY RIGHTS AND APPLICABLE LAW
 
