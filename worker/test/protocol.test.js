@@ -14,7 +14,9 @@ import {
   validSyncRequestId,
   runUnifiedSync,
   deriveSyncHealthStatus,
-  getCopyGuardActivity
+  getCopyGuardActivity,
+  getCopyGuardTracker,
+  persistCopyGuardSnapshot
 } from "../src/index.js";
 
 test("peer configuration accepts unique HTTPS endpoints only", () => {
@@ -184,6 +186,9 @@ test("FLASH Sync health treats degraded or stale configured peers as service deg
   assert.equal(deriveSyncHealthStatus("healthy", 10, pendingFederation), "degraded");
   assert.equal(deriveSyncHealthStatus("healthy", 10, staleNodeFederation), "degraded");
   assert.equal(deriveSyncHealthStatus("healthy", 10, disabledFederation), "healthy");
+  assert.equal(deriveSyncHealthStatus("healthy", 10, healthyFederation, "partial"), "degraded");
+  assert.equal(deriveSyncHealthStatus("healthy", 10, healthyFederation, "degraded"), "degraded");
+  assert.equal(deriveSyncHealthStatus("healthy", 10, healthyFederation, "healthy"), "healthy");
   assert.equal(deriveSyncHealthStatus("degraded", 10, healthyFederation), "degraded");
   assert.equal(deriveSyncHealthStatus("healthy", 181, healthyFederation), "stale");
   assert.equal(deriveSyncHealthStatus("waiting_for_first_sync", null, disabledFederation), "waiting_for_first_sync");
@@ -318,4 +323,94 @@ test("CopyGuard activity endpoint merges verified repository fork webhook events
   assert.equal(result.activity_log[0].type, "fork_event_received");
   assert.equal(result.activity_log[0].actor, "new-forker");
   assert.equal(result.activity_log[0].details.source, "github-webhook");
+});
+
+
+test("CopyGuard snapshot persists scan points and deduplicated activity into D1", async () => {
+  const calls = [];
+  const db = {
+    prepare(sql) {
+      return {
+        sql,
+        args: [],
+        bind(...args) { this.args = args; return this; },
+        async run() { calls.push({ sql: this.sql, args: this.args }); return { success: true }; }
+      };
+    },
+    async batch(statements) {
+      calls.push(...statements.map(statement => ({ sql: statement.sql, args: statement.args })));
+      return statements.map(() => ({ success: true }));
+    }
+  };
+  const event = {
+    id: "fork_created:alice/project:2026-11-29T10:00:00Z",
+    type: "fork_created",
+    severity: "info",
+    actor: "alice",
+    created_at: "2026-11-29T10:00:00Z",
+    detected_at: "2026-11-29T10:02:00Z",
+    url: "https://github.com/alice/project"
+  };
+  const snapshot = {
+    repository: "flashhez777/flashhez777",
+    last_checked: "2026-11-29T10:15:00Z",
+    status: "healthy",
+    counts: { forks_total: 4 },
+    timeline: [{ checked_at: "2026-11-29T10:15:00Z", forks_total: 4 }],
+    activity_log: [event],
+    ai_activity: { activity_log: [event] }
+  };
+  const result = await persistCopyGuardSnapshot(db, snapshot);
+  assert.deepEqual(result, { scans: 1, events: 1 });
+  assert.ok(calls.some(call => call.sql.includes("INSERT INTO copyguard_scans")));
+  assert.ok(calls.some(call => call.sql.includes("INSERT INTO copyguard_activity_events")));
+  assert.ok(calls.some(call => call.sql.includes("DELETE FROM copyguard_scans")));
+  assert.ok(calls.some(call => call.sql.includes("DELETE FROM copyguard_activity_events")));
+});
+
+test("CopyGuard tracker recovers its timeline from durable SQL rows", async () => {
+  const snapshot = {
+    service: "FLASH COPYGUARD TRACKER",
+    status: "healthy",
+    repository: "flashhez777/flashhez777",
+    last_checked: "2026-11-29T10:15:00Z",
+    counts: { forks_total: 4 },
+    timeline: [{ checked_at: "2026-11-29T10:00:00Z", forks_total: 3 }],
+    forks: [],
+    pull_requests: [],
+    potential_copies: [],
+    activity_log: []
+  };
+  const durablePoint = {
+    checked_at: "2026-11-29T10:15:00Z",
+    forks_total: 4,
+    pull_requests_total: 2
+  };
+  const db = {
+    prepare(sql) {
+      return {
+        bind() { return this; },
+        async first() {
+          if (sql.includes("FROM service_state")) return { value: JSON.stringify(snapshot) };
+          return null;
+        },
+        async all() {
+          if (sql.includes("FROM copyguard_scans")) {
+            return { results: [{
+              checked_at: durablePoint.checked_at,
+              status: "healthy",
+              counts_json: JSON.stringify({ forks_total: 4 }),
+              timeline_point_json: JSON.stringify(durablePoint)
+            }] };
+          }
+          return { results: [] };
+        }
+      };
+    }
+  };
+  const result = await getCopyGuardTracker(db);
+  assert.equal(result.timeline.length, 1);
+  assert.equal(result.timeline[0].pull_requests_total, 2);
+  assert.equal(result.timeline[0].checked_at, durablePoint.checked_at);
+  assert.equal(result.persistence.scan_history, "d1");
 });

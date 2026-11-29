@@ -38,6 +38,74 @@ async function setState(db,key,value){
   await db.prepare("INSERT INTO service_state(key,value,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at")
     .bind(key,String(value),isoNow()).run();
 }
+
+async function getPersistedCopyGuardTimeline(db,repository){
+  try{
+    const rows=await db.prepare("SELECT checked_at,status,counts_json,timeline_point_json FROM copyguard_scans WHERE repository=? ORDER BY checked_at DESC LIMIT 200")
+      .bind(repository).all();
+    return (rows.results||[]).reverse().map(row=>{
+      const counts=safeParse(row.counts_json,{});
+      const point=safeParse(row.timeline_point_json,{});
+      return {...counts,...point,checked_at:point.checked_at||row.checked_at,status:row.status};
+    }).filter(point=>point.checked_at);
+  }catch(_){return [];}
+}
+
+async function getLatestPersistedCopyGuardSnapshot(db){
+  try{
+    const row=await db.prepare("SELECT payload_json FROM copyguard_scans ORDER BY id DESC LIMIT 1").first();
+    return row?safeParse(row.payload_json,null):null;
+  }catch(_){return null;}
+}
+
+async function persistCopyGuardSnapshot(db,snapshot){
+  if(!db||!snapshot||!snapshot.repository||!snapshot.last_checked)return {scans:0,events:0};
+  const timeline=Array.isArray(snapshot.timeline)?snapshot.timeline:[];
+  const latestPoint=timeline.length?timeline[timeline.length-1]:{};
+  await db.prepare(
+    "INSERT INTO copyguard_scans(repository,checked_at,status,counts_json,timeline_point_json,payload_json) VALUES(?,?,?,?,?,?) " +
+    "ON CONFLICT(repository,checked_at) DO UPDATE SET status=excluded.status,counts_json=excluded.counts_json,timeline_point_json=excluded.timeline_point_json,payload_json=excluded.payload_json"
+  ).bind(
+    snapshot.repository,snapshot.last_checked,String(snapshot.status||"unknown"),
+    JSON.stringify(snapshot.counts||{}),JSON.stringify(latestPoint),JSON.stringify(snapshot)
+  ).run();
+
+  const events=new Map();
+  for(const item of [...(snapshot.activity_log||[]),...((snapshot.ai_activity&&snapshot.ai_activity.activity_log)||[])]){
+    if(!item||!item.id)continue;
+    events.set(String(item.id).slice(0,255),item);
+  }
+  const statements=[];
+  for(const [eventId,item] of events){
+    let safeUrl="";
+    try{
+      const parsed=new URL(String(item.url||""));
+      if(parsed.protocol==="https:"&&parsed.hostname==="github.com")safeUrl=parsed.href;
+    }catch(_){}
+    statements.push(db.prepare(
+      "INSERT INTO copyguard_activity_events(event_id,repository,event_type,severity,actor,created_at,detected_at,url,payload_json) VALUES(?,?,?,?,?,?,?,?,?) " +
+      "ON CONFLICT(repository,event_id) DO UPDATE SET severity=excluded.severity,actor=excluded.actor,created_at=excluded.created_at,detected_at=excluded.detected_at,url=excluded.url,payload_json=excluded.payload_json"
+    ).bind(
+      eventId,snapshot.repository,String(item.type||"activity").slice(0,80),
+      String(item.severity||"info").slice(0,40),String(item.actor||"").slice(0,100),
+      String(item.created_at||snapshot.last_checked),String(item.detected_at||snapshot.last_checked),
+      safeUrl,JSON.stringify(item)
+    ));
+  }
+  for(let offset=0;offset<statements.length;offset+=40){
+    await db.batch(statements.slice(offset,offset+40));
+  }
+  await db.batch([
+    db.prepare("DELETE FROM copyguard_scans WHERE repository=? AND id NOT IN (SELECT id FROM copyguard_scans WHERE repository=? ORDER BY checked_at DESC LIMIT 200)")
+      .bind(snapshot.repository,snapshot.repository),
+    db.prepare("DELETE FROM copyguard_activity_events WHERE repository=? AND detected_at<?")
+      .bind(snapshot.repository,new Date(Date.now()-90*86400000).toISOString()),
+    db.prepare("DELETE FROM copyguard_activity_events WHERE repository=? AND event_id NOT IN (SELECT event_id FROM copyguard_activity_events WHERE repository=? ORDER BY detected_at DESC LIMIT 10000)")
+      .bind(snapshot.repository,snapshot.repository)
+  ]);
+  return {scans:1,events:events.size};
+}
+
 async function latestSnapshot(db){
   const row=await db.prepare("SELECT payload FROM telemetry_snapshots ORDER BY id DESC LIMIT 1").first();
   return row?safeParse(row.payload,null):null;
@@ -137,6 +205,17 @@ async function getCopyGuardActivity(db,limit=100){
   const rows=await db.prepare("SELECT event_key,actor,created_at,received_at,summary,url,source FROM telemetry_events WHERE event_type='ForkEvent' AND repository=? ORDER BY created_at DESC LIMIT ?")
     .bind(snapshot.repository,bounded).all();
   const log=[...(snapshot.activity_log||[])];
+  const seenIds=new Set(log.map(item=>String(item.id||"")));
+  try{
+    const durable=await db.prepare("SELECT event_id,payload_json FROM copyguard_activity_events WHERE repository=? ORDER BY detected_at DESC LIMIT ?")
+      .bind(snapshot.repository,bounded).all();
+    for(const row of durable.results||[]){
+      const item=safeParse(row.payload_json,null);
+      if(!item||!item.id||seenIds.has(String(item.id)))continue;
+      seenIds.add(String(item.id));
+      log.push(item);
+    }
+  }catch(_){}
   const seen=new Set(log.map(item=>String(item.actor||"")+"|"+String(item.created_at||"")+"|"+String(item.url||"")));
   for(const row of rows.results||[]){
     const key=String(row.actor||"")+"|"+String(row.created_at||"")+"|"+String(row.url||"");
@@ -170,8 +249,10 @@ async function getCopyGuardActivity(db,limit=100){
 
 async function getCopyGuardTracker(db){
   const raw=await getState(db,COPYGUARD_TRACKER_STATE_KEY);
-  const snapshot=safeParse(raw,null);
+  let snapshot=safeParse(raw,null);
+  if(!snapshot||typeof snapshot!=="object")snapshot=await getLatestPersistedCopyGuardSnapshot(db);
   if(snapshot&&typeof snapshot==="object"){
+    const persistedTimeline=await getPersistedCopyGuardTimeline(db,snapshot.repository);
     const age=Math.max(0,Date.now()-Date.parse(snapshot.last_checked||0));
     return {
       ...snapshot,
@@ -179,7 +260,8 @@ async function getCopyGuardTracker(db){
       activity_log:Array.isArray(snapshot.activity_log)?snapshot.activity_log:[],
       unusual_activity:Array.isArray(snapshot.unusual_activity)?snapshot.unusual_activity:[],
       ai_activity:snapshot.ai_activity||{service:"FLASH CLAUDE ACTIVITY GUARD",status:"waiting_for_first_scan",counts:{bot_commits:0,bot_pull_requests:0,claude_workflow_runs:0},pull_requests:[],commits:[],workflow_runs:[],activity_log:[],errors:[],limitations:["Only the official claude[bot] identity can be reliably attributed."]},
-      timeline:Array.isArray(snapshot.timeline)?snapshot.timeline:[],
+      timeline:persistedTimeline.length?persistedTimeline:(Array.isArray(snapshot.timeline)?snapshot.timeline:[]),
+      persistence:{scan_history:"d1",activity_history:"d1",retention_scans:200,retention_activity_days:90},
       identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS,
       cache_age_seconds:Number.isFinite(age)?Math.floor(age/1000):null,
       cache_ttl_seconds:Math.floor(COPYGUARD_TRACKER_TTL_MS/1000)
@@ -452,6 +534,7 @@ async function refreshCopyGuardTracker(env){
     },
     errors
   };
+  await persistCopyGuardSnapshot(db,snapshot);
   await setState(db,COPYGUARD_TRACKER_STATE_KEY,JSON.stringify(snapshot));
   return snapshot;
 }
@@ -834,28 +917,31 @@ function syncApiManifest(env){
     ]
   };
 }
-function deriveSyncHealthStatus(collectorStatus,secondsSinceSuccess,federation){
+function deriveSyncHealthStatus(collectorStatus,secondsSinceSuccess,federation,copyguardStatus=null){
   const pollStatus=secondsSinceSuccess===null?"waiting_for_first_sync":secondsSinceSuccess>180?"stale":collectorStatus||"healthy";
   const peerProblem=["degraded","misconfigured","pending"].includes(federation&&federation.status)||
     (federation&&Array.isArray(federation.nodes)&&federation.nodes.some(node=>node.status==="stale"));
-  return pollStatus==="healthy"&&peerProblem?"degraded":pollStatus;
+  const copyguardProblem=["partial","degraded","error"].includes(String(copyguardStatus||"").toLowerCase());
+  return pollStatus==="healthy"&&(peerProblem||copyguardProblem)?"degraded":pollStatus;
 }
 async function getSyncStatus(db,env){
-  const [healthValue,lastRun,eventCount,snapshotCount,webhookRow,pendingCount,lastPublicFeedPoll]=await Promise.all([
+  const [healthValue,lastRun,eventCount,snapshotCount,webhookRow,pendingCount,lastPublicFeedPoll,copyguardScanCount,copyguardActivityCount]=await Promise.all([
     getState(db,"sync_health"),
-    db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,profile_status,repositories_status,public_events_status,events_7d,pushes_7d,configured_peers,pending_events,error_summary FROM sync_runs ORDER BY started_at DESC LIMIT 1").first(),
+    db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,profile_status,repositories_status,public_events_status,events_7d,pushes_7d,configured_peers,pending_events,error_summary,copyguard_status,copyguard_error_summary FROM sync_runs ORDER BY started_at DESC LIMIT 1").first(),
     db.prepare("SELECT COUNT(*) AS count FROM telemetry_events").first(),
     db.prepare("SELECT COUNT(*) AS count FROM telemetry_snapshots").first(),
     db.prepare("SELECT received_at,event_name FROM webhook_deliveries ORDER BY received_at DESC LIMIT 1").first(),
     db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE delivered_at IS NULL").first(),
-    getState(db,"last_public_feed_poll")
+    getState(db,"last_public_feed_poll"),
+    db.prepare("SELECT COUNT(*) AS count FROM copyguard_scans").first(),
+    db.prepare("SELECT COUNT(*) AS count FROM copyguard_activity_events").first()
   ]);
   const health=safeParse(healthValue,{status:"waiting_for_first_sync"});
   const snapshot=await latestSnapshot(db);
-  const federation=await federationHealth(db,env);
+  const [federation,copyguard]=await Promise.all([federationHealth(db,env),getCopyGuardTracker(db)]);
   const lastSuccess=health.last_successful_sync||null;
   const age=lastSuccess?Math.max(0,Math.floor((Date.now()-Date.parse(lastSuccess))/1000)):null;
-  const status=deriveSyncHealthStatus(health.status,age,federation);
+  const status=deriveSyncHealthStatus(health.status,age,federation,copyguard.status);
   const collection=snapshot&&snapshot.collection||{};
   return {
     service:"flash-sync",
@@ -872,27 +958,31 @@ async function getSyncStatus(db,env){
       owned_public_repositories:collection.owned_public_repositories||"waiting",
       public_event_feed:collection.public_event_feed||"waiting",
       github_webhooks:webhookRow?"receiving":"awaiting_first_webhook",
+      copyguard_tracker:copyguard.status||"waiting_for_first_scan",
       federation:federation.status
     },
     storage:{
       events:Number(eventCount&&eventCount.count||0),
       snapshots:Number(snapshotCount&&snapshotCount.count||0),
-      pending_outbox_events:Number(pendingCount&&pendingCount.count||0)
+      pending_outbox_events:Number(pendingCount&&pendingCount.count||0),
+      copyguard_scans:Number(copyguardScanCount&&copyguardScanCount.count||0),
+      copyguard_activity_events:Number(copyguardActivityCount&&copyguardActivityCount.count||0)
     },
     manual_trigger:{available:Boolean(env.FLASH_SYNC_API_TOKEN),cooldown_seconds:30},
     latest_run:lastRun||null,
-    errors:health.errors||[],
+    errors:Array.isArray(health.errors)?health.errors:[],
+    copyguard:{status:copyguard.status||"waiting_for_first_scan",last_checked:copyguard.last_checked||null,cache_age_seconds:copyguard.cache_age_seconds??null,errors:Array.isArray(copyguard.errors)?copyguard.errors:[]},
     federation
   };
 }
 async function getSyncRuns(db,limit){
-  const rows=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,profile_status,repositories_status,public_events_status,events_7d,pushes_7d,configured_peers,pending_events,error_summary FROM sync_runs ORDER BY started_at DESC LIMIT ?").bind(limit).all();
+  const rows=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,profile_status,repositories_status,public_events_status,events_7d,pushes_7d,configured_peers,pending_events,error_summary,copyguard_status,copyguard_error_summary FROM sync_runs ORDER BY started_at DESC LIMIT ?").bind(limit).all();
   return rows.results||[];
 }
 async function runUnifiedSync(env,{trigger="cron",requestId=null}={}){
   const db=env.DB,runId=crypto.randomUUID(),started=isoNow(),startedMs=Date.now();
   if(requestId){
-    const previous=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
+    const previous=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary,copyguard_status,copyguard_error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
     if(previous)return {duplicate:true,busy:false,run:previous};
   }
   const oldLock=await db.prepare("SELECT owner_id,expires_at FROM sync_locks WHERE lock_key='collector'").first();
@@ -901,7 +991,7 @@ async function runUnifiedSync(env,{trigger="cron",requestId=null}={}){
     .bind(runId,expires,started).first();
   if(!lock){
     if(requestId){
-      const previous=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
+      const previous=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary,copyguard_status,copyguard_error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
       if(previous)return {duplicate:true,busy:false,run:previous};
     }
     const active=await db.prepare("SELECT owner_id,expires_at FROM sync_locks WHERE lock_key='collector'").first();
@@ -914,10 +1004,22 @@ async function runUnifiedSync(env,{trigger="cron",requestId=null}={}){
   try{
     await db.prepare("INSERT INTO sync_runs(run_id,request_id,trigger,started_at,status) VALUES(?,?,?,?,'running')")
       .bind(runId,requestId,trigger,started).run();
-    let snapshot=null,dispatch={enabled:false,configured_peers:0,pending_events:0,peers:[]},errors=[];
+    let snapshot=null,copyguardSnapshot=null,copyguardStatus="pending",copyguardError="",dispatch={enabled:false,configured_peers:0,pending_events:0,peers:[]},errors=[];
     try{
       snapshot=await collectTelemetry(env);
-      try{await refreshCopyGuardTracker(env);}catch(error){console.warn("CopyGuard tracker refresh failed:",String(error&&error.message||error).slice(0,300));}
+      try{
+        copyguardSnapshot=await refreshCopyGuardTracker(env);
+        copyguardStatus=String(copyguardSnapshot&&copyguardSnapshot.status||"unknown").slice(0,40);
+        if(copyguardStatus!=="healthy"){
+          const details=Array.isArray(copyguardSnapshot&&copyguardSnapshot.errors)?copyguardSnapshot.errors.slice(0,3).join(" | "):"";
+          copyguardError=(details||"CopyGuard scan status: "+copyguardStatus).slice(0,1000);
+          errors.push("CopyGuard "+copyguardStatus+": "+copyguardError);
+        }
+      }catch(error){
+        copyguardStatus="degraded";
+        copyguardError=String(error&&error.message||error).slice(0,1000);
+        errors.push("CopyGuard tracker refresh failed: "+copyguardError);
+      }
       dispatch=await dispatchOutbox(env);
       if(snapshot&&snapshot.collection&&Array.isArray(snapshot.collection.errors))errors.push(...snapshot.collection.errors);
       if(dispatch.misconfigured)errors.push("Federation peers are configured but SYNC_SHARED_SECRET is missing.");
@@ -929,15 +1031,20 @@ async function runUnifiedSync(env,{trigger="cron",requestId=null}={}){
     }
     const healthy=Boolean(snapshot&&snapshot.status==="healthy"&&errors.length===0);
     const status=healthy?"healthy":"degraded",finished=isoNow(),duration=Date.now()-startedMs;
+    const previousHealth=safeParse(await getState(db,"sync_health"),{});
+    const lastSuccessful=healthy?finished:(previousHealth.last_successful_sync||(snapshot&&snapshot.last_successful_sync)||null);
+    await setState(db,"sync_health",JSON.stringify({status,last_attempt:finished,last_successful_sync:lastSuccessful,errors}));
+    if(healthy){await setState(db,"last_successful_sync",finished);await setState(db,"last_error","");}
+    else await setState(db,"last_error",errors.join(" | ").slice(0,1500));
     const activity=snapshot&&snapshot.activity||{};
     const collection=snapshot&&snapshot.collection||{};
     const profileStatus=collection.github_profile||"error";
     const repositoryStatus=collection.owned_public_repositories||"error";
     const publicEventsStatus=collection.public_event_feed||"error";
     const pending=Number(dispatch.pending_events||0),configured=Number(dispatch.configured_peers||0);
-    await db.prepare("UPDATE sync_runs SET finished_at=?,status=?,duration_ms=?,profile_status=?,repositories_status=?,public_events_status=?,events_7d=?,pushes_7d=?,configured_peers=?,pending_events=?,error_summary=? WHERE run_id=?")
-      .bind(finished,status,duration,profileStatus,repositoryStatus,publicEventsStatus,Number(activity.events_7d||0),Number(activity.pushes_7d||0),configured,pending,errors.join(" | ").slice(0,1500),runId).run();
-    return {busy:false,duplicate:false,run:{run_id:runId,request_id:requestId,trigger,started_at:started,finished_at:finished,status,duration_ms:duration,profile_status:profileStatus,repositories_status:repositoryStatus,public_events_status:publicEventsStatus,events_7d:Number(activity.events_7d||0),pushes_7d:Number(activity.pushes_7d||0),configured_peers:configured,pending_events:pending,error_summary:errors.join(" | ").slice(0,1500)},federation:dispatch};
+    await db.prepare("UPDATE sync_runs SET finished_at=?,status=?,duration_ms=?,profile_status=?,repositories_status=?,public_events_status=?,events_7d=?,pushes_7d=?,configured_peers=?,pending_events=?,error_summary=?,copyguard_status=?,copyguard_error_summary=? WHERE run_id=?")
+      .bind(finished,status,duration,profileStatus,repositoryStatus,publicEventsStatus,Number(activity.events_7d||0),Number(activity.pushes_7d||0),configured,pending,errors.join(" | ").slice(0,1500),copyguardStatus,copyguardError,runId).run();
+    return {busy:false,duplicate:false,run:{run_id:runId,request_id:requestId,trigger,started_at:started,finished_at:finished,status,duration_ms:duration,profile_status:profileStatus,repositories_status:repositoryStatus,public_events_status:publicEventsStatus,events_7d:Number(activity.events_7d||0),pushes_7d:Number(activity.pushes_7d||0),configured_peers:configured,pending_events:pending,error_summary:errors.join(" | ").slice(0,1500),copyguard_status:copyguardStatus,copyguard_error_summary:copyguardError},copyguard:copyguardSnapshot?{status:copyguardStatus,last_checked:copyguardSnapshot.last_checked||null,errors:copyguardSnapshot.errors||[]}:{status:copyguardStatus,error:copyguardError},federation:dispatch};
   }finally{
     await db.prepare("DELETE FROM sync_locks WHERE lock_key='collector' AND owner_id=?").bind(runId).run();
   }
@@ -958,7 +1065,7 @@ async function handleManualSync(request,env){
   const requestId=request.headers.get("idempotency-key")||request.headers.get("x-flash-request-id")||null;
   if(requestId&&!validSyncRequestId(requestId))return json({error:"Idempotency key must be 8–100 characters using letters, numbers, dot, underscore, colon or hyphen."},400);
   if(requestId){
-    const existing=await env.DB.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
+    const existing=await env.DB.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary,copyguard_status,copyguard_error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
     if(existing)return json({api:"flash-sync",accepted:true,duplicate:true,run:existing},200);
   }
   const latest=await env.DB.prepare("SELECT started_at FROM sync_runs WHERE trigger='api' ORDER BY started_at DESC LIMIT 1").first();
@@ -1068,4 +1175,4 @@ export default {
     })());
   }
 };
-export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,refreshCopyGuardTracker};
+export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,persistCopyGuardSnapshot,refreshCopyGuardTracker};

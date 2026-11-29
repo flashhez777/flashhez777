@@ -128,7 +128,8 @@ jobs:
               db.executescript(migration.read_text(encoding="utf-8"))
               print(f"Applied SQLite migration: {migration.name}")
           expected = {"telemetry_snapshots", "telemetry_events", "webhook_deliveries", "service_state",
-                      "sync_outbox", "sync_peer_state", "sync_nodes", "sync_batches", "sync_runs", "sync_locks"}
+                      "sync_outbox", "sync_peer_state", "sync_nodes", "sync_batches", "sync_runs", "sync_locks",
+                      "copyguard_scans", "copyguard_activity_events"}
           actual = {
               row[0] for row in db.execute(
                   "SELECT name FROM sqlite_master WHERE type='table'"
@@ -142,7 +143,8 @@ jobs:
           if required_columns - columns:
               raise SystemExit(f"Missing telemetry event columns: {sorted(required_columns - columns)}")
           sync_run_columns = {row[1] for row in db.execute("PRAGMA table_info(sync_runs)")}
-          required_sync_run_columns = {"run_id", "request_id", "trigger", "started_at", "finished_at", "status", "duration_ms"}
+          required_sync_run_columns = {"run_id", "request_id", "trigger", "started_at", "finished_at", "status", "duration_ms",
+                                       "copyguard_status", "copyguard_error_summary"}
           if required_sync_run_columns - sync_run_columns:
               raise SystemExit(f"Missing FLASH Sync run columns: {sorted(required_sync_run_columns - sync_run_columns)}")
           integrity = db.execute("PRAGMA integrity_check").fetchone()[0]

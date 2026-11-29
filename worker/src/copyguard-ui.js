@@ -7,8 +7,9 @@ const COPYGUARD_STYLES = `
 .copyguard-tab:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 15%,#e9d8b526 50%,transparent 85%);transform:translateX(-120%);transition:transform .55s}
 .copyguard-tab:hover:before{transform:translateX(120%)}
 .copyguard-tab:hover{transform:translateY(-1px);border-color:#d6c6a566;color:#eee8dd}
-.copyguard-tab.active{border-color:#d8c8a47a;background:linear-gradient(140deg,#cbb58a20,#ffffff08);color:#f1e9db;box-shadow:inset 0 1px #ffffff18,0 5px 16px #0004}
-.copyguard-tab.active:after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,#ddcba5,transparent);animation:cgaTabGlow 2.6s ease-in-out infinite}
+.copyguard-tab.active{border-color:color-mix(in srgb,var(--accent,#d8d1c2) 48%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--accent,#d8d1c2) 12%,transparent),#ffffff08);color:#f1e9db;box-shadow:inset 0 1px #ffffff18,0 5px 16px #0004}
+.copyguard-tab:focus-visible{outline:2px solid var(--accent,#d8d1c2);outline-offset:2px}
+.copyguard-tab.active:after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,var(--accent,#d8d1c2),transparent);animation:cgaTabGlow 2.6s ease-in-out infinite}
 .copyguard-workspace{display:grid;gap:10px;animation:cgaPanelEnter .3s ease both}
 .copyguard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .copyguard-stat{min-width:0;padding:11px 12px;border:1px solid #ffffff16;border-radius:4px;background:linear-gradient(145deg,#ffffff0d,#ffffff03);box-shadow:inset 0 1px #ffffff0c}
@@ -21,7 +22,7 @@ const COPYGUARD_STYLES = `
 .copyguard-kv div{min-width:0;padding:8px;border:1px solid #ffffff10;background:#0000001c}
 .copyguard-kv span{display:block;color:#898274;font:7px Consolas,monospace;letter-spacing:.1em}
 .copyguard-kv b{display:block;margin-top:5px;color:#d9d2c5;font:9px/1.5 Consolas,monospace;font-weight:400;overflow-wrap:anywhere}
-.copyguard-card{position:relative;padding:11px 12px;margin:0 0 8px;border:1px solid #ffffff16;border-left:2px solid #a48f6d;border-radius:4px;background:linear-gradient(120deg,#ffffff09,#ffffff02);animation:cgaCardEnter .28s ease both;animation-delay:calc(var(--cga-index,0)*18ms);min-width:0}
+.copyguard-card{position:relative;padding:11px 12px;margin:0 0 8px;border:1px solid #ffffff16;border-left:2px solid var(--accent2,#a48f6d);border-radius:4px;background:linear-gradient(120deg,#ffffff09,#ffffff02);animation:cgaCardEnter .28s ease both;animation-delay:calc(var(--cga-index,0)*18ms);min-width:0}
 .copyguard-card[data-severity="blocked_identity"]{border-left-color:#c17969}
 .copyguard-card[data-severity="review"]{border-left-color:#c49a76}
 .copyguard-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -31,10 +32,10 @@ const COPYGUARD_STYLES = `
 .copyguard-badge.review{border-color:#c49a7655;color:#e0b995}
 .copyguard-badge.blocked{border-color:#c1796966;color:#e1a79a}
 .copyguard-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px}
-.copyguard-links a{color:#d0c0a0;font-size:8px;border-bottom:1px solid #c6b28a55}
+.copyguard-links a{color:var(--accent,#d0c0a0);font-size:8px;border-bottom:1px solid #c6b28a55}
 .copyguard-timeline{display:flex;align-items:flex-end;gap:4px;min-height:178px;padding:12px 8px 26px;border:1px solid #ffffff13;background:linear-gradient(180deg,#ffffff05,#00000022);overflow-x:auto}
 .copyguard-tick{position:relative;flex:1 0 16px;min-width:16px;height:138px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
-.copyguard-bar{width:42%;min-height:2px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#e1d3b5,#8c7958);box-shadow:0 0 9px #bda98226;transition:height .3s ease}
+.copyguard-bar{width:42%;min-height:2px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--accent,#e1d3b5),var(--accent2,#8c7958));box-shadow:0 0 9px #bda98226;transition:height .3s ease}
 .copyguard-bar.secondary{background:linear-gradient(180deg,#b99f9a,#7f5550)}
 .copyguard-tick small{position:absolute;top:145px;left:50%;transform:translateX(-50%);color:#817a6e;font:7px Consolas,monospace;white-space:nowrap}
 .copyguard-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:9px;color:#938b7f;font:8px Consolas,monospace}
@@ -71,7 +72,17 @@ const safeUrl=value=>{try{const url=new URL(String(value||""));return url.protoc
 const dateValue=value=>{const time=Date.parse(value||"");return Number.isFinite(time)?new Date(time).toLocaleString():"Unavailable"};
 const fmt=value=>Number(value||0).toLocaleString();
 const textValue=(value,fallback="Unavailable")=>value===undefined||value===null||value===""?fallback:String(value);
-function setActive(tab){activeTab=tab;document.querySelectorAll("[data-copyguard-tab]").forEach(button=>button.classList.toggle("active",button.dataset.copyguardTab===tab))}
+function setActive(tab){
+ activeTab=tab;
+ document.querySelectorAll("[data-copyguard-tab]").forEach(button=>{
+  const selected=button.dataset.copyguardTab===tab;
+  button.classList.toggle("active",selected);
+  button.setAttribute("role","tab");
+  button.setAttribute("aria-selected",String(selected));
+  button.setAttribute("aria-controls","copyguard-list");
+  button.tabIndex=selected?0:-1;
+ });
+}
 function currentList(){return byId("copyguard-list")}
 function addLink(parent,label,url){const href=safeUrl(url);if(!href)return;const link=make("a","",label+" ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";parent.append(link)}
 function addKV(grid,label,value){const cell=make("div");cell.append(make("span","",label),make("b","",textValue(value)));grid.append(cell)}
@@ -281,6 +292,21 @@ async function loadTracker(){
  }catch(error){const list=currentList();if(list)list.replaceChildren(make("div","copyguard-empty","CopyGuard API unavailable: "+String(error&&error.message||error)))}
  finally{loading=false}
 }
+document.addEventListener("keydown",event=>{
+ const current=event.target&&event.target.closest?event.target.closest("[data-copyguard-tab]"):null;
+ if(!current)return;
+ const tabs=Array.from(document.querySelectorAll("[data-copyguard-tab]"));
+ const index=tabs.indexOf(current);
+ let next=index;
+ if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+ else if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;
+ else if(event.key==="Home")next=0;
+ else if(event.key==="End")next=tabs.length-1;
+ else return;
+ event.preventDefault();
+ tabs[next].focus();
+ tabs[next].click();
+});
 document.addEventListener("click",event=>{
  const tab=event.target&&event.target.closest?event.target.closest("[data-copyguard-tab]"):null;
  if(tab){event.preventDefault();event.stopImmediatePropagation();setActive(tab.dataset.copyguardTab);if(tracker)renderActive();else loadTracker();return}
@@ -289,7 +315,7 @@ document.addEventListener("click",event=>{
  const launcher=event.target&&event.target.closest?event.target.closest('[data-app="copyguard"]'):null;
  if(launcher){setTimeout(()=>{if(document.querySelector('.mini-window[data-name="copyguard"]'))loadTracker()},40)}
 },true);
-setInterval(()=>{if(document.querySelector('.mini-window[data-name="copyguard"]'))loadTracker()},60000);
+setInterval(()=>{if(document.visibilityState==="visible"&&document.querySelector('.mini-window[data-name="copyguard"]'))loadTracker()},60000);
 })();`;
 
 export function enhanceDashboardHTML(html) {

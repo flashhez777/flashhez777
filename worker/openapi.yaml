@@ -714,6 +714,10 @@ components:
           oneOf:
             - $ref: "#/components/schemas/SyncRun"
             - type: "null"
+        copyguard:
+          type: object
+          description: Latest CopyGuard scan health and error details.
+          additionalProperties: true
         federation:
           type: object
           additionalProperties: true
@@ -749,6 +753,12 @@ components:
           type: integer
         error_summary:
           type: string
+        copyguard_status:
+          type: string
+          description: Outcome of the CopyGuard scan included in this sync run.
+        copyguard_error_summary:
+          type: string
+          description: Bounded CopyGuard scanner error details; empty when healthy.
     SyncRunResponse:
       type: object
       required: [api, accepted, duplicate, run]

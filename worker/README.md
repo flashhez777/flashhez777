@@ -115,7 +115,10 @@ animated transitions, responsive metric cards, and reduced-motion fallbacks. The
 Timeline view retains up to 200 scan points. Compare selects two saved scans and
 calculates signed deltas and percentage changes for fork totals, observed forks,
 pull requests, source-marker matches, review flags, Claude bot commits, bot PRs and
-Claude-related workflow runs.
+Claude-related workflow runs. The latest 200 scan points are also stored in the
+normalized D1 table `copyguard_scans`; they can be recovered independently of the
+cached service-state JSON. Up to 10,000 activity records per repository are retained
+in `copyguard_activity_events` for at most 90 days.
 
 Additional read-only API routes:
 
@@ -230,7 +233,7 @@ curl --fail-with-body \
   --data '{"mode":"full"}'
 ```
 
-Manual requests have a 30-second cooldown and share a ten-minute renewable-by-expiry execution lock with Cron collection. A competing run receives HTTP 409; a cooldown response is HTTP 429 with `Retry-After`. The current implementation records each run in `sync_runs`, including source outcomes, duration, seven-day event totals, peer count, pending queue size and a bounded error summary. Request IDs are unique in D1, so retries with the same idempotency key return the original result. Cron-triggered runs and manual runs use the same orchestration function.
+Manual requests have a 30-second cooldown and share a ten-minute renewable-by-expiry execution lock with Cron collection. A competing run receives HTTP 409; a cooldown response is HTTP 429 with `Retry-After`. The current implementation records each run in `sync_runs`, including source outcomes, duration, seven-day event totals, peer count, pending queue size, CopyGuard scan status and a bounded CopyGuard error summary. CopyGuard partial/degraded results are now visible in the run record and contribute to overall FLASH Sync health instead of being only written to the Worker log. Request IDs are unique in D1, so retries with the same idempotency key return the original result. Cron-triggered runs and manual runs use the same orchestration function.
 
 The full run performs GitHub profile and owned-repository polling, refreshes the public event fallback when due, persists the normalized event/snapshot data, and dispatches the durable peer outbox. The public GitHub event feed can be delayed or incomplete; repository webhooks remain the preferred event-driven path. The collector target is once per minute, the public-event fallback is five minutes, and the dashboard view refreshes every five seconds.
 
@@ -248,6 +251,9 @@ The full run performs GitHub profile and owned-repository polling, refreshes the
 | `sync_peer_state` | Per-peer send health and retry state |
 | `sync_nodes` | Nodes that have sent authenticated batches |
 | `sync_batches` | Inbound batch idempotency and retention |
+| `sync_runs` / `sync_locks` | Unified collector run history and cross-trigger execution lock |
+| `copyguard_scans` | Durable CopyGuard snapshots and the latest 200 timeline points |
+| `copyguard_activity_events` | Deduplicated CopyGuard/Claude activity records with bounded retention |
 
 Migrations are append-only and numbered. Add a new migration rather than editing one that may already have run on a deployed D1 database.
 
