@@ -11,9 +11,9 @@
   <p><sub>badgemaxxer · creator and developer credits</sub></p>
   <p><img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Discord-style circular profile portraits with animated red halo for shadow, white halo for wept, and blue halo for rockykln" /></p>
   <p align="center">
-    <a href="https://github.com/itzshadow999"><strong>shadow</strong></a> · owner
+    <a href="https://github.com/ItzMeShadow999"><strong>shadow</strong></a> · owner
     &nbsp; • &nbsp;
-    wept · Discord: <code>wept</code> (<code>ilostmywing</code>)
+    wept
     &nbsp; • &nbsp;
     <a href="https://github.com/Rockykln"><strong>rockykln</strong></a>
   </p>
@@ -67,7 +67,7 @@ The observability stack is built around **Cloudflare Workers + SQLite-compatible
 - Signed GitHub webhooks for event-driven repository activity.
 - Durable SQLite tables for metric history, normalized events, delivery de-duplication, peer state, and a retryable sync outbox.
 - Optional HMAC-authenticated Worker-to-Worker federation for event synchronization across separate GitHub instances.
-- Fallen Angel hybrid desktop: Windows Aero/Fluent-inspired glass, classic taskbar and launcher, live telemetry tiles, movable utilities, Arch/Kali-inspired read-only terminal, and a dynamic network map.
+- Fallen Angel hybrid desktop: Windows Aero/Fluent-inspired glass, classic taskbar and launcher, live telemetry tiles, movable utilities, Arch/Kali-inspired read-only terminal, dynamic network map, and device-adaptive text/image scaling with a saved `scaling_value` preference across phones, tablets, Windows, and Linux.
 - Unified, versioned **FLASH Sync API** joining GitHub REST polling, signed webhooks, D1 history, normalized event storage, federated peers, and watchdog health.
 - Protected full-sync trigger with bearer authentication, idempotency keys, shared execution lock, run history, and source/peer outcomes.
 - JSON/SVG endpoints, service and federation health, historical activity, and a five-minute GitHub Actions watchdog.
