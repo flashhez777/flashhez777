@@ -68,6 +68,8 @@ The page route sets a restrictive Content Security Policy, anti-framing headers,
 
 ## FLASH Sync API
 
+The machine-readable **OpenAPI 3.1** contract is maintained at [`openapi.yaml`](./openapi.yaml). It describes the complete Worker route set, request/response shapes, bearer authorization, peer HMAC headers and GitHub webhook signatures. CI validates the contract version, required routes and security schemes.
+
 **FLASH Sync** is the unified, versioned orchestration surface for all telemetry components. GitHub REST polling, signed repository webhooks, normalized event storage, D1 snapshots/history, the peer outbox, federated Worker nodes, the dashboard and watchdog health all converge on this API.
 
 | Method | Route | Authentication | Purpose |
