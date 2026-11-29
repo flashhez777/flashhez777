@@ -3,28 +3,28 @@
 <desc id="desc">An elegant monochrome gothic crest with symmetrical silver feathered wings, a slow rotating celestial halo, drifting stardust, and a refined metallic wordmark.</desc>
 <defs>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#030303"/>
-    <stop offset=".38" stop-color="#111"/>
-    <stop offset=".72" stop-color="#1b1b1b"/>
-    <stop offset="1" stop-color="#050505"/>
+    <stop offset="0" stop-color="#060606"/>
+    <stop offset=".38" stop-color="#151515"/>
+    <stop offset=".72" stop-color="#222222"/>
+    <stop offset="1" stop-color="#090909"/>
   </linearGradient>
   <radialGradient id="atmosphere">
-    <stop offset="0" stop-color="#d4d4d4" stop-opacity=".16"/>
-    <stop offset=".48" stop-color="#858585" stop-opacity=".06"/>
+    <stop offset="0" stop-color="#E5E3DE" stop-opacity=".16"/>
+    <stop offset=".48" stop-color="#8D8B86" stop-opacity=".06"/>
     <stop offset="1" stop-color="#000" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#fff"/>
     <stop offset=".18" stop-color="#e6e6e6"/>
-    <stop offset=".48" stop-color="#a0a0a0"/>
+    <stop offset=".48" stop-color="#B8B6B0"/>
     <stop offset=".74" stop-color="#e2e2e2"/>
-    <stop offset="1" stop-color="#777"/>
+    <stop offset="1" stop-color="#777671"/>
   </linearGradient>
   <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#f2f2f2" stop-opacity=".88"/>
-    <stop offset=".3" stop-color="#bdbdbd" stop-opacity=".72"/>
-    <stop offset=".68" stop-color="#626262" stop-opacity=".55"/>
-    <stop offset="1" stop-color="#262626" stop-opacity=".32"/>
+    <stop offset="0" stop-color="#F4F3EF" stop-opacity=".88"/>
+    <stop offset=".3" stop-color="#C9C7C1" stop-opacity=".72"/>
+    <stop offset=".68" stop-color="#73716C" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#30302E" stop-opacity=".32"/>
   </linearGradient>
   <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#fff" stop-opacity="0"/>
@@ -43,20 +43,20 @@
     <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <g id="longFeather">
-    <path d="M0 0 C-30 -30 -104 -70 -178 -95 C-137 -48 -76 -9 0 0Z" fill="url(#feather)" stroke="#eee" stroke-opacity=".42" stroke-width="1.1"/>
+    <path d="M0 0 C-30 -30 -104 -70 -178 -95 C-137 -48 -76 -9 0 0Z" fill="url(#feather)" stroke="#F0EEE8" stroke-opacity=".42" stroke-width="1.1"/>
     <path d="M-5 -2 C-55 -28 -115 -65 -167 -88" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="1"/>
   </g>
   <g id="shortFeather">
-    <path d="M0 0 C-25 -22 -74 -52 -126 -67 C-94 -31 -52 -7 0 0Z" fill="url(#feather)" stroke="#eee" stroke-opacity=".38" stroke-width="1"/>
+    <path d="M0 0 C-25 -22 -74 -52 -126 -67 C-94 -31 -52 -7 0 0Z" fill="url(#feather)" stroke="#F0EEE8" stroke-opacity=".38" stroke-width="1"/>
     <path d="M-4 -1 C-48 -25 -84 -47 -118 -63" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".9"/>
   </g>
 </defs>
 <rect width="1400" height="430" rx="26" fill="url(#night)"/>
-<rect x="1" y="1" width="1398" height="428" rx="25" fill="none" stroke="#bdbdbd" stroke-opacity=".16"/>
+<rect x="1" y="1" width="1398" height="428" rx="25" fill="none" stroke="#C9C7C1" stroke-opacity=".16"/>
 <ellipse cx="700" cy="205" rx="510" ry="210" fill="url(#atmosphere)" filter="url(#aura)"/>
-<path d="M46 35 H1354 M46 395 H1354" stroke="#aaa" stroke-opacity=".14"/>
-<path d="M80 47 V383 M1320 47 V383" stroke="#aaa" stroke-opacity=".07"/>
-<g fill="#e9e9e9">
+<path d="M46 35 H1354 M46 395 H1354" stroke="#B0ADA5" stroke-opacity=".14"/>
+<path d="M80 47 V383 M1320 47 V383" stroke="#B0ADA5" stroke-opacity=".07"/>
+<g fill="#E6E3DC">
   <circle cx="112" cy="112" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="6.8s" repeatCount="indefinite"/></circle>
   <circle cx="218" cy="318" r="1.4"><animate attributeName="opacity" values=".1;.8;.1" dur="8s" repeatCount="indefinite"/></circle>
   <circle cx="358" cy="74" r="1"><animate attributeName="opacity" values=".1;.7;.1" dur="5.6s" repeatCount="indefinite"/></circle>
@@ -64,7 +64,7 @@
   <circle cx="1195" cy="292" r="1.3"><animate attributeName="opacity" values=".1;.8;.1" dur="6.1s" repeatCount="indefinite"/></circle>
   <circle cx="970" cy="350" r="1"><animate attributeName="opacity" values=".1;.65;.1" dur="8.2s" repeatCount="indefinite"/></circle>
 </g>
-<g fill="none" stroke="#d7d7d7">
+<g fill="none" stroke="#D7D5CF">
   <circle cx="700" cy="154" r="112" stroke-opacity=".14" stroke-width="1"/>
   <circle cx="700" cy="154" r="100" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1 9">
     <animateTransform attributeName="transform" type="rotate" from="0 700 154" to="360 700 154" dur="80s" repeatCount="indefinite"/>
@@ -75,11 +75,11 @@
   <ellipse cx="700" cy="154" rx="127" ry="27" stroke-opacity=".16" transform="rotate(-16 700 154)"/>
   <path d="M700 28 V42 M700 266 V280 M574 154 H588 M812 154 H826" stroke-opacity=".4"/>
 </g>
-<ellipse cx="700" cy="160" rx="175" ry="95" fill="#aaa" opacity=".055" filter="url(#aura)"/>
+<ellipse cx="700" cy="160" rx="175" ry="95" fill="#B0ADA5" opacity=".055" filter="url(#aura)"/>
 <g filter="url(#softShadow)">
   <g id="leftWing">
     <animateTransform attributeName="transform" type="rotate" values="0 600 250;1.4 600 250;0 600 250;-1.1 600 250;0 600 250" dur="13s" repeatCount="indefinite"/>
-    <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#292929" stroke="#c9c9c9" stroke-opacity=".36" stroke-width="1.2"/>
+    <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
     <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
     <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
     <use href="#longFeather" transform="translate(524 286) rotate(25) scale(.9)"/>
@@ -91,12 +91,12 @@
     <use href="#shortFeather" transform="translate(461 164) rotate(21) scale(.84)"/>
     <use href="#shortFeather" transform="translate(420 145) rotate(28) scale(.78)"/>
     <use href="#shortFeather" transform="translate(379 130) rotate(35) scale(.7)"/>
-    <path d="M614 253 C478 189 316 115 143 101" fill="none" stroke="#f4f4f4" stroke-opacity=".32" stroke-width="1.3"/>
+    <path d="M614 253 C478 189 316 115 143 101" fill="none" stroke="#F6F4EE" stroke-opacity=".32" stroke-width="1.3"/>
   </g>
   <g transform="translate(1400 0) scale(-1 1)">
     <g id="rightWing">
       <animateTransform attributeName="transform" type="rotate" values="0 600 250;-1.4 600 250;0 600 250;1.1 600 250;0 600 250" dur="13s" repeatCount="indefinite"/>
-      <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#292929" stroke="#c9c9c9" stroke-opacity=".36" stroke-width="1.2"/>
+      <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
       <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
       <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
       <use href="#longFeather" transform="translate(524 286) rotate(25) scale(.9)"/>
@@ -108,7 +108,7 @@
       <use href="#shortFeather" transform="translate(461 164) rotate(21) scale(.84)"/>
       <use href="#shortFeather" transform="translate(420 145) rotate(28) scale(.78)"/>
       <use href="#shortFeather" transform="translate(379 130) rotate(35) scale(.7)"/>
-      <path d="M614 253 C478 189 316 115 143 101" fill="none" stroke="#f4f4f4" stroke-opacity=".32" stroke-width="1.3"/>
+      <path d="M614 253 C478 189 316 115 143 101" fill="none" stroke="#F6F4EE" stroke-opacity=".32" stroke-width="1.3"/>
     </g>
   </g>
 </g>
@@ -117,12 +117,12 @@
     FLASH
     <animate attributeName="letter-spacing" values="15;18;15" dur="14s" repeatCount="indefinite"/>
   </text>
-  <text x="700" y="255" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="8" fill="#d2d2d2">F A L L E N   A N G E L</text>
+  <text x="700" y="255" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="8" fill="#D7D5CF">F A L L E N   A N G E L</text>
   <path d="M570 278 H830" stroke="#bcbcbc" stroke-opacity=".34"/>
-  <text x="700" y="303" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="4.3" fill="#aaa">NODE.JS  ·  PYTHON  ·  C++</text>
+  <text x="700" y="303" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="4.3" fill="#B0ADA5">NODE.JS  ·  PYTHON  ·  C++</text>
 </g>
 <rect x="-380" y="0" width="210" height="430" fill="url(#sheen)" opacity=".3" transform="skewX(-18)">
   <animate attributeName="x" values="-380;1580" dur="16s" repeatCount="indefinite"/>
 </rect>
-<text x="700" y="367" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="5" fill="#777">BUILT IN SILENCE  ·  LET THE WORK SPEAK</text>
+<text x="700" y="367" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="5" fill="#777671">BUILT IN SILENCE  ·  LET THE WORK SPEAK</text>
 </svg>
