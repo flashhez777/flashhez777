@@ -64,7 +64,7 @@ The observability stack is built around **Cloudflare Workers + SQLite-compatible
 
 **Deployment state:** the repository contains the Worker, numbered database migrations, bootstrap flow, federation protocol, and CI. The Cloudflare Worker still needs account credentials and a first deployment; configure the `FLASH_SYNC_API_TOKEN` repository secret before deploying, then add repository webhooks and optional peer nodes. Until that is done, the scheduled GitHub Actions snapshot above remains the active profile fallback.
 
-**Explore:** [Telemetry architecture and FLASH Sync API](./docs/LIVE_TELEMETRY.md) · [Fallen Angel desktop source](./worker/src/desktop.js) · [Worker, API routes and SQLite schema](./worker/README.md) · [Machine-readable snapshot](./data/live-telemetry.json)
+**Explore:** [Telemetry architecture and FLASH Sync API](./docs/LIVE_TELEMETRY.md) · [OpenAPI 3.1 contract](./worker/openapi.yaml) · [Fallen Angel desktop source](./worker/src/desktop.js) · [Worker, API routes and SQLite schema](./worker/README.md) · [Machine-readable snapshot](./data/live-telemetry.json)
 
 ## 04 / The silver sigil
 
