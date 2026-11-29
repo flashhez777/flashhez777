@@ -1,0 +1,7 @@
+# Local Cloudflare credentials and generated deployment configuration
+worker/wrangler.jsonc
+worker/.secrets.local
+worker/worker-url.txt
+worker/.dev.vars
+worker/node_modules/
+worker/.wrangler/
