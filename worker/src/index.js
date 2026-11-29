@@ -101,10 +101,14 @@ async function collectTelemetry(env){
   const username=env.GITHUB_USERNAME||"flashhez777",db=env.DB,previous=await latestSnapshot(db),errors=[];
   let profile=previous?previous.profile:{followers:0,public_repositories:0,following:0};
   let repositories=previous?previous.repositories:{observed:0,stars:0,forks:0,capped:false};
+  const lastPublicFeedPoll=await getState(db,"last_public_feed_poll");
+  const pollPublicFeed=!lastPublicFeedPoll || (Date.now()-Date.parse(lastPublicFeedPoll)>=5*60*1000);
   const results=await Promise.allSettled([
     githubFetch(env,"/users/"+encodeURIComponent(username)),
     listOwnedRepositories(env,username),
-    githubFetch(env,"/users/"+encodeURIComponent(username)+"/events/public?per_page=100&page=1")
+    pollPublicFeed
+      ? githubFetch(env,"/users/"+encodeURIComponent(username)+"/events/public?per_page=100&page=1")
+      : Promise.resolve({skipped:true})
   ]);
   if(results[0].status==="fulfilled"){
     const x=results[0].value;profile={followers:Number(x.followers||0),public_repositories:Number(x.public_repos||0),following:Number(x.following||0)};
@@ -116,7 +120,10 @@ async function collectTelemetry(env){
     const statements=[];
     for(const event of results[2].value) statements.push(await eventStatement(db,apiEventParts(event),"github-public-events",null,event.id||""));
     for(let i=0;i<statements.length;i+=50) await db.batch(statements.slice(i,i+50));
-  }else errors.push("public_events: "+String(results[2].reason));
+    await setState(db,"last_public_feed_poll",isoNow());
+  }else if(results[2].status!=="fulfilled"){
+    errors.push("public_events: "+String(results[2].reason));
+  }
 
   const counts=await db.prepare("SELECT COUNT(*) AS events_7d,SUM(CASE WHEN event_type IN ('PushEvent','push') THEN 1 ELSE 0 END) AS pushes_7d FROM telemetry_events WHERE created_at>=?")
     .bind(new Date(Date.now()-7*86400000).toISOString()).first();
@@ -135,7 +142,7 @@ async function collectTelemetry(env){
     collection:{
       github_profile:results[0].status==="fulfilled"?"ok":"stale",
       owned_public_repositories:results[1].status==="fulfilled"?"ok":"stale",
-      public_event_feed:results[2].status==="fulfilled"?"ok":"stale",
+      public_event_feed:results[2].status==="rejected"?"stale":(Array.isArray(results[2].value)?"ok":"cached"),
       event_feed_capped_by_api:results[2].status==="fulfilled"?results[2].value.length>=100:null,
       errors
     },
