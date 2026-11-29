@@ -35,6 +35,7 @@ jobs:
         run: |
           node --check worker/src/index.js
           node --check worker/setup.mjs
+          node --test worker/test/*.test.js
 
       - name: Validate GitHub Actions workflow YAML
         run: |
@@ -65,8 +66,11 @@ jobs:
           from pathlib import Path
 
           db = sqlite3.connect(":memory:")
-          db.executescript(Path("worker/migrations/0001_init.sql").read_text(encoding="utf-8"))
-          expected = {"telemetry_snapshots", "telemetry_events", "webhook_deliveries", "service_state"}
+          for migration in sorted(Path("worker/migrations").glob("*.sql")):
+              db.executescript(migration.read_text(encoding="utf-8"))
+              print(f"Applied SQLite migration: {migration.name}")
+          expected = {"telemetry_snapshots", "telemetry_events", "webhook_deliveries", "service_state",
+                      "sync_outbox", "sync_peer_state", "sync_nodes", "sync_batches"}
           actual = {
               row[0] for row in db.execute(
                   "SELECT name FROM sqlite_master WHERE type='table'"
@@ -75,5 +79,10 @@ jobs:
           missing = expected - actual
           if missing:
               raise SystemExit(f"Missing D1 tables: {sorted(missing)}")
-          print("D1 migration valid; tables:", ", ".join(sorted(expected)))
+          columns = {row[1] for row in db.execute("PRAGMA table_info(telemetry_events)")}
+          required_columns = {"instance_url", "origin_node"}
+          if required_columns - columns:
+              raise SystemExit(f"Missing telemetry event columns: {sorted(required_columns - columns)}")
+          db.execute("PRAGMA integrity_check").fetchone()
+          print("SQLite/D1 migrations valid; tables:", ", ".join(sorted(expected)))
           PY
