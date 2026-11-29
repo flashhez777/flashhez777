@@ -14,7 +14,7 @@
     <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Circular profile portraits with animated red halo for shadow, white halo for wept, and blue halo for rockykln" />
   </picture>
   <p align="center">
-    <a href="https://github.com/ItzMeShadow999"><strong>shadow</strong></a> · owner
+    <a href="https://github.com/ItzMeShadow999"><strong>Shadow</strong></a> · owner
     &nbsp; • &nbsp;
     wept
     &nbsp; • &nbsp;
