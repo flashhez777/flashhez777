@@ -84,14 +84,20 @@ async function main(){
  await putSecret("GITHUB_WEBHOOK_SECRET",webhookSecret);
  await writeFile(SECRET_PATH,"GITHUB_WEBHOOK_SECRET="+webhookSecret+"\nWORKER_NAME=flash-live-telemetry\n",{encoding:"utf8",mode:0o600});
  try{await chmod(SECRET_PATH,0o600);}catch{}
- console.log("\n6. Deploying the Worker and one-minute Cron Trigger…");
+ if(process.env.SYNC_PEERS&&process.env.SYNC_PEERS.trim()!=="[]"&&!process.env.SYNC_SHARED_SECRET)throw new Error("SYNC_SHARED_SECRET is required when SYNC_PEERS is configured.");
+ if(process.env.SYNC_SHARED_SECRET&&process.env.SYNC_SHARED_SECRET.trim()){
+  console.log("\n6. Storing the federated sync secret…");
+  await putSecret("SYNC_SHARED_SECRET",process.env.SYNC_SHARED_SECRET.trim());
+ }
+ console.log("\n7. Deploying the Worker and one-minute Cron Trigger…");
  const output=run(["deploy","--config",CONFIG_PATH]);
  const match=output.match(/https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)?\.workers\.dev/i);
  if(match){
   await writeFile(path.join(ROOT,"worker-url.txt"),match[0]+"\n","utf8");
   console.log("\nWorker URL: "+match[0]+"\nWebhook URL: "+match[0]+"/webhooks/github\nDashboard: "+match[0]+"/\nHealth: "+match[0]+"/health");
  }else console.log("\nDeploy completed. Use the workers.dev URL shown by Wrangler or in Cloudflare Workers & Pages.");
- console.log("\nWebhook secret saved locally in worker/.secrets.local. Add it to the GitHub webhook configuration for each owned repository.");
+ console.log("\nWebhook secret saved locally in worker/.secrets.local. Add it to each configured repository webhook.");
+ console.log("Federation node: "+config.vars.SYNC_NODE_ID+" · peer URLs configured: "+(process.env.SYNC_PEERS&&process.env.SYNC_PEERS.trim()!=="[]"? "yes":"no"));
  console.log("The Worker stores only public profile/repository/activity data. Never commit tokens or secrets.");
 }
 main().catch(error=>{console.error("\nBOOTSTRAP FAILED: "+(error&&error.message?error.message:String(error)));process.exitCode=1;});
