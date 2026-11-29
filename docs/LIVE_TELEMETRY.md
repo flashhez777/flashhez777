@@ -112,7 +112,7 @@ npm run db:local:apply
 npm run dev
 ```
 
-The development server persists local D1/SQLite state in `.wrangler/state`. To inspect or change the schema, add a new file under `worker/migrations/`; do not edit an already-applied migration. For Cloudflare production, run `npm run db:remote:apply` after authenticating Wrangler or use the deployment workflow.
+For authenticated local polling, create `worker/.dev.vars` with `GITHUB_USERNAME`, `GITHUB_API_TOKEN`, `GITHUB_API_URL`, `GITHUB_WEB_URL`, and `GITHUB_ALLOWED_OWNERS`. Keep that file local; it is ignored by Git. The development server persists local D1/SQLite state in `.wrangler/state`. To inspect or change the schema, add a new file under `worker/migrations/`; do not edit an already-applied migration. For Cloudflare production, run `npm run db:remote:apply` after authenticating Wrangler or use the deployment workflow.
 
 Detailed commands, schema tables, peer configuration, and security behavior are in [worker/README.md](../worker/README.md).
 
