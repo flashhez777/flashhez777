@@ -235,7 +235,7 @@ export function inspectClaudeCommit(commit, pullRequest = {}) {
   };
 }
 
-export function buildClaudeActivity({ commits = [], workflowRuns = [], previous = {}, errors = [], now = new Date().toISOString() } = {}) {
+export function buildClaudeActivity({ commits = [], pullRequests = [], workflowRuns = [], previous = {}, errors = [], now = new Date().toISOString() } = {}) {
   const previousEvents = Array.isArray(previous.activity_log) ? previous.activity_log : [];
   const events = [...previousEvents];
   const seen = new Set(previousEvents.map(item => item.id));
@@ -285,6 +285,31 @@ export function buildClaudeActivity({ commits = [], workflowRuns = [], previous 
   }
 
   const uniquePRs = new Map();
+  for (const pr of pullRequests) {
+    if (!isClaudeBotIdentity({ login: pr.user, id: pr.user_id })) continue;
+    const number = Number(pr.number || 0);
+    if (!number) continue;
+    const payload = {
+      number,
+      title: String(pr.title || "").slice(0, 240),
+      url: String(pr.html_url || ""),
+      author: String(pr.user || CLAUDE_BOT_IDENTITY.login),
+      state: String(pr.state || "unknown")
+    };
+    uniquePRs.set(number, payload);
+    append({
+      id: "claude_pull_request:" + number,
+      type: "claude_bot_pull_request",
+      severity: "blocked_identity",
+      matching_method: "github_pull_request_author_identity",
+      created_at: pr.created_at || now,
+      actor: CLAUDE_BOT_IDENTITY.login,
+      repository: itemRepository(pr.html_url),
+      url: pr.html_url || "",
+      pull_request: payload,
+      summary: "The pull request author is the official Claude Code bot account."
+    });
+  }
   for (const signal of commitSignals) {
     if (signal.pull_request.number) uniquePRs.set(signal.pull_request.number, signal.pull_request);
   }
