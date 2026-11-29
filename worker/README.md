@@ -64,7 +64,7 @@ The UI lives in `src/desktop.js`; `src/dashboard.js` remains the stable entry po
 
 The topology displays the local GitHub API → Worker → D1 path and only remote peers actually observed by the receiving node. No peer, device, CPU or memory statistics are fabricated. The history chart uses stored snapshots; event rows and node labels are inserted as text or escaped markup. Dashboard polling is five seconds; that is the UI refresh interval, not the upstream collection cadence.
 
-The page route sets a restrictive Content Security Policy, anti-framing headers, no-referrer policy and permissions policy. The UI respects `prefers-reduced-motion`, pauses the ambient canvas when the browser tab is hidden, and adapts to narrow screens.
+The page route sets a restrictive Content Security Policy, anti-framing headers, no-referrer policy and permissions policy. The UI respects `prefers-reduced-motion`, pauses the ambient canvas when the browser tab is hidden, and adapts to narrow screens. The top-panel fullscreen control uses the browser Fullscreen API; Control Panel provides a separate fullscreen scale preference (`auto`, `match`, or 85–125%). Fullscreen scale is persisted independently as `fullscreen_scaling_value` and recalculated on fullscreen, viewport, visual-viewport and orientation changes.
 
 ## FLASH Sync API
 
