@@ -61,7 +61,14 @@ async function main(){
  const config={
   "$schema":"node_modules/wrangler/config-schema.json",name:"flash-live-telemetry",main:"src/index.js",
   compatibility_date:"2026-11-29",workers_dev:true,observability:{enabled:true},
-  vars:{GITHUB_USERNAME:"flashhez777"},triggers:{crons:["* * * * *"]},
+  vars:{
+   GITHUB_USERNAME:process.env.GITHUB_USERNAME||"flashhez777",
+   GITHUB_API_URL:process.env.GITHUB_API_URL||"https://api.github.com",
+   GITHUB_WEB_URL:process.env.GITHUB_WEB_URL||"https://github.com",
+   GITHUB_ALLOWED_OWNERS:process.env.GITHUB_ALLOWED_OWNERS||process.env.GITHUB_USERNAME||"flashhez777",
+   SYNC_NODE_ID:process.env.SYNC_NODE_ID||"flashhez777-primary",
+   SYNC_PEERS:process.env.SYNC_PEERS||"[]"
+  },triggers:{crons:["* * * * *"]},
   d1_databases:[{binding:"DB",database_name:DB_NAME,database_id:databaseId,migrations_dir:"migrations"}]
  };
  await writeFile(CONFIG_PATH,JSON.stringify(config,null,2)+"\n","utf8");
