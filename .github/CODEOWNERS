@@ -1,0 +1,6 @@
+# Every change requires review by the repository owner when code-owner review is enabled.
+* @flashhez777
+
+# Protect the policy and automation files themselves.
+ /.github/ @flashhez777
+/.github/CODEOWNERS @flashhez777
