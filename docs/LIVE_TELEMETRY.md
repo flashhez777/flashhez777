@@ -43,7 +43,8 @@ All dashboard/API responses are no-store; the browser fetches fresh data rather 
 3. Add the repository Actions variable `CLOUDFLARE_ACCOUNT_ID` with your Cloudflare account ID.
 4. Open **Actions → Deploy FLASH Live Telemetry → Run workflow** and start it on `main`.
 5. Open the finished run and find the Worker URL in **Provision D1, store Worker secrets, and deploy**. The public control-room dashboard is at that URL; the health endpoint is `/health`.
-6. Add the GitHub webhooks described below, using the deployed Worker URL plus `/webhooks/github`.
+6. Add the repository Actions variable `TELEMETRY_WORKER_URL` using the Worker root URL (no trailing slash). This enables the independent five-minute health watcher.
+7. Add the GitHub webhooks described below, using the deployed Worker URL plus `/webhooks/github`, and the same `GITHUB_WEBHOOK_SECRET` configured in Actions.
 
 The deploy workflow provisions or reuses the D1 database, applies its migration, stores the GitHub API and webhook secrets as Cloudflare Worker secrets, and deploys the Worker. It never writes secrets to the repository. Cloudflare's documentation specifies that creating a new Worker requires Workers product Admin access; D1 access is required because the setup creates and migrates a database. Choose an account-scoped token restricted to the account that will host this service.
 
@@ -65,7 +66,7 @@ The receiver checks X-Hub-Signature-256, checks X-GitHub-Delivery for duplicate 
 
 ## Operational behavior and limits
 
-- **Poll cadence:** one scheduled collection per minute, UTC.
+- **Poll cadence:** profile and repository metrics are collected once per minute, UTC; the public Events API feed is refreshed every five minutes to limit repeated D1 writes. Verified repository webhooks add supported events between polls.
 - **Dashboard cadence:** browser API refresh every five seconds.
 - **Webhook latency:** GitHub delivery is event-driven but not guaranteed instantaneous. GitHub notes that deliveries can take a few minutes and can be throttled.
 - **Public Events API:** GitHub may publish public events with a delay; the feed is a backup/discovery source, not a real-time event bus.
@@ -73,6 +74,7 @@ The receiver checks X-Hub-Signature-256, checks X-GitHub-Delivery for duplicate 
 - **Retention:** 30 days of one-minute metric snapshots and 90 days of normalized events; scheduled cleanup runs every six hours.
 - **Rate limits:** the read-only authenticated GitHub token is required for safe one-minute polling. Never use an unauthenticated API loop at this cadence.
 - **Plan limits/costs:** Worker invocations, D1 row reads/writes, storage, and Cloudflare plan quotas apply. Check current usage and limits before enabling sustained production collection.
+- **Independent watch:** the `Watch FLASH Live Telemetry` GitHub Actions workflow probes `/health` every five minutes after `TELEMETRY_WORKER_URL` is configured. A stale or degraded service produces a failed workflow run in addition to the Worker health status.
 - **Recovery:** inspect /health, run npm run tail in worker/, and check Cloudflare Worker logs. GitHub webhook deliveries can be redelivered from the repository's webhook settings.
 
 ## Security model
