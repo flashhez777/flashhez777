@@ -304,6 +304,66 @@ paths:
                     tdm-reservation:
                       type: integer
                       const: 1
+  /api/v1/copyguard/activity:
+    get:
+      tags: [Operations]
+      operationId: getCopyGuardActivityLog
+      summary: Get the bounded CopyGuard fork inventory and audit timeline.
+      description: >-
+        Returns public GitHub usernames and profile metadata only. Public email
+        is included only when GitHub exposes it on the user's public profile.
+        GitHub does not provide a forker's IP address, MAC address, device
+        fingerprint or private email through fork metadata. Review flags are
+        heuristics, not findings of abuse; a fork alone is not abuse.
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 100
+      responses:
+        "200":
+          description: Recent activity log, observed forks and identity boundaries.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, status, repository, activity_log, forks, identity_limits]
+                properties:
+                  service:
+                    type: string
+                  status:
+                    type: string
+                  repository:
+                    type: string
+                  last_checked:
+                    type: [string, "null"]
+                  counts:
+                    type: object
+                    additionalProperties:
+                      type: integer
+                  activity_log:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  unusual_activity:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  forks:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  identity_limits:
+                    type: object
+                    additionalProperties:
+                      type: string
   /api/v1/copyguard/tracker:
     get:
       tags: [Operations]
@@ -321,7 +381,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [service, status, repository, counts, forks, pull_requests, potential_copies, coverage]
+                required: [service, status, repository, counts, forks, pull_requests, potential_copies, activity_log, identity_limits, coverage]
                 properties:
                   service:
                     const: FLASH COPYGUARD TRACKER
