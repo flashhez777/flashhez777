@@ -1,12 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import worker from "../src/index.js";
 import {
   configuredPeers,
   configuredOwners,
   repositoryAllowed,
   verifySyncSignature,
-  eventFingerprint
+  eventFingerprint,
+  syncApiManifest,
+  constantTimeEqual,
+  validSyncRequestId
 } from "../src/index.js";
 
 test("peer configuration accepts unique HTTPS endpoints only", () => {
@@ -64,4 +68,53 @@ test("event fingerprint is stable within an instance and isolated across GitHub 
   const enterprise = await eventFingerprint({ ...event, instance_url: "https://git.example.net" }, "event-1");
   assert.equal(first, second);
   assert.notEqual(first, enterprise);
+});
+
+test("FLASH Sync API manifest describes the complete GitHub-to-D1 pipeline", () => {
+  const manifest = syncApiManifest({ GITHUB_USERNAME: "flashhez777", GITHUB_WEB_URL: "https://github.com" });
+  assert.equal(manifest.service, "FLASH SYNC");
+  assert.equal(manifest.api_version, "1.0.0");
+  assert.equal(manifest.protocol_version, 1);
+  assert.ok(manifest.sources.some(source => source.id === "github-profile"));
+  assert.ok(manifest.sources.some(source => source.id === "github-webhooks"));
+  assert.ok(manifest.sources.some(source => source.id === "federation-peers"));
+  assert.ok(manifest.sinks.includes("telemetry_snapshots"));
+  assert.ok(manifest.sinks.includes("sync_runs"));
+  assert.ok(manifest.endpoints.some(endpoint => endpoint.path === "/api/v1/sync/run" && endpoint.auth === "bearer-token"));
+});
+
+test("FLASH Sync API tokens compare safely and request IDs are tightly validated", () => {
+  assert.equal(constantTimeEqual("high-entropy-token", "high-entropy-token"), true);
+  assert.equal(constantTimeEqual("high-entropy-token", "high-entropy-t0ken"), false);
+  assert.equal(constantTimeEqual("short", "a much longer value"), false);
+  assert.equal(constantTimeEqual("", ""), true);
+  assert.equal(validSyncRequestId("profile-run:2026.11.29"), true);
+  assert.equal(validSyncRequestId("tiny"), false);
+  assert.equal(validSyncRequestId("bad key with spaces"), false);
+  assert.equal(validSyncRequestId("x".repeat(101)), false);
+});
+
+test("manifest route remains public and manual full-sync route requires its bearer secret", async () => {
+  const manifestResponse = await worker.fetch(new Request("https://flash.example/api/v1/sync/manifest"), {
+    GITHUB_USERNAME: "flashhez777"
+  });
+  assert.equal(manifestResponse.status, 200);
+  const manifest = await manifestResponse.json();
+  assert.equal(manifest.service, "FLASH SYNC");
+  assert.equal(manifest.api_version, "1.0.0");
+
+  const missingSecret = await worker.fetch(new Request("https://flash.example/api/v1/sync/run", { method: "POST" }), {});
+  assert.equal(missingSecret.status, 503);
+
+  const unauthorized = await worker.fetch(new Request("https://flash.example/api/v1/sync/run", {
+    method: "POST",
+    headers: { authorization: "Bearer wrong-token" }
+  }), { FLASH_SYNC_API_TOKEN: "correct-token-that-is-long-enough-for-a-test" });
+  assert.equal(unauthorized.status, 401);
+
+  const preflight = await worker.fetch(new Request("https://flash.example/api/v1/sync/run", {
+    method: "OPTIONS",
+    headers: { origin: "https://client.example", "access-control-request-headers": "authorization,idempotency-key" }
+  }), {});
+  assert.match(preflight.headers.get("access-control-allow-headers") || "", /authorization/);
 });
