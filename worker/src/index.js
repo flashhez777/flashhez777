@@ -185,6 +185,11 @@ async function dispatchOutbox(env){
       const signature=await hmacSignature(secret,timestamp+"."+body);
       const response=await fetch(peer+"/api/v1/sync",{method:"POST",headers:{"content-type":"application/json","x-flash-sync-timestamp":timestamp,"x-flash-sync-signature":signature},body,signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw new Error("Peer returned HTTP "+response.status);
+      const acknowledgement=await response.json().catch(()=>null);
+      if(!acknowledgement||acknowledgement.accepted!==true||
+        (acknowledgement.duplicate!==true&&Number(acknowledgement.received)!==sentRows.length)){
+        throw new Error("Peer returned an invalid sync acknowledgement.");
+      }
       const now=isoNow();
       const updates=sentRows.map(row=>db.prepare("UPDATE sync_outbox SET delivered_at=?,last_error='' WHERE peer_url=? AND event_key=? AND delivered_at IS NULL").bind(now,peer,row.event_key));
       if(updates.length)await db.batch(updates);
