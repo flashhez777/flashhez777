@@ -4,13 +4,28 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-29",
   "workers_dev": true,
-  "observability": { "enabled": true },
-  "vars": { "GITHUB_USERNAME": "flashhez777" },
-  "triggers": { "crons": ["* * * * *"] },
-  "d1_databases": [{
-    "binding": "DB",
-    "database_name": "flash-live-telemetry",
-    "database_id": "GENERATED_BY_SETUP_SCRIPT",
-    "migrations_dir": "migrations"
-  }]
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "GITHUB_USERNAME": "flashhez777",
+    "GITHUB_API_URL": "https://api.github.com",
+    "GITHUB_WEB_URL": "https://github.com",
+    "GITHUB_ALLOWED_OWNERS": "flashhez777",
+    "SYNC_NODE_ID": "flashhez777-primary",
+    "SYNC_PEERS": "[]"
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flash-live-telemetry",
+      "database_id": "GENERATED_BY_SETUP_SCRIPT",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
