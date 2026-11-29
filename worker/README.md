@@ -36,15 +36,33 @@ npm run setup
 
 The bootstrap provisions or reuses the D1 database, applies pending migrations, stores secrets through Wrangler, and deploys a one-minute Cron Trigger. It writes the webhook secret to `.secrets.local` with restricted local file permissions; that file is ignored by Git.
 
-## Cinematic command dashboard
+## Fallen Angel hybrid desktop
 
-The Worker serves a self-contained command environment at `/` and `/dashboard`. Its visual language is inspired by high-end real-time game interfaces: layered atmospheric lighting, a metallic core illustration, depth-aware surfaces, a live topology view, and a historical signal chart.
+The Worker serves the **Fallen Angel desktop environment** at `/` and `/dashboard`. It combines several interface eras into one original shell:
 
-The interface is implemented in `src/dashboard.js` and uses browser-native Canvas, SVG, CSS transforms, and the existing Worker JSON endpoints. It has no third-party runtime CDN, external font dependency, or image-host dependency. The dashboard refreshes its view every five seconds; the collector itself remains on the configured one-minute Cron Trigger, and GitHub webhook delivery can add event-driven updates.
+- **Windows 7:** translucent Aero-inspired title bars, glass surfaces and desktop shortcuts.
+- **Windows 8 / 8.1:** application launcher and pinned live-tile layout.
+- **Windows 10:** Start-menu workflow, taskbar application switching and desktop utilities.
+- **Windows 11:** Fluent-inspired acrylic layers, rounded surfaces, soft depth and restrained motion.
+- **Windows 12-inspired concept:** an experimental adaptive workspace presentation; this is a visual concept label, not a claim about an official Windows release.
+- **Linux / Arch-inspired:** keyboard-oriented navigation, compact system panels and a direct command prompt.
+- **Kali-inspired:** high-contrast operator console and security-tool visual language.
 
-The topology distinguishes the local GitHub API → Worker → D1 data path from remote federation peers actually observed by the receiving node. It does not invent remote nodes when federation is unconfigured. Historical charts use stored snapshot records from `/api/v1/history`; the event stream and health indicators use `/api/v1/telemetry`.
+The fallen-angel art direction uses an obsidian wallpaper, silver insignia, subtle bronze highlights, animated particles and orbital geometry. The main telemetry window contains profile metrics, a GitHub → Worker → D1 topology, service/federation health, historical snapshots and a live event stream.
 
-The HTML route sends a restrictive Content Security Policy, same-origin API access, anti-framing headers, and no-referrer policy. The UI also respects `prefers-reduced-motion`, pauses the ambient animation when the tab is hidden, and uses text-only DOM insertion for event and peer data.
+### Desktop applications
+
+Desktop shortcuts, the applications menu and taskbar launch the Explorer, Network Operations, System Monitor, Control Panel, About and Terminal windows. App windows support focus, drag and maximize/close controls. The main telemetry window can be minimized and restored from the taskbar.
+
+The Arch/Kali-inspired terminal is deliberately a **read-only browser console**, not a host shell. Its allow-listed commands are `help`, `status`, `metrics`, `peers`, `events`, `fastfetch`, `uname`, `date`, `whoami`, and `clear`. It never executes arbitrary commands, shell scripts, `sudo`, or host processes.
+
+### Data and rendering
+
+The UI lives in `src/desktop.js`; `src/dashboard.js` remains the stable entry point imported by the Worker. It uses browser-native CSS, SVG and Canvas and the existing same-origin endpoints: `/api/v1/telemetry`, `/api/v1/history`, and `/health`. It has no third-party runtime CDN, remote fonts or remote image dependencies.
+
+The topology displays the local GitHub API → Worker → D1 path and only remote peers actually observed by the receiving node. No peer, device, CPU or memory statistics are fabricated. The history chart uses stored snapshots; event rows and node labels are inserted as text or escaped markup. Dashboard polling is five seconds; that is the UI refresh interval, not the upstream collection cadence.
+
+The page route sets a restrictive Content Security Policy, anti-framing headers, no-referrer policy and permissions policy. The UI respects `prefers-reduced-motion`, pauses the ambient canvas when the browser tab is hidden, and adapts to narrow screens.
 
 ## Storage model
 
