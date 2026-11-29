@@ -34,6 +34,7 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check worker/src/index.js
+          node --check worker/src/dashboard.js
           node --check worker/setup.mjs
           node --test worker/test/*.test.js
 
