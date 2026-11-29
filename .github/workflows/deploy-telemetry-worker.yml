@@ -26,6 +26,8 @@ jobs:
       GITHUB_ALLOWED_OWNERS: ${{ vars.GITHUB_ALLOWED_OWNERS }}
       SYNC_NODE_ID: ${{ vars.SYNC_NODE_ID }}
       SYNC_PEERS: ${{ vars.SYNC_PEERS }}
+      WORKER_NAME: ${{ vars.WORKER_NAME }}
+      D1_DATABASE_NAME: ${{ vars.D1_DATABASE_NAME }}
       SYNC_SHARED_SECRET: ${{ secrets.SYNC_SHARED_SECRET }}
     steps:
       - name: Check out repository
