@@ -79,6 +79,7 @@ jobs:
               "/api/v1/sync/status", "/api/v1/sync/runs", "/api/v1/sync/run",
               "/api/v1/telemetry", "/api/v1/events", "/api/v1/history",
               "/dashboard.svg", "/webhooks/github", "/api/v1/copyguard/tracker",
+              "/api/v1/copyguard/activity",
               "/robots.txt", "/.well-known/tdmrep.json",
           }
           missing_paths = required_paths - set((openapi.get("paths") or {}).keys())
