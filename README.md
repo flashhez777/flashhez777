@@ -7,6 +7,14 @@
   <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-222222?style=for-the-badge&logo=github&logoColor=F7F5F0" alt="GitHub profile" /></a>
   <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/BADGEMAXXER-COMMUNITY-45443F?style=for-the-badge&logo=discord&logoColor=F7F5F0" alt="BadgeMaxxer Discord community" /></a>
   <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=55534E" alt="GitHub followers" />
+
+  <p>
+    <sub>BADGEMAXXER · CREATOR CREDITS</sub><br/>
+    <a href="https://github.com/itzshadow999"><img src="https://img.shields.io/badge/SHADOW-BADGEMAXXER%20CREATOR-34343B?style=for-the-badge&logo=github&logoColor=E8E5EF" alt="Shadow — BadgeMaxxer creator, GitHub itzshadow999" /></a>
+    <a href="https://github.com/Rockykln"><img src="https://img.shields.io/badge/ROCKYKLN-GITHUB-34343B?style=for-the-badge&logo=github&logoColor=E8E5EF" alt="RockyKln GitHub profile" /></a>
+    <img src="https://img.shields.io/badge/DISCORD-WEPT%20%28ilostmywing%29-34343B?style=for-the-badge&logo=discord&logoColor=E8E5EF" alt="Wept on Discord — username wept, handle ilostmywing" />
+  </p>
+  <p><sub>Shadow — BadgeMaxxer creator · Wept — Discord: <code>wept</code> (<code>ilostmywing</code>) · RockyKln — GitHub</sub></p>
 </div>
 
 <p align="center">
