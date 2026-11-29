@@ -49,6 +49,16 @@ I believe in understanding how things work—not merely making them work once.
   <sub>THREE DISCIPLINES · ONE CONTINUOUS CRAFT</sub>
 </div>
 
+## LIVE SIGNAL · PROFILE TELEMETRY
+
+<div align="center">
+  <img src="./assets/flash-live-telemetry.svg" width="100%" alt="Animated live GitHub telemetry dashboard showing profile metrics, public repository stars and forks, seven-day observed push activity, and latest public event" />
+  <p><sub>AUTOMATED SYNC TARGET · EVERY 30 MINUTES · PUBLIC GITHUB DATA ONLY</sub></p>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/badge/TELEMETRY-LIVE%20SYNC-55534E?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="Open live telemetry workflow" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/blob/main/data/live-telemetry.json"><img src="https://img.shields.io/badge/DATA-JSON%20SNAPSHOT-30302E?style=flat-square&logo=json&logoColor=F7F5F0" alt="View machine-readable telemetry snapshot" /></a>
+  <p><sub>Metrics are refreshed by GitHub Actions. Public event delivery can lag behind the collection time; timestamps show the latest successful snapshot.</sub></p>
+</div>
+
 <p align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
 </p>
