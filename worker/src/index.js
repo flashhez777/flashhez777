@@ -402,6 +402,196 @@ function renderSVG(data){
   const markup=cards.map((v,i)=>{const x=48+i*326;return '<g><rect x="'+x+'" y="88" width="300" height="106" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".5"/><text x="'+(x+18)+'" y="116" fill="#A19F96" font-size="10" letter-spacing="2">'+esc(v[0])+'</text><text x="'+(x+18)+'" y="160" fill="url(#silver)" font-family="Georgia,serif" font-size="36">'+esc(v[1])+'</text><text x="'+(x+18)+'" y="180" fill="#77756F" font-size="8" letter-spacing="1.2">'+esc(v[2])+'</text></g>';}).join("");
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="330" viewBox="0 0 1400 330" role="img" aria-labelledby="title desc"><title id="title">FLASH — Live GitHub Telemetry</title><desc id="desc">Public GitHub profile metrics refreshed by a Cloudflare Worker. Last poll: '+esc(s.generated_at||"awaiting sync")+'</desc><defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080808"/><stop offset=".55" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F7F5F0"/><stop offset=".5" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient></defs><rect width="1400" height="330" rx="22" fill="url(#background)"/><rect x="1" y="1" width="1398" height="328" rx="21" fill="none" stroke="#A19F96" stroke-opacity=".25"/><g font-family="Arial,Helvetica,sans-serif"><circle cx="55" cy="40" r="5" fill="#E7E4DC"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle><text x="74" y="44" fill="#E7E4DC" font-size="12" letter-spacing="3">LIVE SIGNAL / '+esc(String(status).toUpperCase())+'</text><text x="1345" y="43" text-anchor="end" fill="#A19F96" font-size="9" letter-spacing="2">CLOUDFLARE WORKER · WEBHOOK + 1-MIN POLL</text>'+markup+'<text x="58" y="234" fill="#A19F96" font-size="10" letter-spacing="2">7-DAY ACTIVITY</text><text x="58" y="266" fill="url(#silver)" font-family="Georgia,serif" font-size="30">'+esc(a.pushes_7d??"—")+' PUSHES</text><text x="310" y="266" fill="url(#silver)" font-family="Georgia,serif" font-size="30">'+esc(a.events_7d??"—")+' EVENTS</text><text x="58" y="301" fill="#77756F" font-size="9" letter-spacing="1.2">LAST SUCCESSFUL SYNC: '+esc(s.last_successful_sync||"NOT YET AVAILABLE")+'</text><text x="1345" y="301" text-anchor="end" fill="#77756F" font-size="9" letter-spacing="1.2">'+esc(l.summary||"AWAITING PUBLIC ACTIVITY")+'</text></g></svg>';
 }
+
+function constantTimeEqual(left,right){
+  const a=new TextEncoder().encode(String(left||"")),b=new TextEncoder().encode(String(right||""));
+  let difference=a.length^b.length;
+  const length=Math.max(a.length,b.length);
+  for(let i=0;i<length;i++)difference|=(a[i]||0)^(b[i]||0);
+  return difference===0;
+}
+function validSyncRequestId(value){
+  return typeof value==="string"&&/^[A-Za-z0-9._:-]{8,100}$/.test(value);
+}
+function syncApiManifest(env){
+  return {
+    service:"FLASH SYNC",
+    api_version:"1.0.0",
+    protocol_version:1,
+    generated_at:isoNow(),
+    node:{id:nodeId(env),github_web_origin:instanceOrigin(env.GITHUB_WEB_URL||"https://github.com"),role:"collector-and-federation-node"},
+    design:"One versioned API surface for GitHub collection, signed webhooks, normalized event storage, D1 history, peer federation and watchdog health.",
+    sources:[
+      {id:"github-profile",kind:"github-rest",cadence:"every-minute",data:["followers","public_repositories","following"]},
+      {id:"owned-repositories",kind:"github-rest",cadence:"every-minute",data:["stars","forks","repository_count"],limit:1000},
+      {id:"github-public-events",kind:"github-rest",cadence:"five-minute-fallback",data:["public_repository_events"]},
+      {id:"github-webhooks",kind:"signed-webhook",cadence:"event-driven",data:["push","pull_request","issues","issue_comment","release","create","delete","star","fork","workflow_run"]},
+      {id:"federation-peers",kind:"hmac-worker-api",cadence:"every-minute-outbox",data:["normalized_events"]}
+    ],
+    sinks:["telemetry_snapshots","telemetry_events","sync_outbox","sync_runs","dashboard","json-api","svg-dashboard","health-watchdog"],
+    endpoints:[
+      {method:"GET",path:"/api/v1/sync",auth:"public",purpose:"API manifest and current sync status"},
+      {method:"GET",path:"/api/v1/sync/manifest",auth:"public",purpose:"Versioned API contract, data sources and sinks"},
+      {method:"GET",path:"/api/v1/sync/status",auth:"public",purpose:"Collector, GitHub source, storage and federation status"},
+      {method:"GET",path:"/api/v1/sync/runs?limit=20",auth:"public",purpose:"Recent orchestration run history"},
+      {method:"POST",path:"/api/v1/sync/run",auth:"bearer-token",purpose:"Trigger a full GitHub collection and federation outbox dispatch"},
+      {method:"POST",path:"/api/v1/sync",auth:"hmac-sha256-peer",purpose:"Receive an authenticated and deduplicated federation batch"},
+      {method:"POST",path:"/webhooks/github",auth:"github-hmac-sha256",purpose:"Receive repository webhooks"}
+    ],
+    authentication:{
+      read_api:"Public-data-only GET endpoints",
+      manual_run:"Authorization: Bearer FLASH_SYNC_API_TOKEN",
+      peer_transport:"HMAC-SHA256 with five-minute timestamp window and SYNC_SHARED_SECRET",
+      github_webhooks:"X-Hub-Signature-256 and GITHUB_WEBHOOK_SECRET"
+    },
+    cadence:{
+      collector_cron:"* * * * *",
+      github_profile_and_repositories:"approximately every 60 seconds",
+      public_event_fallback:"at least every 5 minutes",
+      webhook_ingestion:"event-driven",
+      peer_outbox_dispatch:"each collector run",
+      dashboard_refresh:"5 seconds",
+      manual_trigger_cooldown_seconds:30
+    },
+    guarantees:[
+      "event fingerprints and delivery IDs are deduplicated",
+      "federation batches require signed, fresh requests",
+      "peer outbox delivery requires a valid acknowledgement",
+      "manual sync runs are recorded and globally serialized per D1 database",
+      "public data only; private repository content is not fetched"
+    ]
+  };
+}
+async function getSyncStatus(db,env){
+  const [healthValue,lastRun,eventCount,snapshotCount,webhookRow,pendingCount,lastPublicFeedPoll]=await Promise.all([
+    getState(db,"sync_health"),
+    db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,profile_status,repositories_status,public_events_status,events_7d,pushes_7d,configured_peers,pending_events,error_summary FROM sync_runs ORDER BY started_at DESC LIMIT 1").first(),
+    db.prepare("SELECT COUNT(*) AS count FROM telemetry_events").first(),
+    db.prepare("SELECT COUNT(*) AS count FROM telemetry_snapshots").first(),
+    db.prepare("SELECT received_at,event_name FROM webhook_deliveries ORDER BY received_at DESC LIMIT 1").first(),
+    db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE delivered_at IS NULL").first(),
+    getState(db,"last_public_feed_poll")
+  ]);
+  const health=safeParse(healthValue,{status:"waiting_for_first_sync"});
+  const snapshot=await latestSnapshot(db);
+  const federation=await federationHealth(db,env);
+  const lastSuccess=health.last_successful_sync||null;
+  const age=lastSuccess?Math.max(0,Math.floor((Date.now()-Date.parse(lastSuccess))/1000)):null;
+  const status=health.status==="healthy"&&["degraded","misconfigured","pending"].includes(federation.status)?"degraded":(age!==null&&age>180?"stale":health.status||"waiting_for_first_sync");
+  const collection=snapshot&&snapshot.collection||{};
+  return {
+    service:"flash-sync",
+    api_version:"1.0.0",
+    generated_at:isoNow(),
+    node:{id:nodeId(env),github_instance:instanceOrigin(env.GITHUB_WEB_URL||"https://github.com")},
+    status,
+    last_successful_sync:lastSuccess,
+    seconds_since_success:age,
+    last_public_event_poll:lastPublicFeedPoll||null,
+    last_webhook:webhookRow?{received_at:webhookRow.received_at,event:webhookRow.event_name}:null,
+    sources:{
+      github_profile:collection.github_profile||"waiting",
+      owned_public_repositories:collection.owned_public_repositories||"waiting",
+      public_event_feed:collection.public_event_feed||"waiting",
+      github_webhooks:webhookRow?"receiving":"awaiting_first_webhook",
+      federation:federation.status
+    },
+    storage:{
+      events:Number(eventCount&&eventCount.count||0),
+      snapshots:Number(snapshotCount&&snapshotCount.count||0),
+      pending_outbox_events:Number(pendingCount&&pendingCount.count||0)
+    },
+    manual_trigger:{available:Boolean(env.FLASH_SYNC_API_TOKEN),cooldown_seconds:30},
+    latest_run:lastRun||null,
+    errors:health.errors||[],
+    federation
+  };
+}
+async function getSyncRuns(db,limit){
+  const rows=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,profile_status,repositories_status,public_events_status,events_7d,pushes_7d,configured_peers,pending_events,error_summary FROM sync_runs ORDER BY started_at DESC LIMIT ?").bind(limit).all();
+  return rows.results||[];
+}
+async function runUnifiedSync(env,{trigger="cron",requestId=null}={}){
+  const db=env.DB,runId=crypto.randomUUID(),started=isoNow(),startedMs=Date.now();
+  if(requestId){
+    const previous=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
+    if(previous)return {duplicate:true,busy:false,run:previous};
+  }
+  const oldLock=await db.prepare("SELECT owner_id,expires_at FROM sync_locks WHERE lock_key='collector'").first();
+  const expires=new Date(Date.now()+10*60*1000).toISOString();
+  const lock=await db.prepare("INSERT INTO sync_locks(lock_key,owner_id,expires_at) VALUES('collector',?,?) ON CONFLICT(lock_key) DO UPDATE SET owner_id=excluded.owner_id,expires_at=excluded.expires_at WHERE sync_locks.expires_at<=? RETURNING owner_id")
+    .bind(runId,expires,started).first();
+  if(!lock){
+    if(requestId){
+      const previous=await db.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
+      if(previous)return {duplicate:true,busy:false,run:previous};
+    }
+    const active=await db.prepare("SELECT owner_id,expires_at FROM sync_locks WHERE lock_key='collector'").first();
+    return {busy:true,run:{run_id:null,trigger,started_at:started,status:"busy",active_run_id:active&&active.owner_id||null,lock_expires_at:active&&active.expires_at||null}};
+  }
+  if(oldLock&&oldLock.owner_id!==runId&&oldLock.expires_at<=started){
+    await db.prepare("UPDATE sync_runs SET status='stale',finished_at=?,error_summary='Execution lock expired before the run completed.' WHERE run_id=? AND status='running'")
+      .bind(started,oldLock.owner_id).run();
+  }
+  try{
+    await db.prepare("INSERT INTO sync_runs(run_id,request_id,trigger,started_at,status) VALUES(?,?,?,?,'running')")
+      .bind(runId,requestId,trigger,started).run();
+    let snapshot=null,dispatch={enabled:false,configured_peers:0,pending_events:0,peers:[]},errors=[];
+    try{
+      snapshot=await collectTelemetry(env);
+      dispatch=await dispatchOutbox(env);
+      if(snapshot&&snapshot.collection&&Array.isArray(snapshot.collection.errors))errors.push(...snapshot.collection.errors);
+      if(dispatch.misconfigured)errors.push("Federation peers are configured but SYNC_SHARED_SECRET is missing.");
+      for(const peer of dispatch.peers||[])if(peer.status==="degraded")errors.push("Peer "+peer.url+": "+(peer.error||"delivery failed"));
+    }catch(error){
+      errors.push(String(error&&error.message||error).slice(0,500));
+      await setState(db,"sync_health",JSON.stringify({status:"degraded",last_attempt:started,last_successful_sync:await getState(db,"last_successful_sync"),errors}));
+      await setState(db,"last_error",errors.join(" | "));
+    }
+    const healthy=Boolean(snapshot&&snapshot.status==="healthy"&&errors.length===0);
+    const status=healthy?"healthy":"degraded",finished=isoNow(),duration=Date.now()-startedMs;
+    const activity=snapshot&&snapshot.activity||{};
+    const collection=snapshot&&snapshot.collection||{};
+    const profileStatus=collection.github_profile||"error";
+    const repositoryStatus=collection.owned_public_repositories||"error";
+    const publicEventsStatus=collection.public_event_feed||"error";
+    const pending=Number(dispatch.pending_events||0),configured=Number(dispatch.configured_peers||0);
+    await db.prepare("UPDATE sync_runs SET finished_at=?,status=?,duration_ms=?,profile_status=?,repositories_status=?,public_events_status=?,events_7d=?,pushes_7d=?,configured_peers=?,pending_events=?,error_summary=? WHERE run_id=?")
+      .bind(finished,status,duration,profileStatus,repositoryStatus,publicEventsStatus,Number(activity.events_7d||0),Number(activity.pushes_7d||0),configured,pending,errors.join(" | ").slice(0,1500),runId).run();
+    return {busy:false,duplicate:false,run:{run_id:runId,request_id:requestId,trigger,started_at:started,finished_at:finished,status,duration_ms:duration,profile_status:profileStatus,repositories_status:repositoryStatus,public_events_status:publicEventsStatus,events_7d:Number(activity.events_7d||0),pushes_7d:Number(activity.pushes_7d||0),configured_peers:configured,pending_events:pending,error_summary:errors.join(" | ").slice(0,1500)},federation:dispatch};
+  }finally{
+    await db.prepare("DELETE FROM sync_locks WHERE lock_key='collector' AND owner_id=?").bind(runId).run();
+  }
+}
+async function handleManualSync(request,env){
+  if(!env.FLASH_SYNC_API_TOKEN)return json({error:"Manual sync is not configured. Set FLASH_SYNC_API_TOKEN as a Worker secret."},503);
+  const authorization=request.headers.get("authorization")||"";
+  const supplied=authorization.startsWith("Bearer ")?authorization.slice(7):"";
+  if(!constantTimeEqual(env.FLASH_SYNC_API_TOKEN,supplied))return json({error:"Unauthorized"},401);
+  const length=Number(request.headers.get("content-length")||0);
+  if(length>2048)return json({error:"Request body too large"},413);
+  const raw=await request.arrayBuffer();
+  if(raw.byteLength>2048)return json({error:"Request body too large"},413);
+  if(raw.byteLength){
+    const body=safeParse(new TextDecoder().decode(raw),null);
+    if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).some(key=>key!=="mode")||(body.mode!==undefined&&body.mode!=="full"))return json({error:"Only an optional {\"mode\":\"full\"} request is supported."},400);
+  }
+  const requestId=request.headers.get("idempotency-key")||request.headers.get("x-flash-request-id")||null;
+  if(requestId&&!validSyncRequestId(requestId))return json({error:"Idempotency key must be 8–100 characters using letters, numbers, dot, underscore, colon or hyphen."},400);
+  if(requestId){
+    const existing=await env.DB.prepare("SELECT run_id,request_id,trigger,started_at,finished_at,status,duration_ms,error_summary FROM sync_runs WHERE request_id=?").bind(requestId).first();
+    if(existing)return json({api:"flash-sync",accepted:true,duplicate:true,run:existing},200);
+  }
+  const latest=await env.DB.prepare("SELECT started_at FROM sync_runs WHERE trigger='api' ORDER BY started_at DESC LIMIT 1").first();
+  if(latest&&Date.now()-Date.parse(latest.started_at)<30000){
+    const retry=Math.max(1,Math.ceil((30000-(Date.now()-Date.parse(latest.started_at)))/1000));
+    return json({error:"Manual sync cooldown is active.",retry_after_seconds:retry},429,{"retry-after":String(retry)});
+  }
+  const result=await runUnifiedSync(env,{trigger:"api",requestId});
+  if(result.busy)return json({api:"flash-sync",accepted:false,busy:true,run:result.run},409);
+  return json({api:"flash-sync",accepted:true,duplicate:Boolean(result.duplicate),run:result.run,federation:result.federation||null},200);
+}
+
 async function route(request,env){
   const url=new URL(request.url);
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
