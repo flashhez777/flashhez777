@@ -219,3 +219,23 @@ test("timeline comparison safely handles an empty history", () => {
   const result = compareCopyGuardTimeline([]);
   assert.equal(result.available, false);
 });
+
+test("Claude activity identifies bot-authored PRs even before any bot commit is present", () => {
+  const result = buildClaudeActivity({
+    pullRequests: [{
+      number: 44,
+      title: "Bot-authored change",
+      user: "claude[bot]",
+      user_id: 41898282,
+      state: "open",
+      created_at: "2026-11-29T11:00:00Z",
+      html_url: "https://github.com/example/repo/pull/44"
+    }],
+    now: "2026-11-29T11:05:00Z"
+  });
+  assert.equal(result.counts.bot_commits, 0);
+  assert.equal(result.counts.bot_pull_requests, 1);
+  assert.equal(result.pull_requests[0].number, 44);
+  assert.equal(result.activity_log[0].type, "claude_bot_pull_request");
+  assert.equal(result.activity_log[0].severity, "blocked_identity");
+});
