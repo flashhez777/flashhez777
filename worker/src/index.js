@@ -328,7 +328,7 @@ async function inspectClaudeActivity(env,target,pullRequests,previousState){
   }else{
     errors.push("Workflow-run inspection returned an unexpected response.");
   }
-  return buildClaudeActivity({commits,workflowRuns,previous:previousState||{},errors,now:isoNow()});
+  return buildClaudeActivity({commits,pullRequests,workflowRuns,previous:previousState||{},errors,now:isoNow()});
 }
 
 async function refreshCopyGuardTracker(env){
@@ -378,6 +378,7 @@ async function refreshCopyGuardTracker(env){
     draft:Boolean(item.draft),
     merged:Boolean(item.merged_at),
     user:String(item.user&&item.user.login||"").slice(0,100),
+    user_id:Number.isFinite(Number(item.user&&item.user.id))?Number(item.user.id):null,
     html_url:String(item.html_url||""),
     created_at:item.created_at||null,
     updated_at:item.updated_at||null,
