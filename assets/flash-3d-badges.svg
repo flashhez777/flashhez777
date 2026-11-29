@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="286" viewBox="0 0 1400 286" role="img" aria-labelledby="title desc">
 <title id="title">Flash — Silver edition 3D badges</title>
-<desc id="desc">Five smoothly floating obsidian and silver 3D badges for Node.js, Python, C++, Discord, and GitHub, with subtle light sweeps.</desc>
+<desc id="desc">Five smoothly floating obsidian and silver 3D badges for Node.js, Python, C++, BadgeMaxxer, and GitHub, with subtle light sweeps.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#171717"/><stop offset="1" stop-color="#050505"/></linearGradient>
-  <linearGradient id="face" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#444"/><stop offset=".12" stop-color="#242424"/><stop offset=".58" stop-color="#111"/><stop offset="1" stop-color="#090909"/></linearGradient>
-  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd"/><stop offset=".08" stop-color="#777"/><stop offset=".35" stop-color="#353535"/><stop offset="1" stop-color="#050505"/></linearGradient>
-  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#d8d8d8"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
-  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".48"/><stop offset=".52" stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="mist"><stop offset="0" stop-color="#eee" stop-opacity=".14"/><stop offset="1" stop-color="#aaa" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B0A"/><stop offset=".52" stop-color="#1A1A19"/><stop offset="1" stop-color="#070707"/></linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#575650"/><stop offset=".12" stop-color="#2D2C29"/><stop offset=".58" stop-color="#151513"/><stop offset="1" stop-color="#0B0B0A"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAE7DF"/><stop offset=".08" stop-color="#85827B"/><stop offset=".35" stop-color="#484640"/><stop offset="1" stop-color="#070707"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".4" stop-color="#D9D6CE"/><stop offset="1" stop-color="#A29E9568E"/></linearGradient>
+  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7F5F0" stop-opacity="0"/><stop offset=".48" stop-color="#F7F5F0" stop-opacity=".48"/><stop offset=".52" stop-color="#F7F5F0" stop-opacity=".78"/><stop offset="1" stop-color="#F7F5F0" stop-opacity="0"/></linearGradient>
+  <radialGradient id="mist"><stop offset="0" stop-color="#F0EEE8" stop-opacity=".14"/><stop offset="1" stop-color="#B4B0A7" stop-opacity="0"/></radialGradient>
   <filter id="drop" x="-35%" y="-40%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".62"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="haze"><feGaussianBlur stdDeviation="18"/></filter>
   <g id="card">
-    <path d="M12 16 L26 29 H228 L216 143 H26 L12 130Z" fill="url(#edge)" stroke="#aaa" stroke-opacity=".4" stroke-width="1"/>
+    <path d="M12 16 L26 29 H228 L216 143 H26 L12 130Z" fill="url(#edge)" stroke="#B4B0A7" stroke-opacity=".4" stroke-width="1"/>
     <path d="M12 16 Q12 8 22 8 H218 Q230 8 230 20 V125 Q230 137 218 137 H24 Q12 137 12 125Z" fill="url(#face)" stroke="#bdbdbd" stroke-opacity=".76" stroke-width="1.25"/>
-    <path d="M23 18 H218" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <path d="M23 18 H218" stroke="#F7F5F0" stroke-opacity=".38" stroke-width="1.2"/>
     <path d="M23 126 H218" stroke="#000" stroke-opacity=".85"/>
-    <path d="M23 22 H218 V122 H23Z" fill="none" stroke="#fff" stroke-opacity=".1"/>
-    <path d="M22 18 L31 10 H210" fill="none" stroke="#fff" stroke-opacity=".2"/>
-    <circle cx="27" cy="33" r="2" fill="#aaa" opacity=".6"/>
-    <circle cx="215" cy="33" r="2" fill="#aaa" opacity=".6"/>
-    <circle cx="27" cy="111" r="2" fill="#aaa" opacity=".6"/>
-    <circle cx="215" cy="111" r="2" fill="#aaa" opacity=".6"/>
+    <path d="M23 22 H218 V122 H23Z" fill="none" stroke="#F7F5F0" stroke-opacity=".1"/>
+    <path d="M22 18 L31 10 H210" fill="none" stroke="#F7F5F0" stroke-opacity=".2"/>
+    <circle cx="27" cy="33" r="2" fill="#B4B0A7" opacity=".6"/>
+    <circle cx="215" cy="33" r="2" fill="#B4B0A7" opacity=".6"/>
+    <circle cx="27" cy="111" r="2" fill="#B4B0A7" opacity=".6"/>
+    <circle cx="215" cy="111" r="2" fill="#B4B0A7" opacity=".6"/>
   </g>
 </defs>
 <rect width="1400" height="286" rx="22" fill="url(#bg)"/>
 <ellipse cx="700" cy="141" rx="620" ry="125" fill="url(#mist)" filter="url(#haze)"/>
-<path d="M40 26 H1360 M40 259 H1360" stroke="#aaa" stroke-opacity=".12"/>
+<path d="M40 26 H1360 M40 259 H1360" stroke="#B4B0A7" stroke-opacity=".12"/>
 <g fill="none" stroke="#bcbcbc" stroke-opacity=".16">
   <ellipse cx="700" cy="139" rx="590" ry="91"/>
   <ellipse cx="700" cy="139" rx="590" ry="91" stroke-dasharray="1 13">
     <animateTransform attributeName="transform" type="rotate" from="0 700 139" to="360 700 139" dur="110s" repeatCount="indefinite"/>
   </ellipse>
 </g>
-<g fill="#eee" opacity=".55">
+<g fill="#F0EEE8" opacity=".55">
   <circle cx="74" cy="76" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="5.6s" repeatCount="indefinite"/></circle>
   <circle cx="313" cy="228" r="1.2"><animate attributeName="opacity" values=".08;.7;.08" dur="6.8s" repeatCount="indefinite"/></circle>
   <circle cx="701" cy="35" r="1.3"><animate attributeName="opacity" values=".08;.8;.08" dur="6s" repeatCount="indefinite"/></circle>
@@ -43,9 +43,9 @@
   <g transform="translate(30 55)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="9s" repeatCount="indefinite"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">RUNTIME</text>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#A29E95">RUNTIME</text>
       <text x="121" y="88" font-family="Georgia,serif" font-size="29" letter-spacing="1.3" fill="url(#silver)">Node.js</text>
-      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">BACKEND · APIS</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#85827B">BACKEND · APIS</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8s" repeatCount="indefinite"/>
       </path>
@@ -54,9 +54,9 @@
   <g transform="translate(302 48)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0;0 -4;0 0" dur="10s" begin="-2s" repeatCount="indefinite"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">LANGUAGE</text>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#A29E95">LANGUAGE</text>
       <text x="121" y="88" font-family="Georgia,serif" font-size="29" letter-spacing="1.3" fill="url(#silver)">Python</text>
-      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">AI · AUTOMATION</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#85827B">AI · AUTOMATION</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8.6s" begin="-2s" repeatCount="indefinite"/>
       </path>
@@ -65,9 +65,9 @@
   <g transform="translate(574 55)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 5;0 0" dur="9.4s" begin="-4s" repeatCount="indefinite"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">SYSTEMS</text>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#A29E95">SYSTEMS</text>
       <text x="121" y="88" font-family="Georgia,serif" font-size="34" letter-spacing="2" fill="url(#silver)">C++</text>
-      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">NATIVE · PERFORMANCE</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#85827B">NATIVE · PERFORMANCE</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="9s" begin="-3.6s" repeatCount="indefinite"/>
       </path>
@@ -76,9 +76,9 @@
   <g transform="translate(846 48)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0;0 -4;0 0" dur="9.8s" begin="-1s" repeatCount="indefinite"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">COMMUNITY</text>
-      <text x="121" y="88" font-family="Georgia,serif" font-size="27" letter-spacing="1" fill="url(#silver)">Discord</text>
-      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">CONNECT · CHAT</text>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#A29E95">DISCORD COMMUNITY</text>
+      <text x="121" y="88" font-family="Georgia,serif" font-size="22" letter-spacing=".2" fill="url(#silver)">BadgeMaxxer</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#85827B">SERVER INVITE</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8.4s" begin="-1.7s" repeatCount="indefinite"/>
       </path>
@@ -87,14 +87,14 @@
   <g transform="translate(1118 55)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="10.2s" begin="-3s" repeatCount="indefinite"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">DEVELOPER</text>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#A29E95">DEVELOPER</text>
       <text x="121" y="88" font-family="Georgia,serif" font-size="27" letter-spacing="1" fill="url(#silver)">GitHub</text>
-      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">CODE · OPEN SOURCE</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#85827B">CODE · OPEN SOURCE</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8.8s" begin="-4s" repeatCount="indefinite"/>
       </path>
     </g>
   </g>
 </g>
-<text x="700" y="279" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="5" fill="#777">F L A S H  ·  OBSIDIAN / SILVER</text>
+<text x="700" y="279" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="5" fill="#85827B">F L A S H  ·  OBSIDIAN / SILVER</text>
 </svg>
