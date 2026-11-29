@@ -1,4 +1,4 @@
-name: Fetch Shadow Discord avatar decoration
+name: Fetch Discord profile decorations
 
 on:
   push:
@@ -11,12 +11,12 @@ permissions:
   contents: read
 
 jobs:
-  fetch-decoration:
+  fetch-decorations:
     runs-on: ubuntu-latest
     steps:
       - name: Check out profile assets
         uses: actions/checkout@v4
-      - name: Fetch Discord animated avatar decoration
+      - name: Fetch Shadow and wept Discord animated decorations
         shell: bash
         run: |
           set -euo pipefail
@@ -26,35 +26,39 @@ jobs:
           curl --fail --location --silent --show-error --retry 4 \
             "https://cdn.discordapp.com/media/v1/collectibles-shop/1144058844004233369/animated" \
             --output artifact/shadow-discord-decoration.png
+          curl --fail --location --silent --show-error --retry 4 \
+            "https://cdn.discordapp.com/media/v1/collectibles-shop/1538991362601656420/animated?size=1024" \
+            --output artifact/wept-discord-decoration.png
           python3 - <<'PY'
           from pathlib import Path
           import struct
-          data = Path("artifact/shadow-discord-decoration.png").read_bytes()
-          if data[:8] != bytes((137, 80, 78, 71, 13, 10, 26, 10)):
-              raise SystemExit("Discord decoration response is not a PNG/APNG")
-          offset = 8
-          chunks = []
-          width = height = None
-          while offset + 12 <= len(data):
-              size = struct.unpack(">I", data[offset:offset+4])[0]
-              kind = data[offset+4:offset+8]
-              payload = data[offset+8:offset+8+size]
-              if kind == b"IHDR":
-                  width, height = struct.unpack(">II", payload[:8])
-              if kind == b"acTL":
-                  frames, loops = struct.unpack(">II", payload[:8])
-                  chunks.append(("APNG", frames, loops))
-              offset += size + 12
-              if kind == b"IEND":
-                  break
-          print(f"Downloaded {len(data)} bytes; dimensions={width}x{height}; animation={chunks or 'not declared'}")
-          if not any(item[0] == "APNG" for item in chunks):
-              raise SystemExit("The /animated endpoint did not return an APNG animation.")
+
+          for name in ("shadow-discord-decoration.png", "wept-discord-decoration.png"):
+              data = (Path("artifact") / name).read_bytes()
+              if data[:8] != bytes((137, 80, 78, 71, 13, 10, 26, 10)):
+                  raise SystemExit(f"{name}: response is not a PNG/APNG")
+              offset = 8
+              frames = loops = 0
+              width = height = 0
+              while offset + 12 <= len(data):
+                  size = struct.unpack(">I", data[offset:offset+4])[0]
+                  kind = data[offset+4:offset+8]
+                  payload = data[offset+8:offset+8+size]
+                  if kind == b"IHDR":
+                      width, height = struct.unpack(">II", payload[:8])
+                  elif kind == b"acTL":
+                      frames, loops = struct.unpack(">II", payload[:8])
+                  offset += size + 12
+                  if kind == b"IEND":
+                      break
+              if not frames:
+                  raise SystemExit(f"{name}: Discord /animated endpoint did not return APNG frames")
+              print(f"{name}: {len(data)} bytes, {width}x{height}, {frames} frames, loops={loops}")
           PY
-      - name: Upload source animation artifact
+      - name: Upload source animations and profile SVGs
         uses: actions/upload-artifact@v4
         with:
-          name: shadow-discord-decoration
+          name: discord-profile-decoration-sources
           path: artifact/
           if-no-files-found: error
           retention-days: 1
