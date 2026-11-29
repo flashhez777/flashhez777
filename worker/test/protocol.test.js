@@ -10,7 +10,8 @@ import {
   eventFingerprint,
   syncApiManifest,
   constantTimeEqual,
-  validSyncRequestId
+  validSyncRequestId,
+  runUnifiedSync
 } from "../src/index.js";
 
 test("peer configuration accepts unique HTTPS endpoints only", () => {
@@ -117,4 +118,50 @@ test("manifest route remains public and manual full-sync route requires its bear
     headers: { origin: "https://client.example", "access-control-request-headers": "authorization,idempotency-key" }
   }), {});
   assert.match(preflight.headers.get("access-control-allow-headers") || "", /authorization/);
+});
+
+test("unified sync refuses a concurrent collector run when the D1 lock is held", async () => {
+  const db = {
+    prepare(sql) {
+      return {
+        bind() { return this; },
+        async first() {
+          if (sql.includes("SELECT owner_id,expires_at FROM sync_locks")) {
+            return { owner_id: "active-run", expires_at: new Date(Date.now() + 60000).toISOString() };
+          }
+          if (sql.includes("INSERT INTO sync_locks")) return null;
+          throw new Error("Unexpected query: " + sql);
+        }
+      };
+    }
+  };
+  const result = await runUnifiedSync({ DB: db }, { trigger: "api" });
+  assert.equal(result.busy, true);
+  assert.equal(result.run.status, "busy");
+  assert.equal(result.run.active_run_id, "active-run");
+});
+
+test("unified sync returns the original run for a previously used idempotency key", async () => {
+  const existing = {
+    run_id: "prior-run",
+    request_id: "desktop-run-0001",
+    trigger: "api",
+    started_at: "2026-11-29T08:00:00.000Z",
+    status: "healthy"
+  };
+  const db = {
+    prepare(sql) {
+      return {
+        bind() { return this; },
+        async first() {
+          if (sql.includes("WHERE request_id=?")) return existing;
+          throw new Error("Unexpected query: " + sql);
+        }
+      };
+    }
+  };
+  const result = await runUnifiedSync({ DB: db }, { trigger: "api", requestId: "desktop-run-0001" });
+  assert.equal(result.duplicate, true);
+  assert.equal(result.busy, false);
+  assert.equal(result.run.run_id, "prior-run");
 });
