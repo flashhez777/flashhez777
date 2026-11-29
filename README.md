@@ -1,23 +1,36 @@
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,25:141414,55:303030,80:626262,100:969696&height=245&section=header&text=F%20L%20A%20S%20H&fontSize=76&fontColor=F5F5F5&fontAlignY=38&desc=FALLEN%20ANGEL%20%7C%20DARK%20BY%20DESIGN&descSize=14&descAlignY=62&animation=twinkling" width="100%" alt="Animated Flash Fallen Angel header" />
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=500&size=16&duration=2800&pause=850&color=C8C8C8&background=00000000&center=true&vCenter=true&width=800&height=42&lines=SOFTWARE+ENGINEERING;ARTIFICIAL+INTELLIGENCE;AUTOMATION+%26+SYSTEMS;NODE.JS+%2F+PYTHON+%2F+C%2B%2B&repeat=true" alt="Animated typing text: Software engineering, artificial intelligence, automation, and primary languages" />
+  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=600&size=16&duration=2600&pause=800&color=D0D0D0&background=00000000&center=true&vCenter=true&width=850&height=42&lines=SOFTWARE+ENGINEERING;ARTIFICIAL+INTELLIGENCE;AUTOMATION+%26+SYSTEMS;NODE.JS+%2F+PYTHON+%2F+C%2B%2B&repeat=true" alt="Animated role and language display" />
   <br/>
-  <img src="https://media3.giphy.com/media/ulOgzpPlkVov4pbiJJ/giphy.gif" width="104" alt="Looping black and white feather animation" />
+  <img src="https://media3.giphy.com/media/ulOgzpPlkVov4pbiJJ/giphy.gif" width="96" alt="Looping monochrome feather" />
   <br/>
-  <sub><a href="https://giphy.com/gifs/loop-feather-blackwhite-ulOgzpPlkVov4pbiJJ">Feather animation by Dragevex</a></sub>
+  <sub>FALLEN ANGEL — BUILT BEYOND THE ORDINARY</sub>
+  <br/><br/>
+  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-181818?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub profile" /></a>
+  <a href="https://discord.com/app"><img src="https://img.shields.io/badge/DISCORD-OPEN%20APP-444444?style=for-the-badge&logo=discord&logoColor=FFFFFF" alt="Open Discord" /></a>
+  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=FFFFFF&label=FOLLOWERS&color=333333" alt="GitHub followers" />
+  <img src="https://img.shields.io/github/stars/flashhez777/flashhez777?style=for-the-badge&logo=github&logoColor=FFFFFF&label=PROFILE%20STARS&color=555555" alt="Profile repository stars" />
   <br/><br/>
   <img src="https://img.shields.io/badge/LEARN-111111?style=for-the-badge&labelColor=050505&color=333333" alt="Learn" />
   <img src="https://img.shields.io/badge/BUILD-333333?style=for-the-badge&labelColor=050505&color=555555" alt="Build" />
   <img src="https://img.shields.io/badge/REFINE-666666?style=for-the-badge&labelColor=050505&color=888888" alt="Refine" />
-  <br/><br/>
-  <img src="https://img.shields.io/badge/PRIMARY-NODE.JS-171717?style=flat-square&logo=nodedotjs&logoColor=FFFFFF" alt="Primary language: Node.js" />
-  <img src="https://img.shields.io/badge/PRIMARY-PYTHON-333333?style=flat-square&logo=python&logoColor=FFFFFF" alt="Primary language: Python" />
-  <img src="https://img.shields.io/badge/PRIMARY-C%2B%2B-555555?style=flat-square&logo=cplusplus&logoColor=FFFFFF" alt="Primary language: C++" />
 </div>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=10&duration=2400&pause=500&color=888888&background=00000000&center=true&vCenter=true&width=760&height=22&lines=%E2%94%81%E2%94%81%E2%94%81+%E2%9C%A6+%E2%94%81%E2%94%81%E2%94%81&repeat=true" alt="Animated silver divider" />
-</p>
+---
+
+## ✦ 3D Identity Badges
+
+<div align="center">
+  <img src="./assets/flash-3d-badges.svg" width="100%" alt="Flash's metallic 3D identity badges: Node.js, Python, C++, Discord, GitHub" />
+</div>
+
+<div align="center">
+  <img src="https://img.shields.io/badge/PRIMARY_NODE.JS-111111?style=flat-square&logo=nodedotjs&logoColor=FFFFFF" alt="Node.js" />
+  <img src="https://img.shields.io/badge/PRIMARY_PYTHON-333333?style=flat-square&logo=python&logoColor=FFFFFF" alt="Python" />
+  <img src="https://img.shields.io/badge/PRIMARY_C%2B%2B-555555?style=flat-square&logo=cplusplus&logoColor=FFFFFF" alt="C++" />
+  <img src="https://img.shields.io/badge/AI_EXPLORER-444444?style=flat-square&logo=openai&logoColor=FFFFFF" alt="AI explorer" />
+  <img src="https://img.shields.io/badge/SYSTEMS_BUILDER-666666?style=flat-square&logo=linux&logoColor=FFFFFF" alt="Systems builder" />
+</div>
 
 ## ✦ About
 
@@ -26,10 +39,6 @@ I am driven by curiosity, complex systems, and the challenge of turning ambitiou
 I believe in understanding how things work, questioning assumptions, experimenting without fear of failure, and refining every result through evidence and iteration.
 
 **My approach:** understand deeply, build carefully, test honestly, and keep improving.
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=10&duration=2400&pause=500&color=888888&background=00000000&center=true&vCenter=true&width=760&height=22&lines=%E2%94%81%E2%94%81%E2%94%81+%E2%9C%A6+%E2%94%81%E2%94%81%E2%94%81&repeat=true" alt="Animated silver divider" />
-</p>
 
 ## ✦ Primary Languages
 
@@ -45,9 +54,17 @@ I believe in understanding how things work, questioning assumptions, experimenti
 | **Python** | AI workflows, scripting, applications, and data |
 | **C++** | Systems programming, performance, and native software |
 
+## ✦ 3D Contribution Universe
+
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=10&duration=2400&pause=500&color=888888&background=00000000&center=true&vCenter=true&width=760&height=22&lines=%E2%94%81%E2%94%81%E2%94%81+%E2%9C%A6+%E2%94%81%E2%94%81%E2%94%81&repeat=true" alt="Animated silver divider" />
+  <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Animated monochrome 3D GitHub contribution graph" />
 </p>
+
+<p align="center">
+  <sub>Three-dimensional contribution sculpture · Silver-on-charcoal theme · Automatically refreshed every day</sub>
+</p>
+
+> The first graph is generated automatically by GitHub Actions after this workflow is committed. You can also launch it manually from <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml">the 3D profile workflow</a>.
 
 ## ✦ Areas of Exploration
 
@@ -57,10 +74,6 @@ I believe in understanding how things work, questioning assumptions, experimenti
 | **Systems engineering** | Desktop software, backend architecture, networking, performance, diagnostics, and reliable builds |
 | **Automation & telemetry** | Scripting, OCR, data processing, API integrations, and reducing repetitive work |
 | **Digital experiences** | Web technologies, interface design, deployment, infrastructure, and distinctive visual identities |
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=10&duration=2400&pause=500&color=888888&background=00000000&center=true&vCenter=true&width=760&height=22&lines=%E2%94%81%E2%94%81%E2%94%81+%E2%9C%A6+%E2%94%81%E2%94%81%E2%94%81&repeat=true" alt="Animated silver divider" />
-</p>
 
 ## ✦ Technology Arsenal
 
@@ -82,10 +95,6 @@ I believe in understanding how things work, questioning assumptions, experimenti
   <img src="https://img.shields.io/badge/Cloudflare-3D3D3D?style=flat-square&logo=cloudflare&logoColor=FFFFFF" alt="Cloudflare" />
 </div>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=10&duration=2400&pause=500&color=888888&background=00000000&center=true&vCenter=true&width=760&height=22&lines=%E2%94%81%E2%94%81%E2%94%81+%E2%9C%A6+%E2%94%81%E2%94%81%E2%94%81&repeat=true" alt="Animated silver divider" />
-</p>
-
 ## ✦ Engineering Principles
 
 | Principle | Standard |
@@ -96,10 +105,6 @@ I believe in understanding how things work, questioning assumptions, experimenti
 | **Performance with purpose** | Optimize bottlenecks without sacrificing correctness or maintainability. |
 | **Reproducibility** | Keep builds, dependencies, and setup steps clear and repeatable. |
 | **Continuous evolution** | Learn from mistakes and make every iteration stronger. |
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=10&duration=2400&pause=500&color=888888&background=00000000&center=true&vCenter=true&width=760&height=22&lines=%E2%94%81%E2%94%81%E2%94%81+%E2%9C%A6+%E2%94%81%E2%94%81%E2%94%81&repeat=true" alt="Animated silver divider" />
-</p>
 
 ## ✦ The Fallen Angel Philosophy
 
