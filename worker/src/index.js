@@ -223,7 +223,7 @@ async function federationHealth(db,env){
     return {url:peer,status:state.status||"pending",last_attempt:state.last_attempt||null,last_success:state.last_success||null,pending:Number((row&&row.count)||0),last_error:state.last_error||""};
   }));
   const pending=peersWithCounts.reduce((sum,x)=>sum+x.pending,0);
-  const status=peersWithCounts.some(x=>x.status==="degraded")?"degraded":"healthy";
+  const status=peersWithCounts.some(x=>x.status==="degraded")?"degraded":(peersWithCounts.some(x=>x.status!=="healthy")?"pending":"healthy");
   return {enabled:true,configured_peers:peers.length,known_nodes:Number((nodeCount&&nodeCount.count)||0),pending_events:pending,status,peers:peersWithCounts};
 }
 async function handleSync(request,env){
@@ -363,7 +363,7 @@ async function handleWebhook(request,env){
 async function getTelemetry(db,env){
   const snapshot=await latestSnapshot(db),health=safeParse(await getState(db,"sync_health"),{status:"waiting_for_first_sync"}),federation=await federationHealth(db,env);
   const events=await db.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events ORDER BY created_at DESC LIMIT 20").all();
-  const status=health.status==="healthy"&&["degraded","misconfigured"].includes(federation.status)?"degraded":(health.status||"waiting_for_first_sync");
+  const status=health.status==="healthy"&&["degraded","misconfigured","pending"].includes(federation.status)?"degraded":(health.status||"waiting_for_first_sync");
   return {service:{status,last_attempt:health.last_attempt||null,last_successful_sync:health.last_successful_sync||null,errors:health.errors||[],federation},snapshot,events:events.results||[]};
 }
 async function getHistory(db,limit){
