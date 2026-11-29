@@ -1,0 +1,245 @@
+const API = "https://api.github.com";
+const MAX_WEBHOOK_BYTES = 1_000_000;
+const ALLOWED_EVENTS = new Set(["push","pull_request","issues","issue_comment","release","create","delete","star","fork","workflow_run"]);
+const API_TO_EVENT = { push:"PushEvent", pull_request:"PullRequestEvent", issues:"IssuesEvent", issue_comment:"IssueCommentEvent", release:"ReleaseEvent", create:"CreateEvent", delete:"DeleteEvent", star:"WatchEvent", fork:"ForkEvent", workflow_run:"WorkflowRunEvent" };
+
+function json(data,status=200,extra={}) {
+  return new Response(JSON.stringify(data,null,2),{status,headers:{
+    "content-type":"application/json; charset=utf-8","cache-control":"no-store, max-age=0",
+    "access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS",
+    "access-control-allow-headers":"content-type, authorization, x-hub-signature-256, x-github-event, x-github-delivery",...extra
+  }});
+}
+function text(body,type="text/plain; charset=utf-8",status=200) {
+  return new Response(body,{status,headers:{"content-type":type,"cache-control":"no-store, max-age=0"}});
+}
+function isoNow(){return new Date().toISOString();}
+function safeParse(value,fallback=null){try{return JSON.parse(value);}catch{return fallback;}}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function getState(db,key){
+  const row=await db.prepare("SELECT value FROM service_state WHERE key = ?").bind(key).first();
+  return row?row.value:null;
+}
+async function setState(db,key,value){
+  await db.prepare("INSERT INTO service_state(key,value,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at")
+    .bind(key,String(value),isoNow()).run();
+}
+async function latestSnapshot(db){
+  const row=await db.prepare("SELECT payload FROM telemetry_snapshots ORDER BY id DESC LIMIT 1").first();
+  return row?safeParse(row.payload,null):null;
+}
+async function githubFetch(env,path){
+  const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"flash-profile-telemetry"};
+  if(env.GITHUB_API_TOKEN) headers.Authorization="Bearer "+env.GITHUB_API_TOKEN;
+  const response=await fetch(API+path,{headers,signal:AbortSignal.timeout(20000)});
+  if(!response.ok) throw new Error("GitHub API "+response.status+" for "+path+": "+(await response.text()).slice(0,350));
+  return response.json();
+}
+async function listOwnedRepositories(env,username){
+  const all=[];
+  for(let page=1;page<=3;page++){
+    const batch=await githubFetch(env,"/users/"+encodeURIComponent(username)+"/repos?type=owner&sort=updated&per_page=100&page="+page);
+    if(!Array.isArray(batch)) throw new Error("Unexpected repository API response");
+    all.push(...batch);
+    if(batch.length<100) return {repositories:all,capped:false};
+  }
+  return {repositories:all,capped:true};
+}
+function apiEventParts(event){
+  const p=event.payload||{},type=event.type||"UnknownEvent",repo=(event.repo&&event.repo.name)||"",actor=(event.actor&&event.actor.login)||"",action=p.action||"";
+  let summary=type.replace(/Event$/,"").replace(/([a-z])([A-Z])/g,"$1 $2"),url="";
+  if(type==="PushEvent") summary="Pushed updates to "+repo;
+  if(type==="PullRequestEvent"){summary="Pull request "+(action||"activity")+" in "+repo;url=(p.pull_request&&p.pull_request.html_url)||"";}
+  if(type==="IssuesEvent"){summary="Issue "+(action||"activity")+" in "+repo;url=(p.issue&&p.issue.html_url)||"";}
+  if(type==="IssueCommentEvent"){summary="Commented on an issue in "+repo;url=(p.comment&&p.comment.html_url)||"";}
+  if(type==="ReleaseEvent"){summary="Published a release in "+repo;url=(p.release&&p.release.html_url)||"";}
+  return {type,action,repository:repo,actor,createdAt:event.created_at||isoNow(),summary,url,payload:p};
+}
+function webhookEventParts(name,b){
+  const repo=(b.repository&&b.repository.full_name)||"",actor=(b.sender&&b.sender.login)||"",action=b.action||"",type=API_TO_EVENT[name]||name;
+  let createdAt=b.created_at||b.updated_at||isoNow(),summary=type.replace(/Event$/,"").replace(/([a-z])([A-Z])/g,"$1 $2"),url="";
+  if(name==="push"){createdAt=(b.head_commit&&b.head_commit.timestamp)||createdAt;summary="Pushed updates to "+repo+" ("+String(b.ref||"").replace("refs/heads/","")+")";}
+  else if(name==="pull_request"){createdAt=(b.pull_request&&b.pull_request.updated_at)||createdAt;summary="Pull request "+(action||"activity")+" in "+repo;url=(b.pull_request&&b.pull_request.html_url)||"";}
+  else if(name==="issues"){createdAt=(b.issue&&b.issue.updated_at)||createdAt;summary="Issue "+(action||"activity")+" in "+repo;url=(b.issue&&b.issue.html_url)||"";}
+  else if(name==="issue_comment"){createdAt=(b.comment&&b.comment.created_at)||createdAt;summary="Commented on an issue in "+repo;url=(b.comment&&b.comment.html_url)||"";}
+  else if(name==="release"){createdAt=(b.release&&b.release.published_at)||createdAt;summary="Published a release in "+repo;url=(b.release&&b.release.html_url)||"";}
+  else if(name==="workflow_run"){createdAt=(b.workflow_run&&b.workflow_run.updated_at)||createdAt;summary="Workflow "+((b.workflow_run&&b.workflow_run.conclusion)||"updated")+" in "+repo;url=(b.workflow_run&&b.workflow_run.html_url)||"";}
+  else if(name==="star") summary="Star "+(action||"activity")+" in "+repo;
+  else if(name==="fork") summary="Forked "+repo;
+  else if(name==="create"||name==="delete") summary=name+"d "+(b.ref_type||"ref")+" in "+repo;
+  return {type,action,repository:repo,actor,createdAt,summary,url,payload:b};
+}
+async function digestHex(value){
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function eventFingerprint(parts,fallbackId){
+  const p=parts.payload||{},type=parts.type,repo=parts.repository;
+  let stable="";
+  if(type==="PushEvent") stable=[type,repo,p.ref||"",p.head||p.after||"",p.before||""].join("|");
+  else if(type==="PullRequestEvent"){const x=p.pull_request||{};stable=[type,repo,x.id||x.number||"",parts.action,x.updated_at||""].join("|");}
+  else if(type==="IssuesEvent"){const x=p.issue||{};stable=[type,repo,x.id||x.number||"",parts.action,x.updated_at||""].join("|");}
+  else if(type==="IssueCommentEvent") stable=[type,repo,(p.comment&&p.comment.id)||"",parts.action].join("|");
+  else if(type==="ReleaseEvent") stable=[type,repo,(p.release&&p.release.id)||"",parts.action].join("|");
+  else stable=[type,repo,parts.actor,parts.action,p.ref||"",p.ref_type||"",parts.createdAt,fallbackId||""].join("|");
+  return digestHex(stable);
+}
+async function eventStatement(db,parts,source,deliveryId=null,fallbackId=""){
+  const key=await eventFingerprint(parts,fallbackId);
+  return db.prepare("INSERT OR IGNORE INTO telemetry_events(event_key,delivery_id,event_type,action,repository,actor,created_at,received_at,summary,url,source) VALUES(?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(key,deliveryId,parts.type,parts.action||"",parts.repository||"",parts.actor||"",parts.createdAt||isoNow(),isoNow(),parts.summary||parts.type,parts.url||"",source);
+}
+function relativeTime(value){
+  if(!value) return "NO PUBLIC ACTIVITY RECORDED";
+  const sec=Math.max(0,Math.floor((Date.now()-new Date(value).getTime())/1000));
+  if(!Number.isFinite(sec)) return "TIME UNKNOWN";
+  if(sec<60) return sec+"s AGO";if(sec<3600)return Math.floor(sec/60)+"m AGO";
+  if(sec<86400)return Math.floor(sec/3600)+"h AGO";return Math.floor(sec/86400)+"d AGO";
+}
+async function collectTelemetry(env){
+  const username=env.GITHUB_USERNAME||"flashhez777",db=env.DB,previous=await latestSnapshot(db),errors=[];
+  let profile=previous?previous.profile:{followers:0,public_repositories:0,following:0};
+  let repositories=previous?previous.repositories:{observed:0,stars:0,forks:0,capped:false};
+  const results=await Promise.allSettled([
+    githubFetch(env,"/users/"+encodeURIComponent(username)),
+    listOwnedRepositories(env,username),
+    githubFetch(env,"/users/"+encodeURIComponent(username)+"/events/public?per_page=100&page=1")
+  ]);
+  if(results[0].status==="fulfilled"){
+    const x=results[0].value;profile={followers:Number(x.followers||0),public_repositories:Number(x.public_repos||0),following:Number(x.following||0)};
+  }else errors.push("profile: "+String(results[0].reason));
+  if(results[1].status==="fulfilled"){
+    const x=results[1].value;repositories={observed:x.repositories.length,stars:x.repositories.reduce((a,b)=>a+Number(b.stargazers_count||0),0),forks:x.repositories.reduce((a,b)=>a+Number(b.forks_count||0),0),capped:x.capped};
+  }else errors.push("repositories: "+String(results[1].reason));
+  if(results[2].status==="fulfilled"&&Array.isArray(results[2].value)){
+    const statements=[];
+    for(const event of results[2].value) statements.push(await eventStatement(db,apiEventParts(event),"github-public-events",null,event.id||""));
+    for(let i=0;i<statements.length;i+=50) await db.batch(statements.slice(i,i+50));
+  }else errors.push("public_events: "+String(results[2].reason));
+
+  const counts=await db.prepare("SELECT COUNT(*) AS events_7d,SUM(CASE WHEN event_type IN ('PushEvent','push') THEN 1 ELSE 0 END) AS pushes_7d FROM telemetry_events WHERE created_at>=?")
+    .bind(new Date(Date.now()-7*86400000).toISOString()).first();
+  const latest=await db.prepare("SELECT event_type,action,repository,actor,created_at,summary,url,source FROM telemetry_events ORDER BY created_at DESC LIMIT 1").first();
+  const oldHealth=safeParse(await getState(db,"sync_health"),{});
+  const now=isoNow(),lastGood=errors.length===0?now:(oldHealth.last_successful_sync||(previous&&previous.last_successful_sync)||null);
+  const snapshot={
+    schema_version:2,username,visibility:"public_data_only",generated_at:now,
+    status:errors.length===0?"healthy":"degraded",last_successful_sync:lastGood,
+    profile,repositories,
+    activity:{
+      events_7d:Number((counts&&counts.events_7d)||0),
+      pushes_7d:Number((counts&&counts.pushes_7d)||0),
+      latest:latest?{type:latest.event_type,action:latest.action,repository:latest.repository,actor:latest.actor,created_at:latest.created_at,summary:latest.summary,url:latest.url,source:latest.source,relative:relativeTime(latest.created_at)}:null
+    },
+    collection:{
+      github_profile:results[0].status==="fulfilled"?"ok":"stale",
+      owned_public_repositories:results[1].status==="fulfilled"?"ok":"stale",
+      public_event_feed:results[2].status==="fulfilled"?"ok":"stale",
+      event_feed_capped_by_api:results[2].status==="fulfilled"?results[2].value.length>=100:null,
+      errors
+    },
+    source:"GitHub REST API and verified GitHub repository webhooks"
+  };
+  await db.prepare("INSERT INTO telemetry_snapshots(collected_at,followers,public_repositories,stars,forks,events_7d,pushes_7d,status,payload) VALUES(?,?,?,?,?,?,?,?,?)")
+    .bind(now,profile.followers,profile.public_repositories,repositories.stars,repositories.forks,snapshot.activity.events_7d,snapshot.activity.pushes_7d,snapshot.status,JSON.stringify(snapshot)).run();
+  await setState(db,"last_attempt",now);
+  await setState(db,"sync_health",JSON.stringify({status:snapshot.status,last_attempt:now,last_successful_sync:lastGood,errors}));
+  if(errors.length===0){await setState(db,"last_successful_sync",now);await setState(db,"last_error","");}
+  else await setState(db,"last_error",errors.join(" | "));
+  const minute=new Date().getUTCMinutes(),hour=new Date().getUTCHours();
+  if(minute===0&&hour%6===0){
+    await db.batch([
+      db.prepare("DELETE FROM telemetry_events WHERE created_at<?").bind(new Date(Date.now()-90*86400000).toISOString()),
+      db.prepare("DELETE FROM telemetry_snapshots WHERE collected_at<?").bind(new Date(Date.now()-30*86400000).toISOString())
+    ]);
+  }
+  return snapshot;
+}
+async function verifySignature(secret,raw,signature){
+  if(!secret||!signature||!signature.startsWith("sha256="))return false;
+  const hex=signature.slice(7);if(!/^[a-f0-9]{64}$/i.test(hex))return false;
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
+  const supplied=new Uint8Array(hex.match(/.{2}/g).map(x=>parseInt(x,16)));
+  return crypto.subtle.verify("HMAC",key,supplied,raw);
+}
+async function handleWebhook(request,env){
+  if(request.method!=="POST")return json({error:"POST required"},405);
+  const length=Number(request.headers.get("content-length")||0);
+  if(length>MAX_WEBHOOK_BYTES)return json({error:"Payload too large"},413);
+  const raw=await request.arrayBuffer();if(raw.byteLength>MAX_WEBHOOK_BYTES)return json({error:"Payload too large"},413);
+  if(!await verifySignature(env.GITHUB_WEBHOOK_SECRET,raw,request.headers.get("x-hub-signature-256")||""))return json({error:"Invalid webhook signature"},401);
+  const name=request.headers.get("x-github-event")||"",delivery=request.headers.get("x-github-delivery")||"";
+  if(!ALLOWED_EVENTS.has(name))return json({accepted:true,ignored:true,event:name},202);
+  if(!delivery||delivery.length>128)return json({error:"Missing or invalid delivery id"},400);
+  const body=safeParse(new TextDecoder().decode(raw),null);
+  if(!body||typeof body!=="object")return json({error:"Invalid JSON payload"},400);
+  const repo=(body.repository&&body.repository.full_name)||"",owner=repo.split("/")[0].toLowerCase();
+  if(owner!==String(env.GITHUB_USERNAME||"flashhez777").toLowerCase())return json({error:"Repository owner is not allowed"},403);
+  const existing=await env.DB.prepare("SELECT delivery_id FROM webhook_deliveries WHERE delivery_id=?").bind(delivery).first();
+  if(existing)return json({accepted:true,duplicate:true},202);
+  const parts=webhookEventParts(name,body);
+  await env.DB.batch([
+    env.DB.prepare("INSERT OR IGNORE INTO webhook_deliveries(delivery_id,event_name,received_at) VALUES(?,?,?)").bind(delivery,name,isoNow()),
+    await eventStatement(env.DB,parts,"github-webhook",delivery,delivery)
+  ]);
+  return json({accepted:true,event:name,repository:repo},202);
+}
+async function getTelemetry(db){
+  const snapshot=await latestSnapshot(db),health=safeParse(await getState(db,"sync_health"),{status:"waiting_for_first_sync"});
+  const events=await db.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events ORDER BY created_at DESC LIMIT 20").all();
+  return {service:{status:health.status||"waiting_for_first_sync",last_attempt:health.last_attempt||null,last_successful_sync:health.last_successful_sync||null,errors:health.errors||[]},snapshot,events:events.results||[]};
+}
+async function getHistory(db,limit){
+  const rows=await db.prepare("SELECT collected_at,followers,public_repositories,stars,forks,events_7d,pushes_7d,status FROM telemetry_snapshots ORDER BY id DESC LIMIT ?").bind(limit).all();
+  return (rows.results||[]).reverse();
+}
+function renderSVG(data){
+  const s=data.snapshot||{},p=s.profile||{},r=s.repositories||{},a=s.activity||{},l=a.latest||{},status=(data.service&&data.service.status)||"waiting";
+  const cards=[["FOLLOWERS",p.followers??"—","PUBLIC PROFILE"],["PUBLIC REPOSITORIES",p.public_repositories??"—","PROFILE TOTAL"],["REPOSITORY STARS",r.stars??"—","OWNED PUBLIC REPOSITORIES"],["REPOSITORY FORKS",r.forks??"—","OWNED PUBLIC REPOSITORIES"]];
+  const markup=cards.map((v,i)=>{const x=48+i*326;return '<g><rect x="'+x+'" y="88" width="300" height="106" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".5"/><text x="'+(x+18)+'" y="116" fill="#A19F96" font-size="10" letter-spacing="2">'+esc(v[0])+'</text><text x="'+(x+18)+'" y="160" fill="url(#silver)" font-family="Georgia,serif" font-size="36">'+esc(v[1])+'</text><text x="'+(x+18)+'" y="180" fill="#77756F" font-size="8" letter-spacing="1.2">'+esc(v[2])+'</text></g>';}).join("");
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="330" viewBox="0 0 1400 330" role="img" aria-labelledby="title desc"><title id="title">FLASH — Live GitHub Telemetry</title><desc id="desc">Public GitHub profile metrics refreshed by a Cloudflare Worker. Last poll: '+esc(s.generated_at||"awaiting sync")+'</desc><defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080808"/><stop offset=".55" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F7F5F0"/><stop offset=".5" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient></defs><rect width="1400" height="330" rx="22" fill="url(#background)"/><rect x="1" y="1" width="1398" height="328" rx="21" fill="none" stroke="#A19F96" stroke-opacity=".25"/><g font-family="Arial,Helvetica,sans-serif"><circle cx="55" cy="40" r="5" fill="#E7E4DC"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle><text x="74" y="44" fill="#E7E4DC" font-size="12" letter-spacing="3">LIVE SIGNAL / '+esc(String(status).toUpperCase())+'</text><text x="1345" y="43" text-anchor="end" fill="#A19F96" font-size="9" letter-spacing="2">CLOUDFLARE WORKER · WEBHOOK + 1-MIN POLL</text>'+markup+'<text x="58" y="234" fill="#A19F96" font-size="10" letter-spacing="2">7-DAY ACTIVITY</text><text x="58" y="266" fill="url(#silver)" font-family="Georgia,serif" font-size="30">'+esc(a.pushes_7d??"—")+' PUSHES</text><text x="310" y="266" fill="url(#silver)" font-family="Georgia,serif" font-size="30">'+esc(a.events_7d??"—")+' EVENTS</text><text x="58" y="301" fill="#77756F" font-size="9" letter-spacing="1.2">LAST SUCCESSFUL SYNC: '+esc(s.last_successful_sync||"NOT YET AVAILABLE")+'</text><text x="1345" y="301" text-anchor="end" fill="#77756F" font-size="9" letter-spacing="1.2">'+esc(l.summary||"AWAITING PUBLIC ACTIVITY")+'</text></g></svg>';
+}
+function dashboardHTML(username){
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>FLASH / Live Telemetry</title><style>:root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif;background:#080808;color:#eee}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#292826 0,#0a0a09 56%,#050505 100%);min-height:100vh;padding:32px 18px}.wrap{max-width:1180px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #44423e;padding-bottom:22px}.eyebrow{letter-spacing:.28em;color:#a19f96;font-size:11px}.title{font:clamp(35px,6vw,68px)/1 Georgia,serif;letter-spacing:.16em;margin:12px 0;color:#e7e4dc;text-shadow:0 3px 24px #aaa4}.signal{display:flex;align-items:center;gap:10px;color:#c8c5bd;font-size:12px;letter-spacing:.16em}.dot{width:9px;height:9px;border-radius:50%;background:#c9c6be;box-shadow:0 0 16px #eee;animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:24px 0}.card,.panel{background:linear-gradient(145deg,#191918,#0e0e0d);border:1px solid #4d4b46;border-radius:15px;box-shadow:0 16px 38px #0008}.card{padding:20px}.label{font-size:10px;letter-spacing:.18em;color:#a19f96}.value{font:36px Georgia,serif;color:#f0eee8;margin:14px 0 8px}.note{font-size:10px;color:#77756f;letter-spacing:.12em}.columns{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{padding:22px}.panel h2{margin:0 0 18px;color:#d7d4cc;font:20px Georgia,serif;letter-spacing:.1em}.bars{height:170px;display:flex;align-items:end;gap:12px;border-bottom:1px solid #5b5953;padding:0 8px}.barbox{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}.bar{width:min(36px,70%);min-height:4px;background:linear-gradient(180deg,#f7f5f0,#77756f);border-radius:8px 8px 2px 2px;box-shadow:0 0 15px #ddd3;animation:barGlow 4s ease-in-out infinite alternate}.day{font-size:10px;color:#98958e}@keyframes barGlow{to{filter:brightness(1.3)}}.feed{display:grid;gap:10px}.event{border-left:2px solid #77756f;padding:8px 12px;background:#ffffff06}.event strong{display:block;color:#e7e4dc;font-size:12px}.event small{display:block;color:#929087;margin-top:5px;font-size:10px}.muted{color:#8f8c84;font-size:12px}.footer{margin-top:22px;color:#77756f;font-size:10px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#d8d5cd}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}@media(max-width:480px){body{padding:22px 12px}.grid{gap:8px}.card{padding:13px}.value{font-size:28px}.panel{padding:16px}}</style></head><body><main class="wrap"><header class="top"><div><div class="eyebrow">OBSIDIAN OBSERVABILITY / PROFILE CORE</div><div class="title">FLASH</div><div class="eyebrow">GITHUB TELEMETRY · '+esc(username).toUpperCase()+'</div></div><div class="signal"><span class="dot" id="dot"></span><span id="status">CONNECTING</span></div></header><section class="grid"><article class="card"><div class="label">FOLLOWERS</div><div class="value" id="followers">—</div><div class="note">PUBLIC PROFILE</div></article><article class="card"><div class="label">PUBLIC REPOSITORIES</div><div class="value" id="repos">—</div><div class="note">PROFILE TOTAL</div></article><article class="card"><div class="label">STARS</div><div class="value" id="stars">—</div><div class="note">OWNED PUBLIC REPOSITORIES</div></article><article class="card"><div class="label">FORKS</div><div class="value" id="forks">—</div><div class="note">OWNED PUBLIC REPOSITORIES</div></article></section><section class="columns"><article class="panel"><h2>SEVEN-DAY PUSH TRACE</h2><div class="bars" id="bars"><span class="muted">Loading activity history…</span></div><p class="muted" id="totals">Awaiting first synchronization.</p></article><article class="panel"><h2>LIVE EVENT TRACE</h2><div class="feed" id="feed"><div class="muted">Waiting for public activity…</div></div></article></section><footer class="footer"><span>LAST POLL <b id="lastSync">—</b></span><span>UI AUTO-REFRESH 5 SECONDS</span><span>DATA: PUBLIC GITHUB API + VERIFIED WEBHOOKS</span></footer></main><script>' +
+  'const n=x=>Number(x||0).toLocaleString();const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};' +
+  'async function refresh(){try{const [r,h,hr]=await Promise.all([fetch("/api/v1/telemetry",{cache:"no-store"}),fetch("/health",{cache:"no-store"}),fetch("/api/v1/history?limit=7",{cache:"no-store"})]);if(!r.ok||!h.ok||!hr.ok)throw Error("API unavailable");const d=await r.json(),s=d.snapshot||{},p=s.profile||{},q=s.repositories||{},a=s.activity||{},health=await h.json(),history=(await hr.json()).history||[];' +
+  'document.getElementById("status").textContent=(health.status||"UNKNOWN").toUpperCase();document.getElementById("dot").style.background=health.status==="healthy"?"#d9d6ce":"#aa8d68";' +
+  'for(const [id,value] of [["followers",p.followers],["repos",p.public_repositories],["stars",q.stars],["forks",q.forks]])document.getElementById(id).textContent=value===undefined?"—":n(value);' +
+  'document.getElementById("totals").textContent=n(a.pushes_7d)+" pushes · "+n(a.events_7d)+" events in the last seven days";document.getElementById("lastSync").textContent=s.generated_at?new Date(s.generated_at).toLocaleString():"Waiting";' +
+  'const max=Math.max(1,...history.map(x=>Number(x.pushes_7d||0))),bars=document.getElementById("bars");bars.replaceChildren();if(history.length){history.forEach(x=>{const box=el("div","barbox"),bar=el("div","bar");bar.style.height=Math.max(4,Number(x.pushes_7d||0)/max*120)+"px";bar.title=n(x.pushes_7d)+" pushes";box.append(bar,el("span","day",new Date(x.collected_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})));bars.append(box);});}else bars.append(el("span","muted","History will appear after snapshots are collected."));' +
+  'const feed=document.getElementById("feed");feed.replaceChildren();(d.events||[]).slice(0,8).forEach(x=>{const item=el("div","event");item.append(el("strong","",x.summary||x.event_type),el("small","",(x.repository||"")+(x.actor?" · @"+x.actor:"")+" · "+new Date(x.created_at).toLocaleString()));if(x.url){const a=el("a","","Open event");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";item.append(a);}feed.append(item);});if(!feed.children.length)feed.append(el("div","muted","No public events recorded yet."));' +
+  '}catch(e){document.getElementById("status").textContent="DEGRADED / RETRYING";document.getElementById("dot").style.background="#aa8d68";}}refresh();setInterval(refresh,5000);</script></body></html>';
+}
+async function route(request,env){
+  const url=new URL(request.url);
+  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,x-hub-signature-256,x-github-event,x-github-delivery"}});
+  if(url.pathname==="/webhooks/github")return handleWebhook(request,env);
+  if(request.method!=="GET")return json({error:"Method not allowed"},405);
+  if(url.pathname==="/"||url.pathname==="/dashboard")return text(dashboardHTML(env.GITHUB_USERNAME||"flashhez777"),"text/html; charset=utf-8");
+  if(url.pathname==="/health"){
+    const state=safeParse(await getState(env.DB,"sync_health"),{}),last=state.last_successful_sync||null;
+    const age=last?Math.max(0,Math.floor((Date.now()-new Date(last).getTime())/1000)):null;
+    const status=age===null?"waiting_for_first_sync":age>180?"stale":state.status||"healthy";
+    return json({service:"flash-live-telemetry",status,last_attempt:state.last_attempt||null,last_successful_sync:last,seconds_since_success:age,errors:state.errors||[],cron_target:"every minute",dashboard_refresh_target:"every 5 seconds"});
+  }
+  if(url.pathname==="/api/v1/telemetry"){const data=await getTelemetry(env.DB);data.history=await getHistory(env.DB,24);return json(data);}
+  if(url.pathname==="/api/v1/history"){const limit=Math.min(500,Math.max(1,Number(url.searchParams.get("limit")||120)));return json({history:await getHistory(env.DB,limit)});}
+  if(url.pathname==="/api/v1/events"){
+    const limit=Math.min(100,Math.max(1,Number(url.searchParams.get("limit")||50))),type=url.searchParams.get("type");
+    const result=await env.DB.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events WHERE (? IS NULL OR event_type=?) ORDER BY created_at DESC LIMIT ?").bind(type,type,limit).all();
+    return json({events:result.results||[]});
+  }
+  if(url.pathname==="/dashboard.svg")return text(renderSVG(await getTelemetry(env.DB)),"image/svg+xml; charset=utf-8");
+  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github"]},404);
+}
+export default {
+  async fetch(request,env){try{return await route(request,env);}catch(error){console.error("Request failed:",error&&error.message?error.message:String(error));return json({error:"Internal telemetry service error"},500);}},
+  async scheduled(controller,env,ctx){
+    ctx.waitUntil(collectTelemetry(env).catch(async error=>{
+      console.error("Scheduled collection failed:",error&&error.message?error.message:String(error));
+      await setState(env.DB,"sync_health",JSON.stringify({status:"degraded",last_attempt:isoNow(),last_successful_sync:await getState(env.DB,"last_successful_sync"),errors:[String(error)]}));
+      await setState(env.DB,"last_error",String(error));
+    }));
+  }
+};
