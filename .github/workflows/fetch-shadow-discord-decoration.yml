@@ -1,4 +1,4 @@
-name: Fetch Discord profile decorations
+name: Build animated Discord profile decorations
 
 on:
   push:
@@ -8,57 +8,66 @@ on:
       - ".github/workflows/fetch-shadow-discord-decoration.yml"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: discord-profile-decoration-build
+  cancel-in-progress: false
 
 jobs:
-  fetch-decorations:
+  build-decorations:
     runs-on: ubuntu-latest
     steps:
       - name: Check out profile assets
         uses: actions/checkout@v4
-      - name: Fetch Shadow and wept Discord animated decorations
+        with:
+          persist-credentials: true
+
+      - name: Install animation and SVG dependencies
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p artifact
-          cp assets/flash-badgemaxxer-credits.svg artifact/
-          cp assets/flash-badgemaxxer-credits-mobile.svg artifact/
-          curl --fail --location --silent --show-error --retry 4 \
-            "https://cdn.discordapp.com/media/v1/collectibles-shop/1144058844004233369/animated" \
-            --output artifact/shadow-discord-decoration.png
-          curl --fail --location --silent --show-error --retry 4 \
-            "https://cdn.discordapp.com/media/v1/collectibles-shop/1538991362601656420/animated?size=1024" \
-            --output artifact/wept-discord-decoration.png
-          python3 - <<'PY'
-          from pathlib import Path
-          import struct
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2
+          python3 -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install Pillow CairoSVG
 
-          for name in ("shadow-discord-decoration.png", "wept-discord-decoration.png"):
-              data = (Path("artifact") / name).read_bytes()
-              if data[:8] != bytes((137, 80, 78, 71, 13, 10, 26, 10)):
-                  raise SystemExit(f"{name}: response is not a PNG/APNG")
-              offset = 8
-              frames = loops = 0
-              width = height = 0
-              while offset + 12 <= len(data):
-                  size = struct.unpack(">I", data[offset:offset+4])[0]
-                  kind = data[offset+4:offset+8]
-                  payload = data[offset+8:offset+8+size]
-                  if kind == b"IHDR":
-                      width, height = struct.unpack(">II", payload[:8])
-                  elif kind == b"acTL":
-                      frames, loops = struct.unpack(">II", payload[:8])
-                  offset += size + 12
-                  if kind == b"IEND":
-                      break
-              if not frames:
-                  raise SystemExit(f"{name}: Discord /animated endpoint did not return APNG frames")
-              print(f"{name}: {len(data)} bytes, {width}x{height}, {frames} frames, loops={loops}")
-          PY
-      - name: Upload source animations and profile SVGs
-        uses: actions/upload-artifact@v4
-        with:
-          name: discord-profile-decoration-sources
-          path: artifact/
-          if-no-files-found: error
-          retention-days: 1
+      - name: Download the original Discord collectible animations
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 4 --retry-all-errors \
+            "https://cdn.discordapp.com/media/v1/collectibles-shop/1144058844004233369/animated" \
+            --output "$RUNNER_TEMP/shadow-discord-decoration.png"
+          curl --fail --location --silent --show-error --retry 4 --retry-all-errors \
+            "https://cdn.discordapp.com/media/v1/collectibles-shop/1538991362601656420/animated?size=1024" \
+            --output "$RUNNER_TEMP/wept-discord-decoration.png"
+          file "$RUNNER_TEMP/shadow-discord-decoration.png"
+          file "$RUNNER_TEMP/wept-discord-decoration.png"
+
+      - name: Build synchronized 30 fps desktop and mobile APNGs
+        shell: bash
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          python scripts/build_discord_profile_decorations.py \
+            --shadow "$RUNNER_TEMP/shadow-discord-decoration.png" \
+            --wept "$RUNNER_TEMP/wept-discord-decoration.png" \
+            --output-dir assets
+
+      - name: Commit generated README animations
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/flash-badgemaxxer-credits-animated.png \
+                  assets/flash-badgemaxxer-credits-mobile-animated.png
+          if git diff --cached --quiet; then
+            echo "Animated credits are already up to date."
+          else
+            git commit -m "Build synchronized animated Discord profile credits"
+            git push origin HEAD:main
+          fi
