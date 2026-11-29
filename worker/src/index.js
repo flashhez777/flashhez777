@@ -429,15 +429,22 @@ function syncApiManifest(env){
       {id:"github-webhooks",kind:"signed-webhook",cadence:"event-driven",data:["push","pull_request","issues","issue_comment","release","create","delete","star","fork","workflow_run"]},
       {id:"federation-peers",kind:"hmac-worker-api",cadence:"every-minute-outbox",data:["normalized_events"]}
     ],
-    sinks:["telemetry_snapshots","telemetry_events","sync_outbox","sync_runs","dashboard","json-api","svg-dashboard","health-watchdog"],
+    sinks:["telemetry_snapshots","telemetry_events","sync_outbox","sync_runs","Fallen Angel desktop","read-only JSON API","SVG dashboard","health endpoint","GitHub Actions watchdog"],
     endpoints:[
+      {method:"GET",path:"/",auth:"public",purpose:"Fallen Angel hybrid desktop environment"},
+      {method:"GET",path:"/dashboard",auth:"public",purpose:"Desktop dashboard route alias"},
+      {method:"GET",path:"/health",auth:"public",purpose:"Collector freshness, service health and federation watchdog state"},
+      {method:"GET",path:"/api/v1/telemetry",auth:"public",purpose:"Profile metrics, normalized event trace, activity and federation status"},
+      {method:"GET",path:"/api/v1/events?limit=50",auth:"public",purpose:"Filtered normalized GitHub event stream"},
+      {method:"GET",path:"/api/v1/history?limit=120",auth:"public",purpose:"Persisted D1 metric and activity snapshots"},
+      {method:"GET",path:"/dashboard.svg",auth:"public",purpose:"Machine-rendered telemetry artwork"},
       {method:"GET",path:"/api/v1/sync",auth:"public",purpose:"API manifest and current sync status"},
-      {method:"GET",path:"/api/v1/sync/manifest",auth:"public",purpose:"Versioned API contract, data sources and sinks"},
-      {method:"GET",path:"/api/v1/sync/status",auth:"public",purpose:"Collector, GitHub source, storage and federation status"},
-      {method:"GET",path:"/api/v1/sync/runs?limit=20",auth:"public",purpose:"Recent orchestration run history"},
-      {method:"POST",path:"/api/v1/sync/run",auth:"bearer-token",purpose:"Trigger a full GitHub collection and federation outbox dispatch"},
-      {method:"POST",path:"/api/v1/sync",auth:"hmac-sha256-peer",purpose:"Receive an authenticated and deduplicated federation batch"},
-      {method:"POST",path:"/webhooks/github",auth:"github-hmac-sha256",purpose:"Receive repository webhooks"}
+      {method:"GET",path:"/api/v1/sync/manifest",auth:"public",purpose:"Versioned API contract, data sources, sinks and route map"},
+      {method:"GET",path:"/api/v1/sync/status",auth:"public",purpose:"Collector, GitHub sources, storage, webhook and federation status"},
+      {method:"GET",path:"/api/v1/sync/runs?limit=20",auth:"public",purpose:"Recent Cron and manual orchestration run history"},
+      {method:"POST",path:"/webhooks/github",auth:"github-hmac-sha256",purpose:"Receive verified repository webhooks"},
+      {method:"POST",path:"/api/v1/sync/run",auth:"bearer-token",purpose:"Trigger full GitHub collection and federation outbox dispatch"},
+      {method:"POST",path:"/api/v1/sync",auth:"hmac-sha256-peer",purpose:"Receive authenticated and deduplicated federation batches"}
     ],
     authentication:{
       read_api:"Public-data-only GET endpoints",
