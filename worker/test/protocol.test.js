@@ -13,7 +13,8 @@ import {
   constantTimeEqual,
   validSyncRequestId,
   runUnifiedSync,
-  deriveSyncHealthStatus
+  deriveSyncHealthStatus,
+  getCopyGuardActivity
 } from "../src/index.js";
 
 test("peer configuration accepts unique HTTPS endpoints only", () => {
@@ -242,4 +243,53 @@ test("FLASH CopyGuard tracker responds with an explicit not-yet-scanned cache st
   assert.deepEqual(result.forks, []);
   assert.deepEqual(result.pull_requests, []);
   assert.deepEqual(result.potential_copies, []);
+  assert.deepEqual(result.activity_log, []);
+  assert.equal(result.identity_limits.mac_address, "not_transmitted_over_http");
+});
+
+test("CopyGuard activity endpoint exposes the public fork inventory and explicit identity limits", async () => {
+  const db = {
+    prepare(sql) {
+      return {
+        bind() { return this; },
+        async first() { return null; },
+        async all() { return { results: [] }; }
+      };
+    }
+  };
+  const response = await worker.fetch(new Request("https://flash.example/api/v1/copyguard/activity?limit=80"), { DB: db });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.service, "FLASH COPYGUARD TRACKER");
+  assert.deepEqual(result.activity_log, []);
+  assert.deepEqual(result.forks, []);
+  assert.equal(result.identity_limits.ip_address, "not_provided_by_github_fork_metadata");
+  assert.equal(result.identity_limits.private_email, "not_accessible");
+  assert.equal(result.identity_limits.public_email, "included_only_when_explicitly_public_on_the_github_profile");
+});
+
+test("CopyGuard activity endpoint merges verified repository fork webhook events", async () => {
+  const event = {
+    event_key: "a".repeat(64),
+    actor: "new-forker",
+    created_at: "2026-11-29T10:05:00.000Z",
+    received_at: "2026-11-29T10:05:01.000Z",
+    summary: "Forked flashhez777/flashhez777 → new-forker/flashhez777",
+    url: "https://github.com/new-forker/flashhez777",
+    source: "github-webhook"
+  };
+  const db = {
+    prepare(sql) {
+      return {
+        bind() { return this; },
+        async first() { return null; },
+        async all() { return sql.includes("FROM telemetry_events") ? { results: [event] } : { results: [] }; }
+      };
+    }
+  };
+  const result = await getCopyGuardActivity(db, 20);
+  assert.equal(result.activity_log.length, 1);
+  assert.equal(result.activity_log[0].type, "fork_event_received");
+  assert.equal(result.activity_log[0].actor, "new-forker");
+  assert.equal(result.activity_log[0].details.source, "github-webhook");
 });
