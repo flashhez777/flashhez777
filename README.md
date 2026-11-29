@@ -42,6 +42,13 @@ I believe in understanding how things work—not merely making them work once.
 
 <p align="center"><sub>PRIMARY STACK · NODE.JS / PYTHON / C++</sub></p>
 
+### THE SILVER SIGIL
+
+<div align="center">
+  <img src="./assets/flash-skill-insignia.svg" width="100%" alt="Custom animated silver skill insignia with feathered wings, rotating celestial rings, a FLASH crest, and Node.js, Python, and C++ emblems" />
+  <sub>THREE DISCIPLINES · ONE CONTINUOUS CRAFT</sub>
+</div>
+
 <p align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Animated silver filigree divider" />
 </p>
