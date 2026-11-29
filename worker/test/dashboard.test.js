@@ -79,6 +79,12 @@ test("desktop exposes the animated FLASH CopyGuard forks, PR and source-match tr
   assert.match(html, /data-copyguard-tab="forks"/);
   assert.match(html, /data-copyguard-tab="pull_requests"/);
   assert.match(html, /data-copyguard-tab="potential_copies"/);
+  assert.match(html, /data-copyguard-tab="activity_log"/);
+  assert.match(html, /ACTIVITY LOG/);
+  assert.match(html, /OPEN GITHUB SUPPORT FORM/);
+  assert.match(html, /copyguardLogEnter/);
+  assert.match(html, /IP address: not supplied by fork APIs/);
+  assert.match(html, /api\/v1\/copyguard\/activity/);
   assert.match(html, /copyguardSheen/);
   assert.match(html, /api\/v1\/copyguard\/tracker/);
   assert.match(html, /UNVERIFIED MATCH/);
