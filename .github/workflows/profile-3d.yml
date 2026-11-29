@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: fallen-angel-profile-3d
+  group: flash-profile-automation
   cancel-in-progress: false
 
 jobs:
@@ -43,5 +43,16 @@ jobs:
             echo "3D contribution graph is already up to date."
           else
             git commit -m "Update animated 3D contribution graph"
-            git push
+            # Another workflow may update different generated assets at the same time.
+            # Rebase this graph commit onto the newest main before pushing.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if git rebase origin/main && git push; then
+                exit 0
+              fi
+              git rebase --abort || true
+              sleep $((attempt * 3))
+            done
+            echo "Unable to publish the 3D graph after three retries." >&2
+            exit 1
           fi
