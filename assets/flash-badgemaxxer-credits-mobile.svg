@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="1050" viewBox="0 0 780 1050" role="img" aria-labelledby="title desc">
 <title id="title">Profile cards · mobile</title>
-<desc id="desc">Three vertically stacked profile cards with circular portraits and animated red, white and blue rings for shadow, wept and rockykln.</desc>
+<desc id="desc">Three vertically stacked full-bleed circular portraits with animated red fire and fog for Shadow, silver-white fire and fog for wept, and blue fire and fog for rockykln.</desc>
 <defs>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090a0d"/><stop offset=".52" stop-color="#1b1b22"/><stop offset="1" stop-color="#08090c"/></linearGradient>
   <linearGradient id="rgb" x1="0%" y1="0%" x2="100%" y2="0%">
