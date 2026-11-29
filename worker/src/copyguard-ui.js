@@ -139,16 +139,14 @@ function renderPullRequests(list,data){
  prs.forEach((pr,index)=>{
   const blocked=String(pr.user||"").toLowerCase()==="claude[bot]"||claudePRs.has(Number(pr.number));
   card(list,"#"+pr.number+" · "+pr.title,(pr.state||"unknown").toUpperCase()+(pr.merged?" / MERGED":"")+(pr.draft?" / DRAFT":""),
-   "Author @"+textValue(pr.user,"unknown")+" · "+textValue(pr.head,"?")+" → "+textValue(pr.base,"?"),
-   [["CREATED",dateValue(pr.created_at)],["UPDATED",dateValue(pr.updated_at)],["MERGED",dateValue(pr.merged_at)],["CLAUDE BOT ATTRIBUTION",blocked?"MATCHED":"NOT OBSERVED"]],
-   {index,severity:blocked?"blocked_identity":"info",badge:blocked?"CLAUDE BOT MATCH":pr.state.toUpperCase(),badgeKind:blocked?"blocked":"",links:[["OPEN PULL REQUEST",pr.html_url]]});
+   [["AUTHOR",pr.user],["HEAD",pr.head],["BASE",pr.base],["CREATED",dateValue(pr.created_at)],["UPDATED",dateValue(pr.updated_at)],["MERGED",dateValue(pr.merged_at)],["CLAUDE BOT ATTRIBUTION",blocked?"MATCHED":"NOT OBSERVED"]],
+   {index,severity:blocked?"blocked_identity":"info",badge:blocked?"CLAUDE BOT MATCH":String(pr.state||"unknown").toUpperCase(),badgeKind:blocked?"blocked":"",links:[["OPEN PULL REQUEST",pr.html_url]]});
  });
 }
 function renderMatches(list,data){
  const matches=Array.isArray(data.potential_copies)?data.potential_copies:[];
  if(!matches.length){empty(list,"No external repository currently matches the unique source marker. This does not prove that no copies exist.");return}
- matches.forEach((match,index)=>card(list,match.full_name||"Potential source match","Exact source marker found at "+textValue(match.path),
- "Search match requiring manual verification. It is not proof of unauthorized copying.",
+ matches.forEach((match,index)=>card(list,match.full_name||"Potential source match","Exact source marker found at "+textValue(match.path)+". This is a lead for manual verification, not proof of unauthorized copying.",
  [["REPOSITORY",match.full_name],["PATH",match.path],["MARKER",match.matched_marker],["FIRST OBSERVED",dateValue(match.first_seen_at)]],
  {index,severity:"review",badge:"UNVERIFIED MATCH",badgeKind:"review",links:[["OPEN MATCH",match.html_url||match.repository_url]]}));
 }
@@ -158,8 +156,8 @@ function renderActivity(list,data){
  addKV(grid,"RETAINED EVENTS",events.length);addKV(grid,"LAST SCAN",dateValue(data.last_checked));hero.append(grid);
  if(!events.length)empty(list,"No post-baseline events have been observed yet. The initial scan is a baseline.");
  events.forEach((item,index)=>card(list,String(item.type||"activity").replace(/_/g," ").toUpperCase()+" · "+textValue(item.actor,"unknown"),
-  item.summary||"Repository activity observed.",textValue(item.repository),
-  [["EVENT TIME",dateValue(item.created_at)],["FIRST DETECTED",dateValue(item.detected_at)],["MATCH METHOD",item.matching_method||"GitHub repository metadata"],["SEVERITY",item.severity||"info"]],
+  item.summary||"Repository activity observed.",
+  [["REPOSITORY",item.repository],["EVENT TIME",dateValue(item.created_at)],["FIRST DETECTED",dateValue(item.detected_at)],["MATCH METHOD",item.matching_method||"GitHub repository metadata"],["SEVERITY",item.severity||"info"]],
   {index,severity:item.severity,badge:item.severity==="blocked_identity"?"CLAUDE BOT":item.severity==="review"?"REVIEW":"LOGGED",badgeKind:item.severity==="blocked_identity"?"blocked":item.severity==="review"?"review":"",links:[["OPEN SOURCE",item.url]]}));
  const support=make("div","copyguard-note");support.append(make("strong","","Reporting route  "),document.createTextNode("Review evidence before submitting a report. A normal repository fork or an AI workflow name alone is not proof of abuse."));const actions=make("div","copyguard-links");addLink(actions,"OPEN GITHUB REPORT FORM",REPORT_URL);support.append(actions);list.append(support);
 }
@@ -182,8 +180,7 @@ function renderTimeline(list,data){
  const points=getTimeline();const head=panel(list,"Scan history / time series","UP TO 200 POINTS");
  const k=make("div","copyguard-kv");addKV(k,"FIRST SCAN",dateValue(points[0]&&points[0].checked_at));addKV(k,"LATEST SCAN",dateValue(points[points.length-1]&&points[points.length-1].checked_at));addKV(k,"POINTS RETAINED",points.length);addKV(k,"RETENTION","Last 200 scans");head.append(k);drawTimeline(head,points);
  const rows=panel(list,"Timeline samples","OLDEST → NEWEST");points.slice(-12).reverse().forEach((point,index)=>card(list,dateValue(point.checked_at),
-  "Forks "+fmt(point.forks_total)+" · PRs "+fmt(point.pull_requests_total),
-  "Claude commits "+fmt(point.claude_bot_commits)+" · review flags "+fmt(point.review_flags),
+  "Forks "+fmt(point.forks_total)+" · PRs "+fmt(point.pull_requests_total)+" · Claude commits "+fmt(point.claude_bot_commits)+" · review flags "+fmt(point.review_flags),
   [["SOURCE MATCHES",point.source_matches],["OBSERVED FORKS",point.forks_observed],["CLAUDE BOT PRS",point.claude_bot_pull_requests],["CLAUDE WORKFLOWS",point.claude_workflow_runs]],
   {index,badge:"SCAN POINT"}));
 }
@@ -226,15 +223,14 @@ function renderClaude(list,data){
  const prs=ai.pull_requests||[],commits=ai.commits||[],runs=ai.workflow_runs||[];
  if(!commits.length&&!runs.length)empty(list,"No exact Claude bot commits or Claude-related workflow runs were returned by the latest scan.");
  prs.forEach((pr,index)=>card(list,"Claude-attributed PR #"+pr.number+" · "+pr.title,
-  "At least one commit in this PR is attributed to the official Claude bot.",pr.author,
+  "At least one commit in this PR is attributed to the official Claude bot.",
   [["PR NUMBER",pr.number],["AUTHOR",pr.author],["URL",pr.url]],{index,severity:"blocked_identity",badge:"BOT CONTRIBUTION",badgeKind:"blocked",links:[["OPEN PULL REQUEST",pr.url]]}));
- commits.forEach((commit,index)=>card(list,"Claude bot commit · "+String(commit.sha||"").slice(0,12),commit.message,
-  "Matching method: "+commit.matching_method+" · committed "+dateValue(commit.committed_at),
+ commits.forEach((commit,index)=>card(list,"Claude bot commit · "+String(commit.sha||"").slice(0,12),
+  String(commit.message||"Commit attributed to Claude bot.")+" · "+commit.matching_method+" · "+dateValue(commit.committed_at),
   [["AUTHOR",commit.author&&commit.author.login],["COMMITTER",commit.committer&&commit.committer.login],["PULL REQUEST","#"+(commit.pull_request&&commit.pull_request.number)]],
   {index,severity:"blocked_identity",badge:"EXACT BOT ID",badgeKind:"blocked",links:[["OPEN COMMIT",commit.url],["OPEN PULL REQUEST",commit.pull_request&&commit.pull_request.url]]}));
  runs.forEach((run,index)=>card(list,run.name||"Claude-related workflow",run.conclusion||run.status,
-  "Workflow metadata match. This does not prove that the resulting code was authored by Claude.",
-  [["ACTOR",run.actor],["EVENT",run.event],["BRANCH",run.head_branch],["PATH",run.path],["UPDATED",dateValue(run.updated_at)]],
+  [["EVIDENCE", "Workflow metadata match only; not proof of Claude authorship."],["ACTOR",run.actor],["EVENT",run.event],["BRANCH",run.head_branch],["PATH",run.path],["UPDATED",dateValue(run.updated_at)]],
   {index,severity:run.actor===identity.login?"blocked_identity":"review",badge:run.actor===identity.login?"BOT ACTOR":"METADATA MATCH",badgeKind:run.actor===identity.login?"blocked":"review",links:[["OPEN WORKFLOW RUN",run.html_url]]}));
  (ai.errors||[]).forEach(error=>list.append(make("div","copyguard-note","Inspection warning: "+error)));
  (ai.limitations||[]).forEach(note=>list.append(make("div","copyguard-note",note)));
