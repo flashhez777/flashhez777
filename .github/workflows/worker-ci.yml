@@ -59,6 +59,7 @@ jobs:
 
           files = [
               ".github/workflows/worker-ci.yml",
+              ".github/workflows/claude-contribution-guard.yml",
               ".github/workflows/deploy-telemetry-worker.yml",
               ".github/workflows/watch-telemetry.yml",
               ".github/workflows/live-telemetry.yml",
@@ -81,7 +82,8 @@ jobs:
               "/api/v1/sync/status", "/api/v1/sync/runs", "/api/v1/sync/run",
               "/api/v1/telemetry", "/api/v1/events", "/api/v1/history",
               "/dashboard.svg", "/webhooks/github", "/api/v1/copyguard/tracker",
-              "/api/v1/copyguard/activity",
+              "/api/v1/copyguard/activity", "/api/v1/copyguard/ai-activity",
+              "/api/v1/copyguard/compare",
               "/robots.txt", "/.well-known/tdmrep.json",
           }
           missing_paths = required_paths - set((openapi.get("paths") or {}).keys())
@@ -90,6 +92,13 @@ jobs:
           security = openapi.get("components", {}).get("securitySchemes", {})
           if not {"FlashSyncBearer", "PeerSyncSignature", "GitHubWebhookSignature"}.issubset(security):
               raise SystemExit("OpenAPI contract is missing one or more authentication schemes")
+          codeowners = Path(".github/CODEOWNERS").read_text(encoding="utf-8")
+          if "@flashhez777" not in codeowners:
+              raise SystemExit("CODEOWNERS must assign repository ownership to @flashhez777")
+          guard = Path(".github/CLAUDE-CONTRIBUTION-POLICY.md").read_text(encoding="utf-8")
+          if "claude[bot]" not in guard or "41898282" not in guard:
+              raise SystemExit("Claude contribution policy is missing the exact blocked bot identity")
+          print("Valid CODEOWNERS and Claude contribution policy")
           print("Valid OpenAPI 3.1.0 contract: worker/openapi.yaml")
           PY
 
