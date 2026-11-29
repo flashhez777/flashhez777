@@ -195,10 +195,11 @@ async function dispatchOutbox(env){
 }
 async function federationHealth(db,env){
   const peers=configuredPeers(env);
-  if(!peers.length)return {enabled:false,configured_peers:0,pending_events:0,status:"disabled",peers:[]};
-  if(!env.SYNC_SHARED_SECRET)return {enabled:false,misconfigured:true,configured_peers:peers.length,pending_events:0,status:"misconfigured",peers:[]};
+  const known=await db.prepare("SELECT COUNT(*) AS count FROM sync_nodes").first();
+  if(!peers.length)return {enabled:false,configured_peers:0,known_nodes:Number((known&&known.count)||0),pending_events:0,status:"disabled",peers:[]};
+  if(!env.SYNC_SHARED_SECRET)return {enabled:false,misconfigured:true,configured_peers:peers.length,known_nodes:Number((known&&known.count)||0),pending_events:0,status:"misconfigured",peers:[]};
   const states=await db.prepare("SELECT peer_url,last_attempt,last_success,status,last_error FROM sync_peer_state").all();
-  const nodeCount=await db.prepare("SELECT COUNT(*) AS count FROM sync_nodes").first();
+  const nodeCount=known;
   const stateMap=new Map((states.results||[]).map(x=>[x.peer_url,x]));
   const peersWithCounts=await Promise.all(peers.map(async peer=>{
     const row=await db.prepare("SELECT COUNT(*) AS count FROM sync_outbox WHERE peer_url=? AND delivered_at IS NULL").bind(peer).first();
@@ -231,7 +232,7 @@ async function handleSync(request,env){
     statements.push(env.DB.prepare("INSERT OR IGNORE INTO telemetry_events(event_key,delivery_id,event_type,action,repository,actor,created_at,received_at,summary,url,source,instance_url,origin_node) VALUES(?,NULL,?,?,?,?,?,?,?,?,?,?,?)")
       .bind(event.event_key,event.event_type,String(event.action||"").slice(0,80),event.repository,String(event.actor||"").slice(0,100),event.created_at,isoNow(),event.summary,safeUrl,"federation",instance,envelope.node_id));
   }
-  statements.push(env.DB.prepare("INSERT INTO sync_batches(batch_id,node_id,received_at,event_count) VALUES(?,?,?,?)").bind(envelope.batch_id,envelope.node_id,isoNow(),envelope.events.length));
+  statements.push(env.DB.prepare("INSERT OR IGNORE INTO sync_batches(batch_id,node_id,received_at,event_count) VALUES(?,?,?,?)").bind(envelope.batch_id,envelope.node_id,isoNow(),envelope.events.length));
   statements.push(env.DB.prepare("INSERT INTO sync_nodes(node_id,last_seen_at,events_received,last_batch_id,last_error) VALUES(?,?,? ,?,'') ON CONFLICT(node_id) DO UPDATE SET last_seen_at=excluded.last_seen_at,events_received=sync_nodes.events_received+excluded.events_received,last_batch_id=excluded.last_batch_id,last_error=''")
     .bind(envelope.node_id,isoNow(),envelope.events.length,envelope.batch_id));
   await env.DB.batch(statements);
@@ -345,7 +346,8 @@ async function handleWebhook(request,env){
 async function getTelemetry(db,env){
   const snapshot=await latestSnapshot(db),health=safeParse(await getState(db,"sync_health"),{status:"waiting_for_first_sync"}),federation=await federationHealth(db,env);
   const events=await db.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events ORDER BY created_at DESC LIMIT 20").all();
-  return {service:{status:health.status||"waiting_for_first_sync",last_attempt:health.last_attempt||null,last_successful_sync:health.last_successful_sync||null,errors:health.errors||[],federation},snapshot,events:events.results||[]};
+  const status=health.status==="healthy"&&["degraded","misconfigured"].includes(federation.status)?"degraded":(health.status||"waiting_for_first_sync");
+  return {service:{status,last_attempt:health.last_attempt||null,last_successful_sync:health.last_successful_sync||null,errors:health.errors||[],federation},snapshot,events:events.results||[]};
 }
 async function getHistory(db,limit){
   const rows=await db.prepare("SELECT collected_at,followers,public_repositories,stars,forks,events_7d,pushes_7d,status FROM telemetry_snapshots ORDER BY id DESC LIMIT ?").bind(limit).all();
