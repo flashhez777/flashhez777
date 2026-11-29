@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: flash-live-profile-telemetry
+  group: flash-profile-automation
   cancel-in-progress: false
 
 jobs:
@@ -50,5 +50,15 @@ jobs:
             echo "Telemetry snapshot has no changes."
           else
             git commit -m "Refresh live GitHub profile telemetry"
-            git push
+            # Rebase generated data onto the latest main if another job published first.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if git rebase origin/main && git push; then
+                exit 0
+              fi
+              git rebase --abort || true
+              sleep $((attempt * 3))
+            done
+            echo "Unable to publish telemetry after three retries." >&2
+            exit 1
           fi
