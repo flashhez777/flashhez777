@@ -245,6 +245,32 @@ test("FLASH CopyGuard tracker responds with an explicit not-yet-scanned cache st
   assert.deepEqual(result.potential_copies, []);
   assert.deepEqual(result.activity_log, []);
   assert.equal(result.identity_limits.mac_address, "not_transmitted_over_http");
+  assert.deepEqual(result.timeline, []);
+  assert.equal(result.ai_activity.status, "waiting_for_first_scan");
+});
+
+test("FLASH CopyGuard exposes dedicated Claude AI activity and timeline comparison endpoints", async () => {
+  const db = {
+    prepare() {
+      return {
+        bind() { return this; },
+        async first() { return null; },
+        async all() { return { results: [] }; }
+      };
+    }
+  };
+  const aiResponse = await worker.fetch(new Request("https://flash.example/api/v1/copyguard/ai-activity"), { DB: db });
+  assert.equal(aiResponse.status, 200);
+  const ai = await aiResponse.json();
+  assert.equal(ai.service, "FLASH CLAUDE ACTIVITY GUARD");
+  assert.equal(ai.enforcement.target_identity, "claude[bot]");
+  assert.match(ai.enforcement.action, /close PRs/);
+
+  const compareResponse = await worker.fetch(new Request("https://flash.example/api/v1/copyguard/compare"), { DB: db });
+  assert.equal(compareResponse.status, 200);
+  const comparison = await compareResponse.json();
+  assert.equal(comparison.service, "FLASH COPYGUARD TIMELINE COMPARISON");
+  assert.equal(comparison.comparison.available, false);
 });
 
 test("CopyGuard activity endpoint exposes the public fork inventory and explicit identity limits", async () => {
