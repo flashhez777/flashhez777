@@ -1,91 +1,143 @@
-# FLASH / 24×7 Live Telemetry
+# FLASH / Live Telemetry
 
-The repository contains two complementary paths:
+A compact observability stack for the FLASH GitHub profile. It has three layers:
 
-1. **GitHub Actions snapshot fallback** — the existing repository workflow refreshes a committed SVG/JSON snapshot on a schedule.
-2. **Cloudflare Worker + D1 service** — the deployable always-on service polls the public GitHub API once per minute, accepts signed GitHub repository webhooks, stores history, and serves a live dashboard/API.
+1. **GitHub Actions snapshot** — the existing scheduled workflow updates the committed SVG/JSON fallback.
+2. **Worker + SQLite-compatible D1** — a one-minute event-driven collector with a persistent history database, webhook ingress, dashboard, and health API.
+3. **Optional peer federation** — authenticated Worker-to-Worker replication for normalized events across separate GitHub instances or server deployments.
 
-The Worker is event-driven and continuously available after deployment; it is not a permanent process running in a loop. Cloudflare Cron Triggers invoke the collector every minute. The browser dashboard refreshes its API view every five seconds. Verified webhook deliveries can add events between scheduled polls.
+Cloudflare Workers execute at the edge; this is not a permanent process running in a loop. Cron Triggers schedule collection. Webhooks deliver events between polls. The dashboard refreshes its API view every five seconds.
+
+## Data flow
+
+```mermaid
+flowchart LR
+  GH[GitHub.com / GHES] -->|REST API poll| W[Telemetry Worker]
+  GH -->|Signed webhooks| W
+  W -->|SQLite-compatible SQL| D[(Cloudflare D1)]
+  W -->|HMAC event batches| P[Peer Workers]
+  P -->|Deduplicated events| PD[(Peer D1)]
+  D --> H[Dashboard / JSON / SVG / Health]
+  PD --> H2[Peer Dashboard / API]
+  A[GitHub Actions watchdog] -->|5-minute health probe| H
+```
+
+D1 uses SQLite-compatible SQL. Wrangler's local D1 runtime persists local state as SQLite, while production data is stored in the managed D1 database. The source of truth is the database, not a checked-in database file.
 
 ## What it tracks
 
 - Public profile followers, public repository count, and following count.
-- Stars and forks across owned public repositories (up to 300 repositories per collection).
-- Public GitHub event feed and recent activity.
-- Push, pull-request, issue, comment, release, create/delete, star, fork, and workflow-run events delivered by configured repository webhooks.
-- Seven-day push/event totals, latest activity, event timestamps, collection health, and historical snapshots.
+- Stars and forks across owned public repositories (up to 1,000 per node).
+- Public event feed activity and configured repository webhook events.
+- Pushes, pull requests, issues, issue comments, releases, branches/tags created or deleted, stars, forks, and workflow runs.
+- Seven-day activity totals, latest activity, source timestamps, health, and historical metric snapshots.
+- Peer node status, pending replication events, and authenticated inbound batches when federation is enabled.
 
-It intentionally does not collect private repository activity, private account data, credentials, or message content. Webhooks are accepted only from repositories owned by flashhez777.
+The service is public-data-only by default. It does not collect private repository activity, private account data, credentials, or message content. Webhooks and replicated events are restricted by the configured repository-owner allow-list.
 
-## Service routes
+## API
 
 | Route | Purpose |
 |---|---|
-| / | Live responsive control-room dashboard; refreshes every five seconds |
-| /health | Health state, last successful poll, staleness and errors |
-| /api/v1/telemetry | Current profile metrics, event feed and seven-day push chart |
-| /api/v1/events?limit=50 | Recent event trace; accepts type= filter |
-| /api/v1/history?limit=120 | Historical one-minute metric snapshots |
-| /dashboard.svg | Dynamically rendered monochrome SVG |
-| /webhooks/github | HMAC-SHA256 verified GitHub webhook receiver |
+| `/` | Responsive monochrome control-room dashboard; five-second refresh |
+| `/health` | Collector freshness, errors, database-backed state, peer status and queue depth |
+| `/api/v1/telemetry` | Current metrics, latest events, seven-day push chart and federation state |
+| `/api/v1/events?limit=50` | Recent normalized event trace |
+| `/api/v1/history?limit=120` | Historical metric snapshots |
+| `/dashboard.svg` | Dynamically rendered monochrome SVG |
+| `/webhooks/github` | HMAC-SHA256 authenticated GitHub webhook receiver |
+| `/api/v1/sync` | HMAC-SHA256 authenticated Worker-to-Worker replication |
 
-All dashboard/API responses are no-store; the browser fetches fresh data rather than relying on a cached image.
+All public API/dashboard responses are sent with no-store caching headers. The sync route is POST-only, requires a shared secret, checks a five-minute timestamp window, caps body size and event count, validates event types and repository ownership, and deduplicates batches and event keys.
 
-## Deploy once
+## Deploy the primary GitHub.com node
 
-**Recommended: deploy from GitHub Actions without editing source files.**
+**One-time account setup is still required.** In GitHub repository **Settings → Secrets and variables → Actions**, configure:
 
-1. In GitHub, open this repository's **Settings → Secrets and variables → Actions**.
-2. Add these repository secrets:
-   - `CLOUDFLARE_API_TOKEN`: a Cloudflare account API token with **Workers Scripts: Admin** (needed because the script creates a new Worker) and **D1: Edit** permissions.
-   - `TELEMETRY_GITHUB_API_TOKEN`: a GitHub classic personal access token with only `read:user`. Do not grant `repo`, `admin:repo_hook`, or other write scopes.
-   - `GITHUB_WEBHOOK_SECRET`: a high-entropy random secret. Use the same value later in each GitHub repository webhook.
-3. Add the repository Actions variable `CLOUDFLARE_ACCOUNT_ID` with your Cloudflare account ID.
-4. Open **Actions → Deploy FLASH Live Telemetry → Run workflow** and start it on `main`.
-5. Open the finished run and find the Worker URL in **Provision D1, store Worker secrets, and deploy**. The public control-room dashboard is at that URL; the health endpoint is `/health`.
-6. Add the repository Actions variable `TELEMETRY_WORKER_URL` using the Worker root URL (no trailing slash). This enables the independent five-minute health watcher.
-7. Add the GitHub webhooks described below, using the deployed Worker URL plus `/webhooks/github`, and the same `GITHUB_WEBHOOK_SECRET` configured in Actions.
+**Required repository secrets**
+- `CLOUDFLARE_API_TOKEN`: account-scoped Cloudflare token with Workers Scripts Admin and D1 Edit permissions for the target account.
+- `TELEMETRY_GITHUB_API_TOKEN`: GitHub read-only token for profile/API polling.
+- `GITHUB_WEBHOOK_SECRET`: high-entropy secret used by the GitHub repository webhooks.
 
-The deploy workflow provisions or reuses the D1 database, applies its migration, stores the GitHub API and webhook secrets as Cloudflare Worker secrets, and deploys the Worker. It never writes secrets to the repository. Cloudflare's documentation specifies that creating a new Worker requires Workers product Admin access; D1 access is required because the setup creates and migrates a database. Choose an account-scoped token restricted to the account that will host this service.
+**Required repository variable**
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
 
-**Local alternative:** Node.js 20+, npm, a Cloudflare account, and a GitHub read token are required. Clone the repository, open `worker/`, run `npm install`, authenticate with `npx wrangler login`, and run `npm run setup`. The script can receive `GITHUB_API_TOKEN` and `GITHUB_WEBHOOK_SECRET` through environment variables; otherwise it prompts for the GitHub token using hidden terminal input and generates the webhook secret itself. Its generated `wrangler.jsonc` and `.secrets.local` files are excluded by the repository's `.gitignore`.
+Then run **Actions → Deploy FLASH Live Telemetry → Run workflow** on `main`. The workflow provisions or reuses the D1 database, applies all numbered migrations, stores secrets through Wrangler, and deploys the Worker with a one-minute Cron Trigger. It does not commit credentials.
 
-## Add repository webhooks
+After deployment:
+1. Copy the Worker root URL from the successful deployment log.
+2. Set repository Actions variable `TELEMETRY_WORKER_URL` to that root URL (no trailing slash).
+3. Add a GitHub webhook to each repository to be monitored, targeting `WORKER_URL/webhooks/github`, using `application/json`, the same webhook secret, and SSL verification.
+4. Open `WORKER_URL/health` and confirm a successful first sync.
+5. The separate `Watch FLASH Live Telemetry` workflow will then run its five-minute health probes.
 
-For each public repository owned by flashhez777:
+Until Cloudflare credentials and webhook configuration are completed, the Worker is deployable source, not a live service. The GitHub Actions snapshot remains the active profile fallback.
 
-1. Open Settings → Webhooks → Add webhook.
-2. Set Payload URL to the deployed Worker URL followed by /webhooks/github.
-3. Choose application/json.
-4. Copy the value of GITHUB_WEBHOOK_SECRET from the local worker/.secrets.local file into the Secret field.
-5. Keep SSL verification enabled.
-6. Select these event types: Pushes, Pull requests, Issues, Issue comments, Releases, Create, Delete, Stars, Forks, and Workflow runs.
-7. Save the webhook and use GitHub's Recent Deliveries page to verify a successful 2xx delivery.
+## Add other GitHub servers / peer nodes
 
-The receiver checks X-Hub-Signature-256, checks X-GitHub-Delivery for duplicate deliveries, limits payload size, checks the repository owner, and stores a small normalized event record instead of retaining the full webhook payload.
+Each distinct GitHub.com or GitHub Enterprise Server instance gets its own Worker deployment and D1 database. Configure these Worker variables:
 
-## Operational behavior and limits
+| Variable | Purpose |
+|---|---|
+| `GITHUB_USERNAME` | Account to poll on this instance |
+| `GITHUB_API_URL` | REST API base; GitHub.com default is `https://api.github.com`; GHES commonly uses `https://HOST/api/v3` |
+| `GITHUB_WEB_URL` | Web origin used to identify the GitHub instance |
+| `GITHUB_ALLOWED_OWNERS` | Comma-separated repository owners allowed to send webhook/sync events |
+| `SYNC_NODE_ID` | Unique node identifier |
+| `SYNC_PEERS` | JSON array of other Worker root URLs; leave as `[]` for a standalone node |
 
-- **Poll cadence:** profile and repository metrics are collected once per minute, UTC; the public Events API feed is refreshed every five minutes to limit repeated D1 writes. Verified repository webhooks add supported events between polls.
-- **Dashboard cadence:** browser API refresh every five seconds.
-- **Webhook latency:** GitHub delivery is event-driven but not guaranteed instantaneous. GitHub notes that deliveries can take a few minutes and can be throttled.
-- **Public Events API:** GitHub may publish public events with a delay; the feed is a backup/discovery source, not a real-time event bus.
-- **Availability:** Cloudflare operates the service globally, but neither a cron schedule nor a free/paid hosting plan is an absolute 100% uptime guarantee. Scheduled invocations may be delayed or missed, so the service records health and resumes collection on subsequent invocations.
-- **Retention:** 30 days of one-minute metric snapshots and 90 days of normalized events; scheduled cleanup runs every six hours.
-- **Rate limits:** the read-only authenticated GitHub token is required for safe one-minute polling. Never use an unauthenticated API loop at this cadence.
-- **Plan limits/costs:** Worker invocations, D1 row reads/writes, storage, and Cloudflare plan quotas apply. Check current usage and limits before enabling sustained production collection.
-- **Independent watch:** the `Watch FLASH Live Telemetry` GitHub Actions workflow probes `/health` every five minutes after `TELEMETRY_WORKER_URL` is configured. A stale or degraded service produces a failed workflow run in addition to the Worker health status.
-- **Recovery:** inspect /health, run npm run tail in worker/, and check Cloudflare Worker logs. GitHub webhook deliveries can be redelivered from the repository's webhook settings.
+Add the optional Worker secret `SYNC_SHARED_SECRET` to every node participating in the same federation. Use the same high-entropy value across those nodes, and never place it in a repository variable or source file. Each node needs a distinct `SYNC_NODE_ID`; each node's `SYNC_PEERS` list should contain the other nodes' HTTPS URLs. Use reciprocal peer lists for bidirectional synchronization.
 
-## Security model
+For each additional node, supply a token valid for that GitHub instance and route that instance's repository webhooks to its corresponding Worker. The setup workflow accepts the GitHub-instance and federation variables from repository Actions variables and the sync key from the `SYNC_SHARED_SECRET` repository secret.
 
-- GITHUB_API_TOKEN and GITHUB_WEBHOOK_SECRET are Worker secrets, not plaintext Worker variables.
-- The API token needs read-only public profile access. It does not need repository write permissions.
-- Webhooks are authenticated with HMAC-SHA256 over the exact raw request body.
-- Delivery IDs are stored to make redelivery idempotent.
-- Only data from the configured username's repositories is accepted.
-- Public dashboard routes expose only public profile/repository/event data.
+### Replication semantics
 
-## Existing GitHub Actions fallback
+- New public API and webhook events are normalized, hashed, stored in D1, and queued per peer in `sync_outbox`.
+- Cron sends up to 100 queued events per peer per minute.
+- Peer requests are HMAC-SHA256 signed over timestamp plus exact body; the receiver rejects stale signatures, invalid owners, invalid event types, oversized requests, and malformed envelopes.
+- Batch IDs and event keys make retries idempotent.
+- Failed sends use exponential backoff; successful outbox records are pruned after 14 days.
+- Replicated events are not re-forwarded, preventing federation loops.
+- The event timeline is federated. Profile/repository metric snapshots remain local to the node that polled the GitHub instance; each node exposes its own account metrics.
 
-The existing workflow continues to maintain the repository-hosted assets/flash-live-telemetry.svg and data/live-telemetry.json snapshot. It remains useful as a README-compatible fallback. For the actual continuously refreshing control room, use the deployed Worker root URL. The Worker URL is account-specific and is therefore generated during deployment rather than guessed or hard-coded into the repository.
+Federation does not discover or connect GitHub servers automatically. Every additional instance must have its Worker deployed, allowed owners configured, webhooks registered, and peer URLs/shared secret configured.
+
+## Local SQLite development
+
+From `worker/`:
+
+```bash
+npm install
+npm run db:local:apply
+npm run dev
+```
+
+The development server persists local D1/SQLite state in `.wrangler/state`. To inspect or change the schema, add a new file under `worker/migrations/`; do not edit an already-applied migration. For Cloudflare production, run `npm run db:remote:apply` after authenticating Wrangler or use the deployment workflow.
+
+Detailed commands, schema tables, peer configuration, and security behavior are in [worker/README.md](../worker/README.md).
+
+## Cadence, retention and reliability
+
+| Mechanism | Target |
+|---|---|
+| Profile/repository polling | Every minute |
+| Public Events API refresh | Every five minutes |
+| Dashboard refresh | Every five seconds |
+| GitHub Actions watchdog | Every five minutes after URL configuration |
+| Metric snapshot retention | 30 days |
+| Normalized event/webhook/batch retention | 90 days |
+
+GitHub's public Events API may lag and return a limited window. Configure webhooks on every repository requiring direct event delivery. GitHub delivery and Cloudflare scheduled invocations are not guaranteed instantaneous; hosting quotas, D1 limits, rate limits, and platform availability apply. No service can guarantee 100% uptime.
+
+## Security
+
+- API and webhook secrets are stored as Worker secrets.
+- The GitHub polling token is read-only and does not need repository write permissions.
+- Webhooks are verified against the raw payload using HMAC-SHA256 and delivery IDs are deduplicated.
+- Peer replication uses a separate shared HMAC secret, a five-minute replay window, HTTPS-only peer URLs, bounded payloads and owner allow-lists.
+- The service stores normalized public event fields rather than retaining full webhook payloads.
+- Local Wrangler state, generated deployment config and local secrets are excluded by `.gitignore`.
+
+## Existing snapshot fallback
+
+`live-telemetry.yml` continues to update `assets/flash-live-telemetry.svg` and `data/live-telemetry.json` on a schedule. It remains useful for README rendering if the Worker has not been deployed or is temporarily unavailable.
