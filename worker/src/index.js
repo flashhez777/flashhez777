@@ -1,5 +1,6 @@
 import { dashboardHTML } from "./dashboard.js";
 import { isAICrawlerRequest, isCopyGuardDisclosurePath, robotsTxtBody, TDMREP_RULES, withTDMReservation, COPYGUARD_SOURCE_FINGERPRINT } from "./copyguard.js";
+import { assessForkActivity, buildCopyGuardActivityLog, COPYGUARD_IDENTITY_LIMITS } from "./copyguard-activity.js";
 const API = "https://api.github.com";
 const MAX_WEBHOOK_BYTES = 1_000_000;
 const MAX_SYNC_BYTES = 256_000;
@@ -135,11 +136,60 @@ async function getCopyGuardTracker(db){
     last_checked:null,
     cache_age_seconds:null,
     cache_ttl_seconds:Math.floor(COPYGUARD_TRACKER_TTL_MS/1000),
-    counts:{forks_total:0,forks_observed:0,pull_requests_total:0,pull_requests_observed:0,potential_copy_matches:0},
-    forks:[],pull_requests:[],potential_copies:[],
+    counts:{forks_total:0,forks_observed:0,pull_requests_total:0,pull_requests_observed:0,potential_copy_matches:0,unusual_activity:0,activity_log_events:0},
+    forks:[],pull_requests:[],potential_copies:[],activity_log:[],unusual_activity:[],
+    identity_limits:COPYGUARD_IDENTITY_LIMITS,
     coverage:{forks:"waiting",pull_requests:"waiting",code_search:"waiting"},
     errors:[]
   };
+}
+
+async function enrichForkOwners(env,forks,previousForks){
+  const previous=new Map((previousForks||[]).map(item=>[item.full_name,item]));
+  const now=Date.now(),checkedAt=isoNow();
+  const enriched=forks.map(fork=>{
+    const old=previous.get(fork.full_name)||{};
+    return {
+      ...fork,
+      owner_profile:old.owner_profile||null,
+      owner_profile_status:old.owner_profile_status||"pending",
+      owner_profile_checked_at:old.owner_profile_checked_at||null
+    };
+  });
+  const candidates=enriched.filter(fork=>{
+    if(!fork.owner||fork.owner_profile)return false;
+    const checked=Date.parse(fork.owner_profile_checked_at||"");
+    return !Number.isFinite(checked)||now-checked>=24*60*60*1000;
+  }).slice(0,8);
+  const profiles=await Promise.allSettled(candidates.map(fork=>
+    githubFetch(env,"/users/"+encodeURIComponent(fork.owner))
+  ));
+  for(let index=0;index<candidates.length;index++){
+    const fork=candidates[index],result=profiles[index];
+    fork.owner_profile_checked_at=checkedAt;
+    if(result.status!=="fulfilled"||!result.value||typeof result.value!=="object"){
+      fork.owner_profile_status="unavailable";
+      continue;
+    }
+    const user=result.value;
+    const publicEmail=typeof user.email==="string"&&user.email.includes("@")?user.email.slice(0,254):null;
+    fork.owner_profile={
+      id:Number.isFinite(Number(user.id))?Number(user.id):null,
+      login:String(user.login||fork.owner).slice(0,100),
+      name:String(user.name||"").slice(0,160),
+      html_url:String(user.html_url||"").startsWith("https://github.com/")?String(user.html_url):"",
+      avatar_url:String(user.avatar_url||"").startsWith("https://")?String(user.avatar_url):"",
+      public_email:publicEmail,
+      email_visibility:publicEmail?"publicly_listed":"not_publicly_disclosed",
+      created_at:user.created_at||null,
+      type:String(user.type||"User").slice(0,40),
+      public_repos:Number(user.public_repos||0),
+      followers:Number(user.followers||0),
+      following:Number(user.following||0)
+    };
+    fork.owner_profile_status="public_profile_loaded";
+  }
+  return enriched;
 }
 
 async function refreshCopyGuardTracker(env){
@@ -176,7 +226,11 @@ async function refreshCopyGuardTracker(env){
     description:String(item.description||"").slice(0,280),
     created_at:item.created_at||null,
     updated_at:item.updated_at||null,
-    default_branch:String(item.default_branch||"").slice(0,100)
+    default_branch:String(item.default_branch||"").slice(0,100),
+    owner_id:Number.isFinite(Number(item.owner&&item.owner.id))?Number(item.owner.id):null,
+    owner_type:String(item.owner&&item.owner.type||"").slice(0,40),
+    owner_avatar_url:String(item.owner&&item.owner.avatar_url||"").startsWith("https://")?String(item.owner.avatar_url):"",
+    owner_profile_url:String(item.owner&&item.owner.html_url||"").startsWith("https://github.com/")?String(item.owner.html_url):""
   })).filter(item=>item.full_name&&item.html_url.startsWith("https://github.com/"));
   const pullRequests=rawPulls.map(item=>({
     number:Number(item.number||0),
@@ -199,9 +253,17 @@ async function refreshCopyGuardTracker(env){
     repository_url:String(item.repository&&item.repository.html_url||""),
     matched_marker:COPYGUARD_SOURCE_FINGERPRINT
   })).filter(item=>item.full_name&&item.full_name.toLowerCase()!==target&&item.html_url.startsWith("https://github.com/"));
-  const trackedForks=trackedEntries(forks,previous.forks||[],item=>item.full_name,now);
+  const profiledForks=await enrichForkOwners(env,forks,previous.forks||[]);
+  const trackedForks=trackedEntries(profiledForks,previous.forks||[],item=>item.full_name,now).map(assessForkActivity);
   const trackedPulls=trackedEntries(pullRequests,previous.pull_requests||[],item=>String(item.number),now);
   const trackedCopies=trackedEntries(potentialCopies,previous.potential_copies||[],item=>item.full_name+"/"+item.path,now);
+  const activityLog=buildCopyGuardActivityLog({
+    previous,
+    forks:trackedForks,
+    pullRequests:trackedPulls,
+    potentialCopies:trackedCopies,
+    now
+  });
   const pullTotal=pullCountResult.status==="fulfilled"&&Number.isFinite(Number(pullCountResult.value&&pullCountResult.value.total_count))
     ?Number(pullCountResult.value.total_count):Number(previous.counts&&previous.counts.pull_requests_total||pullRequests.length);
   const status=errors.length===0?"healthy":(meta||forks.length||pullRequests.length?"partial":"degraded");
@@ -213,11 +275,16 @@ async function refreshCopyGuardTracker(env){
       forks_observed:trackedForks.length,
       pull_requests_total:pullTotal,
       pull_requests_observed:trackedPulls.length,
-      potential_copy_matches:copyResult.status==="fulfilled"?trackedCopies.length:Number(previous.counts&&previous.counts.potential_copy_matches||trackedCopies.length)
+      potential_copy_matches:copyResult.status==="fulfilled"?trackedCopies.length:Number(previous.counts&&previous.counts.potential_copy_matches||trackedCopies.length),
+      unusual_activity:activityLog.filter(item=>item.severity==="review").length,
+      activity_log_events:activityLog.length
     },
     forks:trackedForks.slice(0,100),
     pull_requests:trackedPulls.slice(0,100),
     potential_copies:(copyResult.status==="fulfilled"?trackedCopies:(previous.potential_copies||[])).slice(0,100),
+    activity_log:activityLog,
+    unusual_activity:activityLog.filter(item=>item.severity==="review"),
+    identity_limits:COPYGUARD_IDENTITY_LIMITS,
     coverage:{
       forks:forkResult.status==="fulfilled"?(rawForks.length===100?"first_100_observed":"complete_page"):"unavailable",
       pull_requests:pullResult.status==="fulfilled"?(rawPulls.length===100?"first_100_observed":"complete_page"):"unavailable",
@@ -551,7 +618,8 @@ function syncApiManifest(env){
       {id:"github-public-events",kind:"github-rest",cadence:"five-minute-fallback",data:["public_repository_events"]},
       {id:"github-webhooks",kind:"signed-webhook",cadence:"event-driven",data:["push","pull_request","issues","issue_comment","release","create","delete","star","fork","workflow_run"]},
       {id:"federation-peers",kind:"hmac-worker-api",cadence:"every-minute-outbox",data:["normalized_events"]},
-      {id:"copyguard-fork-tracker",kind:"github-rest",cadence:"15-minute-cache",data:["forks"]},
+      {id:"copyguard-fork-tracker",kind:"github-rest",cadence:"15-minute-cache",data:["forks","public_account_identity"]},
+      {id:"copyguard-activity-audit",kind:"derived-github-events",cadence:"each-fork-tracker-refresh",data:["new_forks","fork_updates","new_pull_requests","source_marker_matches","review_flags"]},
       {id:"copyguard-pull-request-tracker",kind:"github-rest",cadence:"15-minute-cache",data:["pull_requests"]},
       {id:"copyguard-code-marker-search",kind:"github-code-search",cadence:"15-minute-cache",data:["potential_copy_matches"]}
     ],
@@ -567,6 +635,7 @@ function syncApiManifest(env){
       {method:"GET",path:"/api/v1/sync",auth:"public",purpose:"API manifest and current sync status"},
       {method:"GET",path:"/api/v1/sync/manifest",auth:"public",purpose:"Versioned API contract, data sources, sinks and route map"},
       {method:"GET",path:"/api/v1/copyguard/tracker",auth:"public",purpose:"Cached fork, pull-request and possible source-copy tracking"},
+      {method:"GET",path:"/api/v1/copyguard/activity?limit=100",auth:"public",purpose:"Bounded fork and repository activity audit log with public-profile-only identity metadata"},
       {method:"GET",path:"/api/v1/sync/status",auth:"public",purpose:"Collector, GitHub sources, storage, webhook and federation status"},
       {method:"GET",path:"/api/v1/sync/runs?limit=20",auth:"public",purpose:"Recent Cron and manual orchestration run history"},
       {method:"POST",path:"/webhooks/github",auth:"github-hmac-sha256",purpose:"Receive verified repository webhooks"},
@@ -756,6 +825,20 @@ async function route(request,env){
   if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/tracker"){
     return json(await getCopyGuardTracker(env.DB));
   }
+  if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/activity"){
+    const snapshot=await getCopyGuardTracker(env.DB);
+    const limit=boundedInteger(url.searchParams.get("limit"),100,1,200);
+    return json({
+      service:snapshot.service,
+      status:snapshot.status,
+      repository:snapshot.repository,
+      last_checked:snapshot.last_checked,
+      counts:snapshot.counts,
+      activity_log:(snapshot.activity_log||[]).slice(0,limit),
+      unusual_activity:(snapshot.unusual_activity||[]).slice(0,limit),
+      identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS
+    });
+  }
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,authorization,idempotency-key,x-flash-request-id,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
   if(url.pathname==="/webhooks/github")return handleWebhook(request,env);
   if(url.pathname==="/api/v1/sync"){
@@ -788,7 +871,7 @@ async function route(request,env){
     return json({events:result.results||[]});
   }
   if(url.pathname==="/dashboard.svg")return text(renderSVG(await getTelemetry(env.DB,env)),"image/svg+xml; charset=utf-8");
-  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github","/api/v1/sync","/api/v1/sync/manifest","/api/v1/sync/status","/api/v1/sync/runs","/api/v1/sync/run"]},404);
+  return json({error:"Not found",routes:["/","/health","/api/v1/telemetry","/api/v1/history","/api/v1/events","/dashboard.svg","/webhooks/github","/api/v1/sync","/api/v1/sync/manifest","/api/v1/sync/status","/api/v1/sync/runs","/api/v1/sync/run","/api/v1/copyguard/tracker","/api/v1/copyguard/activity"]},404);
 }
 export default {
   async fetch(request,env){
