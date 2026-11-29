@@ -63,6 +63,8 @@ Default GitHub.com values:
 | `GITHUB_ALLOWED_OWNERS` | Comma-separated repository owners allowed to send webhooks/sync events |
 | `SYNC_NODE_ID` | Unique name for this Worker node |
 | `SYNC_PEERS` | JSON array of HTTPS peer Worker root URLs; default `[]` |
+| `WORKER_NAME` | Unique Cloudflare Worker resource name; default `flash-live-telemetry` |
+| `D1_DATABASE_NAME` | Unique D1 database name; default `flash-live-telemetry` |
 
 For a GitHub Enterprise Server node, set `GITHUB_API_URL` to its REST API base (commonly `https://HOST/api/v3`) and `GITHUB_WEB_URL` to its web origin. Use a separate Worker deployment and a suitable GitHub token for each distinct GitHub server. Do not mix tokens between instances.
 
@@ -76,9 +78,11 @@ Secrets:
 
 Federation is optional. It is disabled when `SYNC_PEERS` is empty.
 
+To connect multiple Worker nodes in the same Cloudflare account, give each deployment a unique `WORKER_NAME` and `D1_DATABASE_NAME`. These default to `flash-live-telemetry` for the primary node.
+
 To connect multiple Worker nodes:
 
-1. Deploy each node with a unique `SYNC_NODE_ID`.
+1. Deploy each node with a unique `SYNC_NODE_ID`, `WORKER_NAME`, and `D1_DATABASE_NAME`.
 2. Give the nodes the same high-entropy `SYNC_SHARED_SECRET`; store it as a Worker secret, never a plain variable.
 3. Set `SYNC_PEERS` on each node to a JSON array containing the other nodes' HTTPS root URLs. Use reciprocal peer lists for bidirectional replication.
 4. Set `GITHUB_ALLOWED_OWNERS` on each receiving node to the comma-separated repository owners it should accept.
