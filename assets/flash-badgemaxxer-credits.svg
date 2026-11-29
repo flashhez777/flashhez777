@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="340" viewBox="0 0 1400 340" role="img" aria-labelledby="title desc">
 <title id="title">Profile cards</title>
-<desc id="desc">Shadow with an animated Discord collectible, wept with an animated silver orbit ring and butterfly collectible, and rockykln with an animated Discord collectible. Each portrait is circular and full bleed.</desc>
+<desc id="desc">Shadow with an animated Discord collectible, wept with an animated silver orbit ring and butterfly collectible, and rockykln with an animated Discord collectible and clean blue orbit rings. Each portrait is circular and full bleed.</desc>
 <defs>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#090a0d"/><stop offset=".52" stop-color="#1b1b22"/><stop offset="1" stop-color="#08090c"/>
@@ -118,41 +118,13 @@
   <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="20s" begin="-10s" repeatCount="indefinite"/>
   <rect x="942" y="66" width="420" height="220" rx="19" fill="#111217" stroke="#1d9af7" stroke-opacity=".28"/>
   <rect x="943" y="67" width="418" height="218" rx="18" fill="none" stroke="url(#rgb)" stroke-width="1.5" opacity=".40"><animate attributeName="opacity" values=".10;.42;.15;.34;.10" dur="24s" begin="-16s" repeatCount="indefinite"/></rect>
-  <circle cx="1036" cy="166" r="65" fill="#1d9af7" opacity=".12" filter="url(#haze)"><animate attributeName="opacity" values=".06;.19;.08;.16;.06" dur="16s" repeatCount="indefinite"/></circle>
+  
   <circle cx="1036" cy="166" r="59" fill="none" stroke="#1d9af7" stroke-opacity=".7" stroke-width="1.3"/>
   
-  <circle cx="1036" cy="166" r="66" fill="none" stroke="#7ed2ff" stroke-width="8" stroke-dasharray="18 11 4 13" opacity=".50" filter="url(#emberGlow)">
-   <animateTransform attributeName="transform" type="rotate" from="0 1036 166" to="360 1036 166" dur="17s" repeatCount="indefinite"/>
-   <animate attributeName="opacity" values=".18;.72;.28;.62;.18" dur="6.8s" begin="-4s" repeatCount="indefinite"/>
-   <animate attributeName="stroke-dashoffset" values="0;-72;-144" dur="17s" repeatCount="indefinite"/>
-  </circle>
-  <g transform="translate(1036 166)" filter="url(#haze)">
-   <ellipse cx="0" cy="-67" rx="24" ry="7" fill="#1d9af7" opacity=".28">
-    <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="20s" repeatCount="indefinite"/>
-    <animate attributeName="ry" values="5;11;6;5" dur="5.6s" begin="-4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values=".10;.42;.16;.34;.10" dur="7.5s" begin="-4s" repeatCount="indefinite"/>
-   </ellipse>
-   <ellipse cx="0" cy="67" rx="21" ry="6" fill="#7ed2ff" opacity=".22">
-    <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="22s" repeatCount="indefinite"/>
-    <animate attributeName="ry" values="4;10;5;4" dur="6.2s" begin="-3s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values=".08;.33;.14;.28;.08" dur="8s" begin="-3s" repeatCount="indefinite"/>
-   </ellipse>
-  </g>
-  <g transform="translate(1036 166) scale(0.92)" fill="#7ed2ff" stroke="#1d9af7" stroke-width="1.15" stroke-linejoin="round" filter="url(#emberGlow)" opacity=".72">
-   <path d="M-26 -54 C-42 -67 -34 -78 -35 -86 C-17 -77 -16 -64 -20 -53 Z"/>
-   <path d="M-5 -58 C-14 -73 -2 -82 0 -89 C11 -77 8 -67 4 -57 Z"/>
-   <path d="M25 -54 C41 -68 34 -80 47 -87 C49 -72 40 -62 33 -52 Z"/>
-   <path d="M-56 -9 C-71 -22 -80 -13 -84 -21 C-85 -5 -70 1 -56 0 Z"/>
-   <path d="M56 10 C70 -1 79 7 84 -3 C84 14 69 22 56 17 Z"/>
-   <path d="M-32 50 C-47 61 -39 74 -44 82 C-28 77 -22 63 -27 50 Z"/>
-   <path d="M27 52 C43 63 35 76 49 83 C53 67 43 57 35 49 Z"/>
-   <animateTransform attributeName="transform" type="rotate" values="-2 0 0;2 0 0;-2 0 0" dur="4.7s" begin="-4s" repeatCount="indefinite" additive="sum"/>
-   <animate attributeName="opacity" values=".28;.88;.36;1;.28" dur="5.2s" begin="-4s" repeatCount="indefinite"/>
-  </g>
-  <circle cx="1036" cy="166" r="62" fill="none" stroke="#1d9af7" stroke-width="1.4" stroke-dasharray="2 8 5 10" opacity=".55">
-   <animateTransform attributeName="transform" type="rotate" from="360 1036 166" to="0 1036 166" dur="26s" repeatCount="indefinite"/>
-   <animate attributeName="opacity" values=".18;.62;.26;.55;.18" dur="7.1s" begin="-3s" repeatCount="indefinite"/>
-  </circle>
+  
+  
+  
+  
   <image href="data:image/webp;base64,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" x="978" y="108" width="116" height="116" preserveAspectRatio="xMidYMid slice" image-rendering="optimizeQuality" clip-path="url(#rockyClip)"/>
 
   <circle cx="1036" cy="166" r="61" fill="none" stroke="#1d9af7" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 9 5 9" opacity=".94">
