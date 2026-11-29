@@ -15,6 +15,12 @@ test("hybrid desktop renders the Fallen Angel Windows and Linux-inspired shell",
   assert.match(html, /tile-nodes/);
   assert.match(html, /Fallen silver/);
   assert.match(html, /Kali crimson/);
+  assert.match(html, /FLASH SYNC/);
+  assert.match(html, /API CONTROL PLANE/);
+  assert.match(html, /sync-run-button/);
+  assert.match(html, /sync-api-token/);
+  assert.match(html, /FLASH_SYNC_API_TOKEN/);
+  assert.match(html, /flash-sync show unified API status/);
   assert.match(html, /Windows 7 Aero glass/);
   assert.match(html, /Windows 8 live tiles/);
   assert.match(html, /Windows 10 desktop workflow/);
