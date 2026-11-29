@@ -6,8 +6,8 @@
   <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=55534E" alt="GitHub followers" />
 
   <picture>
-    <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile.svg" />
-    <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Three full-bleed circular portraits with atmospheric red fire and fog for Shadow, silver-white fire and fog for wept, and blue fire and fog for rockykln" />
+    <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile-animated.png" />
+    <img src="./assets/flash-badgemaxxer-credits-animated.png" width="100%" alt="Three animated profile portraits: Shadow with a neon Discord collectible frame, wept with orbiting silver-white butterflies, and rockykln with an electric-blue halo" />
   </picture>
 </div>
 
