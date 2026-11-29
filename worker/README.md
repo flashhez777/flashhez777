@@ -36,6 +36,16 @@ npm run setup
 
 The bootstrap provisions or reuses the D1 database, applies pending migrations, stores secrets through Wrangler, and deploys a one-minute Cron Trigger. It writes the webhook secret to `.secrets.local` with restricted local file permissions; that file is ignored by Git.
 
+## Cinematic command dashboard
+
+The Worker serves a self-contained command environment at `/` and `/dashboard`. Its visual language is inspired by high-end real-time game interfaces: layered atmospheric lighting, a metallic core illustration, depth-aware surfaces, a live topology view, and a historical signal chart.
+
+The interface is implemented in `src/dashboard.js` and uses browser-native Canvas, SVG, CSS transforms, and the existing Worker JSON endpoints. It has no third-party runtime CDN, external font dependency, or image-host dependency. The dashboard refreshes its view every five seconds; the collector itself remains on the configured one-minute Cron Trigger, and GitHub webhook delivery can add event-driven updates.
+
+The topology distinguishes the local GitHub API → Worker → D1 data path from remote federation peers actually observed by the receiving node. It does not invent remote nodes when federation is unconfigured. Historical charts use stored snapshot records from `/api/v1/history`; the event stream and health indicators use `/api/v1/telemetry`.
+
+The HTML route sends a restrictive Content Security Policy, same-origin API access, anti-framing headers, and no-referrer policy. The UI also respects `prefers-reduced-motion`, pauses the ambient animation when the tab is hidden, and uses text-only DOM insertion for event and peer data.
+
 ## Storage model
 
 | Table | Purpose |
