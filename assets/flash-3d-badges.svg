@@ -1,129 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title desc">
-<title id="title">Flash — animated metallic 3D identity badges</title>
-<desc id="desc">Five smoothly floating beveled silver-on-black badges for Node.js, Python, C++, Discord, and GitHub.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="286" viewBox="0 0 1400 286" role="img" aria-labelledby="title desc">
+<title id="title">Flash — Silver edition 3D badges</title>
+<desc id="desc">Five smoothly floating obsidian and silver 3D badges for Node.js, Python, C++, Discord, and GitHub, with subtle light sweeps.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".5" stop-color="#191919"/><stop offset="1" stop-color="#050505"/></linearGradient>
-  <linearGradient id="front" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#555"/><stop offset=".15" stop-color="#292929"/><stop offset=".62" stop-color="#151515"/><stop offset="1" stop-color="#080808"/></linearGradient>
-  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8a8a8"/><stop offset=".2" stop-color="#555"/><stop offset="1" stop-color="#050505"/></linearGradient>
-  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#dedede"/><stop offset="1" stop-color="#777"/></linearGradient>
-  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="haze"><stop offset="0" stop-color="#d0d0d0" stop-opacity=".2"/><stop offset="1" stop-color="#aaa" stop-opacity="0"/></radialGradient>
-  <filter id="shadow" x="-35%" y="-40%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".75"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <clipPath id="cardClip"><rect x="7" y="5" width="196" height="112" rx="15"/></clipPath>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#171717"/><stop offset="1" stop-color="#050505"/></linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#444"/><stop offset=".12" stop-color="#242424"/><stop offset=".58" stop-color="#111"/><stop offset="1" stop-color="#090909"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd"/><stop offset=".08" stop-color="#777"/><stop offset=".35" stop-color="#353535"/><stop offset="1" stop-color="#050505"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#d8d8d8"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".48"/><stop offset=".52" stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="mist"><stop offset="0" stop-color="#eee" stop-opacity=".14"/><stop offset="1" stop-color="#aaa" stop-opacity="0"/></radialGradient>
+  <filter id="drop" x="-35%" y="-40%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".62"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="haze"><feGaussianBlur stdDeviation="18"/></filter>
+  <g id="card">
+    <path d="M12 16 L26 29 H228 L216 143 H26 L12 130Z" fill="url(#edge)" stroke="#aaa" stroke-opacity=".4" stroke-width="1"/>
+    <path d="M12 16 Q12 8 22 8 H218 Q230 8 230 20 V125 Q230 137 218 137 H24 Q12 137 12 125Z" fill="url(#face)" stroke="#bdbdbd" stroke-opacity=".76" stroke-width="1.25"/>
+    <path d="M23 18 H218" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"/>
+    <path d="M23 126 H218" stroke="#000" stroke-opacity=".85"/>
+    <path d="M23 22 H218 V122 H23Z" fill="none" stroke="#fff" stroke-opacity=".1"/>
+    <path d="M22 18 L31 10 H210" fill="none" stroke="#fff" stroke-opacity=".2"/>
+    <circle cx="27" cy="33" r="2" fill="#aaa" opacity=".6"/>
+    <circle cx="215" cy="33" r="2" fill="#aaa" opacity=".6"/>
+    <circle cx="27" cy="111" r="2" fill="#aaa" opacity=".6"/>
+    <circle cx="215" cy="111" r="2" fill="#aaa" opacity=".6"/>
+  </g>
 </defs>
-<rect width="1200" height="270" rx="22" fill="url(#bg)"/>
-<ellipse cx="600" cy="130" rx="540" ry="155" fill="url(#haze)"/>
-<g fill="none" stroke="#aaa" stroke-opacity=".22">
-  <ellipse cx="600" cy="132" rx="510" ry="88"/>
-  <ellipse cx="600" cy="132" rx="510" ry="88" transform="rotate(-8 600 132)" stroke-dasharray="2 12">
-    <animateTransform attributeName="transform" type="rotate" from="-8 600 132" to="352 600 132" dur="90s" repeatCount="indefinite"/>
+<rect width="1400" height="286" rx="22" fill="url(#bg)"/>
+<ellipse cx="700" cy="141" rx="620" ry="125" fill="url(#mist)" filter="url(#haze)"/>
+<path d="M40 26 H1360 M40 259 H1360" stroke="#aaa" stroke-opacity=".12"/>
+<g fill="none" stroke="#bcbcbc" stroke-opacity=".16">
+  <ellipse cx="700" cy="139" rx="590" ry="91"/>
+  <ellipse cx="700" cy="139" rx="590" ry="91" stroke-dasharray="1 13">
+    <animateTransform attributeName="transform" type="rotate" from="0 700 139" to="360 700 139" dur="110s" repeatCount="indefinite"/>
   </ellipse>
 </g>
-<g fill="#e7e7e7" opacity=".48">
-  <circle cx="78" cy="58" r="1.5"><animate attributeName="opacity" values=".1;.8;.1" dur="4.8s" repeatCount="indefinite"/></circle>
-  <circle cx="324" cy="215" r="1.2"><animate attributeName="opacity" values=".1;.7;.1" dur="5.6s" repeatCount="indefinite"/></circle>
-  <circle cx="594" cy="42" r="1.4"><animate attributeName="opacity" values=".1;.9;.1" dur="6.2s" repeatCount="indefinite"/></circle>
-  <circle cx="872" cy="224" r="1.2"><animate attributeName="opacity" values=".1;.8;.1" dur="5.1s" repeatCount="indefinite"/></circle>
-  <circle cx="1110" cy="66" r="1.4"><animate attributeName="opacity" values=".1;.7;.1" dur="6.8s" repeatCount="indefinite"/></circle>
+<g fill="#eee" opacity=".55">
+  <circle cx="74" cy="76" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="5.6s" repeatCount="indefinite"/></circle>
+  <circle cx="313" cy="228" r="1.2"><animate attributeName="opacity" values=".08;.7;.08" dur="6.8s" repeatCount="indefinite"/></circle>
+  <circle cx="701" cy="35" r="1.3"><animate attributeName="opacity" values=".08;.8;.08" dur="6s" repeatCount="indefinite"/></circle>
+  <circle cx="1080" cy="224" r="1.2"><animate attributeName="opacity" values=".08;.7;.08" dur="7.1s" repeatCount="indefinite"/></circle>
+  <circle cx="1327" cy="82" r="1.1"><animate attributeName="opacity" values=".08;.8;.08" dur="5.2s" repeatCount="indefinite"/></circle>
 </g>
-<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" filter="url(#shadow)">
-  <g transform="translate(5 67)">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0;0 4;0 0" dur="8s" repeatCount="indefinite"/>
-      <path d="M7 17 L20 29 H203 V111 L190 122 H20 L7 109Z" fill="url(#side)" stroke="#888" stroke-opacity=".5"/>
-      <rect x="7" y="5" width="196" height="112" rx="15" fill="url(#front)" stroke="#bdbdbd" stroke-opacity=".82" stroke-width="1.2"/>
-      <rect x="13" y="11" width="184" height="100" rx="11" fill="none" stroke="#fff" stroke-opacity=".17"/>
-      <path d="M22 13 H187" stroke="#fff" stroke-opacity=".62" stroke-width="1.5"/>
-      <path d="M18 97 H190" stroke="#fff" stroke-opacity=".1"/>
-      <text x="105" y="38" font-size="10" letter-spacing="3.2" fill="#aaa">RUNTIME</text>
-      <text x="105" y="72" font-size="27" font-weight="800" letter-spacing="1.5" fill="#050505" stroke="#050505" stroke-width="3" paint-order="stroke">NODE.JS</text>
-      <text x="105" y="70" font-size="27" font-weight="800" letter-spacing="1.5" fill="url(#silver)">NODE.JS</text>
-      <text x="105" y="94" font-size="9" letter-spacing="2.4" fill="#888">BACKEND / APIS</text>
-      <g clip-path="url(#cardClip)">
-        <rect x="-55" y="-10" width="33" height="150" fill="url(#shine)" opacity=".8" transform="skewX(-18)">
-          <animateTransform attributeName="transform" type="translate" values="-50 0;270 0" dur="6.8s" repeatCount="indefinite"/>
-        </rect>
-      </g>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" filter="url(#drop)">
+  <g transform="translate(30 55)">
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="9s" repeatCount="indefinite"/>
+      <use href="#card"/>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">RUNTIME</text>
+      <text x="121" y="88" font-family="Georgia,serif" font-size="29" letter-spacing="1.3" fill="url(#silver)">Node.js</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">BACKEND · APIS</text>
+      <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
+        <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8s" repeatCount="indefinite"/>
+      </path>
     </g>
   </g>
-  <g transform="translate(244 62)">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0;0 -5;0 0" dur="7.5s" begin="-2s" repeatCount="indefinite"/>
-      <path d="M7 17 L20 29 H203 V111 L190 122 H20 L7 109Z" fill="url(#side)" stroke="#888" stroke-opacity=".5"/>
-      <rect x="7" y="5" width="196" height="112" rx="15" fill="url(#front)" stroke="#bdbdbd" stroke-opacity=".82" stroke-width="1.2"/>
-      <rect x="13" y="11" width="184" height="100" rx="11" fill="none" stroke="#fff" stroke-opacity=".17"/>
-      <path d="M22 13 H187" stroke="#fff" stroke-opacity=".62" stroke-width="1.5"/>
-      <path d="M18 97 H190" stroke="#fff" stroke-opacity=".1"/>
-      <text x="105" y="38" font-size="10" letter-spacing="3.2" fill="#aaa">LANGUAGE</text>
-      <text x="105" y="72" font-size="27" font-weight="800" letter-spacing="1.5" fill="#050505" stroke="#050505" stroke-width="3" paint-order="stroke">PYTHON</text>
-      <text x="105" y="70" font-size="27" font-weight="800" letter-spacing="1.5" fill="url(#silver)">PYTHON</text>
-      <text x="105" y="94" font-size="9" letter-spacing="2.4" fill="#888">AI / AUTOMATION</text>
-      <g clip-path="url(#cardClip)">
-        <rect x="-55" y="-10" width="33" height="150" fill="url(#shine)" opacity=".8" transform="skewX(-18)">
-          <animateTransform attributeName="transform" type="translate" values="-60 0;270 0" dur="7.4s" begin="-1.7s" repeatCount="indefinite"/>
-        </rect>
-      </g>
+  <g transform="translate(302 48)">
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0;0 -4;0 0" dur="10s" begin="-2s" repeatCount="indefinite"/>
+      <use href="#card"/>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">LANGUAGE</text>
+      <text x="121" y="88" font-family="Georgia,serif" font-size="29" letter-spacing="1.3" fill="url(#silver)">Python</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">AI · AUTOMATION</text>
+      <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
+        <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8.6s" begin="-2s" repeatCount="indefinite"/>
+      </path>
     </g>
   </g>
-  <g transform="translate(483 67)">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0;0 4;0 0" dur="8.4s" begin="-3.2s" repeatCount="indefinite"/>
-      <path d="M7 17 L20 29 H203 V111 L190 122 H20 L7 109Z" fill="url(#side)" stroke="#888" stroke-opacity=".5"/>
-      <rect x="7" y="5" width="196" height="112" rx="15" fill="url(#front)" stroke="#bdbdbd" stroke-opacity=".82" stroke-width="1.2"/>
-      <rect x="13" y="11" width="184" height="100" rx="11" fill="none" stroke="#fff" stroke-opacity=".17"/>
-      <path d="M22 13 H187" stroke="#fff" stroke-opacity=".62" stroke-width="1.5"/>
-      <path d="M18 97 H190" stroke="#fff" stroke-opacity=".1"/>
-      <text x="105" y="38" font-size="10" letter-spacing="3.2" fill="#aaa">SYSTEMS</text>
-      <text x="105" y="72" font-size="31" font-weight="800" letter-spacing="2" fill="#050505" stroke="#050505" stroke-width="3" paint-order="stroke">C++</text>
-      <text x="105" y="70" font-size="31" font-weight="800" letter-spacing="2" fill="url(#silver)">C++</text>
-      <text x="105" y="94" font-size="9" letter-spacing="2.4" fill="#888">NATIVE / PERFORMANCE</text>
-      <g clip-path="url(#cardClip)">
-        <rect x="-55" y="-10" width="33" height="150" fill="url(#shine)" opacity=".8" transform="skewX(-18)">
-          <animateTransform attributeName="transform" type="translate" values="-50 0;270 0" dur="7s" begin="-3.5s" repeatCount="indefinite"/>
-        </rect>
-      </g>
+  <g transform="translate(574 55)">
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 5;0 0" dur="9.4s" begin="-4s" repeatCount="indefinite"/>
+      <use href="#card"/>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">SYSTEMS</text>
+      <text x="121" y="88" font-family="Georgia,serif" font-size="34" letter-spacing="2" fill="url(#silver)">C++</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">NATIVE · PERFORMANCE</text>
+      <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
+        <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="9s" begin="-3.6s" repeatCount="indefinite"/>
+      </path>
     </g>
   </g>
-  <g transform="translate(722 62)">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 6;0 0;0 -5;0 0" dur="8.1s" begin="-1s" repeatCount="indefinite"/>
-      <path d="M7 17 L20 29 H203 V111 L190 122 H20 L7 109Z" fill="url(#side)" stroke="#888" stroke-opacity=".5"/>
-      <rect x="7" y="5" width="196" height="112" rx="15" fill="url(#front)" stroke="#bdbdbd" stroke-opacity=".82" stroke-width="1.2"/>
-      <rect x="13" y="11" width="184" height="100" rx="11" fill="none" stroke="#fff" stroke-opacity=".17"/>
-      <path d="M22 13 H187" stroke="#fff" stroke-opacity=".62" stroke-width="1.5"/>
-      <path d="M18 97 H190" stroke="#fff" stroke-opacity=".1"/>
-      <text x="105" y="38" font-size="10" letter-spacing="3.2" fill="#aaa">COMMUNITY</text>
-      <text x="105" y="72" font-size="25" font-weight="800" letter-spacing="1.4" fill="#050505" stroke="#050505" stroke-width="3" paint-order="stroke">DISCORD</text>
-      <text x="105" y="70" font-size="25" font-weight="800" letter-spacing="1.4" fill="url(#silver)">DISCORD</text>
-      <text x="105" y="94" font-size="9" letter-spacing="2.4" fill="#888">CHAT / COMMUNITY</text>
-      <g clip-path="url(#cardClip)">
-        <rect x="-55" y="-10" width="33" height="150" fill="url(#shine)" opacity=".8" transform="skewX(-18)">
-          <animateTransform attributeName="transform" type="translate" values="-60 0;270 0" dur="7.8s" begin="-2.6s" repeatCount="indefinite"/>
-        </rect>
-      </g>
+  <g transform="translate(846 48)">
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0;0 -4;0 0" dur="9.8s" begin="-1s" repeatCount="indefinite"/>
+      <use href="#card"/>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">COMMUNITY</text>
+      <text x="121" y="88" font-family="Georgia,serif" font-size="27" letter-spacing="1" fill="url(#silver)">Discord</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">CONNECT · CHAT</text>
+      <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
+        <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8.4s" begin="-1.7s" repeatCount="indefinite"/>
+      </path>
     </g>
   </g>
-  <g transform="translate(961 67)">
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0;0 4;0 0" dur="7.7s" begin="-4s" repeatCount="indefinite"/>
-      <path d="M7 17 L20 29 H203 V111 L190 122 H20 L7 109Z" fill="url(#side)" stroke="#888" stroke-opacity=".5"/>
-      <rect x="7" y="5" width="196" height="112" rx="15" fill="url(#front)" stroke="#bdbdbd" stroke-opacity=".82" stroke-width="1.2"/>
-      <rect x="13" y="11" width="184" height="100" rx="11" fill="none" stroke="#fff" stroke-opacity=".17"/>
-      <path d="M22 13 H187" stroke="#fff" stroke-opacity=".62" stroke-width="1.5"/>
-      <path d="M18 97 H190" stroke="#fff" stroke-opacity=".1"/>
-      <text x="105" y="38" font-size="10" letter-spacing="3.2" fill="#aaa">DEVELOPER</text>
-      <text x="105" y="72" font-size="25" font-weight="800" letter-spacing="1.4" fill="#050505" stroke="#050505" stroke-width="3" paint-order="stroke">GITHUB</text>
-      <text x="105" y="70" font-size="25" font-weight="800" letter-spacing="1.4" fill="url(#silver)">GITHUB</text>
-      <text x="105" y="94" font-size="9" letter-spacing="2.4" fill="#888">CODE / OPEN SOURCE</text>
-      <g clip-path="url(#cardClip)">
-        <rect x="-55" y="-10" width="33" height="150" fill="url(#shine)" opacity=".8" transform="skewX(-18)">
-          <animateTransform attributeName="transform" type="translate" values="-50 0;270 0" dur="8.2s" begin="-4.2s" repeatCount="indefinite"/>
-        </rect>
-      </g>
+  <g transform="translate(1118 55)">
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="10.2s" begin="-3s" repeatCount="indefinite"/>
+      <use href="#card"/>
+      <text x="121" y="52" font-size="9" letter-spacing="3.8" fill="#999">DEVELOPER</text>
+      <text x="121" y="88" font-family="Georgia,serif" font-size="27" letter-spacing="1" fill="url(#silver)">GitHub</text>
+      <text x="121" y="111" font-size="8" letter-spacing="2.4" fill="#777">CODE · OPEN SOURCE</text>
+      <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
+        <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8.8s" begin="-4s" repeatCount="indefinite"/>
+      </path>
     </g>
   </g>
 </g>
-<path d="M55 226 H1145" stroke="#aaa" stroke-opacity=".24"/>
-<text x="600" y="250" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="5" fill="#a5a5a5">F L A S H  ·  SILVER EDITION</text>
+<text x="700" y="279" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="5" fill="#777">F L A S H  ·  OBSIDIAN / SILVER</text>
 </svg>
