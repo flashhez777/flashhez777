@@ -71,7 +71,7 @@ flowchart TD
 
 The versioned contract is exposed by `GET /api/v1/sync/manifest`; `GET /api/v1/sync` combines the contract with current status. `GET /api/v1/sync/status` reports the latest successful collection, freshness of GitHub data sources, webhook receipt, D1 record counts, pending outbox depth and federation state. `GET /api/v1/sync/runs` exposes the recent orchestration history.
 
-A full manual run is started with `POST /api/v1/sync/run` using `Authorization: Bearer FLASH_SYNC_API_TOKEN`. An optional `Idempotency-Key` prevents a client retry from launching a duplicate. Manual requests have a 30-second cooldown and share a database execution lock with the Cron collector. Run outcomes, source statuses, duration and peer queue counts are persisted in the new `sync_runs` table. The `sync_locks` table prevents concurrent collection runs on one D1 database.
+A full manual run is started with `POST /api/v1/sync/run` using `Authorization: Bearer FLASH_SYNC_API_TOKEN`. An optional `Idempotency-Key` prevents a client retry from launching a duplicate. Manual requests have a 30-second cooldown and share a database execution lock with the Cron collector. Run outcomes, source statuses, duration and peer queue counts are persisted in the new `sync_runs` table. The `sync_locks` table prevents concurrent collection runs on one D1 database. Run/idempotency history is retained for 90 days.
 
 The existing `POST /api/v1/sync` route remains the separate HMAC-SHA256 peer receiver. Do not reuse the manual bearer token as the federation secret: peer authentication uses `SYNC_SHARED_SECRET`, while GitHub webhook authentication uses `GITHUB_WEBHOOK_SECRET`.
 
@@ -99,7 +99,7 @@ After deployment:
 2. Set repository Actions variable `TELEMETRY_WORKER_URL` to that root URL (no trailing slash).
 3. Add a GitHub webhook to each repository to be monitored, targeting `WORKER_URL/webhooks/github`, using `application/json`, the same webhook secret, and SSL verification.
 4. Open `WORKER_URL/health` and confirm a successful first sync.
-5. The separate `Watch FLASH Live Telemetry` workflow will then run its five-minute health probes.
+5. The separate `Watch FLASH Live Telemetry` workflow will then run five-minute probes against `/health`, the FLASH Sync manifest, and `/api/v1/sync/status`, validating collector freshness, API version, critical GitHub source status, node identity and manual-trigger configuration.
 
 Until Cloudflare credentials and webhook configuration are completed, the Worker is deployable source, not a live service. The GitHub Actions snapshot remains the active profile fallback.
 
