@@ -66,6 +66,7 @@ function apiEventParts(event,instanceUrl=API){
   const p=event.payload||{},type=event.type||"UnknownEvent",repo=(event.repo&&event.repo.name)||"",actor=(event.actor&&event.actor.login)||"",action=p.action||"";
   let summary=type.replace(/Event$/,"").replace(/([a-z])([A-Z])/g,"$1 $2"),url="";
   if(type==="PushEvent") summary="Pushed updates to "+repo;
+  if(type==="ForkEvent"){summary="Forked "+repo;url=(p.forkee&&p.forkee.html_url)||"";}
   if(type==="PullRequestEvent"){summary="Pull request "+(action||"activity")+" in "+repo;url=(p.pull_request&&p.pull_request.html_url)||"";}
   if(type==="IssuesEvent"){summary="Issue "+(action||"activity")+" in "+repo;url=(p.issue&&p.issue.html_url)||"";}
   if(type==="IssueCommentEvent"){summary="Commented on an issue in "+repo;url=(p.comment&&p.comment.html_url)||"";}
@@ -82,7 +83,12 @@ function webhookEventParts(name,b,env){
   else if(name==="release"){createdAt=(b.release&&b.release.published_at)||createdAt;summary="Published a release in "+repo;url=(b.release&&b.release.html_url)||"";}
   else if(name==="workflow_run"){createdAt=(b.workflow_run&&b.workflow_run.updated_at)||createdAt;summary="Workflow "+((b.workflow_run&&b.workflow_run.conclusion)||"updated")+" in "+repo;url=(b.workflow_run&&b.workflow_run.html_url)||"";}
   else if(name==="star") summary="Star "+(action||"activity")+" in "+repo;
-  else if(name==="fork") summary="Forked "+repo;
+  else if(name==="fork"){
+    const forkee=b.forkee||{};
+    createdAt=forkee.created_at||createdAt;
+    summary="Forked "+repo+" → "+String(forkee.full_name||"new repository");
+    url=String(forkee.html_url||"");
+  }
   else if(name==="create"||name==="delete") summary=name+"d "+(b.ref_type||"ref")+" in "+repo;
   return {type,action,repository:repo,actor,createdAt,summary,url,payload:b,instance_url:instanceOrigin(b.repository&&b.repository.html_url,env.GITHUB_WEB_URL||"https://github.com")};
 }
@@ -122,12 +128,55 @@ function trackedEntries(current,previous,keyOf,now){
   });
 }
 
+async function getCopyGuardActivity(db,limit=100){
+  const snapshot=await getCopyGuardTracker(db);
+  const bounded=boundedInteger(limit,100,1,200);
+  const rows=await db.prepare("SELECT event_key,actor,created_at,received_at,summary,url,source FROM telemetry_events WHERE event_type='ForkEvent' AND repository=? ORDER BY created_at DESC LIMIT ?")
+    .bind(snapshot.repository,bounded).all();
+  const log=[...(snapshot.activity_log||[])];
+  const seen=new Set(log.map(item=>String(item.actor||"")+"|"+String(item.created_at||"")+"|"+String(item.url||"")));
+  for(const row of rows.results||[]){
+    const key=String(row.actor||"")+"|"+String(row.created_at||"")+"|"+String(row.url||"");
+    if(seen.has(key))continue;
+    seen.add(key);
+    log.push({
+      id:"github_fork_event:"+String(row.event_key||""),
+      type:"fork_event_received",
+      severity:"info",
+      created_at:row.created_at,
+      detected_at:row.received_at,
+      actor:row.actor||"unknown",
+      repository:snapshot.repository,
+      url:row.url||"",
+      summary:row.summary||"GitHub delivered a repository fork event.",
+      account:null,
+      details:{source:row.source||"github-event-stream",evidence:"GitHub event metadata; no network or device identifiers are supplied."}
+    });
+  }
+  log.sort((a,b)=>(Date.parse(b.detected_at||b.created_at||"")||0)-(Date.parse(a.detected_at||a.created_at||"")||0));
+  return {
+    service:snapshot.service,status:snapshot.status,repository:snapshot.repository,last_checked:snapshot.last_checked,
+    counts:snapshot.counts,activity_log:log.slice(0,bounded),
+    unusual_activity:(snapshot.unusual_activity||[]).slice(0,bounded),
+    forks:(snapshot.forks||[]).slice(0,100),
+    identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS
+  };
+}
+
 async function getCopyGuardTracker(db){
   const raw=await getState(db,COPYGUARD_TRACKER_STATE_KEY);
   const snapshot=safeParse(raw,null);
   if(snapshot&&typeof snapshot==="object"){
     const age=Math.max(0,Date.now()-Date.parse(snapshot.last_checked||0));
-    return {...snapshot,cache_age_seconds:Number.isFinite(age)?Math.floor(age/1000):null,cache_ttl_seconds:Math.floor(COPYGUARD_TRACKER_TTL_MS/1000)};
+    return {
+      ...snapshot,
+      counts:{forks_total:0,forks_observed:0,pull_requests_total:0,pull_requests_observed:0,potential_copy_matches:0,unusual_activity:0,activity_log_events:0,...(snapshot.counts||{})},
+      activity_log:Array.isArray(snapshot.activity_log)?snapshot.activity_log:[],
+      unusual_activity:Array.isArray(snapshot.unusual_activity)?snapshot.unusual_activity:[],
+      identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS,
+      cache_age_seconds:Number.isFinite(age)?Math.floor(age/1000):null,
+      cache_ttl_seconds:Math.floor(COPYGUARD_TRACKER_TTL_MS/1000)
+    };
   }
   return {
     service:"FLASH COPYGUARD TRACKER",
@@ -826,19 +875,8 @@ async function route(request,env){
     return json(await getCopyGuardTracker(env.DB));
   }
   if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/activity"){
-    const snapshot=await getCopyGuardTracker(env.DB);
     const limit=boundedInteger(url.searchParams.get("limit"),100,1,200);
-    return json({
-      service:snapshot.service,
-      status:snapshot.status,
-      repository:snapshot.repository,
-      last_checked:snapshot.last_checked,
-      counts:snapshot.counts,
-      activity_log:(snapshot.activity_log||[]).slice(0,limit),
-      unusual_activity:(snapshot.unusual_activity||[]).slice(0,limit),
-      forks:(snapshot.forks||[]).slice(0,100),
-      identity_limits:snapshot.identity_limits||COPYGUARD_IDENTITY_LIMITS
-    });
+    return json(await getCopyGuardActivity(env.DB,limit));
   }
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,authorization,idempotency-key,x-flash-request-id,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
   if(url.pathname==="/webhooks/github")return handleWebhook(request,env);
@@ -900,4 +938,4 @@ export default {
     })());
   }
 };
-export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,refreshCopyGuardTracker};
+export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,refreshCopyGuardTracker};
