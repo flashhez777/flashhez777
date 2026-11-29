@@ -79,6 +79,34 @@ candidates**, not proof of copying. GitHub code search may be unavailable
 depending on token permissions or API limits. Private repositories, unmarked
 copies and off-GitHub copies are not discoverable through this endpoint.
 
+The dedicated `GET /api/v1/copyguard/activity?limit=100` endpoint powers the animated
+**ACTIVITY LOG** tab and returns a bounded audit timeline plus the current observed
+fork inventory. It records confirmed post-baseline fork creations, metadata updates,
+new pull requests, exact source-marker matches and aggregate fork bursts. The first
+successful scan establishes a baseline: existing forks are not falsely presented as
+newly created during that scan. The activity history is capped at 200 events.
+
+For up to eight newly observed fork owners per scan, the Worker may query GitHub's
+public user profile endpoint and cache only public profile fields: numeric GitHub
+user ID, username, public display name, profile/avatar URL, account creation date,
+public repository/follower counts and email **only if GitHub exposes it publicly**.
+Profile lookups are limited and cached to avoid unbounded API calls. Private email
+addresses are not accessible and are never inferred.
+
+**IP addresses, MAC addresses and device fingerprints are not available for a
+GitHub forker.** GitHub's fork metadata and webhook payloads do not provide those
+identifiers; MAC addresses are not transmitted across the Internet. The dashboard
+marks these fields unavailable rather than attempting covert fingerprinting.
+
+Review signals are deliberately conservative. An account created within seven days
+before its fork receives a review flag, five or more new forks between scans create
+a burst flag, and an exact source-marker match is shown as a verification lead.
+These are triage heuristics, not proof of misconduct. A normal fork is not itself
+abuse and is never automatically reported. The activity log links to GitHub's
+official [abuse-report contact form](https://support.github.com/contact/report-abuse?category=report-abuse&report=other&report_type=unspecified)
+for a human to review and submit when there is actual evidence of a Terms of Service
+or Community Guidelines violation.
+
 The Worker implements FLASH API CopyGuard:
 - `/.well-known/tdmrep.json` declares `tdm-reservation: 1`.
 - GET and HEAD responses include the `tdm-reservation: 1` header.
