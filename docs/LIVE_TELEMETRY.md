@@ -75,7 +75,7 @@ Until Cloudflare credentials and webhook configuration are completed, the Worker
 
 ## Add other GitHub servers / peer nodes
 
-Each distinct GitHub.com or GitHub Enterprise Server instance gets its own Worker deployment and D1 database. Configure these Worker variables:
+Each distinct GitHub.com or GitHub Enterprise Server instance gets its own Worker deployment and D1 database. When multiple nodes share one Cloudflare account, set distinct `WORKER_NAME` and `D1_DATABASE_NAME` values as well as a unique `SYNC_NODE_ID` for each one. Configure these Worker variables:
 
 | Variable | Purpose |
 |---|---|
@@ -85,6 +85,8 @@ Each distinct GitHub.com or GitHub Enterprise Server instance gets its own Worke
 | `GITHUB_ALLOWED_OWNERS` | Comma-separated repository owners allowed to send webhook/sync events |
 | `SYNC_NODE_ID` | Unique node identifier |
 | `SYNC_PEERS` | JSON array of other Worker root URLs; leave as `[]` for a standalone node |
+| `WORKER_NAME` | Unique Cloudflare Worker resource name; defaults to `flash-live-telemetry` |
+| `D1_DATABASE_NAME` | Unique D1 database name; defaults to `flash-live-telemetry` |
 
 Add the optional Worker secret `SYNC_SHARED_SECRET` to every node participating in the same federation. Use the same high-entropy value across those nodes, and never place it in a repository variable or source file. Each node needs a distinct `SYNC_NODE_ID`; each node's `SYNC_PEERS` list should contain the other nodes' HTTPS URLs. Use reciprocal peer lists for bidirectional synchronization.
 
