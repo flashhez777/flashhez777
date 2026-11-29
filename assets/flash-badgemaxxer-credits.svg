@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="340" viewBox="0 0 1400 340" role="img" aria-labelledby="title desc">
-<title id="title">badgemaxxer · credits</title>
+<title id="title">Profile cards</title>
 <desc id="desc">Three circular profile portraits with individually rotating and breathing overlay rings: red for shadow, white for wept, and blue for rockykln.</desc>
 <defs>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
@@ -22,7 +22,6 @@
 <rect x="1" y="1" width="1398" height="338" rx="25" fill="none" stroke="#d3cfdb" stroke-opacity=".18"/>
 <ellipse cx="700" cy="160" rx="610" ry="155" fill="#c7c1d9" opacity=".07" filter="url(#haze)"/>
 <path d="M38 43 H1362" stroke="#d8d4df" stroke-opacity=".14"/>
-<text x="700" y="29" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="4" fill="#aaa6b4">badgemaxxer / profile credits</text>
 
 <g>
   <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="18s" repeatCount="indefinite"/>
@@ -44,11 +43,11 @@
     <animate attributeName="opacity" values=".12;.42;.12" dur="7s" repeatCount="indefinite"/>
   </circle>
   <path d="M218 111 H430" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <text x="218" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">owner</text>
+  <rect x="218" y="80" width="66" height="23" rx="11.5" fill="#800000" fill-opacity=".12" stroke="#800000" stroke-opacity=".62" stroke-width="1"/>
+  <text x="251" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2" fill="#f0c4ca">OWNER</text>
   <text x="218" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="#800000">Shadow</text>
   <text x="218" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.3" fill="#c3a0a8">github.com/ItzMeShadow999</text>
-  <text x="218" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">BADGEMAXXER</text>
-</g>
+  </g>
 
 <g>
   <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="19s" begin="-6s" repeatCount="indefinite"/>
@@ -70,11 +69,11 @@
     <animate attributeName="opacity" values=".12;.40;.12" dur="8s" repeatCount="indefinite"/>
   </circle>
   <path d="M670 111 H882" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <text x="670" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">profile</text>
+  <rect x="670" y="80" width="75" height="23" rx="11.5" fill="#f7f5fb" fill-opacity=".12" stroke="#f7f5fb" stroke-opacity=".62" stroke-width="1"/>
+  <text x="707.5" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2" fill="#f7f5fb">PROFILE</text>
   <text x="670" y="164" font-family="Georgia,serif" font-size="45" letter-spacing="1.1" fill="url(#silver)">wept</text>
   
-  <text x="670" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">profile</text>
-</g>
+  </g>
 
 <g>
   <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="20s" begin="-10s" repeatCount="indefinite"/>
@@ -96,11 +95,9 @@
     <animate attributeName="opacity" values=".12;.42;.12" dur="7.5s" repeatCount="indefinite"/>
   </circle>
   <path d="M1122 111 H1334" stroke="#f4f1f7" stroke-opacity=".13"/>
-  <text x="1122" y="99" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="2.2" fill="#aaa7b2">profile</text>
+  <rect x="1122" y="80" width="75" height="23" rx="11.5" fill="#1d9af7" fill-opacity=".12" stroke="#1d9af7" stroke-opacity=".62" stroke-width="1"/>
+  <text x="1159.5" y="95.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2" fill="#b9e2ff">PROFILE</text>
   <text x="1122" y="164" font-family="Georgia,serif" font-size="43" letter-spacing=".8" fill="#1d9af7">rockykln</text>
   <text x="1122" y="194" font-family="Arial,Helvetica,sans-serif" font-size="10.5" letter-spacing="1.05" fill="#1d9af7">github.com/Rockykln</text>
-  <text x="1122" y="244" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="2.2" fill="#777580">profile</text>
-</g>
-<path d="M150 314 H1250" stroke="url(#rgb)" stroke-width="1" stroke-opacity=".24"><animate attributeName="stroke-opacity" values=".06;.28;.08;.22;.06" dur="20s" repeatCount="indefinite"/></path>
-<text x="700" y="330" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" letter-spacing="4" fill="#777580">quiet craft · shared momentum · continuous refinement</text>
+  </g>
 </svg>
