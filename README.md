@@ -1,9 +1,9 @@
 <div align="center">
   <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — Fallen Angel, animated silver wings and celestial halo" />
   <p><em>Curiosity without limits. Precision in every build.</em></p>
-  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-181818?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub profile" /></a>
-  <a href="https://discord.com/app"><img src="https://img.shields.io/badge/DISCORD-CONNECT-383838?style=for-the-badge&logo=discord&logoColor=FFFFFF" alt="Open Discord" /></a>
-  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=FFFFFF&label=FOLLOWERS&color=555555" alt="GitHub followers" />
+  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-191919?style=for-the-badge&logo=github&logoColor=F7F5F0" alt="GitHub profile" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=F7F5F0&label=BADGEMAXXER%20COMMUNITY&labelColor=141413&color=77736A" alt="Join the BadgeMaxxer Discord community" /></a>
+  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=555555" alt="GitHub followers" />
 </div>
 
 <p align="center">
@@ -27,7 +27,7 @@ I value curiosity backed by evidence: understand the system, question assumption
 ## Ⅱ — Signature Languages
 
 <div align="center">
-  <img src="./assets/flash-3d-badges.svg" width="100%" alt="Floating 3D metallic badges for Node.js, Python, C++, Discord, and GitHub" />
+  <img src="./assets/flash-3d-badges.svg" width="100%" alt="Floating 3D metallic badges for Node.js, Python, C++, BadgeMaxxer, and GitHub" />
 </div>
 
 | Language | Craft |
@@ -57,20 +57,20 @@ I value curiosity backed by evidence: understand the system, question assumption
 
 <div align="center">
   <p><strong>DEVELOPMENT</strong></p>
-  <img src="https://img.shields.io/badge/JavaScript-171717?style=flat-square&logo=javascript&logoColor=FFFFFF" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-292929?style=flat-square&logo=typescript&logoColor=FFFFFF" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/HTML5-3D3D3D?style=flat-square&logo=html5&logoColor=FFFFFF" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-555555?style=flat-square&logo=css3&logoColor=FFFFFF" alt="CSS3" />
-  <img src="https://img.shields.io/badge/SQLite-292929?style=flat-square&logo=sqlite&logoColor=FFFFFF" alt="SQLite" />
+  <img src="https://img.shields.io/badge/JavaScript-191919?style=flat-square&logo=javascript&logoColor=F7F5F0" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-30302E?style=flat-square&logo=typescript&logoColor=F7F5F0" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/HTML5-45443F?style=flat-square&logo=html5&logoColor=F7F5F0" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-76736B?style=flat-square&logo=css3&logoColor=F7F5F0" alt="CSS3" />
+  <img src="https://img.shields.io/badge/SQLite-30302E?style=flat-square&logo=sqlite&logoColor=F7F5F0" alt="SQLite" />
   <br/><br/>
   <p><strong>ENVIRONMENTS</strong></p>
-  <img src="https://img.shields.io/badge/Git-171717?style=flat-square&logo=git&logoColor=FFFFFF" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub-292929?style=flat-square&logo=github&logoColor=FFFFFF" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Linux-3D3D3D?style=flat-square&logo=linux&logoColor=FFFFFF" alt="Linux" />
-  <img src="https://img.shields.io/badge/Windows-555555?style=flat-square&logo=windows&logoColor=FFFFFF" alt="Windows" />
-  <img src="https://img.shields.io/badge/VS_Code-292929?style=flat-square&logo=visualstudiocode&logoColor=FFFFFF" alt="Visual Studio Code" />
-  <img src="https://img.shields.io/badge/ComfyUI-171717?style=flat-square" alt="ComfyUI" />
-  <img src="https://img.shields.io/badge/Cloudflare-3D3D3D?style=flat-square&logo=cloudflare&logoColor=FFFFFF" alt="Cloudflare" />
+  <img src="https://img.shields.io/badge/Git-191919?style=flat-square&logo=git&logoColor=F7F5F0" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub-30302E?style=flat-square&logo=github&logoColor=F7F5F0" alt="GitHub" />
+  <img src="https://img.shields.io/badge/Linux-45443F?style=flat-square&logo=linux&logoColor=F7F5F0" alt="Linux" />
+  <img src="https://img.shields.io/badge/Windows-76736B?style=flat-square&logo=windows&logoColor=F7F5F0" alt="Windows" />
+  <img src="https://img.shields.io/badge/VS_Code-30302E?style=flat-square&logo=visualstudiocode&logoColor=F7F5F0" alt="Visual Studio Code" />
+  <img src="https://img.shields.io/badge/ComfyUI-191919?style=flat-square" alt="ComfyUI" />
+  <img src="https://img.shields.io/badge/Cloudflare-45443F?style=flat-square&logo=cloudflare&logoColor=F7F5F0" alt="Cloudflare" />
 </div>
 
 <p align="center">
@@ -82,7 +82,7 @@ I value curiosity backed by evidence: understand the system, question assumption
 <div align="center">
   <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Animated 3D GitHub contribution graph in silver and charcoal" />
   <p><sub>A living 3D view of GitHub contributions · Regenerated daily</sub></p>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/badge/GRAPH-DAILY%20REGENERATION-383838?style=flat-square&logo=githubactions&logoColor=FFFFFF" alt="Daily graph regeneration workflow" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/badge/GRAPH-DAILY%20REGENERATION-4A4944?style=flat-square&logo=githubactions&logoColor=F7F5F0" alt="Daily graph regeneration workflow" /></a>
 </div>
 
 <p align="center">
@@ -111,5 +111,5 @@ I do not chase perfection on the first attempt. I chase understanding, progress,
   <p><sub>BUILT IN SILENCE · LET THE WORK SPEAK</sub></p>
   <img src="./assets/flash-fallen-footer.svg" width="100%" alt="Animated FLASH silver celestial signature" />
   <p><strong>NODE.JS · PYTHON · C++</strong></p>
-  <p><sub>OBSIDIAN · CHARCOAL · ASH · SILVER</sub></p>
+  <p><sub>OBSIDIAN · GRAPHITE · PEWTER · PLATINUM</sub></p>
 </div>
