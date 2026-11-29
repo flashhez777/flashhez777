@@ -388,6 +388,7 @@ export function compareCopyGuardTimeline(timeline = [], fromIndex = null, toInde
   if (!points.length) return { available: false, reason: "No tracker timeline has been collected yet.", from: null, to: null, metrics: [] };
   const last = points.length - 1;
   const normalizeIndex = (value, fallback) => {
+    if (value === null || value === undefined || value === "") return fallback;
     const parsed = Number(value);
     return Number.isInteger(parsed) ? Math.max(0, Math.min(last, parsed)) : fallback;
   };

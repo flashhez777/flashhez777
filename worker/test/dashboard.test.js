@@ -96,6 +96,9 @@ test("desktop exposes the animated FLASH CopyGuard forks, PR and source-match tr
   assert.match(html, /api\/v1\/copyguard\/compare/);
   assert.match(html, /copyguardSheen/);
   assert.match(html, /api\/v1\/copyguard\/tracker/);
+  assert.match(html, /api\/v1\/sync\/status/);
+  assert.match(html, /D1 SCAN ROWS/);
+  assert.match(html, /D1 ACTIVITY ROWS/);
   assert.match(html, /UNVERIFIED MATCH/);
 });
 

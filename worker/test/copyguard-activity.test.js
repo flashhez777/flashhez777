@@ -220,6 +220,21 @@ test("timeline comparison safely handles an empty history", () => {
   assert.equal(result.available, false);
 });
 
+test("timeline comparison defaults to the first and latest samples when indexes are omitted", () => {
+  const points = [
+    { checked_at: "2026-11-29T10:00:00Z", forks_total: 3 },
+    { checked_at: "2026-11-29T10:15:00Z", forks_total: 5 },
+    { checked_at: "2026-11-29T10:30:00Z", forks_total: 9 }
+  ];
+  const result = compareCopyGuardTimeline(points);
+  assert.equal(result.available, true);
+  assert.equal(result.from_index, 0);
+  assert.equal(result.to_index, 2);
+  assert.equal(result.from.checked_at, points[0].checked_at);
+  assert.equal(result.to.checked_at, points[2].checked_at);
+  assert.equal(result.metrics.find(item => item.key === "forks_total").delta, 6);
+});
+
 test("Claude activity identifies bot-authored PRs even before any bot commit is present", () => {
   const result = buildClaudeActivity({
     pullRequests: [{

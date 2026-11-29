@@ -344,7 +344,7 @@ test("CopyGuard snapshot persists scan points and deduplicated activity into D1"
     }
   };
   const event = {
-    id: "fork_created:alice/project:2026-11-29T10:00:00Z",
+    id: "fork_created:" + "x".repeat(300),
     type: "fork_created",
     severity: "info",
     actor: "alice",
@@ -365,6 +365,9 @@ test("CopyGuard snapshot persists scan points and deduplicated activity into D1"
   assert.deepEqual(result, { scans: 1, events: 1 });
   assert.ok(calls.some(call => call.sql.includes("INSERT INTO copyguard_scans")));
   assert.ok(calls.some(call => call.sql.includes("INSERT INTO copyguard_activity_events")));
+  const persistedEvent = calls.find(call => call.sql.includes("INSERT INTO copyguard_activity_events"));
+  assert.equal(persistedEvent.args[0], event.id);
+  assert.ok(persistedEvent.args[0].length > 255);
   assert.ok(calls.some(call => call.sql.includes("UPDATE copyguard_scans SET payload_json")));
   assert.ok(calls.some(call => call.sql.includes("DELETE FROM copyguard_scans")));
   assert.ok(calls.some(call => call.sql.includes("DELETE FROM copyguard_activity_events")));
@@ -430,6 +433,50 @@ test("CopyGuard tracker recovers its timeline from durable SQL rows", async () =
   assert.equal(result.persistence.scan_history, "d1");
   assert.equal(result.activity_log.length, 1);
   assert.equal(result.activity_log[0].id, "claude_webhook:delivery-1");
+});
+
+
+test("CopyGuard tracker prefers a newer durable D1 snapshot when the service-state cache lags", async () => {
+  const staleSnapshot = {
+    service: "FLASH COPYGUARD TRACKER",
+    status: "partial",
+    repository: "flashhez777/flashhez777",
+    last_checked: "2026-11-29T10:00:00Z",
+    counts: { forks_total: 3 },
+    timeline: [{ checked_at: "2026-11-29T10:00:00Z", forks_total: 3 }],
+    forks: [], pull_requests: [], potential_copies: [], activity_log: []
+  };
+  const durableSnapshot = {
+    ...staleSnapshot,
+    status: "healthy",
+    last_checked: "2026-11-29T10:15:00Z",
+    counts: { forks_total: 8 },
+    timeline: [{ checked_at: "2026-11-29T10:15:00Z", forks_total: 8 }]
+  };
+  const db = {
+    prepare(sql) {
+      return {
+        bind() { return this; },
+        async first() {
+          if (sql.includes("FROM service_state")) return { value: JSON.stringify(staleSnapshot) };
+          if (sql.includes("FROM copyguard_scans") && sql.includes("payload_json<>''")) {
+            return { payload_json: JSON.stringify(durableSnapshot) };
+          }
+          return null;
+        },
+        async all() {
+          if (sql.includes("FROM copyguard_scans")) return { results: [] };
+          if (sql.includes("FROM copyguard_activity_events")) return { results: [] };
+          return { results: [] };
+        }
+      };
+    }
+  };
+  const result = await getCopyGuardTracker(db);
+  assert.equal(result.last_checked, durableSnapshot.last_checked);
+  assert.equal(result.status, "healthy");
+  assert.equal(result.counts.forks_total, 8);
+  assert.equal(result.timeline[0].forks_total, 8);
 });
 
 test("Claude webhook activity retains its repository from the SQL row", async () => {

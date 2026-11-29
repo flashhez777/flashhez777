@@ -84,7 +84,7 @@ async function persistCopyGuardSnapshot(db,snapshot){
   const events=new Map();
   for(const item of [...(snapshot.activity_log||[]),...((snapshot.ai_activity&&snapshot.ai_activity.activity_log)||[])]){
     if(!item||!item.id)continue;
-    events.set(String(item.id).slice(0,255),item);
+    events.set(String(item.id).slice(0,500),item);
   }
   const statements=[];
   for(const [eventId,item] of events){
@@ -250,7 +250,14 @@ async function getCopyGuardActivity(db,limit=100){
 async function getCopyGuardTracker(db){
   const raw=await getState(db,COPYGUARD_TRACKER_STATE_KEY);
   let snapshot=safeParse(raw,null);
-  if(!snapshot||typeof snapshot!=="object")snapshot=await getLatestPersistedCopyGuardSnapshot(db);
+  if(!snapshot||typeof snapshot!=="object")snapshot=null;
+  const persistedSnapshot=await getLatestPersistedCopyGuardSnapshot(db);
+  const snapshotTime=Date.parse(snapshot&&snapshot.last_checked||"");
+  const persistedTime=Date.parse(persistedSnapshot&&persistedSnapshot.last_checked||"");
+  if(persistedSnapshot&&typeof persistedSnapshot==="object"&&
+    (!snapshot||!Number.isFinite(snapshotTime)||(Number.isFinite(persistedTime)&&persistedTime>snapshotTime))){
+    snapshot=persistedSnapshot;
+  }
   if(snapshot&&typeof snapshot==="object"){
     const [persistedTimeline,persistedActivity]=await Promise.all([
       getPersistedCopyGuardTimeline(db,snapshot.repository),

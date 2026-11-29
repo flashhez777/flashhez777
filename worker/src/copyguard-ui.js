@@ -100,7 +100,7 @@ function panel(parent,title,code){const section=make("section","copyguard-surfac
 function empty(parent,message){parent.append(make("div","copyguard-empty",message))}
 function getTimeline(){return tracker&&Array.isArray(tracker.timeline)?tracker.timeline:[]}
 function renderOverview(list,data){
- const c=data.counts||{},ai=data.ai_activity||{},grid=make("div","copyguard-grid");
+ const c=data.counts||{},ai=data.ai_activity||{},sync=data.sync_status||{},storage=sync.storage||{},grid=make("div","copyguard-grid");
  grid.append(stat("TOTAL FORKS",c.forks_total,"GITHUB REPOSITORY TOTAL"));
  grid.append(stat("PULL REQUESTS",c.pull_requests_total,"ALL STATES / SEARCH COUNT"));
  grid.append(stat("SOURCE MATCHES",c.potential_copy_matches,"UNVERIFIED CANDIDATES"));
@@ -109,6 +109,8 @@ function renderOverview(list,data){
  grid.append(stat("ACTIVITY EVENTS",c.activity_log_events,"RETAINED AUDIT TRAIL"));
  grid.append(stat("CLAUDE BOT PRS",ai.counts&&ai.counts.bot_pull_requests,"EXACT BOT IDENTITY"));
  grid.append(stat("CLAUDE WORKFLOWS",ai.counts&&ai.counts.claude_workflow_runs,"NAME / PATH / ACTOR MATCH"));
+ grid.append(stat("D1 SCAN ROWS",storage.copyguard_scans,"DURABLE SQL HISTORY"));
+ grid.append(stat("D1 ACTIVITY ROWS",storage.copyguard_activity_events,"DURABLE SQL EVENTS"));
  list.append(grid);
  const summary=panel(list,"CopyGuard control plane","SCAN / "+textValue(data.status,"WAITING").toUpperCase());
  const values=make("div","copyguard-kv");
@@ -118,6 +120,13 @@ function renderOverview(list,data){
  addKV(values,"AI MONITOR STATUS",textValue(ai.status,"Waiting").toUpperCase());
  addKV(values,"TIMELINE POINTS",getTimeline().length);
  summary.append(values);
+ const syncPanel=panel(list,"FLASH Sync / SQL durability","D1 / "+textValue(sync.status,"UNAVAILABLE").toUpperCase());
+ const syncValues=make("div","copyguard-kv");
+ addKV(syncValues,"FLASH SYNC STATUS",textValue(sync.status,"Unavailable").toUpperCase());
+ addKV(syncValues,"COPYGUARD PERSISTENCE",textValue(sync.copyguard&&sync.copyguard.status,"Unavailable").toUpperCase());
+ addKV(syncValues,"LAST ORCHESTRATION RUN",dateValue(sync.latest_run&&sync.latest_run.finished_at));
+ addKV(syncValues,"LAST STATUS REFRESH",dateValue(sync.generated_at));
+ syncPanel.append(syncValues);
  const plot=panel(list,"Recent scan timeline","FORKS / CLAUDE");
  drawTimeline(plot,getTimeline());
  const note=make("div","copyguard-note");note.append(make("strong","","Signal interpretation  "),document.createTextNode("A review flag is a lead for human inspection, not proof of misconduct. Claude attribution is limited to the exact official bot account and Claude-related workflow metadata."));list.append(note);
@@ -226,10 +235,14 @@ async function renderComparison(list,data){
  button.addEventListener("click",compare);compare();
 }
 function renderClaude(list,data){
- const ai=data.ai_activity||{},counts=ai.counts||{},identity=ai.bot_identity||{};
+ const ai=data.ai_activity||{},counts=ai.counts||{},identity=ai.bot_identity||{},sync=data.sync_status||{},storage=sync.storage||{};
  const grid=make("div","copyguard-grid");grid.append(stat("BOT COMMITS",counts.bot_commits,"EXACT GITHUB ATTRIBUTION"),stat("BOT PULL REQUESTS",counts.bot_pull_requests,"AUTHORED OR COMMITTED"),stat("WORKFLOW RUNS",counts.claude_workflow_runs,"CLAUDE METADATA MATCH"),stat("WEBHOOK EVENTS",counts.webhook_events,"EVENT-DRIVEN SIGNALS"));list.append(grid);
  const status=panel(list,"Claude identity monitor","FLASH AI GUARD / "+textValue(ai.status,"WAITING").toUpperCase());
- const kv=make("div","copyguard-kv");addKV(kv,"BOT LOGIN",identity.login||"claude[bot]");addKV(kv,"GITHUB USER ID",identity.id||41898282);addKV(kv,"LAST INSPECTION",dateValue(ai.last_checked));addKV(kv,"PR COMMIT COVERAGE",ai.coverage&&ai.coverage.pull_request_commits||"Awaiting scan");status.append(kv);
+ const kv=make("div","copyguard-kv");addKV(kv,"BOT LOGIN",identity.login||"claude[bot]");addKV(kv,"GITHUB USER ID",identity.id||41898282);addKV(kv,"LAST INSPECTION",dateValue(ai.last_checked));addKV(kv,"PR COMMIT COVERAGE",ai.coverage&&ai.coverage.pull_request_commits||"Awaiting scan");
+ addKV(kv,"FLASH SYNC STATUS",textValue(sync.status,"Unavailable").toUpperCase());
+ addKV(kv,"D1 SCAN ROWS",storage.copyguard_scans);
+ addKV(kv,"D1 ACTIVITY ROWS",storage.copyguard_activity_events);
+ status.append(kv);
  const enforcement=make("div","copyguard-note");enforcement.append(make("strong","","ENFORCEMENT  "),document.createTextNode("The GitHub Actions guard closes PRs authored by or containing commits attributed to the exact official Claude bot identity. Branch-level push restrictions still require an active main-branch ruleset."));list.append(enforcement);
  const prs=ai.pull_requests||[],commits=ai.commits||[],runs=ai.workflow_runs||[],webhooks=ai.webhook_events||[];
  if(!commits.length&&!runs.length&&!webhooks.length&&!prs.length)empty(list,"No exact Claude bot commits, webhook events or Claude-related workflow runs were returned by the latest scan.");
@@ -271,9 +284,10 @@ async function loadTracker(){
  if(loading)return;loading=true;
  const status=byId("copyguard-status");if(status)status.textContent="SYNCING TRACKER";
  try{
-  const [trackerResult,aiResult]=await Promise.allSettled([
+  const [trackerResult,aiResult,syncResult]=await Promise.allSettled([
    fetch("/api/v1/copyguard/tracker",{cache:"no-store"}),
-   fetch("/api/v1/copyguard/ai-activity",{cache:"no-store"})
+   fetch("/api/v1/copyguard/ai-activity",{cache:"no-store"}),
+   fetch("/api/v1/sync/status",{cache:"no-store"})
   ]);
   if(trackerResult.status!=="fulfilled"||!trackerResult.value.ok)throw new Error("CopyGuard tracker API unavailable");
   tracker=await trackerResult.value.json();
@@ -287,6 +301,10 @@ async function loadTracker(){
      .slice(0,200);
     tracker.activity_log=merged;
    }
+  }
+  tracker.sync_status={status:"unavailable",storage:{}};
+  if(syncResult.status==="fulfilled"&&syncResult.value.ok){
+   try{tracker.sync_status=await syncResult.value.json()}catch(_){}
   }
   renderActive();
  }catch(error){const list=currentList();if(list)list.replaceChildren(make("div","copyguard-empty","CopyGuard API unavailable: "+String(error&&error.message||error)))}
