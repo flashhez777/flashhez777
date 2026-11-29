@@ -91,10 +91,10 @@ async function main(){
  try{await chmod(SECRET_PATH,0o600);}catch{}
  if(process.env.SYNC_PEERS&&process.env.SYNC_PEERS.trim()!=="[]"&&!process.env.SYNC_SHARED_SECRET)throw new Error("SYNC_SHARED_SECRET is required when SYNC_PEERS is configured.");
  if(process.env.SYNC_SHARED_SECRET&&process.env.SYNC_SHARED_SECRET.trim()){
-  console.log("\n6. Storing the federated sync secret…");
+  console.log("\n7. Storing the federated sync secret…");
   await putSecret("SYNC_SHARED_SECRET",process.env.SYNC_SHARED_SECRET.trim());
  }
- console.log("\n7. Deploying the Worker and one-minute Cron Trigger…");
+ console.log("\n8. Deploying the Worker and one-minute Cron Trigger…");
  const output=run(["deploy","--config",CONFIG_PATH]);
  const match=output.match(/https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)?\.workers\.dev/i);
  if(match){
