@@ -114,7 +114,7 @@ def render_layout(
     if not svg_path.is_file():
         raise FileNotFoundError(svg_path)
 
-    output_path = output_dir / layout["output"]
+    output_path = output_dir.resolve() / layout["output"]
     placements = layout["placements"]
     (shadow_cx, shadow_cy, shadow_size), (wept_cx, wept_cy, wept_size) = placements
     shadow_xy = (round(shadow_cx - shadow_size / 2), round(shadow_cy - shadow_size / 2))
