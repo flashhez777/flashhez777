@@ -107,6 +107,59 @@ official [abuse-report contact form](https://support.github.com/contact/report-a
 for a human to review and submit when there is actual evidence of a Terms of Service
 or Community Guidelines violation.
 
+### Animated CopyGuard workspace, timelines and comparisons
+
+The CopyGuard application is now an eight-view workspace: **Overview, Forks, Pull
+Requests, Code Matches, Activity Log, Timeline, Compare, and Claude / AI**. Tabs use
+animated transitions, responsive metric cards, and reduced-motion fallbacks. The
+Timeline view retains up to 200 scan points. Compare selects two saved scans and
+calculates signed deltas and percentage changes for fork totals, observed forks,
+pull requests, source-marker matches, review flags, Claude bot commits, bot PRs and
+Claude-related workflow runs.
+
+Additional read-only API routes:
+
+- `GET /api/v1/copyguard/ai-activity` returns the cached Claude scan plus
+  verified webhook-attributed Claude activity.
+- `GET /api/v1/copyguard/compare?from_index=0&to_index=20` compares two
+  timeline points (indices refer to the oldest-to-newest retained scan list).
+- `GET /api/v1/copyguard/tracker` includes the scan timeline and Claude scan summary.
+- `GET /api/v1/copyguard/activity?limit=100` returns the unified repository audit log.
+
+The tracker collects public PR commit metadata for the 20 most recently updated
+pull requests and the first 100 GitHub Actions workflow runs during each 15-minute
+CopyGuard scan. It identifies the official Claude Code bot account by GitHub login
+`claude[bot]` and stable user ID `41898282`. It also records Claude-related workflow
+names/paths, but these are explicitly weaker metadata signals. The existing
+GitHub webhook receiver can add event-driven activity as soon as authenticated
+`pull_request`, `push`, and `workflow_run` deliveries reach the Worker. Enable
+these events on the repository webhook for the fastest API timeline updates.
+
+### Claude bot contribution restriction
+
+The workflow `.github/workflows/claude-contribution-guard.yml` runs on pull request
+open, reopen, synchronize and ready-for-review events targeting `main`. It uses
+the GitHub API without checking out or executing pull-request code. If GitHub
+attributes a pull request or any of its commits to the exact official
+`claude[bot]` identity, it posts an evidence comment, closes that PR and fails
+the **Claude bot contribution policy** check.
+
+The guard does **not** close human-authored PRs merely because they mention Claude.
+A person using Claude privately and committing under their own GitHub identity
+cannot reliably be distinguished from ordinary human work through Git metadata.
+Workflow-name matches alone remain review signals, not proof of AI authorship.
+
+The `.github/CODEOWNERS` file assigns all paths to `@flashhez777`. To enforce
+owner review and main-branch push restrictions, enable a branch ruleset or
+branch-protection rule as documented in
+[.github/CLAUDE-CONTRIBUTION-POLICY.md](../.github/CLAUDE-CONTRIBUTION-POLICY.md).
+The connected GitHub integration cannot create or edit repository rulesets;
+the owner must enable **Require review from Code Owners**, require the
+**Claude bot contribution policy** check, require pull requests, and restrict
+main-branch updates to the owner. An automatic PR guard cannot prevent the
+initial creation of a pull request, but it closes matching Claude-bot PRs
+before they can be merged.
+
 The Worker implements FLASH API CopyGuard:
 - `/.well-known/tdmrep.json` declares `tdm-reservation: 1`.
 - GET and HEAD responses include the `tdm-reservation: 1` header.
