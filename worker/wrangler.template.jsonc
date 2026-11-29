@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flash-live-telemetry",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": { "GITHUB_USERNAME": "flashhez777" },
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "flash-live-telemetry",
+    "database_id": "GENERATED_BY_SETUP_SCRIPT",
+    "migrations_dir": "migrations"
+  }]
+}
