@@ -89,8 +89,10 @@ function renderActivityLog(data){
   const row=make("article","copyguard-log-row");row.style.setProperty("--log-index",String(index));row.dataset.severity=fork.risk_level==="review"?"review":"info";
   const head=make("div","copyguard-log-head"),heading=make("div");heading.append(make("div","copyguard-log-title",safeText(fork.full_name,"Unknown fork")));head.append(heading,make("span","copyguard-log-badge"+(fork.risk_level==="review"?" review":""),fork.risk_level==="review"?"REVIEW SIGNAL":"OBSERVED"));row.append(head);
   const meta=make("div","copyguard-log-meta");
+  addMeta(meta,"GITHUB USER ID",fork.owner_profile&&fork.owner_profile.id);
   addMeta(meta,"GITHUB USERNAME",fork.owner);
   addMeta(meta,"PUBLIC DISPLAY NAME",fork.owner_profile&&fork.owner_profile.name);
+  addMeta(meta,"ACCOUNT TYPE",fork.owner_profile&&fork.owner_profile.type);
   addMeta(meta,"PUBLIC EMAIL",fork.owner_profile&&fork.owner_profile.public_email||"Not publicly disclosed");
   addMeta(meta,"ACCOUNT CREATED",dateValue(fork.owner_profile&&fork.owner_profile.created_at));
   addMeta(meta,"ACCOUNT AGE AT FORK",fork.account_age_at_fork_days==null?"Unavailable":fork.account_age_at_fork_days+" days");
