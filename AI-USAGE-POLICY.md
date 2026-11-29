@@ -32,6 +32,18 @@ The Worker includes a transparent best-effort access policy:
 This is a transparent denial policy, not a deceptive API spoofer or fake
 telemetry response.
 
+## GitHub's own platform license
+
+Publishing material on GitHub also grants GitHub the separate permissions in
+its Terms of Service. The current Section D.4 expressly includes rights for
+GitHub and its Affiliates to use user-generated content to provide, develop
+and improve GitHub services, including AI features and AI/ML models. Section
+D.5 allows other users to view and fork public repositories. The TDM
+reservation and crawler rules in this repository do not revoke or override
+those separate GitHub platform rights. Review the current
+[GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+before publishing material that must remain confidential.
+
 ## Limits — public GitHub source remains public
 
 No license, robots.txt file, TDM declaration, or user-agent filter can
