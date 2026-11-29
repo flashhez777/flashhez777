@@ -1,50 +1,62 @@
 #!/usr/bin/env python3
-"""Build seamless animated GitHub profile cards from Discord collectible APNGs.
+"""Build a synchronized, self-contained animated GitHub profile card.
 
-The two Discord decorations have different loop periods (Shadow: 1.5 s;
-wept: 5 s). Their least common loop is 15 s, so both animations return to
-their first frame together at the end of the generated 30 fps APNG.
+Composites the original Discord APNG decorations for Shadow, wept and rockyln.
+The additional silver orbit around wept is a crisp ring-only animation: no
+crystal, flame, haze or fog layers are added to that profile.
 """
 from __future__ import annotations
 
 import argparse
 import math
+import re
 import struct
 import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 FPS = 30
 MAX_OUTPUT_BYTES = 90 * 1024 * 1024
+RING_SOURCE_FRAMES = FPS
 
 LAYOUTS = (
     {
         "name": "desktop",
         "svg": "flash-badgemaxxer-credits.svg",
         "output": "flash-badgemaxxer-credits-animated.png",
-        "placements": ((132, 166, 164), (584, 166, 164)),
+        "placements": {
+            "shadow": (132, 166, 164),
+            "wept": (584, 166, 164),
+            "rocky": (1036, 166, 164),
+            "ring": (584, 166, 156),
+        },
     },
     {
         "name": "mobile",
         "svg": "flash-badgemaxxer-credits-mobile.svg",
         "output": "flash-badgemaxxer-credits-mobile-animated.png",
-        "placements": ((142, 181, 164), (142, 516, 164)),
+        "placements": {
+            "shadow": (142, 181, 164),
+            "wept": (142, 516, 164),
+            "rocky": (142, 851, 164),
+            "ring": (142, 516, 156),
+        },
     },
 )
 
 
-def apng_metadata(path: Path) -> tuple[int, int, int]:
-    """Return APNG frame count, loop count and total duration in milliseconds."""
+def apng_metadata(path: Path) -> tuple[int, int, int, int, int]:
+    """Return APNG frame count, loop count, duration and canvas dimensions."""
     image = Image.open(path)
     if image.format != "PNG":
         raise RuntimeError(f"{path.name}: expected PNG/APNG, got {image.format}")
     frame_count = getattr(image, "n_frames", 1)
     if frame_count < 2:
-        raise RuntimeError(f"{path.name}: the Discord endpoint returned a static PNG")
+        raise RuntimeError(f"{path.name}: Discord endpoint returned a static PNG")
     durations = []
     for frame_index in range(frame_count):
         image.seek(frame_index)
@@ -53,15 +65,17 @@ def apng_metadata(path: Path) -> tuple[int, int, int]:
             raise RuntimeError(f"{path.name}: frame {frame_index} has no duration")
         durations.append(duration)
     loops = int(image.info.get("loop", 0))
-    return frame_count, loops, round(sum(durations))
+    width, height = image.size
+    if loops != 0:
+        raise RuntimeError(f"{path.name}: expected infinite source loop, got {loops}")
+    return frame_count, loops, round(sum(durations)), width, height
 
 
 def inspect_apng(path: Path, expected_dimensions: tuple[int, int], expected_frames: int) -> None:
-    """Validate APNG control chunks without decoding hundreds of full-canvas frames."""
+    """Validate APNG control chunks without decoding every output frame."""
     data = path.read_bytes()
     if data[:8] != bytes((137, 80, 78, 71, 13, 10, 26, 10)):
         raise RuntimeError(f"{path.name}: invalid PNG signature")
-
     offset = 8
     dimensions = None
     declared_frames = None
@@ -86,7 +100,6 @@ def inspect_apng(path: Path, expected_dimensions: tuple[int, int], expected_fram
             saw_end = True
             break
         offset = payload_end + 4
-
     if not saw_end:
         raise RuntimeError(f"{path.name}: missing IEND")
     if dimensions != expected_dimensions:
@@ -99,89 +112,143 @@ def inspect_apng(path: Path, expected_dimensions: tuple[int, int], expected_fram
     if loops != 0:
         raise RuntimeError(f"{path.name}: expected infinite loop (0), got {loops}")
     if len(data) > MAX_OUTPUT_BYTES:
-        raise RuntimeError(f"{path.name}: output is unexpectedly large ({len(data)} bytes)")
+        raise RuntimeError(f"{path.name}: unexpectedly large output ({len(data)} bytes)")
+
+
+def draw_silver_ring_frame(index: int, total: int, size: int = 288) -> Image.Image:
+    """Draw a restrained silver orbit ring for wept without glow, fog or flame."""
+    frame = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(frame)
+    center = size / 2
+    phase = (2 * math.pi * index) / total
+
+    draw.ellipse(
+        (center - 116, center - 116, center + 116, center + 116),
+        outline=(247, 245, 251, 205),
+        width=3,
+    )
+    for segment in range(3):
+        start = math.degrees(phase) + segment * 120
+        draw.arc(
+            (center - 129, center - 129, center + 129, center + 129),
+            start=start,
+            end=start + 23,
+            fill=(233, 229, 240, 190),
+            width=3,
+        )
+    for dot in range(20):
+        angle = -phase + (2 * math.pi * dot / 20)
+        radius = 130
+        x = center + math.cos(angle) * radius
+        y = center + math.sin(angle) * radius
+        alpha = 95 + int(75 * (0.5 + 0.5 * math.sin(phase * 2 + dot)))
+        dot_radius = 1.8 if dot % 4 else 2.8
+        draw.ellipse(
+            (x - dot_radius, y - dot_radius, x + dot_radius, y + dot_radius),
+            fill=(255, 255, 255, alpha),
+        )
+    pulse = 113 + 1.5 * math.sin(phase)
+    draw.ellipse(
+        (center - pulse, center - pulse, center + pulse, center + pulse),
+        outline=(216, 213, 226, 85),
+        width=1,
+    )
+    return frame
+
+
+def build_silver_ring_apng(output: Path, temp_dir: Path) -> None:
+    """Build a one-second 30 fps transparent orbit APNG for ffmpeg to loop."""
+    frame_dir = temp_dir / "silver-ring-frames"
+    frame_dir.mkdir(parents=True, exist_ok=True)
+    for index in range(RING_SOURCE_FRAMES):
+        draw_silver_ring_frame(index, RING_SOURCE_FRAMES).save(
+            frame_dir / f"ring-{index:03d}.png",
+            optimize=True,
+        )
+    command = [
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-framerate", str(FPS),
+        "-i", str(frame_dir / "ring-%03d.png"),
+        "-frames:v", str(RING_SOURCE_FRAMES),
+        "-plays", "0", "-pred", "mixed", "-f", "apng", str(output),
+    ]
+    subprocess.run(command, check=True)
+
+
+def svg_dimensions(svg_path: Path) -> tuple[int, int]:
+    svg_text = svg_path.read_text(encoding="utf-8")
+    match = re.search(r'<svg[^>]*\bwidth="(\d+)"[^>]*\bheight="(\d+)"', svg_text)
+    if not match:
+        raise RuntimeError(f"{svg_path.name}: could not read SVG canvas dimensions")
+    return int(match.group(1)), int(match.group(2))
 
 
 def render_layout(
     layout: dict,
     shadow_path: Path,
     wept_path: Path,
+    rocky_path: Path,
     output_dir: Path,
-    duration_seconds: int,
+    duration_ms: int,
     frame_count: int,
 ) -> None:
     svg_path = ASSETS / layout["svg"]
     if not svg_path.is_file():
         raise FileNotFoundError(svg_path)
-
     output_path = output_dir.resolve() / layout["output"]
     placements = layout["placements"]
-    (shadow_cx, shadow_cy, shadow_size), (wept_cx, wept_cy, wept_size) = placements
-    shadow_xy = (round(shadow_cx - shadow_size / 2), round(shadow_cy - shadow_size / 2))
-    wept_xy = (round(wept_cx - wept_size / 2), round(wept_cy - wept_size / 2))
+    positions = {
+        key: (round(cx - size / 2), round(cy - size / 2), size)
+        for key, (cx, cy, size) in placements.items()
+    }
 
-    # CairoSVG rasterizes the authored profile card; ffmpeg then overlays both
-    # native animated Discord assets with alpha preserved and synchronized loops.
-    with tempfile.TemporaryDirectory(prefix="discord-profile-") as temp_dir:
-        base_png = Path(temp_dir) / f"{layout['name']}-base.png"
+    with tempfile.TemporaryDirectory(prefix="discord-profile-") as temp_name:
+        temp_dir = Path(temp_name)
+        base_png = temp_dir / f"{layout['name']}-base.png"
+        ring_apng = temp_dir / "wept-silver-ring.png"
         import cairosvg
-
         cairosvg.svg2png(url=str(svg_path), write_to=str(base_png))
+        build_silver_ring_apng(ring_apng, temp_dir)
+
+        shadow_x, shadow_y, shadow_size = positions["shadow"]
+        wept_x, wept_y, wept_size = positions["wept"]
+        rocky_x, rocky_y, rocky_size = positions["rocky"]
+        ring_x, ring_y, ring_size = positions["ring"]
 
         command = [
             "ffmpeg",
-            "-hide_banner",
-            "-loglevel",
-            "error",
-            "-y",
-            "-loop",
-            "1",
-            "-framerate",
-            str(FPS),
-            "-i",
-            str(base_png),
-            "-stream_loop",
-            "-1",
-            "-i",
-            str(shadow_path),
-            "-stream_loop",
-            "-1",
-            "-i",
-            str(wept_path),
+            "-hide_banner", "-loglevel", "error", "-y",
+            "-loop", "1", "-framerate", str(FPS), "-i", str(base_png),
+            "-stream_loop", "-1", "-i", str(shadow_path),
+            "-stream_loop", "-1", "-i", str(wept_path),
+            "-stream_loop", "-1", "-i", str(rocky_path),
+            "-stream_loop", "-1", "-i", str(ring_apng),
             "-filter_complex",
             (
                 f"[1:v]scale={shadow_size}:{shadow_size}:flags=lanczos[shadow];"
                 f"[2:v]scale={wept_size}:{wept_size}:flags=lanczos[wept];"
-                f"[0:v][shadow]overlay=x={shadow_xy[0]}:y={shadow_xy[1]}[tmp];"
-                f"[tmp][wept]overlay=x={wept_xy[0]}:y={wept_xy[1]},fps={FPS}[out]"
+                f"[3:v]scale={rocky_size}:{rocky_size}:flags=lanczos[rocky];"
+                f"[4:v]scale={ring_size}:{ring_size}:flags=lanczos,format=rgba[ring];"
+                f"[0:v][shadow]overlay=x={shadow_x}:y={shadow_y}[a];"
+                f"[a][wept]overlay=x={wept_x}:y={wept_y}[b];"
+                f"[b][rocky]overlay=x={rocky_x}:y={rocky_y}[c];"
+                f"[c][ring]overlay=x={ring_x}:y={ring_y},fps={FPS}[out]"
             ),
-            "-map",
-            "[out]",
-            "-t",
-            str(duration_seconds),
-            "-plays",
-            "0",
-            "-pred",
-            "mixed",
-            "-f",
-            "apng",
+            "-map", "[out]",
+            "-t", f"{duration_ms / 1000:.6f}",
+            "-plays", "0",
+            "-pred", "mixed",
+            "-f", "apng",
             str(output_path),
         ]
         subprocess.run(command, check=True)
 
-    # Read dimensions from the source SVG's declared canvas to validate the output.
-    import re
-
-    svg_text = svg_path.read_text(encoding="utf-8")
-    match = re.search(r"<svg[^>]*\bwidth=\"(\d+)\"[^>]*\bheight=\"(\d+)\"", svg_text)
-    if not match:
-        raise RuntimeError(f"{svg_path.name}: could not read SVG canvas dimensions")
-    dimensions = (int(match.group(1)), int(match.group(2)))
+    dimensions = svg_dimensions(svg_path)
     inspect_apng(output_path, dimensions, frame_count)
     print(
         f"{output_path.relative_to(ROOT)}: {output_path.stat().st_size:,} bytes, "
         f"{dimensions[0]}x{dimensions[1]}, {frame_count} frames, "
-        f"{duration_seconds}s seamless loop"
+        f"{duration_ms / 1000:g}s seamless loop"
     )
 
 
@@ -189,35 +256,41 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--shadow", type=Path, required=True, help="Shadow Discord APNG")
     parser.add_argument("--wept", type=Path, required=True, help="wept Discord APNG")
+    parser.add_argument("--rocky", type=Path, required=True, help="rockykln Discord APNG")
     parser.add_argument("--output-dir", type=Path, default=ASSETS)
     args = parser.parse_args()
 
-    shadow = args.shadow.resolve()
-    wept = args.wept.resolve()
-    if not shadow.is_file() or not wept.is_file():
-        raise FileNotFoundError("Both downloaded Discord decorations must exist")
+    sources = {
+        "Shadow": args.shadow.resolve(),
+        "wept": args.wept.resolve(),
+        "rockykln": args.rocky.resolve(),
+    }
+    for name, path in sources.items():
+        if not path.is_file():
+            raise FileNotFoundError(f"{name} Discord decoration is missing: {path}")
 
-    shadow_frames, _, shadow_duration = apng_metadata(shadow)
-    wept_frames, _, wept_duration = apng_metadata(wept)
-    duration_ms = math.lcm(shadow_duration, wept_duration)
-    duration_seconds = duration_ms // 1000
-    frame_count = duration_seconds * FPS
+    metadata = {name: apng_metadata(path) for name, path in sources.items()}
+    for name, (frames, loops, duration, width, height) in metadata.items():
+        print(f"{name} source: {frames} frames / {duration} ms / {width}x{height} / infinite loop")
+
+    duration_ms = math.lcm(*(info[2] for info in metadata.values()))
+    exact_frames = duration_ms * FPS
+    if exact_frames % 1000:
+        raise RuntimeError("The synchronized source loops do not align to whole 30 fps frames")
+    frame_count = exact_frames // 1000
     if frame_count > 900:
         raise RuntimeError(f"Unexpectedly long synchronized animation: {frame_count} frames")
 
-    print(
-        f"Shadow source: {shadow_frames} frames / {shadow_duration} ms; "
-        f"wept source: {wept_frames} frames / {wept_duration} ms; "
-        f"shared loop: {duration_seconds}s ({frame_count} frames at {FPS} fps)"
-    )
+    print(f"Shared loop: {duration_ms / 1000:g}s ({frame_count} frames at {FPS} fps)")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for layout in LAYOUTS:
         render_layout(
             layout,
-            shadow,
-            wept,
+            sources["Shadow"],
+            sources["wept"],
+            sources["rockykln"],
             args.output_dir,
-            duration_seconds,
+            duration_ms,
             frame_count,
         )
 

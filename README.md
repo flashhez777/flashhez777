@@ -7,7 +7,7 @@
 
   <picture>
     <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile-animated.png" />
-    <img src="./assets/flash-badgemaxxer-credits-animated.png" width="100%" alt="Three animated profile portraits: Shadow with a neon Discord collectible frame, wept with orbiting silver-white butterflies, and rockykln with an electric-blue halo" />
+    <img src="./assets/flash-badgemaxxer-credits-animated.png" width="100%" alt="Three animated profile portraits: Shadow with a neon Discord collectible frame, wept with original butterflies and a clean silver orbit ring, and rockykln with his Discord collectible frame" />
   </picture>
 </div>
 

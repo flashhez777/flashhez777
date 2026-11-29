@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="340" viewBox="0 0 1400 340" role="img" aria-labelledby="title desc">
 <title id="title">Profile cards</title>
-<desc id="desc">Three full-bleed circular portraits with animated red fire and fog for Shadow, silver-white fire and fog for wept, and blue fire and fog for rockykln.</desc>
+<desc id="desc">Shadow with an animated Discord collectible, wept with an animated silver orbit ring and butterfly collectible, and rockykln with an animated Discord collectible. Each portrait is circular and full bleed.</desc>
 <defs>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#090a0d"/><stop offset=".52" stop-color="#1b1b22"/><stop offset="1" stop-color="#08090c"/>
@@ -13,8 +13,8 @@
   <linearGradient id="silver" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#fff"/><stop offset="52%" stop-color="#e1dee8"/><stop offset="100%" stop-color="#96929f"/>
   </linearGradient>
-  <filter id="haze" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="15"/>
-  <filter id="emberGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.8" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></filter>
+  <filter id="haze" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="15"/></filter>
+  <filter id="emberGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.8" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <clipPath id="shadowClip"><circle cx="132" cy="166" r="57"/></clipPath>
   <clipPath id="weptClip"><circle cx="584" cy="166" r="57"/></clipPath>
   <clipPath id="rockyClip"><circle cx="1036" cy="166" r="57"/></clipPath>
@@ -87,7 +87,7 @@
   <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="19s" begin="-6s" repeatCount="indefinite"/>
   <rect x="490" y="66" width="420" height="220" rx="19" fill="#111217" stroke="#d8d5df" stroke-opacity=".27"/>
   <rect x="491" y="67" width="418" height="218" rx="18" fill="none" stroke="url(#rgb)" stroke-width="1.5" opacity=".40"><animate attributeName="opacity" values=".10;.42;.15;.34;.10" dur="24s" begin="-8s" repeatCount="indefinite"/></rect>
-  <circle cx="584" cy="166" r="65" fill="#d9d5e2" opacity=".11" filter="url(#haze)"><animate attributeName="opacity" values=".05;.15;.06;.13;.05" dur="17s" repeatCount="indefinite"/></circle>
+  
   <circle cx="584" cy="166" r="59" fill="none" stroke="#d8d5df" stroke-opacity=".68" stroke-width="1.3"/>
   
   

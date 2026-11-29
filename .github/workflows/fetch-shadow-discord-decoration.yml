@@ -47,8 +47,12 @@ jobs:
           curl --fail --location --silent --show-error --retry 4 --retry-all-errors \
             "https://cdn.discordapp.com/media/v1/collectibles-shop/1538991362601656420/animated?size=1024" \
             --output "$RUNNER_TEMP/wept-discord-decoration.png"
+          curl --fail --location --silent --show-error --retry 4 --retry-all-errors \
+            "https://cdn.discordapp.com/media/v1/collectibles-shop/1207047808838799410/animated?size=1024" \
+            --output "$RUNNER_TEMP/rocky-discord-decoration.png"
           file "$RUNNER_TEMP/shadow-discord-decoration.png"
           file "$RUNNER_TEMP/wept-discord-decoration.png"
+          file "$RUNNER_TEMP/rocky-discord-decoration.png"
 
       - name: Build synchronized 30 fps desktop and mobile APNGs
         shell: bash
@@ -58,6 +62,7 @@ jobs:
           python scripts/build_discord_profile_decorations.py \
             --shadow "$RUNNER_TEMP/shadow-discord-decoration.png" \
             --wept "$RUNNER_TEMP/wept-discord-decoration.png" \
+            --rocky "$RUNNER_TEMP/rocky-discord-decoration.png" \
             --output-dir assets
 
       - name: Commit generated README animations
