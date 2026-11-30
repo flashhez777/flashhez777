@@ -52,6 +52,132 @@ class AdaptiveScalingAgentTests(unittest.TestCase):
         self.assertEqual(plan["platform"], "macos")
         self.assertEqual(plan["gpu_vendor"], "apple")
 
+    def test_linux_kms_mode_mapping_is_vendor_scaler_specific(self):
+        self.assertEqual(adaptive_scaling.kms_scaling_mode("aspect_ratio"), "Full aspect")
+        self.assertEqual(adaptive_scaling.kms_scaling_mode("stretched"), "Full")
+        self.assertEqual(adaptive_scaling.kms_scaling_mode("no_aspect_ratio"), "Full")
+        with self.assertRaises(ValueError):
+            adaptive_scaling.kms_scaling_mode("gpu")
+
+    def test_xrandr_output_section_selects_only_requested_connector(self):
+        output = """Screen 0: minimum 320 x 200, current 2560 x 1440, maximum 16384 x 16384
+HDMI-1 connected primary 1920x1080+0+0
+        scaling mode: Full aspect
+                supported: Full Center Full aspect None
+DP-1 connected 640x480+1920+0
+        scaling mode: Full
+        """
+        section = adaptive_scaling.output_property_section("HDMI-1", output)
+        self.assertIn("scaling mode: Full aspect", section)
+        self.assertNotIn("scaling mode: Full", section)
+
+    def test_xrandr_output_section_rejects_missing_connector(self):
+        with self.assertRaises(RuntimeError):
+            adaptive_scaling.output_property_section("DP-2", "HDMI-1 connected 1920x1080+0+0")
+
+    def test_linux_kms_apply_saves_previous_property_and_verifies_new_value(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import json
+
+        with TemporaryDirectory() as tmp:
+            with patch.object(adaptive_scaling, "state_dir", return_value=Path(tmp)), \
+                 patch.object(adaptive_scaling.shutil, "which", return_value="/usr/bin/xrandr"), \
+                 patch.object(adaptive_scaling, "read_kms_scaling_property", side_effect=[
+                     ("scaling mode", "Full"),
+                     ("scaling mode", "Full aspect"),
+                 ]), \
+                 patch.object(adaptive_scaling, "set_kms_scaling_property") as setter:
+                result = adaptive_scaling.apply_linux_kms_scaling("HDMI-1", "amd", "aspect_ratio")
+                self.assertEqual(result["applied_value"], "Full aspect")
+                self.assertEqual(setter.call_args.args, ("HDMI-1", "scaling mode", "Full aspect"))
+                saved = json.loads((Path(tmp) / "last-display-backup.json").read_text())
+                self.assertEqual(saved["previous_value"], "Full")
+                self.assertEqual(saved["vendor"], "amd")
+
+    def test_linux_kms_apply_rolls_back_when_driver_does_not_apply_requested_mode(self):
+        from unittest.mock import patch
+        with patch.object(adaptive_scaling.shutil, "which", return_value="/usr/bin/xrandr"), \
+             patch.object(adaptive_scaling, "read_kms_scaling_property", side_effect=[
+                 ("scaling mode", "Full"),
+                 ("scaling mode", "Full"),
+             ]), \
+             patch.object(adaptive_scaling, "set_kms_scaling_property") as setter:
+            with self.assertRaisesRegex(RuntimeError, "verification failed"):
+                adaptive_scaling.apply_linux_kms_scaling("DP-1", "intel", "aspect_ratio")
+            self.assertEqual(setter.call_args_list[0].args, ("DP-1", "scaling mode", "Full aspect"))
+            self.assertEqual(setter.call_args_list[1].args, ("DP-1", "scaling mode", "Full"))
+
+    def test_linux_kms_rejects_wayland_without_trying_xrandr(self):
+        from unittest.mock import patch
+        with patch.dict(adaptive_scaling.os.environ, {"WAYLAND_DISPLAY":"wayland-0"}), \
+             patch.object(adaptive_scaling.shutil, "which") as which:
+            with self.assertRaisesRegex(RuntimeError, "Wayland detected"):
+                adaptive_scaling.apply_linux_kms_scaling("DP-1", "amd", "stretched")
+            which.assert_not_called()
+
+    def test_windows_apply_routes_all_four_modes_through_the_selected_gpu_driver(self):
+        from unittest.mock import patch
+        for level in ("stretched", "by_gpu", "no_aspect_ratio", "aspect_ratio"):
+            with self.subTest(level=level):
+                plan = {"scaling_level":level,"effective_mode":"aspect_ratio" if level=="by_gpu" else level,"gpu_vendor":"amd"}
+                with patch.object(adaptive_scaling.platform, "system", return_value="Windows"), \
+                     patch.object(adaptive_scaling, "apply_vendor_bridge", return_value={"success":True}) as bridge:
+                    result = adaptive_scaling.apply_plan(plan, display_index=2)
+                    self.assertTrue(result["success"])
+                    bridge.assert_called_once_with("amd", plan, display_index=2)
+
+    def test_intel_native_bridge_passes_and_persists_previous_enabled_state(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import json
+        import subprocess
+
+        response = {"success":True,"provider":"intel-igcl","display_index":0,
+                    "previous_mode":"aspect_ratio","previous_enabled":False,
+                    "applied_mode":"stretched","applied_enabled":True}
+        with TemporaryDirectory() as tmp:
+            completed = subprocess.CompletedProcess(["flash-intel-scaling.exe"], 0, json.dumps(response), "")
+            plan = {"effective_mode":"stretched","scaling_level":"stretched","gpu_vendor":"intel"}
+            with patch.object(adaptive_scaling.shutil, "which", return_value="C:/tools/flash-intel-scaling.exe"), \
+                 patch.object(adaptive_scaling, "run", return_value=completed) as runner, \
+                 patch.object(adaptive_scaling, "state_dir", return_value=Path(tmp)):
+                adaptive_scaling.apply_vendor_bridge("intel", plan, enabled=True)
+                self.assertIn("--enabled", runner.call_args.args[0])
+                self.assertIn("true", runner.call_args.args[0])
+                saved = json.loads((Path(tmp) / "last-display-backup.json").read_text())
+                self.assertFalse(saved["previous_enabled"])
+
+    def test_native_vendor_bridge_uses_cli_protocol_and_persists_rollback(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import json
+        import subprocess
+
+        response = {"success":True,"provider":"amd-adlx","display_index":1,
+                    "previous_mode":"aspect_ratio","applied_mode":"stretched"}
+        with TemporaryDirectory() as tmp:
+            completed = subprocess.CompletedProcess(["flash-amd-scaling.exe"], 0, json.dumps(response), "")
+            plan = {"effective_mode":"stretched","scaling_level":"by_gpu","gpu_vendor":"amd"}
+            with patch.object(adaptive_scaling.shutil, "which", return_value="C:/tools/flash-amd-scaling.exe"), \
+                 patch.object(adaptive_scaling, "run", return_value=completed) as runner, \
+                 patch.object(adaptive_scaling, "state_dir", return_value=Path(tmp)):
+                result = adaptive_scaling.apply_vendor_bridge("amd", plan, display_index=1)
+                self.assertTrue(result["success"])
+                args = runner.call_args.args[0]
+                self.assertIn("--operation", args)
+                self.assertIn("apply", args)
+                self.assertIn("--display-index", args)
+                self.assertIn("1", args)
+                self.assertIn("--mode", args)
+                self.assertIn("stretched", args)
+                saved = json.loads((Path(tmp) / "last-display-backup.json").read_text())
+                self.assertEqual(saved["provider"], "amd-adlx")
+                self.assertEqual(saved["previous_mode"], "aspect_ratio")
+
 
 if __name__ == "__main__":
     unittest.main()

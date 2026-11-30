@@ -16,22 +16,22 @@ function displayProvider(platform, vendor, session, scalingLevel) {
   if (platform === "android") return { id:"android-window-gpu-compositor", scope:"application", status:"app-content-compositor" };
   if (platform === "ios") return { id:"ios-view-gpu-compositor", scope:"application", status:"app-content-compositor" };
   if (platform === "windows") {
-    if (scalingLevel === "by_gpu") {
-      if (vendor === "nvidia") return { id:"nvidia-nvapi", scope:"global-display", status:"native-agent-required" };
-      if (vendor === "amd") return { id:"amd-adlx", scope:"global-display", status:"native-agent-required" };
-      if (vendor === "intel") return { id:"intel-igcl", scope:"global-display", status:"native-agent-required" };
-      return { id:"windows-vendor-gpu-provider", scope:"global-display", status:"native-agent-required" };
-    }
-    return { id:"windows-display-config", scope:"global-display", status:"os-adapter-required" };
+    if (vendor === "nvidia") return { id:"nvidia-nvapi", scope:"global-display", status:"native-agent-required" };
+    if (vendor === "amd") return { id:"amd-adlx", scope:"global-display", status:"native-agent-required" };
+    if (vendor === "intel") return { id:"intel-igcl", scope:"global-display", status:"native-agent-required" };
+    return { id:"windows-vendor-gpu-provider", scope:"global-display", status:"native-agent-required" };
   }
   if (platform === "linux") {
     if (session === "wayland") {
       return { id:"wayland-compositor", scope:"global-display", status:"compositor-adapter-required" };
     }
+    if (session !== "x11") {
+      return { id:"x11-session-required", scope:"global-display", status:"unsupported-session" };
+    }
     if (scalingLevel === "by_gpu") {
       if (vendor === "nvidia") return { id:"nvidia-settings-x11", scope:"global-display", status:"native-x11-provider" };
-      if (vendor === "amd") return { id:"amdgpu-kms", scope:"global-display", status:"native-provider-required" };
-      if (vendor === "intel") return { id:"intel-igcl", scope:"global-display", status:"native-provider-required" };
+      if (vendor === "amd") return { id:"amdgpu-drm-kms", scope:"global-display", status:"native-x11-provider" };
+      if (vendor === "intel") return { id:"intel-drm-kms", scope:"global-display", status:"native-x11-provider" };
       return { id:"vendor-gpu-provider", scope:"global-display", status:"native-provider-required" };
     }
     return { id:"xrandr-x11", scope:"global-display", status:"x11-transform-provider" };
@@ -68,19 +68,19 @@ export function adaptiveScalingCapabilities() {
     platforms: {
       windows: {
         scope: "global-display",
-        os_adapter: "Windows DisplayConfig / SetDisplayConfig",
+        os_adapter: "Detected NVIDIA NVAPI, AMD ADLX or Intel IGCL local bridge",
         vendors: {
-          nvidia: { api:"NVIDIA NVAPI", status:"native-bridge-required" },
-          amd: { api:"AMD ADLX", status:"native-bridge-required" },
-          intel: { api:"Intel IGCL", status:"native-bridge-required" }
+          nvidia: { api:"NVIDIA NVAPI", status:"native-windows-bridge-source-included" },
+          amd: { api:"AMD ADLX", status:"native-windows-bridge-source-included" },
+          intel: { api:"Intel IGCL", status:"native-windows-bridge-source-included" }
         }
       },
       linux: {
         x11: { api:"XRandR", status:"available-in-local-agent", modes:["stretched","no_aspect_ratio","aspect_ratio"] },
         nvidia_x11: { api:"nvidia-settings NV-CONTROL GPUScaling", status:"available-when-driver-and-X11-provider-exist" },
         wayland: { api:"Compositor-specific protocol", status:"compositor-adapter-required" },
-        amd: { api:"DRM/KMS or compositor", status:"hardware-scaler-is-driver-and-display-dependent" },
-        intel: { api:"IGCL or DRM/KMS/compositor", status:"runtime-and-platform-dependent" }
+        amd: { api:"XRandR DRM/KMS scaling mode property", status:"available-when-driver-exposes-property" },
+        intel: { api:"XRandR DRM/KMS scaling mode; legacy PANEL_FITTING on LVDS", status:"connector-and-driver-dependent" }
       },
       android: {
         scope: "application-window",
@@ -143,7 +143,7 @@ export function createAdaptiveScalingPlan(input) {
   const provider = displayProvider(platform,vendor,session,scalingLevel);
   const mobile = platform === "android" || platform === "ios";
   const unavailableProvider = [
-    "unsupported-platform", "compositor-adapter-required", "native-agent-required",
+    "unsupported-platform", "unsupported-session", "compositor-adapter-required", "native-agent-required",
     "native-bridge-required", "native-provider-required", "os-adapter-required"
   ].includes(provider.status);
   const byGpuUnavailable = scalingLevel === "by_gpu" && unavailableProvider;
@@ -172,7 +172,7 @@ export function createAdaptiveScalingPlan(input) {
       scope: mobile ? (platform === "android" ? "application-window" : "application-view") : "local-device-display",
       requires_local_agent: true,
       requires_user_confirmation: true,
-      driver_operation: scalingLevel === "by_gpu" && !mobile,
+      driver_operation: !mobile && (scalingLevel === "by_gpu" || platform === "windows"),
       gpu_compositing: scalingLevel === "by_gpu" && mobile,
       executable_by_worker: false,
       ready: !unavailableProvider && !byGpuUnavailable

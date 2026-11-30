@@ -36,6 +36,21 @@ test("GPU mode routes to vendor adapter and does not promise Worker-side executi
   assert.equal(intel.provider.id, "intel-igcl");
 });
 
+test("Windows vendor drivers expose native providers for all explicit display scaling levels", () => {
+  for (const [gpu_vendor, provider] of [["nvidia","nvidia-nvapi"],["amd","amd-adlx"],["intel","intel-igcl"]]) {
+    for (const scaling_level of ["stretched","no_aspect_ratio","aspect_ratio","by_gpu"]) {
+      const plan = createAdaptiveScalingPlan({
+        platform:"windows",gpu_vendor,scaling_level,
+        gpu_scaling_mode:"aspect_ratio",
+        source_width:1280,source_height:1024,target_width:1920,target_height:1080
+      });
+      assert.equal(plan.provider.id, provider);
+      assert.equal(plan.execution.driver_operation, true);
+      assert.equal(plan.execution.executable_by_worker, false);
+    }
+  }
+});
+
 test("mobile plans stay application-scoped and refuse system-wide GPU claims", () => {
   const android = createAdaptiveScalingPlan({platform:"android",gpu_vendor:"qualcomm",scaling_level:"stretched",source_width:1080,source_height:2400,target_width:1080,target_height:2400});
   assert.equal(android.execution.scope, "application-window");

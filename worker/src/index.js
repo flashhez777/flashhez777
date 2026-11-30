@@ -844,14 +844,38 @@ async function handleWebhook(request,env){
   return json({accepted:true,event:name,repository:repo},202);
 }
 async function getTelemetry(db,env){
-  const snapshot=await latestSnapshot(db),health=safeParse(await getState(db,"sync_health"),{status:"waiting_for_first_sync"}),federation=await federationHealth(db,env);
+  const rawSnapshot=await latestSnapshot(db);
+  const rawProfile=rawSnapshot&&rawSnapshot.profile||{};
+  const snapshot=rawSnapshot&&rawProfile.followers===0&&rawProfile.followers_status!=="verified_owner_token"
+    ?{...rawSnapshot,profile:{...rawProfile,followers:null,followers_status:"owner_token_required"}}
+    :rawSnapshot;
+  const health=safeParse(await getState(db,"sync_health"),{status:"waiting_for_first_sync}),federation=await federationHealth(db,env);
   const events=await db.prepare("SELECT event_type,action,repository,actor,created_at,received_at,summary,url,source FROM telemetry_events ORDER BY created_at DESC LIMIT 20").all();
   const status=health.status==="healthy"&&["degraded","misconfigured","pending"].includes(federation.status)?"degraded":(health.status||"waiting_for_first_sync");
   return {service:{status,last_attempt:health.last_attempt||null,last_successful_sync:health.last_successful_sync||null,errors:health.errors||[],federation},snapshot,events:events.results||[]};
 }
 async function getHistory(db,limit){
-  const rows=await db.prepare("SELECT collected_at,followers,public_repositories,stars,forks,events_7d,pushes_7d,status FROM telemetry_snapshots ORDER BY id DESC LIMIT ?").bind(limit).all();
-  return (rows.results||[]).reverse();
+  const rows=await db.prepare("SELECT collected_at,followers,public_repositories,stars,forks,events_7d,pushes_7d,status,payload FROM telemetry_snapshots ORDER BY id DESC LIMIT ?").bind(limit).all();
+  return (rows.results||[]).reverse().map(row=>{
+    const snapshot=safeParse(row.payload,{});
+    const profile=snapshot&&snapshot.profile||{};
+    const payloadFollowers=Object.prototype.hasOwnProperty.call(profile,"followers")?profile.followers:undefined;
+    const payloadStatus=profile.followers_status||null;
+    const rawFollowers=payloadFollowers!==undefined?payloadFollowers:(Number(row.followers)>0?Number(row.followers):null);
+    const followers=rawFollowers===0&&payloadStatus!=="verified_owner_token"?null:rawFollowers;
+    const followersStatus=payloadStatus||(followers===null?"owner_token_required":"legacy_unverified");
+    return {
+      collected_at:row.collected_at,
+      followers,
+      followers_status:followersStatus,
+      public_repositories:Number(row.public_repositories||0),
+      stars:Number(row.stars||0),
+      forks:Number(row.forks||0),
+      events_7d:Number(row.events_7d||0),
+      pushes_7d:Number(row.pushes_7d||0),
+      status:row.status
+    };
+  });
 }
 async function getDailyPushes(db){
   const cutoff=new Date(Date.now()-6*86400000).toISOString().slice(0,10);

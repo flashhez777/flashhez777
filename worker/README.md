@@ -76,12 +76,27 @@ validated scale factors, offsets, provider selection, scope and limitations.
 The API does not execute display changes. A device-local agent must verify the
 installed provider and request local confirmation.
 
-The implementation includes an X11/XRandR local transform path and NVIDIA
-NV-CONTROL `GPUScaling` support through `nvidia-settings` on supported X11
-systems. AMD ADLX, Intel IGCL and Windows NVAPI/DisplayConfig are surfaced as
-vendor-native provider targets; the local bridge executables must be built and
-installed against the matching vendor SDK. The agent intentionally fails
-closed when that provider is missing rather than pretending a GPU mode was set.
+The local agent now has these provider paths:
+
+- Linux NVIDIA X11: NV-CONTROL `GPUScaling` through `nvidia-settings`, with a
+  saved prior value and read-back verification.
+- Linux AMD and Intel X11: the DRM/KMS `scaling mode` connector property through
+  XRandR when the active driver exposes it. Intel's legacy `PANEL_FITTING`
+  fallback is limited to internal LVDS outputs.
+- Windows NVIDIA: an NVAPI bridge using `NvAPI_DISP_GetDisplayConfig` and
+  `NvAPI_DISP_SetDisplayConfig`.
+- Windows AMD: an ADLX bridge using display enumeration and
+  `IADLXDisplayScalingMode::SetMode`.
+- Windows Intel: an IGCL bridge using `ctlGetSupportedScalingCapability`,
+  `ctlGetCurrentScaling`, and `ctlSetCurrentScaling`.
+
+The Windows bridges are source projects under `screen-scaling/native/`; build
+them with the matching vendor SDKs and keep the SDK/driver binaries out of this
+repository. The agent confirms the previous setting, applies a selected mode,
+and reads it back. Unsupported connectors, providers, or driver responses fail
+without claiming that scaling succeeded. Linux Wayland compositor integration,
+Windows non-GPU DisplayConfig mode changes, and macOS display control remain
+unimplemented.
 
 Phone support is app-scoped: the Android companion can transform app content and
 request a supported display mode for its own window; the iOS SwiftUI modifier

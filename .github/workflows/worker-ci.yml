@@ -31,6 +31,47 @@ permissions:
   contents: read
 
 jobs:
+  native-windows-bridges:
+    name: Build NVIDIA, AMD and Intel native scaling bridges
+    runs-on: windows-latest
+    steps:
+      - name: Check out FLASH source
+        uses: actions/checkout@v5
+      - name: Check out official NVIDIA NVAPI SDK
+        uses: actions/checkout@v5
+        with:
+          repository: NVIDIA/nvapi
+          path: vendor/nvapi
+      - name: Check out official AMD ADLX SDK
+        uses: actions/checkout@v5
+        with:
+          repository: GPUOpen-LibrariesAndSDKs/ADLX
+          path: vendor/adlx
+      - name: Check out official Intel IGCL SDK
+        uses: actions/checkout@v5
+        with:
+          repository: intel/drivers.gpu.control-library
+          ref: master
+          path: vendor/igcl
+      - name: Configure and build NVIDIA NVAPI bridge
+        shell: pwsh
+        run: |
+          cmake -S screen-scaling/native/nvidia -B build/native/nvidia -DNVAPI_SDK_ROOT="$env:GITHUB_WORKSPACE/vendor/nvapi" -A x64
+          cmake --build build/native/nvidia --config Release
+          if (-not (Test-Path "build/native/nvidia/Release/flash-nvidia-scaling.exe")) { throw "NVIDIA bridge binary was not produced." }
+      - name: Configure and build AMD ADLX bridge
+        shell: pwsh
+        run: |
+          cmake -S screen-scaling/native/amd -B build/native/amd -DADLX_SDK_ROOT="$env:GITHUB_WORKSPACE/vendor/adlx" -A x64
+          cmake --build build/native/amd --config Release
+          if (-not (Test-Path "build/native/amd/Release/flash-amd-scaling.exe")) { throw "AMD bridge binary was not produced." }
+      - name: Configure and build Intel IGCL bridge
+        shell: pwsh
+        run: |
+          cmake -S screen-scaling/native/intel -B build/native/intel -DIGCL_SDK_ROOT="$env:GITHUB_WORKSPACE/vendor/igcl" -A x64
+          cmake --build build/native/intel --config Release
+          if (-not (Test-Path "build/native/intel/Release/flash-intel-scaling.exe")) { throw "Intel bridge binary was not produced." }
+
   validate:
     runs-on: ubuntu-latest
     steps:

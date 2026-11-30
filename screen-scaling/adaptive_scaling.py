@@ -9,6 +9,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -200,18 +201,23 @@ def nvidia_gpu_scaling(plan, dpy_index):
     query = run(["nvidia-settings", "--query", selector, "--terse"], check=False)
     if query.returncode:
         raise RuntimeError("NVIDIA GPUScaling attribute is unavailable for this display: " + (query.stderr or query.stdout).strip())
-    old_value = None
-    for part in (query.stdout or "").replace("=", " ").split():
-        if part.lstrip("-").isdigit():
-            old_value = int(part)
-            break
+    values = re.findall(r"-?\d+", query.stdout or "")
+    old_value = int(values[-1]) if values else None
+    if old_value is None:
+        raise RuntimeError("NVIDIA did not return a readable previous GPUScaling value; refusing an un-restorable display change.")
     backup = {"provider":"nvidia-settings","target":selector,"previous_value":old_value}
     state_dir().mkdir(parents=True, exist_ok=True)
     (state_dir()/"last-display-backup.json").write_text(json.dumps(backup, indent=2), encoding="utf-8")
     result = run(["nvidia-settings","--assign",f"{selector}={packed}"],check=False)
     if result.returncode:
         raise RuntimeError("NVIDIA driver rejected GPUScaling request: " + (result.stderr or result.stdout).strip())
-    return {"provider":"nvidia-settings","selector":selector,"packed_value":packed,"previous_value":old_value}
+    verify = run(["nvidia-settings","--query",selector,"--terse"],check=False)
+    values = re.findall(r"-?\d+", verify.stdout or "")
+    verified = int(values[-1]) if values else None
+    if verify.returncode or verified != packed:
+        run(["nvidia-settings","--assign",f"{selector}={old_value}"],check=False)
+        raise RuntimeError("NVIDIA GPUScaling read-back did not match the requested value; previous value was restored.")
+    return {"provider":"nvidia-settings","selector":selector,"packed_value":packed,"previous_value":old_value,"verified":True}
 
 def apply_xrandr(plan, output):
     if os.environ.get("WAYLAND_DISPLAY"):
@@ -251,49 +257,118 @@ def apply_xrandr(plan, output):
     run(command)
     return {"provider":"xrandr","command":command,"note":"X11 output transform applied; this is not a vendor-driver GPUScaling toggle."}
 
-def apply_vendor_bridge(vendor, plan):
-    executables = {"nvidia":"flash-nvidia-scaling","amd":"flash-amd-scaling","intel":"flash-intel-scaling"}
-    executable = executables.get(vendor)
-    if not executable or not shutil.which(executable):
-        raise RuntimeError(f"{vendor} native provider bridge is not installed. No display changes were made.")
-    payload = json.dumps({"operation":"apply","plan":plan})
-    result = run([shutil.which(executable)],input_text=payload,check=False,timeout=30)
+def apply_vendor_bridge(vendor, plan, display_index=0, operation='apply', mode=None):
+    executables = {'nvidia':'flash-nvidia-scaling.exe' if os.name == 'nt' else 'flash-nvidia-scaling', 'amd':'flash-amd-scaling.exe' if os.name == 'nt' else 'flash-amd-scaling', 'intel':'flash-intel-scaling.exe' if os.name == 'nt' else 'flash-intel-scaling'}
+    executable_name = executables.get(vendor)
+    executable = shutil.which(executable_name) if executable_name else None
+    if not executable:
+        raise RuntimeError(f'{vendor} native provider bridge is not installed. No display changes were made.')
+    requested_mode = mode or plan['effective_mode']
+    result = run([executable, '--operation', operation, '--display-index', str(int(display_index)), '--mode', requested_mode], check=False, timeout=30)
     if result.returncode:
-        raise RuntimeError(f"{vendor} provider failed: {(result.stderr or result.stdout).strip()}")
+        raise RuntimeError(f'{vendor} provider failed: {(result.stderr or result.stdout).strip()}')
     try:
         response = json.loads(result.stdout)
     except json.JSONDecodeError:
-        raise RuntimeError(f"{vendor} provider returned invalid JSON.") from None
-    if response.get("success") is not True:
-        raise RuntimeError(response.get("error",f"{vendor} provider did not confirm the change."))
+        raise RuntimeError(f'{vendor} provider returned invalid JSON.') from None
+    if response.get('success') is not True:
+        raise RuntimeError(response.get('error', f'{vendor} provider did not confirm the change.'))
+    if response.get('applied_mode') != requested_mode:
+        raise RuntimeError(
+            f'{vendor} provider reported mode {response.get("applied_mode")!r}; '
+            f'requested {requested_mode!r}.'
+        )
+    if operation == 'apply':
+        state_dir().mkdir(parents=True, exist_ok=True)
+        backup = {'provider': vendor + ('-adlx' if vendor == 'amd' else '-igcl' if vendor == 'intel' else '-nvapi'), 'display_index': int(display_index), 'previous_mode': response.get('previous_mode'), 'applied_mode': response.get('applied_mode')}
+        if not backup['previous_mode'] or backup['previous_mode'] == 'unknown':
+            raise RuntimeError(f'{vendor} provider did not return a readable previous mode; refusing unsafe apply.')
+        (state_dir() / 'last-display-backup.json').write_text(json.dumps(backup, indent=2), encoding='utf-8')
     return response
 
-def apply_plan(plan, output=None, nvidia_dpy=0):
-    os_name = platform.system().lower()
-    level = plan["scaling_level"]
-    vendor = plan["gpu_vendor"]
-    if os_name == "Linux":
-        if level == "by_gpu":
-            if vendor == "nvidia":
-                if plan.get("session","x11") == "wayland" or os.environ.get("WAYLAND_DISPLAY"):
-                    raise RuntimeError("NVIDIA NV-CONTROL scaling provider requires an X11 session in this agent.")
-                return nvidia_gpu_scaling(plan,nvidia_dpy)
-            return apply_vendor_bridge(vendor,plan)
-        return apply_xrandr(plan,output or plan.get("display_id",""))
-    if os_name == "Windows":
-        if level == "by_gpu":
-            return apply_vendor_bridge(vendor,plan)
-        bridge = shutil.which("flash-display-config")
-        if not bridge:
-            raise RuntimeError("Windows DisplayConfig adapter is not installed. No display changes were made.")
-        result = run([bridge],input_text=json.dumps({"operation":"apply","plan":plan}),check=False,timeout=30)
-        if result.returncode:
-            raise RuntimeError((result.stderr or result.stdout).strip())
-        return json.loads(result.stdout)
-    if os_name == "darwin":
-        raise RuntimeError("macOS display scaling is not implemented by this agent yet.")
-    raise RuntimeError("Use the Android or iOS companion for application-scoped phone scaling.")
+def kms_scaling_mode(level):
+    modes = {'aspect_ratio': 'Full aspect', 'stretched': 'Full', 'no_aspect_ratio': 'Full'}
+    if level not in modes:
+        raise ValueError('Unsupported KMS scaling mode: ' + str(level))
+    return modes[level]
 
+def output_property_section(output, text):
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.startswith(output + ' connected')), None)
+    if start is None:
+        raise RuntimeError(f'Display output {output!r} is not connected.')
+    end = len(lines)
+    for i in range(start + 1, len(lines)):
+        parts = lines[i].split()
+        if len(parts) >= 2 and parts[1] in ('connected', 'disconnected') and not lines[i].startswith(' '):
+            end = i
+            break
+    return lines[start:end]
+
+def read_kms_scaling_property(output, vendor):
+    result = run(['xrandr', '--output', output, '--prop'], check=False)
+    if result.returncode:
+        raise RuntimeError('Unable to query XRandR display properties: ' + (result.stderr or result.stdout).strip())
+    section = output_property_section(output, result.stdout)
+    for line in section:
+        if line.strip().lower().startswith('scaling mode:'):
+            return 'scaling mode', line.split(':', 1)[1].strip()
+    if vendor == 'intel' and output.upper() in ('LVDS1', 'LVDS-1'):
+        for line in section:
+            if line.strip().upper().startswith('PANEL_FITTING:'):
+                return 'PANEL_FITTING', line.split(':', 1)[1].strip()
+    raise RuntimeError(f'{vendor} GPU scaling is not exposed for {output}; the driver/connector must expose the DRM scaling mode property.')
+
+def set_kms_scaling_property(output, property_name, value):
+    result = run(['xrandr', '--output', output, '--set', property_name, value], check=False)
+    if result.returncode:
+        raise RuntimeError('XRandR rejected GPU scaling property: ' + (result.stderr or result.stdout).strip())
+
+def apply_linux_kms_scaling(output, vendor, level):
+    if os.environ.get('WAYLAND_DISPLAY'):
+        raise RuntimeError('Wayland detected. Use the active compositor; XRandR KMS control is X11-only.')
+    if not shutil.which('xrandr'):
+        raise RuntimeError('xrandr is required for Linux X11 GPU scaling.')
+    property_name, previous_value = read_kms_scaling_property(output, vendor)
+    value = kms_scaling_mode(level)
+    if property_name == 'PANEL_FITTING':
+        value = 'full_aspect' if level == 'aspect_ratio' else 'full'
+    state_dir().mkdir(parents=True, exist_ok=True)
+    backup = {'provider': 'xrandr-kms', 'vendor': vendor, 'output': output, 'property': property_name, 'previous_value': previous_value, 'applied_value': value}
+    (state_dir() / 'last-display-backup.json').write_text(json.dumps(backup, indent=2), encoding='utf-8')
+    set_kms_scaling_property(output, property_name, value)
+    _, actual = read_kms_scaling_property(output, vendor)
+    norm = lambda item: item.strip().lower().replace('_', ' ')
+    if norm(actual) != norm(value):
+        try:
+            set_kms_scaling_property(output, property_name, previous_value)
+        finally:
+            raise RuntimeError(f'GPU scaling verification failed: requested {value!r}, driver reports {actual!r}.')
+    return {'provider': 'xrandr-kms', 'vendor': vendor, 'output': output, 'property': property_name, 'previous_value': previous_value, 'applied_value': actual}
+
+def apply_plan(plan, output=None, nvidia_dpy=0, display_index=0):
+    os_name = platform.system().lower()
+    level = plan['scaling_level']
+    vendor = plan['gpu_vendor']
+    if os_name == 'Linux':
+        if level == 'by_gpu':
+            if vendor == 'nvidia':
+                if plan.get('session','x11') == 'wayland' or os.environ.get('WAYLAND_DISPLAY'):
+                    raise RuntimeError('NVIDIA NV-CONTROL scaling provider requires an X11 session in this agent.')
+                return nvidia_gpu_scaling(plan,nvidia_dpy)
+            if vendor in ('amd', 'intel'):
+                return apply_linux_kms_scaling(output or plan.get('display_id',''), vendor, plan['effective_mode'])
+            raise RuntimeError(f'No supported Linux GPU scaling provider exists for {vendor}.')
+        return apply_xrandr(plan,output or plan.get('display_id',''))
+    if os_name == 'Windows':
+        if vendor not in ('nvidia', 'amd', 'intel'):
+            raise RuntimeError(f'No Windows GPU scaling provider exists for {vendor}.')
+        # All Windows scaling levels are routed through the selected GPU driver.
+        # For by_gpu, effective_mode already includes the gpu_scaling_mode choice.
+        return apply_vendor_bridge(vendor, plan, display_index=display_index)
+    if os_name == 'darwin':
+        raise RuntimeError('macOS display scaling is not implemented by this agent yet.')
+    raise RuntimeError('Use the Android or iOS companion for application-scoped phone scaling.')
 def reset_last():
     path = state_dir()/"last-display-backup.json"
     if not path.exists():
@@ -311,10 +386,16 @@ def reset_last():
             command += ["--pos",backup["original_position"]]
         command += ["--scale","1x1"]
         run(command)
+    elif backup['provider'] == 'xrandr-kms':
+        set_kms_scaling_property(backup['output'], backup['property'], backup['previous_value'])
+    elif backup['provider'] in ('amd-adlx', 'intel-igcl', 'nvidia-nvapi'):
+        vendor = {'amd-adlx':'amd', 'intel-igcl':'intel', 'nvidia-nvapi':'nvidia'}[backup['provider']]
+        rollback_plan = {'effective_mode':backup['previous_mode'], 'scaling_level':'by_gpu', 'gpu_vendor':vendor}
+        result = apply_vendor_bridge(vendor, rollback_plan, display_index=backup['display_index'], operation='restore', mode=backup['previous_mode'])
+        if result.get('applied_mode') != backup['previous_mode']:
+            raise RuntimeError('Native GPU provider did not verify the restored display mode.')
     else:
-        raise RuntimeError("Unknown backup provider.")
-    path.unlink(missing_ok=True)
-    return {"restored":True,"provider":backup["provider"]}
+        raise RuntimeError('Unknown backup provider.')
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="FLASH Adaptive Scaling local agent")
@@ -332,7 +413,7 @@ def main(argv=None):
         item.add_argument("--api-url")
         item.add_argument("--api-token")
     apply = subs.add_parser("apply")
-    apply.add_argument("--platform",choices=("windows","linux","android","ios","macos"),default=platform.system().lower())
+    apply.add_argument("--platform",choices=("windows","linux","android","ios","macos"),default=DEFAULT_PLATFORM)
     apply.add_argument("--gpu-vendor",choices=VENDORS)
     apply.add_argument("--scaling-level",choices=LEVELS,required=True)
     apply.add_argument("--source",required=True)
@@ -340,6 +421,7 @@ def main(argv=None):
     apply.add_argument("--gpu-scaling-mode",choices=("stretched","no_aspect_ratio","aspect_ratio"),default="aspect_ratio")
     apply.add_argument("--display",default="default")
     apply.add_argument("--nvidia-dpy",type=int,default=0)
+    apply.add_argument("--display-index",type=int,default=0,help="Global display index for native Windows GPU adapters")
     apply.add_argument("--api-url")
     apply.add_argument("--api-token")
     apply.add_argument("--yes",action="store_true",help="Confirm disruptive display change.")
@@ -389,7 +471,7 @@ def main(argv=None):
             if answer not in ("y","yes"):
                 print("Cancelled; no display change was made.")
                 return 0
-        result = apply_plan({**plan_data,"session":detected["session"]},args.display,args.nvidia_dpy)
+        result = apply_plan({**plan_data,"session":detected["session"]},args.display,args.nvidia_dpy,args.display_index)
         print(json.dumps({"success":True,"applied":result},indent=2))
         return 0
     except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError,json.JSONDecodeError) as error:

@@ -54,18 +54,20 @@ to its previously active mode and position with a 1:1 transform.
 
 | OS / GPU | Provider |
 |---|---|
-| Linux + NVIDIA + X11 | NVIDIA NV-CONTROL `GPUScaling` through `nvidia-settings`. |
-| Linux + AMD/Intel + X11 | XRandR output transform for software/compositor scaling; not a claim of direct vendor GPU-scaler control. |
+| Linux + NVIDIA + X11 | NVIDIA NV-CONTROL `GPUScaling` through `nvidia-settings`; saves and verifies driver state. |
+| Linux + AMD + X11 | DRM/KMS connector `scaling mode` through XRandR, when the active AMDGPU driver exposes it. |
+| Linux + Intel + X11 | DRM/KMS connector `scaling mode` through XRandR; legacy `PANEL_FITTING` fallback only on internal LVDS outputs. |
 | Linux + Wayland | Requires compositor-specific API; this agent refuses XRandR under Wayland. |
-| Windows + NVIDIA | NVIDIA NVAPI bridge executable required. |
-| Windows + AMD | AMD ADLX bridge executable required. |
-| Windows + Intel | Intel IGCL bridge executable required. |
+| Windows + NVIDIA | Native NVAPI bridge using display-path scaling enums and read-back verification. |
+| Windows + AMD | Native ADLX bridge using `IADLXDisplayScalingMode`. |
+| Windows + Intel | Native IGCL bridge using `ctlSetCurrentScaling` and capability checks. |
 
-The Windows native bridge protocol is JSON over stdin/stdout. The binaries must
-be built against the matching current vendor SDK and installed locally under
-`flash-nvidia-scaling.exe`, `flash-amd-scaling.exe`, or
-`flash-intel-scaling.exe`. The current repository ships the plan API and bridge
-contract, not binary SDK redistributables. Unsupported providers fail closed.
+The Windows bridge sources and CMake recipes are committed under
+`screen-scaling/native/`. Build them against the matching official vendor SDKs
+and install `flash-nvidia-scaling.exe`, `flash-amd-scaling.exe`, and
+`flash-intel-scaling.exe` on PATH. The repository does not redistribute
+proprietary SDKs or driver DLLs. Unsupported connectors or driver capabilities
+fail closed rather than silently switching to software scaling.
 
 ## Phones
 
