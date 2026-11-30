@@ -24,6 +24,8 @@ The local commands are implemented by local.mjs:
 | npm run build | Bundle and obfuscate first-party Worker modules into the ignored dist/worker.js file. |
 | npm test | Run the Worker Node.js test suite. |
 | npm run db:remote:apply | Apply migrations to the configured remote D1 database; requires a valid deployment configuration and Cloudflare authentication. |
+| npm run deploy | Build and deploy using the existing remote configuration; refuses the local placeholder D1 identifier. |
+| npm run tail | Stream logs from the configured remote Worker; requires Cloudflare authentication. |
 | npm run setup | Provision/reuse remote D1, store Worker secrets and deploy; requires Cloudflare account credentials. |
 
 ### Optional local GitHub API polling
