@@ -670,7 +670,7 @@ async function dispatchOutbox(env){
       if(batchRows.length&&!selected.length)throw new Error("A queued event exceeds the peer payload limit.");
       sentRows=selected.map(x=>x.row);
       const signature=await hmacSignature(secret,timestamp+"."+body);
-      const response=await fetch(peer+"/api/v1/sync",{method:"POST",headers:{"content-type":"application/json","x-flash-sync-timestamp":timestamp,"x-flash-sync-signature":signature},body,signal:AbortSignal.timeout(15000)});
+      const response=await fetch(peer+"/api/v1/sync",{method:"POST",headers:{"content-type":"application/json","x-flash-sync-timestamp":timestamp,"x-flash-sync-signature":signature},body,redirect:"error",signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw new Error("Peer returned HTTP "+response.status);
       const acknowledgement=await response.json().catch(()=>null);
       if(!acknowledgement||acknowledgement.accepted!==true||
