@@ -28,7 +28,7 @@ function validateResourceName(value,label){
 }
 
 function run(args,input){
- const opts={cwd:ROOT,encoding:"utf8",windowsHide:true,stdio:input===undefined?["inherit","pipe","pipe"]:["pipe","pipe","pipe"],input};
+ const opts={cwd:ROOT,encoding:"utf8",windowsHide:true,maxBuffer:8*1024*1024,stdio:input===undefined?["inherit","pipe","pipe"]:["pipe","pipe","pipe"],input};
  const result=spawnSync(process.execPath,[wranglerEntry(),...args],opts);
  if(result.error)throw result.error;
  if(result.status!==0)throw new Error("wrangler "+args.join(" ")+" failed:\n"+(result.stdout||"")+(result.stderr||""));
