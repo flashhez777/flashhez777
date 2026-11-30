@@ -193,6 +193,8 @@ The SVG engine associates each calendar cube with a UTC date, year, daily contri
 
 The generator fetches daily contribution data from GitHub GraphQL, validates date/count/level alignment against the rendered calendar, and rejects mismatched totals. GitHub's contribution calendar is day-granular: it does not provide the exact clock time of each contribution event. Tooltips therefore show the UTC day window rather than fabricated event timestamps.
 
+The committed SVG records its actual count source in metadata: `github-graphql` when the exact daily GraphQL export was supplied, or `svg-height-compatibility` when counts were reconstructed from the original 3D cube geometry. The current artifact explicitly reports the latter mode; it is not presented as a fresh GraphQL export. Both modes remain day-granular and do not contain individual contribution event timestamps.
+
 The generator workflow and regression checks are maintained in [profile-3d.yml](./.github/workflows/profile-3d.yml), [profile_svg_engine.py](./scripts/profile_svg_engine.py), [fetch_profile_calendar.py](./scripts/fetch_profile_calendar.py), and [test_profile_svg_engine.py](./scripts/test_profile_svg_engine.py). The SVG is a generated artifact and may lag the newest source-engine revision until the scheduled or manual generator workflow completes.
 
 ### 5. Visual and creative pipeline
