@@ -153,26 +153,33 @@ def calculate_plan(data):
             "display_id":str(data.get("display_id") or "default"),
             "transform":{"scale_x":round(sx,8),"scale_y":round(sy,8),"offset_x":round(ox,3),"offset_y":round(oy,3),"preserve_aspect_ratio":preserve}}
 
-def _validated_api_origin(base_url):
-    if not isinstance(base_url, str) or not base_url.strip() or len(base_url) > 2048:
-        raise ValueError("FLASH API URL must be a non-empty URL shorter than 2048 characters.")
+def _url_origin(value):
     try:
-        parsed = urlsplit(base_url.strip())
+        parsed = urlsplit(value)
         hostname = (parsed.hostname or "").lower()
         port = parsed.port
-    except ValueError as error:
+    except (TypeError, ValueError) as error:
         raise ValueError(f"Invalid FLASH API URL: {error}") from error
 
+    scheme = parsed.scheme.lower()
     local_hosts = {"localhost", "127.0.0.1", "::1"}
-    is_local_http = parsed.scheme.lower() == "http" and hostname in local_hosts
-    if parsed.scheme.lower() != "https" and not is_local_http:
+    is_local_http = scheme == "http" and hostname in local_hosts
+    if scheme != "https" and not is_local_http:
         raise ValueError("FLASH API must use HTTPS. HTTP is allowed only for localhost development.")
     if not hostname or parsed.username or parsed.password:
         raise ValueError("FLASH API URL must have a hostname and must not contain credentials.")
+    default_port = 80 if scheme == "http" else 443
+    return scheme, hostname, port or default_port
+
+
+def _validated_api_origin(base_url):
+    if not isinstance(base_url, str) or not base_url.strip() or len(base_url) > 2048:
+        raise ValueError("FLASH API URL must be a non-empty URL shorter than 2048 characters.")
+    parsed = urlsplit(base_url.strip())
+    origin = _url_origin(base_url.strip())
     if parsed.query or parsed.fragment or parsed.path not in ("", "/"):
         raise ValueError("FLASH API URL must be an origin only, without a path, query, or fragment.")
-    default_port = 80 if parsed.scheme.lower() == "http" else 443
-    return parsed.scheme.lower(), hostname, port or default_port
+    return origin
 
 
 class _SameOriginRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -184,7 +191,7 @@ class _SameOriginRedirectHandler(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         try:
-            target_origin = _validated_api_origin(newurl)
+            target_origin = _url_origin(newurl)
         except ValueError:
             raise urllib.error.HTTPError(
                 newurl, code, "Refusing redirect to an insecure or invalid origin.", headers, fp
