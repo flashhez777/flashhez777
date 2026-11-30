@@ -125,8 +125,10 @@ def enhance_svg(source, palette=None):
     for index, item in enumerate(languages):
         name, old, color = item["name"], item["original"], item["color"]
         delay = (index * .42) % 3
-        old_pattern = re.escape(old)
-        marker_re = re.compile(rf'(<rect\b(?=[^>]*\bfill="{old_pattern}")(?=[^>]*\bclass="stroke-bg")[^>]*>)')
+        # The generator emits legend markers in the same order as the
+        # language slices. Pair by order, not color value: two languages can
+        # legitimately share an upstream Linguist color.
+        marker_re = re.compile(r'(<rect\b(?=[^>]*\bclass="stroke-bg")(?![^>]*\blanguage-marker)[^>]*>)')
         def marker_cb(match):
             tag = match.group(1)
             tag = set_attr(tag, "fill", color)

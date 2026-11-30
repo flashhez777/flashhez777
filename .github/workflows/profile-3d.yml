@@ -38,9 +38,15 @@ jobs:
           path: .cache/profile-3d-contrib
           persist-credentials: false
 
+      - name: Test profile SVG and upstream bundle patchers
+        run: |
+          python3 -m unittest discover -s scripts -p "test_profile_3d_svg.py" -v
+          python3 -m unittest discover -s scripts -p "test_profile_3d_generator_patch.py" -v
+
       - name: Expand language chart to 16 individually colored languages
         run: |
           python3 scripts/patch_profile_3d_generator.py .cache/profile-3d-contrib/dist/index.js
+          node --check .cache/profile-3d-contrib/dist/index.js
 
       - name: Generate 3D contribution graph
         run: node .cache/profile-3d-contrib/dist/index.js
@@ -52,6 +58,10 @@ jobs:
       - name: Apply FLASH language palette and enhanced animation
         run: |
           python3 scripts/enhance_profile_3d_svg.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json
+
+      - name: Validate generated SVG XML
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('profile-3d-contrib/profile-fallen-silver.svg')"
 
       - name: Commit generated graph
         run: |

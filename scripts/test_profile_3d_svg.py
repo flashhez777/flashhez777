@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -40,6 +41,15 @@ class FallenSilverEnhancerTests(unittest.TestCase):
         output = enhancer.enhance_svg(SAMPLE, self.palette)
         self.assertIn('fill="#f1e05a" class="stroke-bg language-marker"', output)
         self.assertIn('class="fill-fg language-label" data-language="JavaScript" fill="#f1e05a"', output)
+
+    def test_duplicate_upstream_colors_keep_language_marker_order(self):
+        sample = SAMPLE.replace('style="fill: #3572A5;"', 'style="fill: #abc123;"')
+        sample = sample.replace('fill="#3572A5"', 'fill="#abc123"')
+        output = enhancer.enhance_svg(sample, self.palette)
+        markers = re.findall(r'<rect\b[^>]*class="stroke-bg language-marker"[^>]*>', output)
+        self.assertEqual(len(markers), 2)
+        self.assertIn('fill="#f1e05a"', markers[0])
+        self.assertIn('fill="#3572A5"', markers[1])
 
     def test_language_orbit_and_center_labels_are_added(self):
         output = enhancer.enhance_svg(SAMPLE, self.palette)
