@@ -264,7 +264,7 @@ class FallenSilverEngineTests(unittest.TestCase):
         self.assertIn("@keyframes flashDayMotion", style)
         self.assertIn("animation: flashDayMotion 12s ease-in-out infinite", style)
         cube_css = style.split(".flash-day-cube {", 1)[1].split("}", 1)[0]
-        motion_css = style.split("@keyframes flashDayMotion", 1)[1].split("}", 1)[0]
+        motion_css = style.split("@keyframes flashDayMotion", 1)[1].split("@keyframes flashRadarBreath", 1)[0]
         self.assertNotIn("transform", cube_css + motion_css)
         self.assertIn("opacity: 1", motion_css)
         self.assertIn("prefers-reduced-motion: reduce", style)
@@ -328,7 +328,7 @@ class FallenSilverEngineTests(unittest.TestCase):
         self.assertEqual(animation.get("additive"), "sum")
         style = root.find(Q("style")).text
         cube_css = style.split(".flash-day-cube {", 1)[1].split("}", 1)[0]
-        motion_css = style.split("@keyframes flashDayMotion", 1)[1].split("}", 1)[0]
+        motion_css = style.split("@keyframes flashDayMotion", 1)[1].split("@keyframes flashRadarBreath", 1)[0]
         self.assertNotIn("transform", cube_css + motion_css)
         self.assertEqual(root.get("data-flash-animation-transform-safe"), "true")
 
