@@ -120,7 +120,6 @@ async function main(){
   console.log("\n7. Storing the federated sync secret…");
   await putSecret("SYNC_SHARED_SECRET",process.env.SYNC_SHARED_SECRET.trim());
  }
- console.log("\n8. Deploying the Worker and one-minute Cron Trigger…");
  console.log("\n8. Bundling and obfuscating all first-party Worker modules…");
  buildWorker();
  console.log("\n9. Deploying the obfuscated Worker and one-minute Cron Trigger…");
