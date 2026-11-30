@@ -98,7 +98,8 @@ async function main(){
   },triggers:{crons:["* * * * *"]},
   d1_databases:[{binding:"DB",database_name:DB_NAME,database_id:databaseId,migrations_dir:"migrations"}]
  };
- await writeFile(CONFIG_PATH,JSON.stringify(config,null,2)+"\n",{encoding:"utf8",mode:0o600});\n await chmod(CONFIG_PATH,0o600);
+ await writeFile(CONFIG_PATH,JSON.stringify(config,null,2)+"\n",{encoding:"utf8",mode:0o600});
+ await chmod(CONFIG_PATH,0o600);
  console.log("\n3. Applying the D1 schema…");
  run(["d1","migrations","apply",DB_NAME,"--remote","--config",CONFIG_PATH]);
  console.log("\n4. Setting the read-only GitHub token…");
