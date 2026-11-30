@@ -15,6 +15,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 from pathlib import Path
 
 LEVELS = ("stretched", "by_gpu", "no_aspect_ratio", "aspect_ratio")
@@ -152,22 +153,86 @@ def calculate_plan(data):
             "display_id":str(data.get("display_id") or "default"),
             "transform":{"scale_x":round(sx,8),"scale_y":round(sy,8),"offset_x":round(ox,3),"offset_y":round(oy,3),"preserve_aspect_ratio":preserve}}
 
-def api_plan(base_url, payload, token=None):
-    url = base_url.rstrip("/") + "/api/v1/adaptive-scaling/plan"
-    headers = {"Content-Type":"application/json","Accept":"application/json","User-Agent":"FLASH-Adaptive-Scaling/1.0"}
-    if token:
-        headers["Authorization"] = "Bearer " + token
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+def _validated_api_origin(base_url):
+    if not isinstance(base_url, str) or not base_url.strip() or len(base_url) > 2048:
+        raise ValueError("FLASH API URL must be a non-empty URL shorter than 2048 characters.")
     try:
-        with urllib.request.urlopen(req, timeout=20) as response:
-            result = json.loads(response.read().decode("utf-8"))
+        parsed = urlsplit(base_url.strip())
+        hostname = (parsed.hostname or "").lower()
+        port = parsed.port
+    except ValueError as error:
+        raise ValueError(f"Invalid FLASH API URL: {error}") from error
+
+    local_hosts = {"localhost", "127.0.0.1", "::1"}
+    is_local_http = parsed.scheme.lower() == "http" and hostname in local_hosts
+    if parsed.scheme.lower() != "https" and not is_local_http:
+        raise ValueError("FLASH API must use HTTPS. HTTP is allowed only for localhost development.")
+    if not hostname or parsed.username or parsed.password:
+        raise ValueError("FLASH API URL must have a hostname and must not contain credentials.")
+    if parsed.query or parsed.fragment or parsed.path not in ("", "/"):
+        raise ValueError("FLASH API URL must be an origin only, without a path, query, or fragment.")
+    default_port = 80 if parsed.scheme.lower() == "http" else 443
+    return parsed.scheme.lower(), hostname, port or default_port
+
+
+class _SameOriginRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Do not forward a caller-supplied bearer token to another origin."""
+
+    def __init__(self, allowed_origin):
+        super().__init__()
+        self.allowed_origin = allowed_origin
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        try:
+            target_origin = _validated_api_origin(newurl)
+        except ValueError:
+            raise urllib.error.HTTPError(
+                newurl, code, "Refusing redirect to an insecure or invalid origin.", headers, fp
+            ) from None
+        if target_origin != self.allowed_origin:
+            raise urllib.error.HTTPError(
+                newurl, code, "Refusing cross-origin redirect for an authenticated request.", headers, fp
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def api_plan(base_url, payload, token=None):
+    origin = _validated_api_origin(base_url)
+    scheme, hostname, port = origin
+    netloc = hostname if port == (80 if scheme == "http" else 443) else f"{hostname}:{port}"
+    if ":" in hostname and not hostname.startswith("["):
+        netloc = f"[{hostname}]" if port == (80 if scheme == "http" else 443) else f"[{hostname}]:{port}"
+    url = urlunsplit((scheme, netloc, "/api/v1/adaptive-scaling/plan", "", ""))
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "FLASH-Adaptive-Scaling/1.0",
+    }
+    if token:
+        if not isinstance(token, str) or len(token) > 8192 or any(ord(char) < 32 for char in token):
+            raise ValueError("FLASH API bearer token contains invalid characters or is too long.")
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    opener = urllib.request.build_opener(_SameOriginRedirectHandler(origin))
+    try:
+        with opener.open(req, timeout=20) as response:
+            result = json.loads(response.read(1024 * 1024 + 1).decode("utf-8"))
     except urllib.error.HTTPError as error:
-        body = error.read(2048).decode("utf-8","replace")
+        body = error.read(2048).decode("utf-8", "replace")
         raise RuntimeError(f"FLASH API returned HTTP {error.code}: {body}") from error
-    except (urllib.error.URLError, TimeoutError) as error:
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
         raise RuntimeError(f"FLASH API request failed: {error}") from error
-    if not result.get("accepted"):
-        raise RuntimeError(result.get("error","FLASH API rejected scaling plan"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"FLASH API returned invalid JSON: {error}") from error
+    if not isinstance(result, dict):
+        raise RuntimeError("FLASH API returned an unexpected response type.")
+    if result.get("accepted") is not True:
+        raise RuntimeError(str(result.get("error") or "FLASH API rejected scaling plan"))
     return result
 
 def save_profile(name, payload):
