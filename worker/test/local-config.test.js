@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { createLocalConfig, validateResourceName, LOCAL_D1_ID } from "../local.mjs";
+import { createLocalConfig, validateResourceName, requireRemoteDatabase, LOCAL_D1_ID } from "../local.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TEMPLATE = await readFile(path.join(ROOT, "wrangler.template.jsonc"), "utf8");
@@ -46,4 +46,24 @@ test("local config generation rejects a malformed template", () => {
   assert.throws(() => createLocalConfig("{not-json"), /valid JSON/);
   assert.throws(() => createLocalConfig("[]"), /JSON object/);
   assert.throws(() => createLocalConfig(TEMPLATE, { databaseName: "not valid" }), /D1 database name/);
+});
+
+
+test("remote commands reject the local placeholder database identifier", () => {
+  const localConfig = createLocalConfig(TEMPLATE);
+  assert.throws(() => requireRemoteDatabase(localConfig), /valid remote D1 database ID/);
+});
+
+test("remote commands accept a valid Cloudflare D1 database identifier", () => {
+  const remoteConfig = createLocalConfig(TEMPLATE);
+  remoteConfig.d1_databases[0].database_id = "12345678-1234-1234-1234-123456789abc";
+  assert.equal(requireRemoteDatabase(remoteConfig), remoteConfig.d1_databases[0]);
+});
+
+test("remote commands reject malformed D1 identifiers", () => {
+  const remoteConfig = createLocalConfig(TEMPLATE);
+  for (const id of ["", "not-a-uuid", "../database", "12345678-1234-1234-1234-123456789ab"]) {
+    remoteConfig.d1_databases[0].database_id = id;
+    assert.throws(() => requireRemoteDatabase(remoteConfig), /valid remote D1 database ID/);
+  }
 });
