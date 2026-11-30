@@ -234,7 +234,6 @@ def build_snapshot():
             "events_observed_30d": len(parsed_events),
             "events_observed_7d": len(recent_7d),
             "pushes_observed_7d": len(pushes_7d),
-            "events_observed_7d": len(recent_7d),
             "event_timeline_capped_at_300": events_capped,
             "latest": {
                 "type": latest_event.get("type", "None"),
