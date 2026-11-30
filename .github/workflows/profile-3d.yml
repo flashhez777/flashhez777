@@ -71,7 +71,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
-      - name: Run FLASH Fallen Silver SVG engine v5 (4K animated cubes, dated links and Discord typography)
+      - name: Run FLASH Fallen Silver SVG engine v6 (4K animated cubes, scaled fonts, visible labels and Discord typography)
         run: |
           python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "${{ github.repository_owner }}" --calendar-json data/profile-contribution-calendar.json
 

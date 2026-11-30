@@ -222,7 +222,7 @@ class FallenSilverEngineTests(unittest.TestCase):
         self.assertEqual(root.get("height"), "2160")
         self.assertEqual(root.get("viewBox"), "0 0 1280 850")
         self.assertEqual(root.get("preserveAspectRatio"), "xMidYMid meet")
-        self.assertEqual(root.get("data-flash-render-profile"), "4k-uhd-vector")
+        self.assertEqual(root.get("data-flash-render-profile"), "4k-uhd-animated-vector")
         metadata = json.loads(root.find(Q("metadata")).text)
         self.assertEqual(metadata["renderProfile"]["width"], 3840)
         self.assertEqual(metadata["renderProfile"]["height"], 2160)
@@ -253,6 +253,38 @@ class FallenSilverEngineTests(unittest.TestCase):
         self.assertIn("animation: flashDayMotion 12s ease-in-out infinite", style)
         self.assertIn("translateY(-1.35px) scale(1.015)", style)
         self.assertIn("prefers-reduced-motion: reduce", style)
+
+    def test_font_scaling_and_visibility_are_high_contrast_and_idempotent(self):
+        source = build_sample().replace(
+            "</svg>",
+            '<text id="font-probe" x="30" y="40" font-size="6px" '
+            'class="fill-weak">Readable</text></svg>',
+        )
+        once = engine.enhance_svg(source, self.palette)
+        root = ET.fromstring(once)
+        probe = next(node for node in root.iter(Q("text")) if node.get("id") == "font-probe")
+        self.assertEqual(probe.get("data-flash-base-font-size"), "6px")
+        self.assertEqual(probe.get("font-size"), "8px")
+        self.assertEqual(probe.get("font-family"), "'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif")
+        self.assertEqual(probe.get("font-weight"), "600")
+        self.assertEqual(probe.get("font-style"), "normal")
+        self.assertEqual(probe.get("visibility"), "visible")
+        self.assertEqual(probe.get("fill-opacity"), "1")
+        self.assertIn("flash-readable-text", probe.get("class", ""))
+        self.assertFalse(any(
+            child.tag == Q("animate") and child.get("attributeName") == "fill-opacity"
+            for child in probe
+        ))
+        self.assertEqual(root.get("data-flash-font-scaling"), "1.20")
+        self.assertEqual(root.get("data-flash-font-showing"), "high-contrast-visible")
+        metadata = json.loads(root.find(Q("metadata")).text)
+        self.assertEqual(metadata["typography"]["font_scaling"], 1.2)
+        self.assertEqual(metadata["typography"]["font_minimum_px"], 8.0)
+        self.assertIn("high-contrast", metadata["typography"]["font_showing"])
+        style = root.find(Q("style")).text
+        self.assertIn(".fill-weak {", style)
+        self.assertIn("fill: #B0A3B5 !important", style)
+        self.assertEqual(once, engine.enhance_svg(once, self.palette))
 
 if __name__ == "__main__":
     unittest.main()

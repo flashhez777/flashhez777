@@ -182,6 +182,8 @@
 
 ***Every dated contribution cube receives its own staggered, seamless vertical-float animation in addition to the existing pulse, language-slice, radar, and orbit motion. SVG/CSS/SMIL animation is embedded in the vector source, and the graph disables motion under prefers-reduced-motion. The SVG remains vector artwork rather than a pre-rendered 4K video or APNG.***
 
+***Typography is now scaled by the SVG engine at 1.20× with an 8 px minimum source size before UHD rendering. The gg sans-first system stack is applied directly to every text node; labels are semibold and normal-style, secondary legend text is raised to ash-silver for contrast, and language names are visible immediately instead of fading up from zero opacity. The SVG root and metadata expose font_scaling and font_showing settings so these properties can be validated after each rebuild.***
+
 <div align="center">
   <a href="https://raw.githubusercontent.com/flashhez777/flashhez777/main/profile-3d-contrib/profile-fallen-silver.svg">
     <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="4K UHD animated Fallen Silver 3D contribution calendar with 365 individually animated and linked daily cubes" />

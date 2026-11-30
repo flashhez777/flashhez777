@@ -22,7 +22,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 Q = lambda name: f"{{{SVG_NS}}}{name}"
 ET.register_namespace("", SVG_NS)
 
-ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V5"
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V6"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 TRANSFORM_RE = re.compile(
     r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
@@ -37,10 +37,23 @@ RGB_COLOR_RE = re.compile(
 )
 
 CSS = r"""
-/* FLASH language-aware motion layer — engine v5 */
-* {
+/* FLASH language-aware motion layer — engine v6 */
+:root {
+  --flash-font-scaling: 1.20;
+  --flash-font-minimum: 8px;
+}
+text, tspan {
   font-family: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
   font-style: normal !important;
+  font-weight: 600 !important;
+  text-rendering: geometricPrecision;
+}
+.flash-readable-text {
+  visibility: visible !important;
+  fill-opacity: 1 !important;
+}
+.fill-weak {
+  fill: #B0A3B5 !important;
 }
 .language-slice {
   stroke-width: 2.4px;
@@ -53,7 +66,11 @@ CSS = r"""
   animation-delay: var(--flash-delay, 0s);
 }
 .language-label {
-  font-weight: 600;
+  font-weight: 650 !important;
+  fill-opacity: 1 !important;
+  stroke: #07060B;
+  stroke-width: .30px;
+  paint-order: stroke fill;
   letter-spacing: .2px;
   animation: flashLangLabel 5.8s ease-in-out infinite;
   animation-delay: var(--flash-delay, 0s);
@@ -80,6 +97,7 @@ CSS = r"""
 }
 .language-center-title {
   fill: #dedbd4;
+  font-size: 10px !important;
   text-anchor: middle;
   font-size: 8px;
   font-weight: 600;
@@ -87,7 +105,8 @@ CSS = r"""
   opacity: .8;
 }
 .language-center-subtitle {
-  fill: #77746c;
+  fill: #B0A3B5 !important;
+  font-size: 8px !important;
   text-anchor: middle;
   font-size: 6px;
   letter-spacing: .9px;
@@ -226,6 +245,58 @@ def _style_map(value: str) -> dict[str, str]:
             key, current = part.split(":", 1)
             declarations[key.strip()] = current.strip()
     return declarations
+
+FONT_SCALING = 1.20
+FONT_MINIMUM_PX = 8.0
+FONT_SIZE_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)(px)?\s*$", re.IGNORECASE)
+
+
+def _scaled_font_size(raw: str) -> str | None:
+    match = FONT_SIZE_RE.fullmatch(raw)
+    if not match:
+        return None
+    original = float(match.group(1))
+    scaled = max(FONT_MINIMUM_PX, min(48.0, original * FONT_SCALING))
+    return f"{scaled:.2f}".rstrip("0").rstrip(".") + "px"
+
+
+def _scale_svg_typography(root: ET.Element) -> None:
+    """Scale SVG text once, raise contrast, and make labels visible by default."""
+    for node in root.iter():
+        if node.tag not in (Q("text"), Q("tspan")):
+            continue
+
+        declarations = _style_map(node.get("style", ""))
+        base_size = node.get("data-flash-base-font-size")
+        if base_size is None:
+            base_size = declarations.get("font-size") or node.get("font-size")
+            if base_size:
+                node.set("data-flash-base-font-size", base_size)
+
+        if base_size:
+            scaled_size = _scaled_font_size(base_size)
+            if scaled_size:
+                if "font-size" in declarations:
+                    declarations["font-size"] = scaled_size
+                    node.set(
+                        "style",
+                        "; ".join(f"{key}: {value}" for key, value in declarations.items()) + ";",
+                    )
+                else:
+                    node.set("font-size", scaled_size)
+
+        _set_class(node, "flash-readable-text")
+        node.set("font-family", "'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif")
+        node.set("font-weight", "600")
+        node.set("font-style", "normal")
+        node.set("visibility", "visible")
+        node.set("fill-opacity", "1")
+
+        # Language labels previously began at fill-opacity=0, making their names disappear.
+        for child in list(node):
+            if child.tag == Q("animate") and child.get("attributeName") == "fill-opacity":
+                node.remove(child)
+
 
 
 def _extract_period(root: ET.Element) -> tuple[dt.date, dt.date]:
@@ -837,6 +908,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             "/* FLASH language-aware motion layer — engine v3 */",
             "/* FLASH language-aware motion layer — engine v4 */",
             "/* FLASH language-aware motion layer — engine v5 */",
+            "/* FLASH language-aware motion layer — engine v6 */",
         ):
             if marker in style_text:
                 style_text = style_text.split(marker, 1)[0]
@@ -853,6 +925,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             marker in (child.text or "")
             for marker in (
                 ENGINE_MARKER,
+                "FLASH_FALLEN_SILVER_ENGINE_V5",
                 "FLASH_FALLEN_SILVER_ENGINE_V4",
                 "FLASH_FALLEN_SILVER_ENGINE_V3",
                 "FLASH_FALLEN_SILVER_ENGINE_V2",
@@ -905,6 +978,7 @@ def enhance_svg(
     daily = _recover_daily_counts(root, start, end, cubes, calendar_data)
     language_count = _enhance_languages(root, palette)
     _decorate_daily_cubes(root, cubes, daily, username)
+    _scale_svg_typography(root)
 
     count_description = (
         "the exact daily contribution count from GitHub GraphQL"
@@ -943,6 +1017,12 @@ def enhance_svg(
             "countSource": "github-graphql" if calendar_data is not None else "svg-height-compatibility",
             "timezone": "UTC",
             "timePrecision": "date-only",
+            "typography": {
+                "font_family": "gg sans, Helvetica Neue, Helvetica, Arial, sans-serif",
+                "font_scaling": FONT_SCALING,
+                "font_minimum_px": FONT_MINIMUM_PX,
+                "font_showing": "high-contrast; visible-by-default",
+            },
             "renderProfile": {"format": "SVG", "profile": "4K UHD", "width": 3840, "height": 2160, "vector": True, "animation": "CSS and SVG SMIL", "preserveAspectRatio": "xMidYMid meet"},
         },
         separators=(",", ":"),
@@ -957,6 +1037,8 @@ def enhance_svg(
     root.set("height", "2160")
     root.set("preserveAspectRatio", "xMidYMid meet")
     root.set("data-flash-render-profile", "4k-uhd-animated-vector")
+    root.set("data-flash-font-scaling", f"{FONT_SCALING:.2f}")
+    root.set("data-flash-font-showing", "high-contrast-visible")
     root.set("style", "font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;")
     root_title = root.find(Q("title"))
     root_desc = root.find(Q("desc"))
