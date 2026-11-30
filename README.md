@@ -44,5 +44,5 @@
 </p>
 
 <p align="center">
-  <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Animated three-dimensional contribution and repository activity graph" />
+  <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Animated three-dimensional contribution calendar with language-specific colors and an animated language chart" />
 </p>

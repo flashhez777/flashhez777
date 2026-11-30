@@ -1,4 +1,4 @@
-name: Generate Fallen Angel 3D Contribution Graph
+name: Generate Fallen Angel 3D Contribution Graph with Language Colors
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
     paths:
       - "README.md"
       - "profile-3d-settings.json"
+      - "profile-language-colors.json"
+      - "scripts/enhance_profile_3d_svg.py"
       - ".github/workflows/profile-3d.yml"
   schedule:
     - cron: "17 2 * * *"
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   generate:
-    name: Generate animated monochrome 3D graph
+    name: Generate animated silver graph with per-language colors
     runs-on: ubuntu-latest
     steps:
       - name: Check out profile repository
@@ -33,6 +35,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: ./profile-3d-settings.json
+
+      - name: Apply FLASH language palette and enhanced animation
+        run: |
+          python3 scripts/enhance_profile_3d_svg.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json
 
       - name: Commit generated graph
         run: |
