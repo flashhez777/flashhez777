@@ -14,6 +14,7 @@ on:
       - "scripts/fetch_profile_calendar.py"
       - "scripts/test_profile_3d_svg.py"
       - "scripts/test_fetch_profile_calendar.py"
+      - "scripts/test_profile_svg_engine.py"
       - ".github/workflows/profile-3d.yml"
   schedule:
     - cron: "17 2 * * *"
@@ -47,6 +48,7 @@ jobs:
           python3 -m py_compile scripts/profile_svg_engine.py scripts/enhance_profile_3d_svg.py scripts/fetch_profile_calendar.py
           python3 -m unittest discover -s scripts -p "test_profile_3d_svg.py" -v
           python3 -m unittest discover -s scripts -p "test_fetch_profile_calendar.py" -v
+          python3 -m unittest discover -s scripts -p "test_profile_svg_engine.py" -v
           python3 -m unittest discover -s scripts -p "test_profile_3d_generator_patch.py" -v
 
       - name: Expand language chart to 16 individually colored languages
@@ -67,7 +69,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
-      - name: Apply FLASH language palette and enhanced animation
+      - name: Run FLASH Fallen Silver SVG engine v3 (dated, clickable cubes)
         run: |
           python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "${{ github.repository_owner }}" --calendar-json /tmp/flash-contribution-calendar.json
 
