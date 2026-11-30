@@ -213,6 +213,57 @@ class ProfileSvgEngineTests(unittest.TestCase):
             self.assertFalse(any(desc.tag == Q("a") for desc in link.iter()))
         self.assertEqual(twice.count(engine.ENGINE_MARKER), 2)  # root comment + metadata
 
+    def test_validator_verifies_every_cube_link_and_source_day(self):
+        root = ET.fromstring(self.render())
+        summary = engine.validate_svg_output(root, "flashhez777", self.calendar)
+        self.assertEqual(summary["days"], len(self.payload["days"]))
+        self.assertEqual(summary["links"], len(self.payload["days"]))
+        self.assertEqual(summary["totalContributions"], self.payload["totalContributions"])
+
+    def test_validator_rejects_a_cube_linked_to_the_wrong_day(self):
+        root = ET.fromstring(self.render())
+        anchor = next(
+            node for node in root.iter(Q("a"))
+            if "flash-day-link" in node.get("class", "").split()
+        )
+        anchor.set("href", "https://github.com/another-user")
+        with self.assertRaisesRegex(ValueError, "links to the wrong GitHub day"):
+            engine.validate_svg_output(root, "flashhez777", self.calendar)
+
+    def test_validator_rejects_a_missing_cube_link(self):
+        root = ET.fromstring(self.render())
+        anchor = next(
+            node for node in root.iter(Q("a"))
+            if "flash-day-link" in node.get("class", "").split()
+        )
+        parent = next(parent for parent in root.iter() if anchor in list(parent))
+        parent.remove(anchor)
+        with self.assertRaisesRegex(ValueError, "count mismatch"):
+            engine.validate_svg_output(root, "flashhez777", self.calendar)
+
+    def test_engine_migrates_legacy_v2_svg_without_duplicate_layers(self):
+        legacy = self.render()
+        legacy = legacy.replace(
+            "FLASH_FALLEN_SILVER_ENGINE_V3",
+            "FLASH_FALLEN_SILVER_ENGINE_V2",
+        ).replace(
+            "FLASH language-aware motion layer — engine v3",
+            "FLASH language-aware motion layer — engine v2",
+        )
+        migrated = self.render(source=legacy)
+        root = ET.fromstring(migrated)
+        anchors = [
+            node for node in root.iter(Q("a"))
+            if "flash-day-link" in node.get("class", "").split()
+        ]
+        self.assertEqual(len(anchors), len(self.payload["days"]))
+        self.assertEqual(
+            len([node for node in root.iter(Q("circle")) if "language-orbit" in node.get("class", "")]),
+            2,
+        )
+        self.assertEqual(migrated.count("FLASH_FALLEN_SILVER_ENGINE_V2"), 0)
+        self.assertEqual(migrated.count(engine.ENGINE_MARKER), 2)
+
     def test_calendar_date_set_mismatch_fails_closed(self):
         changed = dict(self.calendar)
         changed["daysByDate"] = dict(self.calendar["daysByDate"])
