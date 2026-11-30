@@ -923,6 +923,135 @@ def enhance_svg(
     return ET.tostring(root, encoding="unicode", short_empty_elements=False)
 
 
+
+def validate_svg_output(
+    root: ET.Element,
+    username: str,
+    calendar_data: dict[str, object] | None = None,
+) -> dict[str, object]:
+    """Verify every rendered day cube has exactly one matching, dated link."""
+    start, end = _extract_period(root)
+    expected_days = (end - start).days + 1
+    cubes = _calendar_cubes(root)
+    links = [
+        node for node in root.iter(Q("a"))
+        if "flash-day-link" in _classes(node)
+    ]
+    if len(cubes) != expected_days or len(links) != expected_days:
+        raise ValueError(
+            f"Rendered day/link count mismatch: {len(cubes)} cubes and "
+            f"{len(links)} links for {expected_days} dates."
+        )
+
+    source_days = calendar_data.get("daysByDate") if calendar_data is not None else None
+    if calendar_data is not None:
+        if calendar_data.get("username") != username:
+            raise ValueError("Validation calendar owner does not match the SVG owner.")
+        if not isinstance(source_days, dict):
+            raise ValueError("Validation calendar is missing its date-indexed day map.")
+        expected_date_set = {
+            (start + dt.timedelta(days=index)).isoformat()
+            for index in range(expected_days)
+        }
+        if set(source_days) != expected_date_set:
+            raise ValueError("Validation calendar dates do not match the SVG period 1:1.")
+
+    total = 0
+    seen: set[str] = set()
+    for index, (anchor, (group, _top_face, level)) in enumerate(zip(links, cubes)):
+        day = start + dt.timedelta(days=index)
+        iso_date = day.isoformat()
+        if iso_date in seen:
+            raise ValueError(f"Duplicate rendered contribution date: {iso_date}.")
+        seen.add(iso_date)
+
+        if anchor.find(Q("g")) is not group:
+            raise ValueError(f"Contribution cube {iso_date} is not inside its own day link.")
+        if anchor.get("href") != _profile_day_url(username, day):
+            raise ValueError(f"Contribution cube {iso_date} links to the wrong GitHub day.")
+        if anchor.get("target") != "_blank" or anchor.get("rel") != "noopener noreferrer":
+            raise ValueError(f"Contribution cube {iso_date} has unsafe or missing link attributes.")
+
+        try:
+            count = int(group.get("data-contributions", ""))
+            group_level = int(group.get("data-contribution-level", ""))
+        except ValueError as exc:
+            raise ValueError(f"Contribution cube {iso_date} has invalid numeric metadata.") from exc
+
+        if (
+            group.get("data-date") != iso_date
+            or group.get("data-year") != str(day.year)
+            or group.get("data-timezone") != "UTC"
+            or group.get("data-time-precision") != "date-only"
+            or group.get("data-time-window") != "00:00-23:59 UTC"
+            or anchor.get("data-date") != iso_date
+            or anchor.get("data-year") != str(day.year)
+        ):
+            raise ValueError(f"Contribution cube {iso_date} has incomplete date/time metadata.")
+        title = anchor.find(Q("title"))
+        if title is None or not title.text:
+            raise ValueError(f"Contribution cube {iso_date} has no hover detail.")
+        if (
+            day.strftime("%A, %B %d, %Y") not in title.text
+            or f"Year {day.year}" not in title.text
+            or f"{count} contributions" not in title.text
+            or "UTC day window: 00:00–23:59" not in title.text
+            or "does not expose individual event clock times" not in title.text
+        ):
+            raise ValueError(f"Contribution cube {iso_date} has incomplete hover detail.")
+
+        if group_level != level:
+            raise ValueError(f"Contribution cube {iso_date} level metadata does not match its color.")
+        if (level == 0 and count != 0) or (level > 0 and count == 0):
+            raise ValueError(f"Contribution cube {iso_date} has an inconsistent level/count pair.")
+
+        if source_days is not None:
+            source_day = source_days.get(iso_date)
+            if not isinstance(source_day, dict):
+                raise ValueError(f"Validation calendar is missing {iso_date}.")
+            if (
+                source_day.get("contributionCount") != count
+                or source_day.get("contributionLevel") != level
+            ):
+                raise ValueError(f"Contribution cube {iso_date} differs from GraphQL source data.")
+        total += count
+
+    displayed_total = _extract_displayed_total(root)
+    if displayed_total != total:
+        raise ValueError(
+            f"Validated contribution total {total} does not match displayed total {displayed_total}."
+        )
+
+    metadata = root.find(Q("metadata"))
+    if metadata is None or metadata.get("id") != "flash-contribution-metadata" or not metadata.text:
+        raise ValueError("SVG is missing engine synchronization metadata.")
+    try:
+        metadata_data = json.loads(metadata.text)
+    except json.JSONDecodeError as exc:
+        raise ValueError("SVG engine synchronization metadata is not valid JSON.") from exc
+
+    expected_source = "github-graphql" if calendar_data is not None else "svg-height-compatibility"
+    if (
+        metadata_data.get("engine") != ENGINE_MARKER
+        or metadata_data.get("username") != username
+        or metadata_data.get("dateStart") != start.isoformat()
+        or metadata_data.get("dateEnd") != end.isoformat()
+        or metadata_data.get("days") != expected_days
+        or metadata_data.get("totalContributions") != total
+        or metadata_data.get("countSource") != expected_source
+        or metadata_data.get("timezone") != "UTC"
+        or metadata_data.get("timePrecision") != "date-only"
+    ):
+        raise ValueError("SVG engine metadata does not match the rendered contribution calendar.")
+
+    return {
+        "days": expected_days,
+        "totalContributions": total,
+        "dateStart": start.isoformat(),
+        "dateEnd": end.isoformat(),
+        "links": len(links),
+    }
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Preserve and enhance the FLASH Fallen Silver 3D contribution SVG."
@@ -957,20 +1086,15 @@ def main() -> int:
     calendar_data = load_calendar_data(args.calendar_json)
     source = args.svg.read_text(encoding="utf-8")
     enhanced = enhance_svg(source, palette, args.username, calendar_data)
+    root = ET.fromstring(enhanced)
+    summary = validate_svg_output(root, args.username, calendar_data)
     args.svg.write_text(enhanced, encoding="utf-8")
 
-    root = ET.fromstring(enhanced)
-    cubes = _calendar_cubes(root)
-    start, end = _extract_period(root)
-    total = sum(
-        int(group.get("data-contributions", "0"))
-        for group in root.iter(Q("g"))
-        if group.get("data-date")
-    )
     print(
-        f"FLASH SVG engine v2: {len(cubes)} linked daily cubes, "
-        f"{total} contributions, {start.isoformat()} through "
-        f"{end.isoformat()}, {len(palette)} palette colors."
+        f"FLASH SVG engine v3: {summary['links']} verified clickable daily cubes, "
+        f"{summary['totalContributions']} contributions, "
+        f"{summary['dateStart']} through {summary['dateEnd']}, "
+        f"{len(palette)} palette colors; date/count/link sync is 1:1."
     )
     return 0
 
