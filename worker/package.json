@@ -9,12 +9,12 @@
   },
   "scripts": {
     "setup": "node setup.mjs",
-    "dev": "npm run build && wrangler dev --persist-to .wrangler/state",
+    "dev": "node local.mjs dev",
     "deploy": "npm run build && wrangler deploy",
-    "migrate:remote": "wrangler d1 migrations apply flash-live-telemetry --remote",
+    "migrate:remote": "node local.mjs migrate:remote",
     "tail": "wrangler tail",
-    "db:local:apply": "wrangler d1 migrations apply flash-live-telemetry --local",
-    "db:remote:apply": "wrangler d1 migrations apply flash-live-telemetry --remote",
+    "db:local:apply": "node local.mjs migrate:local",
+    "db:remote:apply": "node local.mjs migrate:remote",
     "build": "node build.mjs",
     "test": "node --test test/*.test.js"
   },
