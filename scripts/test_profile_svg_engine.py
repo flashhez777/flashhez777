@@ -297,6 +297,17 @@ class ProfileSvgEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "owner does not match"):
             engine.enhance_svg(self.source, self.palette, "another-user", self.calendar)
 
+    def test_compatibility_mode_labels_reconstructed_counts_honestly(self):
+        output = engine.enhance_svg(self.source, self.palette, "flashhez777", None)
+        root = ET.fromstring(output)
+        description = root.find(Q("desc"))
+        metadata = root.find(Q("metadata"))
+        self.assertIsNotNone(description)
+        self.assertIn("compatibility-mode daily count reconstructed", description.text)
+        self.assertEqual(json.loads(metadata.text)["countSource"], "svg-height-compatibility")
+        summary = engine.validate_svg_output(root, "flashhez777", None)
+        self.assertEqual(summary["days"], len(self.payload["days"]))
+
     def test_time_claim_is_explicitly_day_granular_not_a_fabricated_event_time(self):
         output = self.render()
         self.assertIn("GitHub's contribution calendar is day-granular", output)
