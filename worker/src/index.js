@@ -125,6 +125,44 @@ async function latestSnapshot(db){
   const row=await db.prepare("SELECT payload FROM telemetry_snapshots ORDER BY id DESC LIMIT 1").first();
   return row?safeParse(row.payload,null):null;
 }
+const MAX_GITHUB_API_RESPONSE_BYTES = 8 * 1024 * 1024;
+
+export async function readBoundedResponse(response, maxBytes = MAX_GITHUB_API_RESPONSE_BYTES) {
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) {
+    throw new RangeError("Response byte limit must be a positive safe integer.");
+  }
+  const declaredLength = Number(response.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    try { await response.body?.cancel(); } catch {}
+    throw new Error("GitHub API response exceeded " + maxBytes + " bytes.");
+  }
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) break;
+      total += part.value.byteLength;
+      if (total > maxBytes) {
+        try { await reader.cancel(); } catch {}
+        throw new Error("GitHub API response exceeded " + maxBytes + " bytes.");
+      }
+      chunks.push(part.value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch {}
+  }
+  const output = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    output.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(output);
+}
+
 export function githubApiUrl(apiBase, path) {
   if (typeof apiBase !== "string" || !apiBase.trim() || apiBase.length > 2048) {
     throw new Error("GITHUB_API_URL must be a non-empty URL shorter than 2048 characters.");
@@ -164,8 +202,13 @@ async function githubFetch(env,path){
   if(env.GITHUB_API_TOKEN) headers.Authorization="Bearer "+env.GITHUB_API_TOKEN;
   // Do not follow redirects: the bearer token is scoped to the configured API origin.
   const response=await fetch(url,{headers,redirect:"error",signal:AbortSignal.timeout(20000)});
-  if(!response.ok) throw new Error("GitHub API "+response.status+" for "+path+": "+(await response.text()).slice(0,350));
-  return response.json();
+  const body=await readBoundedResponse(response,MAX_GITHUB_API_RESPONSE_BYTES);
+  if(!response.ok) throw new Error("GitHub API "+response.status+" for "+path+": "+body.slice(0,350));
+  try {
+    return JSON.parse(body);
+  } catch {
+    throw new Error("GitHub API returned invalid JSON for "+path+".");
+  }
 }
 async function listOwnedRepositories(env,username){
   const all=[];
@@ -1291,5 +1334,5 @@ export default {
     })());
   }
 };
-export {githubApiUrl,configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,persistCopyGuardSnapshot,refreshCopyGuardTracker};
+export {readBoundedResponse,githubApiUrl,configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,persistCopyGuardSnapshot,refreshCopyGuardTracker};
 export { adaptiveScalingManifest, adaptiveScalingCapabilities, createAdaptiveScalingPlan };
