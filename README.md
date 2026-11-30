@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — Fallen Angel, silver wings, obsidian architecture and a celestial halo" />
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — animated fallen angel with vast wings shifting from luminous white to ash silver, a fractured halo and moonlit gothic cathedral" />
 
   <h1>✦ FLASH · THE FALLEN ANGEL ✦</h1>
   <p><strong>OBSIDIAN SYSTEMS · GOTHIC ENGINEERING · DARKCORE VISUALS</strong></p>

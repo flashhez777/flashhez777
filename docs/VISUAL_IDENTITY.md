@@ -17,6 +17,10 @@ A fallen-angel gothic identity: cathedral-scale silhouettes, blackened architect
 | Dried rose | `#8D718C` | Secondary accent and ornamental gradients |
 | Tarnished metal | `#796D80` | Muted detail and inactive states |
 
+## Animated fallen-angel background
+
+The profile hero uses a full-width fallen-angel scene with enormous feathered wings, a fractured celestial halo, cathedral silhouettes and drifting feathers. Its luminous white treatment slowly crossfades into ash-grey monochrome and returns to silver, while the halo and feather accents move independently. The local dashboard uses the same artwork as a subdued, slowly drifting background with a white-to-ash grayscale cycle; UI panels retain dark translucent surfaces for contrast. Both treatments provide a reduced-motion fallback.
+
 ## Typography and layout
 
 Use a restrained serif display face for identity and large editorial titles, paired with a clean sans-serif for controls and a monospace face for telemetry, code, and system status. Favor symmetrical composition, generous black negative space, narrow metallic rules, fine borders, and precise grid alignment.
@@ -28,7 +32,7 @@ Use balanced feathered wings, celestial rings, broken or offset halos, pointed a
 ## Asset guidance
 
 - Keep the contribution graph's language-specific colors distinguishable; use restrained, legible hues rather than flattening every language to one color.
-- Preserve credited third-party Discord portraits and decoration artwork; theme the surrounding layout rather than altering the credited artwork itself.
+- Preserve credited third-party Discord portraits and decoration artwork; the Rocky credit portrait is displayed in neutral ash-silver monochrome to remove its blue cast, while the source portrait remains otherwise recognizable.
 - Use the same Obsidian / Ash Silver / Fallen Garnet tokens in README assets, telemetry art, and the local Fallen Angel desktop.
 - Keep GitHub Actions badges dark and low-contrast. Do not include cloud deployment or hosted-service status badges.
 

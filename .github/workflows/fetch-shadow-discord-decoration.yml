@@ -9,6 +9,7 @@ on:
       - "scripts/build_discord_profile_decorations.py"
       - "assets/flash-badgemaxxer-credits.svg"
       - "assets/flash-badgemaxxer-credits-mobile.svg"
+      - "assets/flash-fallen-angel-background.webp.b64.part-*"
 
 permissions:
   contents: write
@@ -37,6 +38,24 @@ jobs:
           . .venv/bin/activate
           python -m pip install --upgrade pip
           python -m pip install Pillow CairoSVG
+
+      - name: Assemble and validate fallen-angel background
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat assets/flash-fallen-angel-background.webp.b64.part-* | base64 --decode > assets/flash-fallen-angel-background.webp
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          path = Path("assets/flash-fallen-angel-background.webp")
+          with Image.open(path) as image:
+              image.verify()
+          with Image.open(path) as image:
+              if image.format != "WEBP" or image.width < 320 or image.height < 160:
+                  raise SystemExit(f"Unexpected background image: {image.format} {image.size}")
+              print(f"Validated fallen-angel background: {image.format} {image.size}")
+          PY
+          rm assets/flash-fallen-angel-background.webp.b64.part-*
 
       - name: Download the original Discord collectible animations
         shell: bash
@@ -72,8 +91,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/flash-badgemaxxer-credits-animated.png \
-                  assets/flash-badgemaxxer-credits-mobile-animated.png
+          git add -A
           if git diff --cached --quiet; then
             echo "Animated credits are already up to date."
           else

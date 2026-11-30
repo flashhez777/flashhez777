@@ -1,172 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="430" viewBox="0 0 1400 430" role="img" aria-labelledby="title desc">
-
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+<title id="title">FLASH — Fallen Angel, white to ash-silver</title>
+<desc id="desc">A cinematic fallen-angel silhouette with enormous feathered wings, fractured halo, moonlit cathedral ruins and drifting feathers; the scene slowly shifts from luminous white to ash grey and back.</desc>
 <style>
-@keyframes flashRgbTravel {0%{stroke-dashoffset:0;opacity:.10}45%{opacity:.38}100%{stroke-dashoffset:-1480;opacity:.10}}
-@keyframes flashRgbBreath {0%,100%{opacity:.07}50%{opacity:.20}}
-.rgb-loop{fill:none;stroke:url(#rgbFlow);stroke-width:2.1;stroke-linecap:round;stroke-dasharray:190 420;filter:url(#rgbGlow);animation:flashRgbTravel 36s linear infinite,flashRgbBreath 20s ease-in-out infinite}
-.rgb-wash{fill:none;stroke:url(#rgbFlow);stroke-width:1;opacity:.09;animation:flashRgbBreath 24s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.rgb-loop,.rgb-wash{animation:none!important;opacity:.12!important}}
+@keyframes flashAshCycle{0%,100%{opacity:.04}50%{opacity:.78}}
+@keyframes flashHaloTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes flashFeatherDriftA{0%,100%{transform:translate(0,0) rotate(-8deg);opacity:.2}50%{transform:translate(18px,-42px) rotate(8deg);opacity:.78}}
+@keyframes flashFeatherDriftB{0%,100%{transform:translate(0,0) rotate(12deg);opacity:.28}50%{transform:translate(-23px,-36px) rotate(-8deg);opacity:.72}}
+@keyframes flashGlow{0%,100%{opacity:.16}50%{opacity:.48}}
+.ash-layer{animation:flashAshCycle 34s ease-in-out infinite}
+.halo-motion{transform-origin:700px 158px;animation:flashHaloTurn 82s linear infinite}
+.feather-a{animation:flashFeatherDriftA 17s ease-in-out infinite}
+.feather-b{animation:flashFeatherDriftB 22s ease-in-out infinite}
+.glow{animation:flashGlow 8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ash-layer,.halo-motion,.feather-a,.feather-b,.glow{animation:none!important}.ash-layer{opacity:.38!important}}
 </style>
-<title id="title">FLASH — The Fallen Angel</title>
-<desc id="desc">An elegant monochrome gothic crest with symmetrical silver feathered wings, a slow rotating celestial halo, drifting stardust, and a refined metallic wordmark.</desc>
 <defs>
-  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#060606"/>
-    <stop offset=".38" stop-color="#151515"/>
-    <stop offset=".72" stop-color="#222222"/>
-    <stop offset="1" stop-color="#090909"/>
-  </linearGradient>
-  <radialGradient id="atmosphere">
-    <stop offset="0" stop-color="#E5E3DE" stop-opacity=".16"/>
-    <stop offset=".48" stop-color="#8D8B86" stop-opacity=".06"/>
-    <stop offset="1" stop-color="#000" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#fff"/>
-    <stop offset=".18" stop-color="#e6e6e6"/>
-    <stop offset=".48" stop-color="#B8B6B0"/>
-    <stop offset=".74" stop-color="#e2e2e2"/>
-    <stop offset="1" stop-color="#777671"/>
-  </linearGradient>
-  <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#F4F3EF" stop-opacity=".88"/>
-    <stop offset=".3" stop-color="#C9C7C1" stop-opacity=".72"/>
-    <stop offset=".68" stop-color="#73716C" stop-opacity=".55"/>
-    <stop offset="1" stop-color="#30302E" stop-opacity=".32"/>
-  </linearGradient>
-  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-    <stop offset=".47" stop-color="#fff" stop-opacity=".08"/>
-    <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
-    <stop offset=".53" stop-color="#fff" stop-opacity=".08"/>
-    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-  </linearGradient>
-  <filter id="aura" x="-60%" y="-60%" width="220%" height="220%">
-    <feGaussianBlur stdDeviation="26"/>
-  </filter>
-  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
-    <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
-    <feOffset dy="8"/>
-    <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
-    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <g id="longFeather">
-    <path d="M0 0 C-30 -30 -104 -70 -178 -95 C-137 -48 -76 -9 0 0Z" fill="url(#feather)" stroke="#F0EEE8" stroke-opacity=".42" stroke-width="1.1"/>
-    <path d="M-5 -2 C-55 -28 -115 -65 -167 -88" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="1"/>
-  </g>
-  <g id="shortFeather">
-    <path d="M0 0 C-25 -22 -74 -52 -126 -67 C-94 -31 -52 -7 0 0Z" fill="url(#feather)" stroke="#F0EEE8" stroke-opacity=".38" stroke-width="1"/>
-    <path d="M-4 -1 C-48 -25 -84 -47 -118 -63" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".9"/>
-  </g>
-
-  <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#5D2037"/><stop offset="16%" stop-color="#78505D"/>
-    <stop offset="32%" stop-color="#A88F9D"/><stop offset="48%" stop-color="#C2B5C0"/>
-    <stop offset="64%" stop-color="#9D8FA2"/><stop offset="80%" stop-color="#74637D"/>
-    <stop offset="100%" stop-color="#442A40"/>
-  </linearGradient>
-  <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
-    <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
+<linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050409" stop-opacity=".08"/><stop offset=".62" stop-color="#07060b" stop-opacity=".12"/><stop offset="1" stop-color="#07060b" stop-opacity=".60"/></linearGradient>
+<radialGradient id="vignette"><stop offset=".48" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
+<filter id="ash" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+<g id="floatingFeather"><path d="M0 0 C-9 -18 -31 -39 -57 -48 C-43 -28 -23 -8 0 0Z" fill="#e9e5ed" fill-opacity=".72" stroke="#fff" stroke-opacity=".72" stroke-width="1"/><path d="M-2 -2L-52 -44" stroke="#fff" stroke-opacity=".68" stroke-width="1" fill="none"/></g>
 </defs>
-<rect width="1400" height="430" rx="26" fill="url(#night)"/>
-<rect x="1" y="1" width="1398" height="428" rx="25" fill="none" stroke="#C9C7C1" stroke-opacity=".16"/>
-<ellipse cx="700" cy="205" rx="510" ry="210" fill="url(#atmosphere)" filter="url(#aura)"/>
-<path d="M46 35 H1354 M46 395 H1354" stroke="#B0ADA5" stroke-opacity=".14"/>
-<path d="M80 47 V383 M1320 47 V383" stroke="#B0ADA5" stroke-opacity=".07"/>
-<g fill="#E6E3DC">
-  <circle cx="112" cy="112" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="7.62s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
-  <circle cx="218" cy="318" r="1.4"><animate attributeName="opacity" values=".1;.8;.1" dur="8.96s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
-  <circle cx="358" cy="74" r="1"><animate attributeName="opacity" values=".1;.7;.1" dur="6.27s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
-  <circle cx="1080" cy="83" r="1.1"><animate attributeName="opacity" values=".1;.85;.1" dur="8.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
-  <circle cx="1195" cy="292" r="1.3"><animate attributeName="opacity" values=".1;.8;.1" dur="6.83s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
-  <circle cx="970" cy="350" r="1"><animate attributeName="opacity" values=".1;.65;.1" dur="9.18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
-</g>
-<g fill="none" stroke="#D7D5CF">
-  <circle cx="700" cy="154" r="112" stroke-opacity=".14" stroke-width="1"/>
-  <circle cx="700" cy="154" r="100" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1 9">
-    <animateTransform attributeName="transform" type="rotate" from="0 700 154" to="360 700 154" dur="89.6s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="700" cy="154" r="88" stroke-opacity=".36" stroke-width="1" stroke-dasharray="48 12 3 12">
-    <animateTransform attributeName="transform" type="rotate" from="360 700 154" to="0 700 154" dur="69.44s" repeatCount="indefinite"/>
-  </circle>
-  <ellipse cx="700" cy="154" rx="127" ry="27" stroke-opacity=".16" transform="rotate(-16 700 154)"/>
-  <path d="M700 28 V42 M700 266 V280 M574 154 H588 M812 154 H826" stroke-opacity=".4"/>
-</g>
-<ellipse cx="700" cy="160" rx="175" ry="95" fill="#B0ADA5" opacity=".055" filter="url(#aura)"/>
-<g filter="url(#softShadow)">
-  <g id="leftWing">
-    <animateTransform attributeName="transform" type="rotate" values="0 600 250;1.4 600 250;0 600 250;-1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
-    <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
-    <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
-    <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
-    <use href="#longFeather" transform="translate(524 286) rotate(25) scale(.9)"/>
-    <use href="#longFeather" transform="translate(490 279) rotate(33) scale(.83)"/>
-    <use href="#shortFeather" transform="translate(596 238) rotate(-8) scale(1.1)"/>
-    <use href="#shortFeather" transform="translate(565 224) rotate(-1) scale(1.04)"/>
-    <use href="#shortFeather" transform="translate(532 207) rotate(7) scale(.98)"/>
-    <use href="#shortFeather" transform="translate(498 185) rotate(14) scale(.91)"/>
-    <use href="#shortFeather" transform="translate(461 164) rotate(21) scale(.84)"/>
-    <use href="#shortFeather" transform="translate(420 145) rotate(28) scale(.78)"/>
-    <use href="#shortFeather" transform="translate(379 130) rotate(35) scale(.7)"/>
-    <path d="M614 253 C478 189 316 115 143 101" fill="none" stroke="#F6F4EE" stroke-opacity=".32" stroke-width="1.3"/>
-  </g>
-  <g transform="translate(1400 0) scale(-1 1)">
-    <g id="rightWing">
-      <animateTransform attributeName="transform" type="rotate" values="0 600 250;-1.4 600 250;0 600 250;1.1 600 250;0 600 250" dur="14.56s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
-      <path d="M626 231 C540 135 360 65 116 94 C238 117 322 232 451 300 C523 338 591 319 626 271Z" fill="#282826" stroke="#C5C2BA" stroke-opacity=".36" stroke-width="1.2"/>
-      <use href="#longFeather" transform="translate(590 266) rotate(9) scale(1.05)"/>
-      <use href="#longFeather" transform="translate(559 281) rotate(17) scale(.98)"/>
-      <use href="#longFeather" transform="translate(524 286) rotate(25) scale(.9)"/>
-      <use href="#longFeather" transform="translate(490 279) rotate(33) scale(.83)"/>
-      <use href="#shortFeather" transform="translate(596 238) rotate(-8) scale(1.1)"/>
-      <use href="#shortFeather" transform="translate(565 224) rotate(-1) scale(1.04)"/>
-      <use href="#shortFeather" transform="translate(532 207) rotate(7) scale(.98)"/>
-      <use href="#shortFeather" transform="translate(498 185) rotate(14) scale(.91)"/>
-      <use href="#shortFeather" transform="translate(461 164) rotate(21) scale(.84)"/>
-      <use href="#shortFeather" transform="translate(420 145) rotate(28) scale(.78)"/>
-      <use href="#shortFeather" transform="translate(379 130) rotate(35) scale(.7)"/>
-      <path d="M614 253 C478 189 316 115 143 101" fill="none" stroke="#F6F4EE" stroke-opacity=".32" stroke-width="1.3"/>
-    </g>
-  </g>
-</g>
-<g text-anchor="middle" filter="url(#softShadow)">
-  <text x="700" y="219" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="normal" letter-spacing="17" fill="url(#silver)">
-    FLASH
-    <animate attributeName="letter-spacing" values="15;18;15" dur="15.68s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/>
-  </text>
-  <text x="700" y="255" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="8" fill="#D7D5CF">F A L L E N   A N G E L</text>
-  <path d="M570 278 H830" stroke="#bcbcbc" stroke-opacity=".34"/>
-  <text x="700" y="303" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="4.3" fill="#B0ADA5">NODE.JS  ·  PYTHON  ·  C++</text>
-</g>
-<rect x="-380" y="0" width="210" height="430" fill="url(#sheen)" opacity=".3" transform="skewX(-18)">
-  <animate attributeName="x" values="-380;1580" dur="17.92s" repeatCount="indefinite"/>
-</rect>
-<text x="700" y="367" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="5" fill="#777671">BUILT IN SILENCE  ·  LET THE WORK SPEAK</text>
-
-<defs>
-  <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#A99AA9">
-      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="34%" stop-color="#8D718C">
-      <animate attributeName="stop-color" values="#8D718C;#673149;#B9AAB6;#A99AA9;#8D718C" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="68%" stop-color="#673149">
-      <animate attributeName="stop-color" values="#673149;#B9AAB6;#A99AA9;#8D718C;#673149" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset="100%" stop-color="#A99AA9">
-      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
-    </stop>
-  </linearGradient>
-</defs>
-
-<rect x="4" y="4" width="1392" height="422" rx="24" fill="none" stroke="url(#flashRGB)" stroke-width="1.45" opacity=".26">
-  <animate attributeName="opacity" values=".07;.34;.13;.42;.07" keyTimes="0;.25;.5;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="29.12s" repeatCount="indefinite"/>
-</rect>
-<path d="M28 22 H1372" fill="none" stroke="url(#flashRGB)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".22">
-  <animate attributeName="stroke-dashoffset" values="1400;0" dur="35.84s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values=".02;.30;.06;.24;.02" dur="22.4s" repeatCount="indefinite"/>
-</path>
-<rect x="3" y="3" width="1394" height="424" rx="23" class="rgb-wash"/><rect x="3" y="3" width="1394" height="424" rx="23" class="rgb-loop"/>
+<rect width="1400" height="700" fill="#07060b"/>
+<image href="./flash-fallen-angel-background.webp" x="0" y="0" width="1400" height="700" preserveAspectRatio="xMidYMid slice"/>
+<image class="ash-layer" href="./flash-fallen-angel-background.webp" x="0" y="0" width="1400" height="700" preserveAspectRatio="xMidYMid slice" filter="url(#ash)" opacity=".04"/>
+<rect width="1400" height="700" fill="url(#veil)"/>
+<rect width="1400" height="700" fill="url(#vignette)"/>
+<ellipse cx="700" cy="158" rx="136" ry="47" fill="none" stroke="#e9e7ee" stroke-opacity=".16" stroke-width="10" filter="url(#softGlow)"/>
+<g class="halo-motion" fill="none" stroke="#eeeaf3"><ellipse cx="700" cy="158" rx="112" ry="37" stroke-width="2.2" stroke-opacity=".56"/><ellipse cx="700" cy="158" rx="126" ry="44" stroke-width="1" stroke-opacity=".30" stroke-dasharray="2 12"/><path d="M700 110V98 M700 206V218 M588 158H574 M812 158H826" stroke-width="2" stroke-opacity=".55"/></g>
+<g class="glow"><path d="M140 525H1260" stroke="#e8e4ed" stroke-opacity=".22"/><path d="M300 600H1100" stroke="#fff" stroke-opacity=".11"/></g>
+<g class="feather-a"><use href="#floatingFeather" transform="translate(170 410) rotate(-18) scale(1.15)"/></g><g class="feather-b"><use href="#floatingFeather" transform="translate(1210 365) rotate(25) scale(.92)"/></g><g class="feather-a"><use href="#floatingFeather" transform="translate(345 590) rotate(14) scale(.72)"/></g><g class="feather-b"><use href="#floatingFeather" transform="translate(1085 570) rotate(-20) scale(1.08)"/></g>
+<g fill="#f3eff6"><circle cx="210" cy="150" r="1.5" opacity=".55"><animate attributeName="opacity" values=".1;.8;.1" dur="7s" repeatCount="indefinite"/></circle><circle cx="1184" cy="205" r="1.2" opacity=".5"><animate attributeName="opacity" values=".1;.8;.1" dur="9s" repeatCount="indefinite"/></circle><circle cx="990" cy="94" r="1.4" opacity=".5"><animate attributeName="opacity" values=".1;.8;.1" dur="8s" repeatCount="indefinite"/></circle><circle cx="430" cy="260" r="1.1" opacity=".4"><animate attributeName="opacity" values=".1;.8;.1" dur="6s" repeatCount="indefinite"/></circle></g>
+<rect x="1" y="1" width="1398" height="698" rx="22" fill="none" stroke="#d8d1da" stroke-opacity=".20"/>
 </svg>
