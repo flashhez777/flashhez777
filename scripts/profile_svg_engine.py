@@ -761,6 +761,17 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
         "data-time-window",
         "data-day-url",
     }
+    overlay_classes = {
+        "language-orbit",
+        "language-orbit-secondary",
+        "language-center-title",
+        "language-center-subtitle",
+    }
+    for group in root.iter(Q("g")):
+        for child in list(group):
+            if _classes(child) & overlay_classes:
+                group.remove(child)
+
     generated_classes = {
         "flash-day-cube",
         "flash-contrib-pulse",
@@ -795,16 +806,6 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
                 else:
                     element.attrib.pop("style", None)
 
-    for group in root.iter(Q("g")):
-        for child in list(group):
-            if _classes(child) & {
-                "language-orbit",
-                "language-orbit-secondary",
-                "language-center-title",
-                "language-center-subtitle",
-            }:
-                group.remove(child)
-
     style = root.find(Q("style"))
     if style is not None and style.text:
         style_text = style.text
@@ -823,7 +824,10 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             root.remove(child)
         elif child.tag == Q("desc") and child.get("id") == "flash-svg-description":
             root.remove(child)
-        elif not isinstance(child.tag, str) and ENGINE_MARKER in (child.text or ""):
+        elif not isinstance(child.tag, str) and any(
+            marker in (child.text or "")
+            for marker in (ENGINE_MARKER, "FLASH_FALLEN_SILVER_ENGINE_V2")
+        ):
             root.remove(child)
 
     root.attrib.pop("aria-labelledby", None)
