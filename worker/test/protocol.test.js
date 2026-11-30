@@ -4,6 +4,8 @@ import { createHmac } from "node:crypto";
 import worker from "../src/index.js";
 import { isAICrawlerUserAgent, TDMREP_RULES } from "../src/copyguard.js";
 import {
+  readBoundedResponse,
+  githubApiUrl,
   configuredPeers,
   configuredOwners,
   repositoryAllowed,
@@ -19,6 +21,74 @@ import {
   getCopyGuardAIActivity,
   persistCopyGuardSnapshot
 } from "../src/index.js";
+
+
+
+test("GitHub API response reader accepts bounded UTF-8 JSON bodies", async () => {
+  const response = new Response(JSON.stringify({ login: "flashhez777" }), {
+    headers: { "content-type": "application/json" }
+  });
+  const body = await readBoundedResponse(response, 1024);
+  assert.deepEqual(JSON.parse(body), { login: "flashhez777" });
+});
+
+test("GitHub API response reader rejects oversized declared content lengths", async () => {
+  const response = new Response("short", {
+    headers: { "content-length": "128" }
+  });
+  await assert.rejects(
+    readBoundedResponse(response, 16),
+    /exceeded 16 bytes/
+  );
+});
+
+test("GitHub API response reader bounds streamed bodies without content length", async () => {
+  const encoder = new TextEncoder();
+  const response = new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoder.encode("12345678"));
+      controller.enqueue(encoder.encode("abcdefgh"));
+      controller.close();
+    }
+  }));
+  await assert.rejects(
+    readBoundedResponse(response, 12),
+    /exceeded 12 bytes/
+  );
+});
+
+test("GitHub API URLs preserve an Enterprise API prefix and remain same-origin", () => {
+  assert.equal(
+    githubApiUrl("https://git.example.test/api/v3", "/users/flashhez777/repos?per_page=100&page=1"),
+    "https://git.example.test/api/v3/users/flashhez777/repos?per_page=100&page=1"
+  );
+  assert.equal(
+    githubApiUrl("https://api.github.com/", "/users/flashhez777"),
+    "https://api.github.com/users/flashhez777"
+  );
+  assert.equal(
+    githubApiUrl("http://localhost:8787/api/v3", "/user"),
+    "http://localhost:8787/api/v3/user"
+  );
+});
+
+test("GitHub API URL validation rejects insecure remote URLs and embedded credentials", () => {
+  for (const value of [
+    "http://api.github.com",
+    "https://user:password@api.github.com",
+    "https://api.github.com/?token=secret",
+    "https://api.github.com/#fragment",
+    "not-a-url"
+  ]) {
+    assert.throws(() => githubApiUrl(value, "/user"));
+  }
+});
+
+test("GitHub API path validation rejects malformed and cross-origin path forms", () => {
+  for (const value of ["", "user", "//attacker.example/path", "/user\\nX-Test: injected", "/user\\\\@attacker"]) {
+    assert.throws(() => githubApiUrl("https://api.github.com", value));
+  }
+});
 
 test("peer configuration accepts unique HTTPS endpoints only", () => {
   const peers = configuredPeers({

@@ -22,6 +22,17 @@ from typing import Any
 GRAPHQL_URL = "https://api.github.com/graphql"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 SVG_NS = "{http://www.w3.org/2000/svg}"
+MAX_GRAPHQL_RESPONSE_BYTES = 2 * 1024 * 1024
+
+
+class _RejectRedirects(urllib.request.HTTPRedirectHandler):
+    """The GraphQL bearer token is valid only for api.github.com."""
+
+    def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+        return None
+
+
+_GRAPHQL_OPENER = urllib.request.build_opener(_RejectRedirects)
 
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -156,8 +167,12 @@ def fetch_calendar(
     start_date: dt.date,
     end_date: dt.date,
 ) -> dict[str, Any]:
-    if not token:
-        raise ValueError("GITHUB_TOKEN is required.")
+    if not isinstance(token, str) or not token or len(token) > 8192 or any(ord(char) < 32 or ord(char) == 127 for char in token):
+        raise ValueError("GITHUB_TOKEN is required and must not contain control characters or exceed 8192 characters.")
+    if not isinstance(username, str) or not re.fullmatch(r"[A-Za-z0-9-]{1,39}", username):
+        raise ValueError("GitHub username must be a valid login.")
+    if not isinstance(start_date, dt.date) or not isinstance(end_date, dt.date):
+        raise ValueError("Contribution calendar boundaries must be date values.")
     if end_date < start_date:
         raise ValueError("Contribution calendar end date is before its start date.")
     variables = {
@@ -180,8 +195,13 @@ def fetch_calendar(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        with _GRAPHQL_OPENER.open(request, timeout=30) as response:
+            body = response.read(MAX_GRAPHQL_RESPONSE_BYTES + 1)
+            if len(body) > MAX_GRAPHQL_RESPONSE_BYTES:
+                raise RuntimeError(
+                    f"GitHub GraphQL response exceeded {MAX_GRAPHQL_RESPONSE_BYTES} bytes."
+                )
+            payload = json.loads(body.decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read(2048).decode("utf-8", errors="replace")
         raise RuntimeError(f"GitHub GraphQL HTTP {exc.code}: {detail[:1000]}") from None

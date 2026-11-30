@@ -20,9 +20,10 @@ concurrency:
 jobs:
   build-decorations:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out profile assets
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: true
 
@@ -41,7 +42,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --location --silent --show-error --retry 4 --retry-all-errors \
+          curl --fail --location --silent --show-error --retry 4 --retry-all-errors --connect-timeout 15 --max-time 120 --max-filesize 33554432 \
             "https://cdn.discordapp.com/media/v1/collectibles-shop/1144058844004233369/animated" \
             --output "$RUNNER_TEMP/shadow-discord-decoration.png"
           curl --fail --location --silent --show-error --retry 4 --retry-all-errors \
@@ -77,5 +78,14 @@ jobs:
             echo "Animated credits are already up to date."
           else
             git commit -m "Build synchronized animated Discord profile credits"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if git rebase origin/main && git push origin HEAD:main; then
+                exit 0
+              fi
+              git rebase --abort || true
+              sleep $((attempt * 3))
+            done
+            echo "Unable to publish animated credits after three retries." >&2
+            exit 1
           fi

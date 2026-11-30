@@ -15,6 +15,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 from pathlib import Path
 
 LEVELS = ("stretched", "by_gpu", "no_aspect_ratio", "aspect_ratio")
@@ -152,22 +153,93 @@ def calculate_plan(data):
             "display_id":str(data.get("display_id") or "default"),
             "transform":{"scale_x":round(sx,8),"scale_y":round(sy,8),"offset_x":round(ox,3),"offset_y":round(oy,3),"preserve_aspect_ratio":preserve}}
 
-def api_plan(base_url, payload, token=None):
-    url = base_url.rstrip("/") + "/api/v1/adaptive-scaling/plan"
-    headers = {"Content-Type":"application/json","Accept":"application/json","User-Agent":"FLASH-Adaptive-Scaling/1.0"}
-    if token:
-        headers["Authorization"] = "Bearer " + token
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+def _url_origin(value):
     try:
-        with urllib.request.urlopen(req, timeout=20) as response:
-            result = json.loads(response.read().decode("utf-8"))
+        parsed = urlsplit(value)
+        hostname = (parsed.hostname or "").lower()
+        port = parsed.port
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"Invalid FLASH API URL: {error}") from error
+
+    scheme = parsed.scheme.lower()
+    local_hosts = {"localhost", "127.0.0.1", "::1"}
+    is_local_http = scheme == "http" and hostname in local_hosts
+    if scheme != "https" and not is_local_http:
+        raise ValueError("FLASH API must use HTTPS. HTTP is allowed only for localhost development.")
+    if not hostname or parsed.username or parsed.password:
+        raise ValueError("FLASH API URL must have a hostname and must not contain credentials.")
+    default_port = 80 if scheme == "http" else 443
+    return scheme, hostname, port or default_port
+
+
+def _validated_api_origin(base_url):
+    if not isinstance(base_url, str) or not base_url.strip() or len(base_url) > 2048:
+        raise ValueError("FLASH API URL must be a non-empty URL shorter than 2048 characters.")
+    parsed = urlsplit(base_url.strip())
+    origin = _url_origin(base_url.strip())
+    if parsed.query or parsed.fragment or parsed.path not in ("", "/"):
+        raise ValueError("FLASH API URL must be an origin only, without a path, query, or fragment.")
+    return origin
+
+
+class _SameOriginRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Do not forward a caller-supplied bearer token to another origin."""
+
+    def __init__(self, allowed_origin):
+        super().__init__()
+        self.allowed_origin = allowed_origin
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        try:
+            target_origin = _url_origin(newurl)
+        except ValueError:
+            raise urllib.error.HTTPError(
+                newurl, code, "Refusing redirect to an insecure or invalid origin.", headers, fp
+            ) from None
+        if target_origin != self.allowed_origin:
+            raise urllib.error.HTTPError(
+                newurl, code, "Refusing cross-origin redirect for an authenticated request.", headers, fp
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def api_plan(base_url, payload, token=None):
+    origin = _validated_api_origin(base_url)
+    scheme, hostname, port = origin
+    netloc = hostname if port == (80 if scheme == "http" else 443) else f"{hostname}:{port}"
+    if ":" in hostname and not hostname.startswith("["):
+        netloc = f"[{hostname}]" if port == (80 if scheme == "http" else 443) else f"[{hostname}]:{port}"
+    url = urlunsplit((scheme, netloc, "/api/v1/adaptive-scaling/plan", "", ""))
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "FLASH-Adaptive-Scaling/1.0",
+    }
+    if token:
+        if not isinstance(token, str) or len(token) > 8192 or any(ord(char) < 32 for char in token):
+            raise ValueError("FLASH API bearer token contains invalid characters or is too long.")
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    opener = urllib.request.build_opener(_SameOriginRedirectHandler(origin))
+    try:
+        with opener.open(req, timeout=20) as response:
+            result = json.loads(response.read(1024 * 1024 + 1).decode("utf-8"))
     except urllib.error.HTTPError as error:
-        body = error.read(2048).decode("utf-8","replace")
+        body = error.read(2048).decode("utf-8", "replace")
         raise RuntimeError(f"FLASH API returned HTTP {error.code}: {body}") from error
-    except (urllib.error.URLError, TimeoutError) as error:
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
         raise RuntimeError(f"FLASH API request failed: {error}") from error
-    if not result.get("accepted"):
-        raise RuntimeError(result.get("error","FLASH API rejected scaling plan"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"FLASH API returned invalid JSON: {error}") from error
+    if not isinstance(result, dict):
+        raise RuntimeError("FLASH API returned an unexpected response type.")
+    if result.get("accepted") is not True:
+        raise RuntimeError(str(result.get("error") or "FLASH API rejected scaling plan"))
     return result
 
 def save_profile(name, payload):
@@ -257,33 +329,97 @@ def apply_xrandr(plan, output):
     run(command)
     return {"provider":"xrandr","command":command,"note":"X11 output transform applied; this is not a vendor-driver GPUScaling toggle."}
 
-def apply_vendor_bridge(vendor, plan, display_index=0, operation='apply', mode=None):
-    executables = {'nvidia':'flash-nvidia-scaling.exe' if os.name == 'nt' else 'flash-nvidia-scaling', 'amd':'flash-amd-scaling.exe' if os.name == 'nt' else 'flash-amd-scaling', 'intel':'flash-intel-scaling.exe' if os.name == 'nt' else 'flash-intel-scaling'}
-    executable_name = executables.get(vendor)
-    executable = shutil.which(executable_name) if executable_name else None
+def _write_private_json(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    try:
+        os.chmod(temporary, 0o600)
+    except OSError:
+        temporary.unlink(missing_ok=True)
+        raise
+    os.replace(temporary, path)
+
+
+def apply_vendor_bridge(vendor, plan, display_index=0, operation="apply", mode=None, enabled=None):
+    if vendor not in ("nvidia", "amd", "intel"):
+        raise ValueError(f"Unsupported native GPU vendor: {vendor!r}")
+    if operation not in ("apply", "restore"):
+        raise ValueError("Native GPU operation must be apply or restore.")
+    if type(display_index) is not int or display_index < 0:
+        raise ValueError("Native GPU display index must be a non-negative integer.")
+    if enabled is not None and (vendor != "intel" or type(enabled) is not bool):
+        raise ValueError("The enabled flag is supported only by the Intel IGCL provider and must be boolean.")
+
+    executables = {
+        "nvidia": "flash-nvidia-scaling.exe" if os.name == "nt" else "flash-nvidia-scaling",
+        "amd": "flash-amd-scaling.exe" if os.name == "nt" else "flash-amd-scaling",
+        "intel": "flash-intel-scaling.exe" if os.name == "nt" else "flash-intel-scaling",
+    }
+    executable = shutil.which(executables[vendor])
     if not executable:
-        raise RuntimeError(f'{vendor} native provider bridge is not installed. No display changes were made.')
-    requested_mode = mode or plan['effective_mode']
-    result = run([executable, '--operation', operation, '--display-index', str(int(display_index)), '--mode', requested_mode], check=False, timeout=30)
+        raise RuntimeError(f"{vendor} native provider bridge is not installed. No display changes were made.")
+
+    requested_mode = mode or plan.get("effective_mode")
+    if not isinstance(requested_mode, str) or not requested_mode:
+        raise ValueError("A native GPU scaling mode is required.")
+
+    command = [
+        executable,
+        "--operation", operation,
+        "--display-index", str(display_index),
+        "--mode", requested_mode,
+    ]
+    if enabled is not None:
+        command.extend(["--enabled", "true" if enabled else "false"])
+
+    result = run(command, check=False, timeout=30)
     if result.returncode:
-        raise RuntimeError(f'{vendor} provider failed: {(result.stderr or result.stdout).strip()}')
+        detail = (result.stderr or result.stdout or "").strip()
+        raise RuntimeError(f"{vendor} provider failed: {detail[:1000]}")
     try:
         response = json.loads(result.stdout)
     except json.JSONDecodeError:
-        raise RuntimeError(f'{vendor} provider returned invalid JSON.') from None
-    if response.get('success') is not True:
-        raise RuntimeError(response.get('error', f'{vendor} provider did not confirm the change.'))
-    if response.get('applied_mode') != requested_mode:
+        raise RuntimeError(f"{vendor} provider returned invalid JSON.") from None
+    if not isinstance(response, dict):
+        raise RuntimeError(f"{vendor} provider returned an unexpected response type.")
+    if response.get("success") is not True:
+        raise RuntimeError(str(response.get("error") or f"{vendor} provider did not confirm the change."))
+    if response.get("applied_mode") != requested_mode:
         raise RuntimeError(
-            f'{vendor} provider reported mode {response.get("applied_mode")!r}; '
-            f'requested {requested_mode!r}.'
+            f"{vendor} provider reported mode {response.get('applied_mode')!r}; "
+            f"requested {requested_mode!r}."
         )
-    if operation == 'apply':
-        state_dir().mkdir(parents=True, exist_ok=True)
-        backup = {'provider': vendor + ('-adlx' if vendor == 'amd' else '-igcl' if vendor == 'intel' else '-nvapi'), 'display_index': int(display_index), 'previous_mode': response.get('previous_mode'), 'applied_mode': response.get('applied_mode')}
-        if not backup['previous_mode'] or backup['previous_mode'] == 'unknown':
-            raise RuntimeError(f'{vendor} provider did not return a readable previous mode; refusing unsafe apply.')
-        (state_dir() / 'last-display-backup.json').write_text(json.dumps(backup, indent=2), encoding='utf-8')
+    if vendor == "intel" and enabled is not None and response.get("applied_enabled") is not enabled:
+        raise RuntimeError(
+            f"Intel provider reported enabled={response.get('applied_enabled')!r}; "
+            f"requested enabled={enabled!r}."
+        )
+
+    if operation == "apply":
+        previous_mode = response.get("previous_mode")
+        if not isinstance(previous_mode, str) or not previous_mode or previous_mode == "unknown":
+            raise RuntimeError(
+                f"{vendor} provider did not return a readable previous mode; "
+                "the provider must capture rollback state before applying changes."
+            )
+        backup = {
+            "provider": vendor + ("-adlx" if vendor == "amd" else "-igcl" if vendor == "intel" else "-nvapi"),
+            "display_index": display_index,
+            "previous_mode": previous_mode,
+            "applied_mode": response["applied_mode"],
+        }
+        if vendor == "intel":
+            previous_enabled = response.get("previous_enabled")
+            if type(previous_enabled) is not bool:
+                raise RuntimeError(
+                    "Intel provider did not return the previous enable state; "
+                    "rollback state is incomplete."
+                )
+            backup["previous_enabled"] = previous_enabled
+            backup["applied_enabled"] = response.get("applied_enabled")
+        _write_private_json(state_dir() / "last-display-backup.json", backup)
+
     return response
 
 def kms_scaling_mode(level):
@@ -370,32 +506,110 @@ def apply_plan(plan, output=None, nvidia_dpy=0, display_index=0):
         raise RuntimeError('macOS display scaling is not implemented by this agent yet.')
     raise RuntimeError('Use the Android or iOS companion for application-scoped phone scaling.')
 def reset_last():
-    path = state_dir()/"last-display-backup.json"
-    if not path.exists():
+    path = state_dir() / "last-display-backup.json"
+    if not path.is_file():
         raise RuntimeError("No saved display backup exists.")
-    backup = json.loads(path.read_text(encoding="utf-8"))
-    if backup["provider"] == "nvidia-settings":
-        if backup.get("previous_value") is None:
-            raise RuntimeError("Previous NVIDIA setting was not readable; refusing guessed reset.")
-        run(["nvidia-settings","--assign",f"{backup['target']}={backup['previous_value']}"])
-    elif backup["provider"] == "xrandr":
-        command = ["xrandr","--output",backup["output"]]
+    try:
+        backup = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"Saved display backup is unreadable: {error}") from error
+    if not isinstance(backup, dict):
+        raise RuntimeError("Saved display backup must be a JSON object.")
+
+    provider = backup.get("provider")
+    if provider == "nvidia-settings":
+        if type(backup.get("previous_value")) is not int or not backup.get("target"):
+            raise RuntimeError("Previous NVIDIA setting is incomplete; refusing a guessed reset.")
+        run(["nvidia-settings", "--assign", f"{backup['target']}={backup['previous_value']}"])
+        verify = run(["nvidia-settings", "--query", backup["target"], "--terse"], check=False)
+        values = re.findall(r"-?\d+", verify.stdout or "")
+        if verify.returncode or not values or int(values[-1]) != backup["previous_value"]:
+            raise RuntimeError("NVIDIA GPUScaling rollback could not be verified.")
+
+    elif provider == "xrandr":
+        output = backup.get("output")
+        if not isinstance(output, str) or not output or any(ord(char) < 32 for char in output):
+            raise RuntimeError("Saved XRandR output name is invalid.")
+        command = ["xrandr", "--output", output]
         if backup.get("original_mode"):
-            command += ["--mode",backup["original_mode"]]
+            command += ["--mode", backup["original_mode"]]
         if backup.get("original_position"):
-            command += ["--pos",backup["original_position"]]
-        command += ["--scale","1x1"]
+            command += ["--pos", backup["original_position"]]
+        command += ["--scale", "1x1"]
         run(command)
-    elif backup['provider'] == 'xrandr-kms':
-        set_kms_scaling_property(backup['output'], backup['property'], backup['previous_value'])
-    elif backup['provider'] in ('amd-adlx', 'intel-igcl', 'nvidia-nvapi'):
-        vendor = {'amd-adlx':'amd', 'intel-igcl':'intel', 'nvidia-nvapi':'nvidia'}[backup['provider']]
-        rollback_plan = {'effective_mode':backup['previous_mode'], 'scaling_level':'by_gpu', 'gpu_vendor':vendor}
-        result = apply_vendor_bridge(vendor, rollback_plan, display_index=backup['display_index'], operation='restore', mode=backup['previous_mode'])
-        if result.get('applied_mode') != backup['previous_mode']:
-            raise RuntimeError('Native GPU provider did not verify the restored display mode.')
+        query = run(["xrandr", "--query"], check=False)
+        if query.returncode:
+            raise RuntimeError("XRandR reset command completed but the restored mode could not be read back.")
+        section = output_property_section(output, query.stdout)
+        geometry = next(
+            (part for part in section[0].split() if "x" in part and "+" in part and part[0].isdigit()),
+            None,
+        )
+        if backup.get("original_mode") and (not geometry or geometry.split("+", 1)[0] != backup["original_mode"]):
+            raise RuntimeError("XRandR reset did not restore the original display mode.")
+        if backup.get("original_position"):
+            if not geometry:
+                raise RuntimeError("XRandR reset position could not be verified.")
+            pieces = geometry.split("+")
+            restored_position = pieces[1] + "x" + pieces[2] if len(pieces) >= 3 else None
+            if restored_position != backup["original_position"]:
+                raise RuntimeError("XRandR reset did not restore the original display position.")
+
+    elif provider == "xrandr-kms":
+        output = backup.get("output")
+        property_name = backup.get("property")
+        previous_value = backup.get("previous_value")
+        if not all(isinstance(value, str) and value for value in (output, property_name, previous_value)):
+            raise RuntimeError("Saved KMS scaling rollback state is incomplete.")
+        set_kms_scaling_property(output, property_name, previous_value)
+        _, actual = read_kms_scaling_property(output, backup.get("vendor", "unknown"))
+        normalize = lambda value: value.strip().lower().replace("_", " ")
+        if normalize(actual) != normalize(previous_value):
+            raise RuntimeError("KMS scaling reset did not restore the previous connector property.")
+
+    elif provider in ("amd-adlx", "intel-igcl", "nvidia-nvapi"):
+        vendor = {
+            "amd-adlx": "amd",
+            "intel-igcl": "intel",
+            "nvidia-nvapi": "nvidia",
+        }[provider]
+        previous_mode = backup.get("previous_mode")
+        display_index = backup.get("display_index")
+        if not isinstance(previous_mode, str) or not previous_mode:
+            raise RuntimeError("Native GPU rollback mode is missing.")
+        if type(display_index) is not int or display_index < 0:
+            raise RuntimeError("Native GPU rollback display index is invalid.")
+        previous_enabled = backup.get("previous_enabled") if vendor == "intel" else None
+        if vendor == "intel" and type(previous_enabled) is not bool:
+            raise RuntimeError("Intel rollback state is missing the previous enable/disable flag.")
+        rollback_plan = {
+            "effective_mode": previous_mode,
+            "scaling_level": "by_gpu",
+            "gpu_vendor": vendor,
+        }
+        result = apply_vendor_bridge(
+            vendor,
+            rollback_plan,
+            display_index=display_index,
+            operation="restore",
+            mode=previous_mode,
+            enabled=previous_enabled,
+        )
+        if result.get("applied_mode") != previous_mode:
+            raise RuntimeError("Native GPU provider did not verify the restored display mode.")
+        if vendor == "intel" and result.get("applied_enabled") is not previous_enabled:
+            raise RuntimeError("Intel provider did not verify the restored enable/disable state.")
+
     else:
-        raise RuntimeError('Unknown backup provider.')
+        raise RuntimeError("Unknown or unsupported display backup provider.")
+
+    path.unlink(missing_ok=True)
+    return {
+        "success": True,
+        "provider": provider,
+        "restored": True,
+        "backup_removed": True,
+    }
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="FLASH Adaptive Scaling local agent")

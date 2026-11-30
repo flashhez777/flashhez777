@@ -12,6 +12,7 @@ import html
 import json
 import os
 import pathlib
+import re
 import tempfile
 import time
 import urllib.error
@@ -25,9 +26,34 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SVG_PATH = ROOT / "assets" / "flash-live-telemetry.svg"
 JSON_PATH = ROOT / "data" / "live-telemetry.json"
 UTC = dt.timezone.utc
+MAX_API_RESPONSE_BYTES = 8 * 1024 * 1024
+
+
+class _RejectRedirects(urllib.request.HTTPRedirectHandler):
+    """A fixed GitHub API bearer token must never follow an arbitrary redirect."""
+
+    def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+        return None
+
+
+_GITHUB_API_OPENER = urllib.request.build_opener(_RejectRedirects)
+
+
+def validate_username(value: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9-]{1,39}", value):
+        raise ValueError("GITHUB_USERNAME must be a valid GitHub login.")
+    return value
+
+
+def validate_api_token(value: str) -> str:
+    if not isinstance(value, str) or len(value) > 8192 or any(ord(char) < 32 or ord(char) == 127 for char in value):
+        raise ValueError("GitHub API token contains invalid characters or is too long.")
+    return value
 
 
 def api_get(path: str):
+    if not isinstance(path, str) or not path.startswith("/") or path.startswith("//") or "\\" in path:
+        raise ValueError("GitHub API path must be a same-origin absolute path.")
     url = API + path
     headers = {
         "Accept": "application/vnd.github+json",
@@ -40,8 +66,11 @@ def api_get(path: str):
     for attempt in range(4):
         request = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return json.loads(response.read().decode("utf-8"))
+            with _GITHUB_API_OPENER.open(request, timeout=30) as response:
+                payload = response.read(MAX_API_RESPONSE_BYTES + 1)
+                if len(payload) > MAX_API_RESPONSE_BYTES:
+                    raise RuntimeError(f"GitHub API response exceeded {MAX_API_RESPONSE_BYTES} bytes for {path}.")
+                return json.loads(payload.decode("utf-8"))
         except urllib.error.HTTPError as error:
             last_error = error
             if error.code not in (403, 429, 500, 502, 503, 504) or attempt == 3:
@@ -71,7 +100,7 @@ def get_repositories():
         query = urllib.parse.urlencode({
             "type": "owner", "per_page": 100, "page": page, "sort": "updated"
         })
-        batch = api_get(f"/users/{urllib.parse.quote(USERNAME)}/repos?{query}")
+        batch = api_get(f"/users/{urllib.parse.quote(USERNAME, safe="")}/repos?{query}")
         if not isinstance(batch, list):
             raise RuntimeError("Unexpected response while reading public repositories.")
         repositories.extend(batch)
@@ -165,6 +194,8 @@ def resolve_follower_metrics(public_profile: dict, authenticated_profile: dict |
 
 
 def build_snapshot():
+    validate_username(USERNAME)
+    validate_api_token(TOKEN)
     now = dt.datetime.now(UTC)
     profile = api_get(f"/users/{urllib.parse.quote(USERNAME)}")
     if not isinstance(profile, dict) or profile.get("login", "").lower() != USERNAME.lower():
@@ -234,7 +265,6 @@ def build_snapshot():
             "events_observed_30d": len(parsed_events),
             "events_observed_7d": len(recent_7d),
             "pushes_observed_7d": len(pushes_7d),
-            "events_observed_7d": len(recent_7d),
             "event_timeline_capped_at_300": events_capped,
             "latest": {
                 "type": latest_event.get("type", "None"),

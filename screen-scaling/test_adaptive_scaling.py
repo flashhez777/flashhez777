@@ -150,6 +150,106 @@ DP-1 connected 640x480+1920+0
                 saved = json.loads((Path(tmp) / "last-display-backup.json").read_text())
                 self.assertFalse(saved["previous_enabled"])
 
+    def test_remote_api_rejects_plain_http_before_sending_bearer_token(self):
+        with self.assertRaisesRegex(ValueError, "must use HTTPS"):
+            adaptive_scaling.api_plan("http://api.example.test", {}, "sensitive-token")
+
+    def test_api_origin_allows_loopback_http_for_local_development(self):
+        self.assertEqual(
+            adaptive_scaling._validated_api_origin("http://localhost:8787"),
+            ("http", "localhost", 8787),
+        )
+        self.assertEqual(
+            adaptive_scaling._validated_api_origin("https://api.example.test/"),
+            ("https", "api.example.test", 443),
+        )
+
+    def test_api_origin_rejects_embedded_credentials_and_paths(self):
+        for value in (
+            "https://user:password@api.example.test",
+            "https://api.example.test/private-prefix",
+            "https://api.example.test/?token=secret",
+        ):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    adaptive_scaling._validated_api_origin(value)
+
+    def test_authenticated_api_redirects_must_remain_on_the_same_origin(self):
+        from urllib.error import HTTPError
+        from urllib.request import Request
+
+        handler = adaptive_scaling._SameOriginRedirectHandler(
+            ("https", "api.example.test", 443)
+        )
+        request = Request(
+            "https://api.example.test/api/v1/adaptive-scaling/plan",
+            headers={"Authorization": "Bearer test-only"},
+        )
+        same_origin = handler.redirect_request(
+            request, None, 307, "Temporary Redirect", {},
+            "https://api.example.test/v2/adaptive-scaling/plan",
+        )
+        self.assertIsNotNone(same_origin)
+        with self.assertRaisesRegex(HTTPError, "cross-origin"):
+            handler.redirect_request(
+                request, None, 307, "Temporary Redirect", {},
+                "https://attacker.example/collect",
+            )
+        with self.assertRaises(HTTPError):
+            handler.redirect_request(
+                request, None, 302, "Found", {},
+                "http://api.example.test/api/v1/adaptive-scaling/plan",
+            )
+
+    def test_intel_reset_restores_the_original_enable_flag_and_removes_backup(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import json
+
+        with TemporaryDirectory() as tmp:
+            backup_path = Path(tmp) / "last-display-backup.json"
+            backup_path.write_text(json.dumps({
+                "provider": "intel-igcl",
+                "display_index": 0,
+                "previous_mode": "aspect_ratio",
+                "applied_mode": "stretched",
+                "previous_enabled": False,
+                "applied_enabled": True
+            }), encoding="utf-8")
+            with patch.object(adaptive_scaling, "state_dir", return_value=Path(tmp)), \\
+                 patch.object(adaptive_scaling, "apply_vendor_bridge", return_value={
+                     "success": True,
+                     "applied_mode": "aspect_ratio",
+                     "applied_enabled": False
+                 }) as bridge:
+                result = adaptive_scaling.reset_last()
+                self.assertTrue(result["success"])
+                self.assertEqual(result["provider"], "intel-igcl")
+                bridge.assert_called_once()
+                self.assertEqual(bridge.call_args.kwargs["operation"], "restore")
+                self.assertEqual(bridge.call_args.kwargs["mode"], "aspect_ratio")
+                self.assertIs(bridge.call_args.kwargs["enabled"], False)
+                self.assertFalse(backup_path.exists())
+
+    def test_intel_reset_refuses_backup_without_previous_enable_flag(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import json
+
+        with TemporaryDirectory() as tmp:
+            backup_path = Path(tmp) / "last-display-backup.json"
+            backup_path.write_text(json.dumps({
+                "provider": "intel-igcl",
+                "display_index": 0,
+                "previous_mode": "aspect_ratio"
+            }), encoding="utf-8")
+            with patch.object(adaptive_scaling, "state_dir", return_value=Path(tmp)):
+                with self.assertRaisesRegex(RuntimeError, "previous enable/disable flag"):
+                    adaptive_scaling.reset_last()
+                self.assertTrue(backup_path.exists())
+
     def test_native_vendor_bridge_uses_cli_protocol_and_persists_rollback(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory

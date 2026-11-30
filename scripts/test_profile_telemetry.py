@@ -2,6 +2,34 @@ import unittest
 import profile_telemetry
 
 class FollowerMetricTests(unittest.TestCase):
+    def test_github_username_validation_rejects_path_and_header_injection(self):
+        for value in ("", "user/name", "../other", "name?query", "x" * 40, "name\nX-Injected: yes"):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    profile_telemetry.validate_username(value)
+        self.assertEqual(profile_telemetry.validate_username("flashhez777"), "flashhez777")
+
+    def test_github_api_token_validation_rejects_control_characters_and_oversize_values(self):
+        self.assertEqual(profile_telemetry.validate_api_token("token-value"), "token-value")
+        for value in ("bad\ntoken", "bad\rtoken", "\x7f", "x" * 8193):
+            with self.subTest(value=repr(value)):
+                with self.assertRaises(ValueError):
+                    profile_telemetry.validate_api_token(value)
+
+    def test_github_api_client_does_not_follow_redirects(self):
+        from urllib.request import Request
+        handler = profile_telemetry._RejectRedirects()
+        request = Request("https://api.github.com/user", headers={"Authorization": "Bearer test"})
+        self.assertIsNone(handler.redirect_request(
+            request, None, 302, "Found", {}, "https://attacker.example/collect"
+        ))
+
+    def test_github_api_path_rejects_non_absolute_and_cross_origin_forms(self):
+        for path in ("", "users/flashhez777", "//attacker.example/path", "/user\\other"):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    profile_telemetry.api_get(path)
+
     def test_owner_authenticated_private_profile_values_are_verified(self):
         result = profile_telemetry.resolve_follower_metrics(
             {"followers": 0, "following": 0},

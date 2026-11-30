@@ -6,3 +6,44 @@ worker/.dev.vars
 worker/node_modules/
 worker/.wrangler/
 worker/dist/
+
+# Local credentials and secret material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secrets
+*.secret
+*.local
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+
+# JavaScript dependencies and generated build output
+node_modules/
+**/node_modules/
+build/
+**/build/
+coverage/
+.nyc_output/
+
+# Local databases, logs, temporary files and editor state
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.tmp
+*.temp
+.cache/
+.DS_Store
+Thumbs.db
