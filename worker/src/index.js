@@ -125,13 +125,45 @@ async function latestSnapshot(db){
   const row=await db.prepare("SELECT payload FROM telemetry_snapshots ORDER BY id DESC LIMIT 1").first();
   return row?safeParse(row.payload,null):null;
 }
+export function githubApiUrl(apiBase, path) {
+  if (typeof apiBase !== "string" || !apiBase.trim() || apiBase.length > 2048) {
+    throw new Error("GITHUB_API_URL must be a non-empty URL shorter than 2048 characters.");
+  }
+  if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//") || /[\u0000-\u0020\\]/.test(path)) {
+    throw new Error("GitHub API request path must be an absolute same-origin API path.");
+  }
+
+  let parsedBase;
+  try {
+    parsedBase = new URL(apiBase.trim());
+  } catch {
+    throw new Error("GITHUB_API_URL is not a valid URL.");
+  }
+  const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
+  if (parsedBase.protocol !== "https:" &&
+      !(parsedBase.protocol === "http:" && localHosts.has(parsedBase.hostname))) {
+    throw new Error("GITHUB_API_URL must use HTTPS except for local development.");
+  }
+  if (!parsedBase.hostname || parsedBase.username || parsedBase.password ||
+      parsedBase.search || parsedBase.hash) {
+    throw new Error("GITHUB_API_URL must not contain credentials, query parameters, or a fragment.");
+  }
+
+  const basePath = parsedBase.pathname.replace(/\/+$/, "");
+  const target = new URL(parsedBase.origin + basePath + path);
+  if (target.origin !== parsedBase.origin || target.username || target.password) {
+    throw new Error("GitHub API request must remain on the configured origin.");
+  }
+  return target.href;
+}
+
 async function githubFetch(env,path){
   const apiBase=String(env.GITHUB_API_URL||API).replace(/\/+$/,"");
-  const parsedBase=new URL(apiBase);
-  if(parsedBase.protocol!=="https:"&&parsedBase.hostname!=="localhost")throw new Error("GITHUB_API_URL must use HTTPS.");
+  const url=githubApiUrl(apiBase,path);
   const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"flash-profile-telemetry"};
   if(env.GITHUB_API_TOKEN) headers.Authorization="Bearer "+env.GITHUB_API_TOKEN;
-  const response=await fetch(apiBase+path,{headers,signal:AbortSignal.timeout(20000)});
+  // Do not follow redirects: the bearer token is scoped to the configured API origin.
+  const response=await fetch(url,{headers,redirect:"error",signal:AbortSignal.timeout(20000)});
   if(!response.ok) throw new Error("GitHub API "+response.status+" for "+path+": "+(await response.text()).slice(0,350));
   return response.json();
 }
@@ -1259,5 +1291,5 @@ export default {
     })());
   }
 };
-export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,persistCopyGuardSnapshot,refreshCopyGuardTracker};
+export {githubApiUrl,configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,persistCopyGuardSnapshot,refreshCopyGuardTracker};
 export { adaptiveScalingManifest, adaptiveScalingCapabilities, createAdaptiveScalingPlan };
