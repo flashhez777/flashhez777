@@ -9,6 +9,7 @@ on:
       - "profile-3d-settings.json"
       - "profile-language-colors.json"
       - "scripts/enhance_profile_3d_svg.py"
+      - "scripts/patch_profile_3d_generator.py"
       - ".github/workflows/profile-3d.yml"
   schedule:
     - cron: "17 2 * * *"
@@ -29,8 +30,20 @@ jobs:
       - name: Check out profile repository
         uses: actions/checkout@v5
 
+      - name: Check out pinned upstream 3D generator
+        uses: actions/checkout@v5
+        with:
+          repository: yoshi389111/github-profile-3d-contrib
+          ref: 7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39
+          path: .cache/profile-3d-contrib
+          persist-credentials: false
+
+      - name: Expand language chart to 16 individually colored languages
+        run: |
+          python3 scripts/patch_profile_3d_generator.py .cache/profile-3d-contrib/dist/index.js
+
       - name: Generate 3D contribution graph
-        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        run: node .cache/profile-3d-contrib/dist/index.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}

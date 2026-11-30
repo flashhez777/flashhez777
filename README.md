@@ -45,4 +45,5 @@
 
 <p align="center">
   <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Animated three-dimensional contribution calendar with language-specific colors and an animated language chart" />
+  <p>The contribution grid keeps its Fallen Silver palette. The language chart displays up to 16 named languages individually, plus an “Other” remainder, using language-specific colors and reduced-motion-aware animation.</p>
 </p>
