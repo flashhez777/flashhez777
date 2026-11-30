@@ -74,15 +74,16 @@ async function putSecret(name,value){
 const GITHUB_USERNAME=process.env.GITHUB_USERNAME||"flashhez777";
 if(!/^[A-Za-z0-9-]{1,39}$/.test(GITHUB_USERNAME))throw new Error("GITHUB_USERNAME is not a valid GitHub login.");
 async function main(){
- console.log("\nFLASH / LIVE TELEMETRY CLOUD BOOTSTRAP\n1. Checking Cloudflare authentication…");
- run(["whoami"]);
- console.log("\n2. Resolving the target Cloudflare account…");
+ console.log("\nFLASH / LIVE TELEMETRY CLOUD BOOTSTRAP\n1. Resolving the target Cloudflare account…");
  const accountId = await resolveCloudflareAccountId({
   accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
   apiToken: process.env.CLOUDFLARE_API_TOKEN
  });
+ // Pin the account before invoking Wrangler. In CI, account-scoped API tokens
+ // must not rely on the interactive/user-membership discovery used by whoami.
+ process.env.CLOUDFLARE_ACCOUNT_ID = accountId;
  console.log("Cloudflare account selected: " + accountId);
- console.log("\n3. Finding or creating the D1 database…");
+ console.log("\n2. Finding or creating the D1 database…");
  let listing=parseJson(run(["d1","list","--json"])),databaseId=findId(listing,DB_NAME);
  if(!databaseId){
   const createdOutput=run(["d1","create",DB_NAME]);
@@ -107,17 +108,17 @@ async function main(){
  };
  await writeFile(CONFIG_PATH,JSON.stringify(config,null,2)+"\n",{encoding:"utf8",mode:0o600});
  await chmod(CONFIG_PATH,0o600);
- console.log("\n4. Applying the D1 schema…");
+ console.log("\n3. Applying the D1 schema…");
  run(["d1","migrations","apply",DB_NAME,"--remote","--config",CONFIG_PATH]);
- console.log("\n5. Setting the read-only GitHub token…");
+ console.log("\n4. Setting the read-only GitHub token…");
  let token=process.env.GITHUB_API_TOKEN||"";
  if(!token)token=await hiddenPrompt("Paste a long-lived GitHub token issued by the configured profile owner (hidden input): ");
  if(!token.trim())throw new Error("GitHub read token is required for minute-level API polling.");
  await putSecret("GITHUB_API_TOKEN",token.trim());
- console.log("\n6. Creating webhook signature secret…");
+ console.log("\n5. Creating webhook signature secret…");
  const webhookSecret=process.env.GITHUB_WEBHOOK_SECRET||randomBytes(32).toString("hex");
  await putSecret("GITHUB_WEBHOOK_SECRET",webhookSecret);
- console.log("\n7. Provisioning FLASH Sync API bearer token…");
+ console.log("\n6. Provisioning FLASH Sync API bearer token…");
  const syncApiToken=process.env.FLASH_SYNC_API_TOKEN||randomBytes(32).toString("base64url");
  if(syncApiToken.length<32)throw new Error("FLASH_SYNC_API_TOKEN must contain at least 32 characters.");
  await putSecret("FLASH_SYNC_API_TOKEN",syncApiToken);
@@ -125,12 +126,12 @@ async function main(){
  await chmod(SECRET_PATH,0o600);
  if(process.env.SYNC_PEERS&&process.env.SYNC_PEERS.trim()!=="[]"&&!process.env.SYNC_SHARED_SECRET)throw new Error("SYNC_SHARED_SECRET is required when SYNC_PEERS is configured.");
  if(process.env.SYNC_SHARED_SECRET&&process.env.SYNC_SHARED_SECRET.trim()){
-  console.log("\n8. Storing the federated sync secret…");
+  console.log("\n7. Storing the federated sync secret…");
   await putSecret("SYNC_SHARED_SECRET",process.env.SYNC_SHARED_SECRET.trim());
  }
- console.log("\n9. Bundling and obfuscating all first-party Worker modules…");
+ console.log("\n8. Bundling and obfuscating all first-party Worker modules…");
  buildWorker();
- console.log("\n10. Deploying the obfuscated Worker and one-minute Cron Trigger…");
+ console.log("\n9. Deploying the obfuscated Worker and one-minute Cron Trigger…");
  const output=run(["deploy","--config",CONFIG_PATH]);
  const match=output.match(/https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)?\.workers\.dev/i);
  if(match){
