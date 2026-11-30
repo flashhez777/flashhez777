@@ -1,42 +1,62 @@
 # FLASH Telemetry Worker
 
-The telemetry service uses **Cloudflare Workers + D1**. D1 is SQLite-compatible; the Wrangler local runtime persists its D1 emulator as local SQLite state. Production data lives in the managed D1 database, not in a SQLite file committed to Git.
+The telemetry service uses **Cloudflare Workers + D1**. D1 is SQLite-compatible; Wrangler's local runtime persists its local database under the ignored .wrangler/state directory. Production data lives in the managed Cloudflare D1 database, not in a SQLite file committed to Git.
 
-## Quick start
+## Quick start — local development
 
-Requirements: Node.js 20+, npm, a Cloudflare account, and a GitHub token for the selected GitHub instance.
+Requirements: Node.js 20+ and npm. A Cloudflare account is **not required** for local development.
 
-```bash
-npm install
-npm run db:local:apply
-npm run dev
-```
+From the repository root:
 
-For authenticated local polling, create `.dev.vars` in the `worker/` directory (this file is ignored by Git):
+    cd worker
+    npm install
+    npm run db:local:apply
+    npm run dev
 
-```dotenv
-GITHUB_USERNAME=flashhez777
-GITHUB_API_TOKEN=YOUR_READ_ONLY_GITHUB_TOKEN
-GITHUB_API_URL=https://api.github.com
-GITHUB_WEB_URL=https://github.com
-GITHUB_ALLOWED_OWNERS=flashhez777
-SYNC_NODE_ID=flashhez777-local
-SYNC_PEERS=[]
-```
+The first local command creates the ignored worker/wrangler.jsonc file from wrangler.template.jsonc when no local configuration exists. The local configuration uses a placeholder D1 identifier for the local emulator only. It does not create a Cloudflare database, authenticate to Cloudflare, or deploy a Worker. Local D1 state is persisted under worker/.wrangler/state.
 
-Do not commit `.dev.vars`. For local webhook/federation testing, also set the required webhook and sync secrets through Wrangler local secret configuration or your local environment.
+The local commands are implemented by local.mjs:
 
-For local `wrangler dev`, include a private `FLASH_SYNC_API_TOKEN` in `.dev.vars` as well. Generate a high-entropy value with `openssl rand -base64 48`. The interactive bootstrap generates a token automatically when this variable is omitted and saves it to `worker/.secrets.local` with restricted file permissions.
+| Command | Behavior |
+|---|---|
+| npm run db:local:apply | Generate local configuration when necessary, then apply SQL migrations to local D1. |
+| npm run dev | Generate local configuration when necessary, build the Worker bundle, then start wrangler dev with persistent local state. |
+| npm run build | Bundle and obfuscate first-party Worker modules into the ignored dist/worker.js file. |
+| npm test | Run the Worker Node.js test suite. |
+| npm run db:remote:apply | Apply migrations to the configured remote D1 database; requires a valid deployment configuration and Cloudflare authentication. |
+| npm run setup | Provision/reuse remote D1, store Worker secrets and deploy; requires Cloudflare account credentials. |
 
-Local Wrangler state is persisted under `.wrangler/state` and is ignored by Git. The local Worker uses the same SQL migrations as production.
+### Optional local GitHub API polling
 
-For deployment, configure the variables and secrets described below, then run:
+Create worker/.dev.vars for authenticated local collection. This file is ignored by Git:
 
-```bash
-npm run setup
-```
+    GITHUB_USERNAME=flashhez777
+    GITHUB_API_TOKEN=YOUR_READ_ONLY_GITHUB_TOKEN
+    GITHUB_API_URL=https://api.github.com
+    GITHUB_WEB_URL=https://github.com
+    GITHUB_ALLOWED_OWNERS=flashhez777
+    SYNC_NODE_ID=flashhez777-local
+    SYNC_PEERS=[]
 
-The bootstrap provisions or reuses the D1 database, applies pending migrations, stores secrets through Wrangler, and deploys a one-minute Cron Trigger. It writes the webhook secret to `.secrets.local` with restricted local file permissions; that file is ignored by Git.
+Use a read-only token. Do not commit .dev.vars, .secrets.local, Wrangler state, or generated deployment configuration. For local manual-sync testing, also provide FLASH_SYNC_API_TOKEN in .dev.vars; generate a high-entropy token with:
+
+    openssl rand -base64 48
+
+Webhook and federation secrets are only needed when testing those respective request paths locally. Do not reuse the manual bearer token as the webhook or federation key.
+
+### Changing the local D1 database
+
+The local configuration is generated once and then preserved. If you need a different local D1 database name, stop the local Worker, back up any data you need, remove the ignored worker/wrangler.jsonc file, set D1_DATABASE_NAME to a valid lowercase Cloudflare resource name, and run the local migration command again. Existing .wrangler/state data is separate and should only be removed when you intentionally want to reset local state.
+
+## Remote deployment
+
+A Cloudflare account is required for remote deployment. Configure the repository Actions secrets and variables described in [the telemetry deployment guide](../docs/LIVE_TELEMETRY.md), then run the local interactive bootstrap:
+
+    npm run setup
+
+The setup script requires Wrangler to be installed in worker/node_modules. It checks Cloudflare authentication, provisions or reuses the named D1 database, applies pending remote migrations, stores the GitHub polling token, webhook secret and FLASH Sync bearer token as Worker secrets, builds the production bundle, and deploys a one-minute Cron Trigger. It writes generated deployment configuration and local recovery secrets with owner-only permissions; those files are ignored by Git.
+
+For GitHub Actions deployment, use **Actions → Deploy FLASH Live Telemetry → Run workflow** and provide the documented repository secrets/variables. The workflow does not commit credentials.
 
 ## Fallen Angel hybrid desktop
 
