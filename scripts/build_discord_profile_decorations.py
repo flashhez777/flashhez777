@@ -194,6 +194,15 @@ def desaturate_rocky_portrait(base_png: Path, layout_name: str) -> None:
     except KeyError as exc:
         raise ValueError(f"Unknown profile layout: {layout_name}") from exc
 
+    avatar_asset = ASSETS / "rockykln-avatar.webp"
+    if not avatar_asset.is_file():
+        raise FileNotFoundError(f"Rocky avatar asset is missing: {avatar_asset}")
+    with Image.open(avatar_asset) as avatar_source:
+        avatar_alpha = avatar_source.convert("RGBA").getchannel("A")
+        if avatar_alpha.getextrema() == (0, 0):
+            print(f"{layout_name}: Rocky avatar is fully transparent; keeping its portrait slot clear.")
+            return
+
     with Image.open(base_png) as source:
         canvas = source.convert("RGBA")
 

@@ -147,9 +147,9 @@
   <path d="M700 88 L758 117 L700 132 L642 117Z" fill="#F7F5F0" fill-opacity=".08"/>
   <path d="M700 132 L750 196 L700 225 L650 196Z" fill="url(#metal)" fill-opacity=".22"/>
   <path d="M700 98 V219" stroke="#F7F5F0" stroke-opacity=".18"/>
-  <text x="700" y="177" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" letter-spacing="2" fill="url(#silver)">F</text>
+  <text x="700" y="177" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="66" letter-spacing="2" fill="url(#silver)" font-weight="900" font-style="italic">F</text>
   <path d="M675 190 H725" stroke="#F7F5F0" stroke-opacity=".42"/>
-  <text x="700" y="207" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="3.5" fill="#D6D3CB">FLASH</text>
+  <text x="700" y="207" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="8" letter-spacing="3.5" fill="#D6D3CB" font-weight="900" font-style="italic">FLASH</text>
 </g>
 
 <!-- Floating light and particles -->
@@ -163,21 +163,21 @@
 </g>
 
 <!-- Skill insignia plates -->
-<g filter="url(#shadow)" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<g filter="url(#shadow)" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" text-anchor="middle">
   <g transform="translate(390 330)">
     <use href="#skillPlate"/>
-    <text x="0" y="-2" font-family="Georgia,serif" font-size="20" fill="url(#silver)">Node.js</text>
-    <text x="0" y="17" font-size="7" letter-spacing="2.4" fill="#A19F96">RUNTIME / APIS</text>
+    <text x="0" y="-2" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="20" fill="url(#silver)" font-weight="900" font-style="italic">Node.js</text>
+    <text x="0" y="17" font-size="7" letter-spacing="2.4" fill="#A19F96" font-weight="900" font-style="italic">RUNTIME / APIS</text>
   </g>
   <g transform="translate(700 330)">
     <use href="#skillPlate"/>
-    <text x="0" y="-2" font-family="Georgia,serif" font-size="20" fill="url(#silver)">Python</text>
-    <text x="0" y="17" font-size="7" letter-spacing="2.4" fill="#A19F96">AI / AUTOMATION</text>
+    <text x="0" y="-2" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="20" fill="url(#silver)" font-weight="900" font-style="italic">Python</text>
+    <text x="0" y="17" font-size="7" letter-spacing="2.4" fill="#A19F96" font-weight="900" font-style="italic">AI / AUTOMATION</text>
   </g>
   <g transform="translate(1010 330)">
     <use href="#skillPlate"/>
-    <text x="0" y="-2" font-family="Georgia,serif" font-size="22" fill="url(#silver)">C++</text>
-    <text x="0" y="17" font-size="7" letter-spacing="2.4" fill="#A19F96">SYSTEMS / SPEED</text>
+    <text x="0" y="-2" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="22" fill="url(#silver)" font-weight="900" font-style="italic">C++</text>
+    <text x="0" y="17" font-size="7" letter-spacing="2.4" fill="#A19F96" font-weight="900" font-style="italic">SYSTEMS / SPEED</text>
   </g>
 </g>
 
@@ -185,7 +185,7 @@
 <rect x="-260" y="0" width="180" height="420" fill="url(#beam)" opacity=".32" transform="skewX(-18)">
   <animate attributeName="x" values="-260;1520" dur="19.04s" repeatCount="indefinite"/>
 </rect>
-<text x="700" y="402" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="5" fill="#77756F">THE CRAFT · PRECISION IN EVERY BUILD</text>
+<text x="700" y="402" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="8" letter-spacing="5" fill="#77756F" font-weight="900" font-style="italic">THE CRAFT · PRECISION IN EVERY BUILD</text>
 
 <defs>
   <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">

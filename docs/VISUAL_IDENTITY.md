@@ -21,6 +21,10 @@ A fallen-angel gothic identity: cathedral-scale silhouettes, blackened architect
 
 The profile hero uses a full-width fallen-angel scene with enormous feathered wings, a fractured celestial halo, cathedral silhouettes and drifting feathers. Its luminous white treatment slowly crossfades into ash-grey monochrome and returns to silver, while the halo and feather accents move independently. The local dashboard uses the same artwork as a subdued, slowly drifting background with a white-to-ash grayscale cycle; UI panels retain dark translucent surfaces for contrast. Both treatments provide a reduced-motion fallback.
 
+## Vampyric typography
+
+Use UnifrakturMaguntia as the primary blackletter face, with Old English Text MT, Cloister Black and Georgia as platform fallbacks. All display text, labels, names and interface copy use a heavy italic treatment. Keep uppercase metadata tracked and small, but preserve high contrast and legibility. The dashboard loads the web font when online and falls back locally without blocking the interface.
+
 ## Typography and layout
 
 Use a restrained serif display face for identity and large editorial titles, paired with a clean sans-serif for controls and a monospace face for telemetry, code, and system status. Favor symmetrical composition, generous black negative space, narrow metallic rules, fine borders, and precise grid alignment.
@@ -32,7 +36,7 @@ Use balanced feathered wings, celestial rings, broken or offset halos, pointed a
 ## Asset guidance
 
 - Keep the contribution graph's language-specific colors distinguishable; use restrained, legible hues rather than flattening every language to one color.
-- Preserve credited third-party Discord portraits and decoration artwork; the Rocky credit portrait is displayed in neutral ash-silver monochrome to remove its blue cast, while the source portrait remains otherwise recognizable.
+- Preserve credited third-party Discord portraits and decoration artwork; the Rocky portrait slot uses the supplied fully transparent Discord avatar. Its surrounding section, name, username and orbit accents use neutral ash-silver; the animated Rocky decoration is desaturated. The build skips avatar grayscale conversion when the source image has zero visible alpha.
 - Use the same Obsidian / Ash Silver / Fallen Garnet tokens in README assets, telemetry art, and the local Fallen Angel desktop.
 - Keep GitHub Actions badges dark and low-contrast. Do not include cloud deployment or hosted-service status badges.
 

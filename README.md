@@ -1,9 +1,9 @@
 <div align="center">
   <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — animated fallen angel with vast wings shifting from luminous white to ash silver, a fractured halo and moonlit gothic cathedral" />
 
-  <h1>✦ FLASH · THE FALLEN ANGEL ✦</h1>
-  <p><strong>OBSIDIAN SYSTEMS · GOTHIC ENGINEERING · DARKCORE VISUALS</strong></p>
-  <p>Cross-platform engineering · GPU and display systems · APIs · Observability · Automation · Visual tooling · Obsidian design</p>
+  <h1 aria-label="FLASH · THE FALLEN ANGEL"><strong><em>✦ 𝕱𝕷𝕬𝕾𝕳 · 𝕿𝕳𝕰 𝕱𝕬𝕷𝕷𝕰𝕹 𝕬𝕹𝕲𝕰𝕷 ✦</em></strong></h1>
+  <p><strong><em>OBSIDIAN SYSTEMS · GOTHIC ENGINEERING · DARKCORE VISUALS</em></strong></p>
+  <p><strong><em>Cross-platform engineering · GPU and display systems · APIs · Observability · Automation · Visual tooling · Obsidian design</em></strong></p>
 
   <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-24131E?style=for-the-badge&logo=github&logoColor=E7DDE8" alt="GitHub profile" /></a>
   <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/BADGEMAXXER-COMMUNITY-512338?style=for-the-badge&logo=discord&logoColor=E7DDE8" alt="BadgeMaxxer Discord community" /></a>
@@ -31,23 +31,23 @@
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Garnet and ash-silver gothic filigree divider" />
 </p>
 
-## Navigation
+## ***𝕹𝖆𝖛𝖎𝖌𝖆𝖙𝖎𝖔𝖓***
 
 [Overview](#overview) · [Projects](#projects) · [Telemetry](#1-live-telemetry--flash-sync) · [CopyGuard](#2-copyguard-and-repository-activity) · [Adaptive Scaling](#3-flash-adaptive-scaling) · [Fallen Silver graph](#4-fallen-silver-3d-contribution-graph) · [Creative pipeline](#5-visual-and-creative-pipeline) · [Development](#engineering-and-development) · [Automation](#automation-and-quality) · [Security](#security-and-data-boundaries) · [Policies](#policies-and-ownership)
 
-## Overview
+## ***𝕺𝖛𝖊𝖗𝖛𝖎𝖊𝖜***
 
-This repository is the public GitHub profile and engineering workspace for **FLASH**. It combines cross-platform systems experiments, display and GPU tooling, a telemetry and synchronization service, repository activity analysis, automation, and original visual assets.
+***This repository is the public GitHub profile and engineering workspace for **FLASH**. It combines cross-platform systems experiments, display and GPU tooling, a telemetry and synchronization service, repository activity analysis, automation, and original visual assets.***
 
-The work is organized around five engineering themes:
+***The work is organized around five engineering themes:***
 
-- **Systems and platform engineering:** Linux, Windows, GPU/display interfaces, native bridges, and mobile application integration.
-- **Reliable services:** API contracts, event ingestion, persistent storage, observability, validation, and controlled synchronization.
-- **Security and provenance:** explicit authentication boundaries, input validation, bounded processing, durable audit trails, and careful attribution.
-- **Automation:** reproducible builds, scheduled data generation, regression tests, and GitHub Actions workflows.
-- **Visual engineering:** animated SVG, profile artwork, image-generation workflows, and responsive presentation.
+- *****Systems and platform engineering:** Linux, Windows, GPU/display interfaces, native bridges, and mobile application integration.***
+- *****Reliable services:** API contracts, event ingestion, persistent storage, observability, validation, and controlled synchronization.***
+- *****Security and provenance:** explicit authentication boundaries, input validation, bounded processing, durable audit trails, and careful attribution.***
+- *****Automation:** reproducible builds, scheduled data generation, regression tests, and GitHub Actions workflows.***
+- *****Visual engineering:** animated SVG, profile artwork, image-generation workflows, and responsive presentation.***
 
-The repository separates source code, automated test coverage, local runtime behavior, and physical-device validation. A passing test is not a claim that a particular GPU, monitor, driver, or mobile device has been hardware-tested.
+***The repository separates source code, automated test coverage, local runtime behavior, and physical-device validation. A passing test is not a claim that a particular GPU, monitor, driver, or mobile device has been hardware-tested.***
 
 <p align="center">
   <a href="./assets/flash-skill-insignia.svg">
@@ -60,125 +60,125 @@ The repository separates source code, automated test coverage, local runtime beh
   </a>
 </p>
 
-## Projects
+## ***𝕻𝖗𝖔𝖏𝖊𝖈𝖙𝖘***
 
-### 1. Live telemetry & FLASH Sync
+### ***1. 𝕷𝖎𝖛𝖊 𝖙𝖊𝖑𝖊𝖒𝖊𝖙𝖗𝖞 & 𝕱𝕷𝕬𝕾𝕳 𝕾𝖞𝖓𝖈***
 
-**A public-data observability pipeline with a committed GitHub Actions snapshot and a local-only Worker runtime.**
+*****A public-data observability pipeline with a committed GitHub Actions snapshot and a local-only Worker runtime.*****
 
-The scheduled snapshot collector gathers public profile, owned-public-repository, and public event data, then commits the SVG and JSON shown here. The retained JavaScript Worker is a local development environment for the dashboard, telemetry API, webhook validation, CopyGuard, and FLASH Sync code. This repository intentionally has no hosted Worker deployment path.
+***The scheduled snapshot collector gathers public profile, owned-public-repository, and public event data, then commits the SVG and JSON shown here. The retained JavaScript Worker is a local development environment for the dashboard, telemetry API, webhook validation, CopyGuard, and FLASH Sync code. This repository intentionally has no hosted Worker deployment path.***
 
-| Component | Responsibility |
+|***Component***|***Responsibility***|
 |---|---|
-| GitHub Actions snapshot | Generates and commits the profile SVG and JSON from public GitHub API data. |
-| Local Worker runtime | Runs the Fallen Angel desktop dashboard, telemetry routes, CopyGuard, and API locally for development and testing. |
-| Local D1 emulator | Persists local development state using Wrangler's SQLite-backed D1 emulator under the ignored `worker/.wrangler/state` directory. |
-| Worker CI | Runs JavaScript, Python, OpenAPI, migration, bundle, and native bridge validation. It does not deploy a service. |
+|***GitHub Actions snapshot***|***Generates and commits the profile SVG and JSON from public GitHub API data.***|
+|***Local Worker runtime***|***Runs the Fallen Angel desktop dashboard, telemetry routes, CopyGuard, and API locally for development and testing.***|
+|***Local D1 emulator***|***Persists local development state using Wrangler's SQLite-backed D1 emulator under the ignored `worker/.wrangler/state` directory.***|
+|***Worker CI***|***Runs JavaScript, Python, OpenAPI, migration, bundle, and native bridge validation. It does not deploy a service.***|
 
-**Data flow:** GitHub REST API → scheduled GitHub Actions snapshot → committed SVG/JSON. For local service development: GitHub REST API → local Worker process → local SQLite-backed D1 emulator.
+*****Data flow:** GitHub REST API → scheduled GitHub Actions snapshot → committed SVG/JSON. For local service development: GitHub REST API → local Worker process → local SQLite-backed D1 emulator.***
 
-**Dashboard and API routes**
+*****Dashboard and API routes*****
 
-| Route | Purpose |
+|***Route***|***Purpose***|
 |---|---|
-| / and /dashboard | Fallen Angel desktop-style telemetry interface. |
-| /health | Local collector freshness, errors, database state, and peer health. |
-| /api/v1/telemetry | Current metrics, latest activity, and seven-day push data. |
-| /api/v1/events | Recent normalized event trace. |
-| /api/v1/history | Historical metric snapshots. |
-| /dashboard.svg | Dynamically rendered monochrome dashboard image. |
-| /webhooks/github | HMAC-SHA256 verified webhook receiver for local integration tests. |
-| /api/v1/sync | Manifest/status and signed peer-batch receiver. |
-| /api/v1/sync/manifest | Versioned FLASH Sync contract. |
-| /api/v1/sync/status | Source freshness, storage counts, last run, and federation state. |
-| /api/v1/sync/runs | Recent orchestration history. |
-| /api/v1/sync/run | Bearer-authenticated manual local sync trigger. |
-| /api/v1/adaptive-scaling/manifest | Adaptive Scaling API description. |
-| /api/v1/adaptive-scaling/capabilities | Supported scaling modes and scope. |
-| /api/v1/adaptive-scaling/plan | Stateless display-scaling plan calculation. |
+|***/ and /dashboard***|***Fallen Angel desktop-style telemetry interface.***|
+|***/health***|***Local collector freshness, errors, database state, and peer health.***|
+|***/api/v1/telemetry***|***Current metrics, latest activity, and seven-day push data.***|
+|***/api/v1/events***|***Recent normalized event trace.***|
+|***/api/v1/history***|***Historical metric snapshots.***|
+|***/dashboard.svg***|***Dynamically rendered monochrome dashboard image.***|
+|***/webhooks/github***|***HMAC-SHA256 verified webhook receiver for local integration tests.***|
+|***/api/v1/sync***|***Manifest/status and signed peer-batch receiver.***|
+|***/api/v1/sync/manifest***|***Versioned FLASH Sync contract.***|
+|***/api/v1/sync/status***|***Source freshness, storage counts, last run, and federation state.***|
+|***/api/v1/sync/runs***|***Recent orchestration history.***|
+|***/api/v1/sync/run***|***Bearer-authenticated manual local sync trigger.***|
+|***/api/v1/adaptive-scaling/manifest***|***Adaptive Scaling API description.***|
+|***/api/v1/adaptive-scaling/capabilities***|***Supported scaling modes and scope.***|
+|***/api/v1/adaptive-scaling/plan***|***Stateless display-scaling plan calculation.***|
 
-The full route, request, response, and authentication contract is maintained in the [OpenAPI 3.1 specification](./worker/openapi.yaml).
+***The full route, request, response, and authentication contract is maintained in the [OpenAPI 3.1 specification](./worker/openapi.yaml).***
 
-**Local development only**
+*****Local development only*****
 
-The Worker is retained for local development and regression testing. Remote Cloudflare deployment, remote D1 provisioning, remote log tailing, and the hosted-service watchdog have been removed. No Cloudflare account or Cloudflare API token is needed.
+***The Worker is retained for local development and regression testing. Remote Cloudflare deployment, remote D1 provisioning, remote log tailing, and the hosted-service watchdog have been removed. No Cloudflare account or Cloudflare API token is needed.***
 
-From the repository root:
+***From the repository root:***
 
-    cd worker
-    npm install
-    npm run db:local:apply
-    npm run dev
+***    cd worker***
+***    npm install***
+***    npm run db:local:apply***
+***    npm run dev***
 
-The first local command creates an ignored local-only Wrangler configuration from the committed template. The local database is persisted below `worker/.wrangler/state`. Optional authenticated GitHub polling settings belong in `worker/.dev.vars`; never commit that file. See the [local Worker guide](./worker/README.md) and [local telemetry guide](./docs/LIVE_TELEMETRY.md).
+***The first local command creates an ignored local-only Wrangler configuration from the committed template. The local database is persisted below `worker/.wrangler/state`. Optional authenticated GitHub polling settings belong in `worker/.dev.vars`; never commit that file. See the [local Worker guide](./worker/README.md) and [local telemetry guide](./docs/LIVE_TELEMETRY.md).***
 
-### 2. CopyGuard and repository activity
+### ***2. 𝕮𝖔𝖕𝖞𝕲𝖚𝖆𝖗𝖉 𝖆𝖓𝖉 𝖗𝖊𝖕𝖔𝖘𝖎𝖙𝖔𝖗𝖞 𝖆𝖈𝖙𝖎𝖛𝖎𝖙𝖞***
 
-**A public-data review and audit workspace for repository activity.**
+*****A public-data review and audit workspace for repository activity.*****
 
-CopyGuard combines fork inventory, pull-request observations, source-marker matches, scan history, activity events, timeline comparisons, and Claude/AI-attributed metadata. The dashboard exposes views for Overview, Forks, Pull Requests, Code Matches, Activity Log, Timeline, Compare, and Claude / AI.
+***CopyGuard combines fork inventory, pull-request observations, source-marker matches, scan history, activity events, timeline comparisons, and Claude/AI-attributed metadata. The dashboard exposes views for Overview, Forks, Pull Requests, Code Matches, Activity Log, Timeline, Compare, and Claude / AI.***
 
-The system is designed for evidence review and triage, not automated accusations:
+***The system is designed for evidence review and triage, not automated accusations:***
 
-- Exact source-marker matches are verification leads, not proof of copying.
-- Account-age and fork-burst signals are review heuristics, not proof of abuse.
-- The official claude[bot] account identity is distinguished from weaker workflow-name signals.
-- GitHub does not expose a forker's IP address, MAC address, or device fingerprint. The service marks those fields unavailable instead of inventing or covertly inferring them.
-- Public API visibility, token permissions, rate limits, and GitHub search availability constrain what can be discovered.
+- ***Exact source-marker matches are verification leads, not proof of copying.***
+- ***Account-age and fork-burst signals are review heuristics, not proof of abuse.***
+- ***The official claude[bot] account identity is distinguished from weaker workflow-name signals.***
+- ***GitHub does not expose a forker's IP address, MAC address, or device fingerprint. The service marks those fields unavailable instead of inventing or covertly inferring them.***
+- ***Public API visibility, token permissions, rate limits, and GitHub search availability constrain what can be discovered.***
 
-The workflow guard checks the exact official Claude bot identity on pull requests targeting main. It does not claim to detect private AI assistance behind a human-authored commit. See the [Claude contribution policy](./.github/CLAUDE-CONTRIBUTION-POLICY.md).
+***The workflow guard checks the exact official Claude bot identity on pull requests targeting main. It does not claim to detect private AI assistance behind a human-authored commit. See the [Claude contribution policy](./.github/CLAUDE-CONTRIBUTION-POLICY.md).***
 
-Implementation and tests: [CopyGuard collector](./worker/src/copyguard-activity.js), [CopyGuard UI](./worker/src/copyguard-ui.js), [Worker route handlers](./worker/src/index.js), and [CopyGuard tests](./worker/test/copyguard-activity.test.js).
+***Implementation and tests: [CopyGuard collector](./worker/src/copyguard-activity.js), [CopyGuard UI](./worker/src/copyguard-ui.js), [Worker route handlers](./worker/src/index.js), and [CopyGuard tests](./worker/test/copyguard-activity.test.js).***
 
-### 3. FLASH Adaptive Scaling
+### ***3. 𝕱𝕷𝕬𝕾𝕳 𝕬𝖉𝖆𝖕𝖙𝖎𝖛𝖊 𝕾𝖈𝖆𝖑𝖎𝖓𝖌***
 
-**A display-scaling control plane paired with device-local providers.**
+*****A display-scaling control plane paired with device-local providers.*****
 
-The local Worker API validates a scaling request and calculates scale factors, offsets, provider selection, scope, and limitations. The API does not remotely change a monitor or GPU. Actual display operations are performed by the local agent after capability checks and local confirmation.
+***The local Worker API validates a scaling request and calculates scale factors, offsets, provider selection, scope, and limitations. The API does not remotely change a monitor or GPU. Actual display operations are performed by the local agent after capability checks and local confirmation.***
 
-| Mode | Behavior |
+|***Mode***|***Behavior***|
 |---|---|
-| aspect_ratio | Uniform scaling with centered letterbox or pillarbox offsets. |
-| stretched | Independent horizontal and vertical scaling to fill the target rectangle. |
-| no_aspect_ratio | Non-uniform full-panel stretch. |
-| by_gpu | Route through a supported local GPU display-scaling provider. |
+|***aspect_ratio***|***Uniform scaling with centered letterbox or pillarbox offsets.***|
+|***stretched***|***Independent horizontal and vertical scaling to fill the target rectangle.***|
+|***no_aspect_ratio***|***Non-uniform full-panel stretch.***|
+|***by_gpu***|***Route through a supported local GPU display-scaling provider.***|
 
-**Provider paths documented in the source**
+*****Provider paths documented in the source*****
 
-| Platform | Provider | Scope and limitation |
+|***Platform***|***Provider***|***Scope and limitation***|
 |---|---|---|
-| Linux + NVIDIA + X11 | NVIDIA NV-CONTROL through nvidia-settings. | Driver scaling, where exposed by the active driver and display. |
-| Linux + AMD + X11 | DRM/KMS connector scaling property via XRandR. | Connector and driver capability dependent. |
-| Linux + Intel + X11 | DRM/KMS scaling property; limited legacy LVDS fallback. | Connector and driver capability dependent. |
-| Windows + NVIDIA | Native NVAPI bridge source. | Requires the matching NVIDIA SDK and driver. |
-| Windows + AMD | Native ADLX bridge source. | Requires the matching AMD SDK and driver. |
-| Windows + Intel | Native IGCL bridge source. | Requires the matching Intel SDK and driver. |
-| Android | Reusable app-content layout and window display-mode request. | App-scoped; the operating system may ignore a requested display mode. |
-| iOS | SwiftUI view modifier. | App-view scaling, not device-wide Display Zoom. |
+|***Linux + NVIDIA + X11***|***NVIDIA NV-CONTROL through nvidia-settings.***|***Driver scaling, where exposed by the active driver and display.***|
+|***Linux + AMD + X11***|***DRM/KMS connector scaling property via XRandR.***|***Connector and driver capability dependent.***|
+|***Linux + Intel + X11***|***DRM/KMS scaling property; limited legacy LVDS fallback.***|***Connector and driver capability dependent.***|
+|***Windows + NVIDIA***|***Native NVAPI bridge source.***|***Requires the matching NVIDIA SDK and driver.***|
+|***Windows + AMD***|***Native ADLX bridge source.***|***Requires the matching AMD SDK and driver.***|
+|***Windows + Intel***|***Native IGCL bridge source.***|***Requires the matching Intel SDK and driver.***|
+|***Android***|***Reusable app-content layout and window display-mode request.***|***App-scoped; the operating system may ignore a requested display mode.***|
+|***iOS***|***SwiftUI view modifier.***|***App-view scaling, not device-wide Display Zoom.***|
 
-Linux Wayland compositor integration, macOS display control, and Windows non-GPU DisplayConfig changes are not implemented by the local agent. Unsupported providers fail closed rather than pretending a setting was applied.
+***Linux Wayland compositor integration, macOS display control, and Windows non-GPU DisplayConfig changes are not implemented by the local agent. Unsupported providers fail closed rather than pretending a setting was applied.***
 
-**Documentation and source**
+*****Documentation and source*****
 
-- [Adaptive Scaling guide](./screen-scaling/README_ADAPTIVE.md)
-- [Standalone X11 helper](./screen-scaling/README.md)
-- [Native Windows provider build notes](./screen-scaling/native/README.md)
-- [Python adaptive agent](./screen-scaling/adaptive_scaling.py)
-- [Python regression tests](./screen-scaling/test_adaptive_scaling.py)
-- [Android layout component](./screen-scaling/mobile/android/AdaptiveScalingLayout.kt)
-- [iOS SwiftUI modifier](./screen-scaling/mobile/ios/FLASHAdaptiveScalingModifier.swift)
+- ***[Adaptive Scaling guide](./screen-scaling/README_ADAPTIVE.md)***
+- ***[Standalone X11 helper](./screen-scaling/README.md)***
+- ***[Native Windows provider build notes](./screen-scaling/native/README.md)***
+- ***[Python adaptive agent](./screen-scaling/adaptive_scaling.py)***
+- ***[Python regression tests](./screen-scaling/test_adaptive_scaling.py)***
+- ***[Android layout component](./screen-scaling/mobile/android/AdaptiveScalingLayout.kt)***
+- ***[iOS SwiftUI modifier](./screen-scaling/mobile/ios/FLASHAdaptiveScalingModifier.swift)***
 
-Example commands from screen-scaling/:
+***Example commands from screen-scaling/:***
 
-    python3 adaptive_scaling.py detect
-    python3 adaptive_scaling.py plan --scaling-level aspect_ratio --source 1280x1024 --target 1920x1080
-    python3 adaptive_scaling.py reset
+***    python3 adaptive_scaling.py detect***
+***    python3 adaptive_scaling.py plan --scaling-level aspect_ratio --source 1280x1024 --target 1920x1080***
+***    python3 adaptive_scaling.py reset***
 
-A successful API plan is not a successful hardware operation. Confirm actual behavior on the target display, GPU, driver, connector, and operating system.
+***A successful API plan is not a successful hardware operation. Confirm actual behavior on the target display, GPU, driver, connector, and operating system.***
 
-### 4. Fallen Silver 3D contribution graph
+### ***4. 𝕱𝖆𝖑𝖑𝖊𝖓 𝕾𝖎𝖑𝖛𝖊𝖗 3𝕯 𝖈𝖔𝖓𝖙𝖗𝖎𝖇𝖚𝖙𝖎𝖔𝖓 𝖌𝖗𝖆𝖕𝖍***
 
-The profile contribution graphic preserves the original 3D calendar geometry and the monochrome Fallen Silver visual direction. The generator expands the language chart to as many as 16 named languages plus the upstream remainder bucket, and applies the language colors maintained in [profile-language-colors.json](./profile-language-colors.json).
+***The profile contribution graphic preserves the original 3D calendar geometry and the monochrome Fallen Silver visual direction. The generator expands the language chart to as many as 16 named languages plus the upstream remainder bucket, and applies the language colors maintained in [profile-language-colors.json](./profile-language-colors.json).***
 
 <div align="center">
   <a href="https://raw.githubusercontent.com/flashhez777/flashhez777/main/profile-3d-contrib/profile-fallen-silver.svg">
@@ -192,38 +192,38 @@ The profile contribution graphic preserves the original 3D calendar geometry and
   </p>
 </div>
 
-The SVG engine associates each calendar cube with a UTC date, year, daily contribution total, and contribution level. Each cube is wrapped in a link to the matching GitHub profile date. For direct interaction with the SVG's internal day links, open the SVG artifact itself; an SVG embedded as an image in a Markdown page may not expose its internal links as separate browser hit targets.
+***The SVG engine associates each calendar cube with a UTC date, year, daily contribution total, and contribution level. Each cube is wrapped in a link to the matching GitHub profile date. For direct interaction with the SVG's internal day links, open the SVG artifact itself; an SVG embedded as an image in a Markdown page may not expose its internal links as separate browser hit targets.***
 
-The generator fetches daily contribution data from GitHub GraphQL, validates date/count/level alignment against the rendered calendar, and rejects mismatched totals. GitHub's contribution calendar is day-granular: it does not provide the exact clock time of each contribution event. Tooltips therefore show the UTC day window rather than fabricated event timestamps.
+***The generator fetches daily contribution data from GitHub GraphQL, validates date/count/level alignment against the rendered calendar, and rejects mismatched totals. GitHub's contribution calendar is day-granular: it does not provide the exact clock time of each contribution event. Tooltips therefore show the UTC day window rather than fabricated event timestamps.***
 
-The committed SVG records its actual count source in metadata: `github-graphql` when the exact daily GraphQL export was supplied, or `svg-height-compatibility` when counts were reconstructed from the original 3D cube geometry. The current artifact explicitly reports the latter mode; it is not presented as a fresh GraphQL export. Both modes remain day-granular and do not contain individual contribution event timestamps.
+***The committed SVG records its actual count source in metadata: `github-graphql` when the exact daily GraphQL export was supplied, or `svg-height-compatibility` when counts were reconstructed from the original 3D cube geometry. The current artifact explicitly reports the latter mode; it is not presented as a fresh GraphQL export. Both modes remain day-granular and do not contain individual contribution event timestamps.***
 
-The generator workflow and regression checks are maintained in [profile-3d.yml](./.github/workflows/profile-3d.yml), [profile_svg_engine.py](./scripts/profile_svg_engine.py), [fetch_profile_calendar.py](./scripts/fetch_profile_calendar.py), and [test_profile_svg_engine.py](./scripts/test_profile_svg_engine.py). The SVG is a generated artifact and may lag the newest source-engine revision until the scheduled or manual generator workflow completes.
+***The generator workflow and regression checks are maintained in [profile-3d.yml](./.github/workflows/profile-3d.yml), [profile_svg_engine.py](./scripts/profile_svg_engine.py), [fetch_profile_calendar.py](./scripts/fetch_profile_calendar.py), and [test_profile_svg_engine.py](./scripts/test_profile_svg_engine.py). The SVG is a generated artifact and may lag the newest source-engine revision until the scheduled or manual generator workflow completes.***
 
-### 5. Visual and creative pipeline
+### ***5. 𝖁𝖎𝖘𝖚𝖆𝖑 𝖆𝖓𝖉 𝖈𝖗𝖊𝖆𝖙𝖎𝖛𝖊 𝖕𝖎𝖕𝖊𝖑𝖎𝖓𝖊***
 
-**Discord decoration composition**
+*****Discord decoration composition*****
 
-The BadgeMaxxer credits artwork combines the Shadow, wept, and rockykln profile portraits with their supplied Discord decoration animations. The build script produces synchronized desktop and mobile APNG assets for the README.
+***The BadgeMaxxer credits artwork combines the Shadow, wept, and rockykln profile portraits with their supplied Discord decoration animations. The build script produces synchronized desktop and mobile APNG assets for the README.***
 
-- [Desktop animated credits](./assets/flash-badgemaxxer-credits-animated.png)
-- [Mobile animated credits](./assets/flash-badgemaxxer-credits-mobile-animated.png)
-- [Static SVG composition](./assets/flash-badgemaxxer-credits.svg)
-- [Mobile SVG composition](./assets/flash-badgemaxxer-credits-mobile.svg)
-- [Decoration build script](./scripts/build_discord_profile_decorations.py)
-- [Decoration build workflow](./.github/workflows/fetch-shadow-discord-decoration.yml)
+- ***[Desktop animated credits](./assets/flash-badgemaxxer-credits-animated.png)***
+- ***[Mobile animated credits](./assets/flash-badgemaxxer-credits-mobile-animated.png)***
+- ***[Static SVG composition](./assets/flash-badgemaxxer-credits.svg)***
+- ***[Mobile SVG composition](./assets/flash-badgemaxxer-credits-mobile.svg)***
+- ***[Decoration build script](./scripts/build_discord_profile_decorations.py)***
+- ***[Decoration build workflow](./.github/workflows/fetch-shadow-discord-decoration.yml)***
 
-The pipeline downloads the configured source animations, normalizes playback timing, composites the desktop/mobile layouts, validates APNG output, and commits generated assets. Third-party portraits, decorations, logos, and platform assets remain subject to their respective owners' rights.
+***The pipeline downloads the configured source animations, normalizes playback timing, composites the desktop/mobile layouts, validates APNG output, and commits generated assets. Third-party portraits, decorations, logos, and platform assets remain subject to their respective owners' rights.***
 
-**ComfyUI art direction**
+*****ComfyUI art direction*****
 
-The [comfyui/ guide](./comfyui/README.md) documents a reproducible art direction for wide cinematic profile artwork. It recommends a dedicated text-to-image workflow for the background plate and keeps typography, emblems, and animated details in separately authored vector assets.
+***The [comfyui/ guide](./comfyui/README.md) documents a reproducible art direction for wide cinematic profile artwork. It recommends a dedicated text-to-image workflow for the background plate and keeps typography, emblems, and animated details in separately authored vector assets.***
 
-The guide includes a prompt, negative prompt, 16:9 composition requirements, output guidance, and seed/model/version metadata recommendations. It is an art-direction document, not a claim that a hosted ComfyUI job runs continuously.
+***The guide includes a prompt, negative prompt, 16:9 composition requirements, output guidance, and seed/model/version metadata recommendations. It is an art-direction document, not a claim that a hosted ComfyUI job runs continuously.***
 
-## Live profile snapshot
+## ***𝕷𝖎𝖛𝖊 𝖕𝖗𝖔𝖋𝖎𝖑𝖊 𝖘𝖓𝖆𝖕𝖘𝖍𝖔𝖙***
 
-The profile uses a committed SVG and JSON snapshot generated by GitHub Actions; no hosted Worker is required.
+***The profile uses a committed SVG and JSON snapshot generated by GitHub Actions; no hosted Worker is required.***
 
 <div align="center">
   <img src="./assets/flash-live-telemetry.svg" width="100%" alt="FLASH public GitHub profile, repository and observed activity telemetry snapshot" />
@@ -234,104 +234,104 @@ The profile uses a committed SVG and JSON snapshot generated by GitHub Actions; 
   </p>
 </div>
 
-The snapshot is generated by GitHub Actions from public profile, owned-public-repository, and public event data. It is a point-in-time fallback, not a real-time guarantee. Profile fields that GitHub does not return to the configured token are represented as unavailable rather than displayed as misleading zero values. Check the generated_at field in the JSON file for its timestamp.
+***The snapshot is generated by GitHub Actions from public profile, owned-public-repository, and public event data. It is a point-in-time fallback, not a real-time guarantee. Profile fields that GitHub does not return to the configured token are represented as unavailable rather than displayed as misleading zero values. Check the generated_at field in the JSON file for its timestamp.***
 
-**Follower count setup:** GitHub returns `0` for follower/following totals on profiles with the private-profile setting unless the request is authenticated as that same account. When the card says `HIDDEN`, create a repository Actions secret named `PROFILE_GITHUB_TOKEN` using a token issued by `flashhez777`: open **Settings → Secrets and variables → Actions → New repository secret**. The collector verifies that `/user` identifies as `flashhez777` before publishing the count. The token is read from the Actions secret at run time and is never written to the SVG or JSON. After saving the secret, run the [Live GitHub Profile Telemetry workflow](./.github/workflows/live-telemetry.yml) once; subsequent scheduled runs refresh it automatically.
+*****Follower count setup:** GitHub returns `0` for follower/following totals on profiles with the private-profile setting unless the request is authenticated as that same account. When the card says `HIDDEN`, create a repository Actions secret named `PROFILE_GITHUB_TOKEN` using a token issued by `flashhez777`: open **Settings → Secrets and variables → Actions → New repository secret**. The collector verifies that `/user` identifies as `flashhez777` before publishing the count. The token is read from the Actions secret at run time and is never written to the SVG or JSON. After saving the secret, run the [Live GitHub Profile Telemetry workflow](./.github/workflows/live-telemetry.yml) once; subsequent scheduled runs refresh it automatically.***
 
-## Engineering and development
+## ***𝕰𝖓𝖌𝖎𝖓𝖊𝖊𝖗𝖎𝖓𝖌 𝖆𝖓𝖉 𝖉𝖊𝖛𝖊𝖑𝖔𝖕𝖒𝖊𝖓𝖙***
 
-| Area | Technologies and source |
+|***Area***|***Technologies and source***|
 |---|---|
-| Local Worker and API | JavaScript modules, Node.js 20+, Wrangler local runtime, SQLite-backed D1 emulator. |
-| Cross-platform agent | Python, XRandR, Linux DRM/KMS interfaces, and local provider bridges. |
-| Native Windows providers | C/C++, CMake, NVIDIA NVAPI, AMD ADLX, Intel IGCL SDKs. |
-| Mobile integration | Kotlin/Android app layout component and Swift/SwiftUI view modifier. |
-| Profile graphics | SVG, CSS animation, GitHub GraphQL, Python generation and validation scripts. |
-| Creative pipeline | ComfyUI workflow guidance, raster assets, authored SVG composition, and APNG generation. |
-| Automation | GitHub Actions, Python unittest, Node.js test runner, YAML validation, and local build checks. |
+|***Local Worker and API***|***JavaScript modules, Node.js 20+, Wrangler local runtime, SQLite-backed D1 emulator.***|
+|***Cross-platform agent***|***Python, XRandR, Linux DRM/KMS interfaces, and local provider bridges.***|
+|***Native Windows providers***|***C/C++, CMake, NVIDIA NVAPI, AMD ADLX, Intel IGCL SDKs.***|
+|***Mobile integration***|***Kotlin/Android app layout component and Swift/SwiftUI view modifier.***|
+|***Profile graphics***|***SVG, CSS animation, GitHub GraphQL, Python generation and validation scripts.***|
+|***Creative pipeline***|***ComfyUI workflow guidance, raster assets, authored SVG composition, and APNG generation.***|
+|***Automation***|***GitHub Actions, Python unittest, Node.js test runner, YAML validation, and local build checks.***|
 
-### Repository map
+### ***𝕽𝖊𝖕𝖔𝖘𝖎𝖙𝖔𝖗𝖞 𝖒𝖆𝖕***
 
-| Path | Contents |
+|***Path***|***Contents***|
 |---|---|
-| [worker/](./worker/README.md) | Local-only FLASH Worker runtime, D1 migrations, desktop UI, API, tests, and local development tooling. |
-| [worker/src/](./worker/src/index.js) | Worker routing, telemetry collection, webhooks, sync, CopyGuard and API modules. |
-| [worker/test/](./worker/test/dashboard.test.js) | Node.js regression tests for routes, protocol, dashboard and local config. |
-| [screen-scaling/](./screen-scaling/README_ADAPTIVE.md) | Adaptive scaling agent, standalone helper, native bridges, and mobile components. |
-| [scripts/](./scripts/profile_svg_engine.py) | Telemetry, contribution SVG, calendar export, decoration build, and regression scripts. |
-| [profile-3d-contrib/](./profile-3d-contrib/profile-fallen-silver.svg) | Generated Fallen Silver contribution graphic. |
-| [assets/](./assets/flash-fallen-hero.svg) | Original profile artwork, dividers, badges, telemetry graphic, and decoration assets. |
-| [data/](./data/live-telemetry.json) | Committed telemetry snapshot and machine-readable data. |
-| [docs/](./docs/LIVE_TELEMETRY.md) | Local telemetry operations and the Gothic visual identity system. |
-| [comfyui/](./comfyui/README.md) | Reproducible ComfyUI visual direction and prompt notes. |
-| [.github/workflows/](./.github/workflows/worker-ci.yml) | CI, profile snapshot, contribution graph, contribution guard, and visual asset automation. |
-| [.github/CODEOWNERS](./.github/CODEOWNERS) | Repository path ownership declarations. |
-| [.github/dependabot.yml](./.github/dependabot.yml) | npm and GitHub Actions dependency update configuration. |
+|***[worker/](./worker/README.md)***|***Local-only FLASH Worker runtime, D1 migrations, desktop UI, API, tests, and local development tooling.***|
+|***[worker/src/](./worker/src/index.js)***|***Worker routing, telemetry collection, webhooks, sync, CopyGuard and API modules.***|
+|***[worker/test/](./worker/test/dashboard.test.js)***|***Node.js regression tests for routes, protocol, dashboard and local config.***|
+|***[screen-scaling/](./screen-scaling/README_ADAPTIVE.md)***|***Adaptive scaling agent, standalone helper, native bridges, and mobile components.***|
+|***[scripts/](./scripts/profile_svg_engine.py)***|***Telemetry, contribution SVG, calendar export, decoration build, and regression scripts.***|
+|***[profile-3d-contrib/](./profile-3d-contrib/profile-fallen-silver.svg)***|***Generated Fallen Silver contribution graphic.***|
+|***[assets/](./assets/flash-fallen-hero.svg)***|***Original profile artwork, dividers, badges, telemetry graphic, and decoration assets.***|
+|***[data/](./data/live-telemetry.json)***|***Committed telemetry snapshot and machine-readable data.***|
+|***[docs/](./docs/LIVE_TELEMETRY.md)***|***Local telemetry operations and the Gothic visual identity system.***|
+|***[comfyui/](./comfyui/README.md)***|***Reproducible ComfyUI visual direction and prompt notes.***|
+|***[.github/workflows/](./.github/workflows/worker-ci.yml)***|***CI, profile snapshot, contribution graph, contribution guard, and visual asset automation.***|
+|***[.github/CODEOWNERS](./.github/CODEOWNERS)***|***Repository path ownership declarations.***|
+|***[.github/dependabot.yml](./.github/dependabot.yml)***|***npm and GitHub Actions dependency update configuration.***|
 
-### Run the tests
+### ***𝕽𝖚𝖓 𝖙𝖍𝖊 𝖙𝖊𝖘𝖙𝖘***
 
-From the repository root:
+***From the repository root:***
 
-    cd worker
-    npm install
-    npm test
-    cd ..
+***    cd worker***
+***    npm install***
+***    npm test***
+***    cd ..***
 
-    python3 -m unittest discover -s scripts -p "test_*.py" -v
-    python3 -m unittest discover -s screen-scaling -p "test_*.py" -v
+***    python3 -m unittest discover -s scripts -p "test_*.py" -v***
+***    python3 -m unittest discover -s screen-scaling -p "test_*.py" -v***
 
-The local Worker bundle can be checked separately:
+***The local Worker bundle can be checked separately:***
 
-    cd worker
-    npm run build
-    node --check dist/worker.js
+***    cd worker***
+***    npm run build***
+***    node --check dist/worker.js***
 
-The CI workflow also validates workflow YAML and the OpenAPI contract, applies SQL migrations to an in-memory SQLite database, and builds the native Windows bridge projects against their corresponding SDK checkouts. Native CI build success does not replace testing against the actual GPU, driver, monitor, connector, and physical device.
+***The CI workflow also validates workflow YAML and the OpenAPI contract, applies SQL migrations to an in-memory SQLite database, and builds the native Windows bridge projects against their corresponding SDK checkouts. Native CI build success does not replace testing against the actual GPU, driver, monitor, connector, and physical device.***
 
-## Automation and quality
+## ***𝕬𝖚𝖙𝖔𝖒𝖆𝖙𝖎𝖔𝖓 𝖆𝖓𝖉 𝖖𝖚𝖆𝖑𝖎𝖙𝖞***
 
-| Workflow | Trigger | Purpose |
+|***Workflow***|***Trigger***|***Purpose***|
 |---|---|---|
-| [Live GitHub Profile Telemetry](./.github/workflows/live-telemetry.yml) | Scheduled at minute 13 and 43 of each hour; manual; selected source changes. | Refreshes the committed SVG and JSON profile snapshot. |
-| [Validate profile telemetry, CopyGuard and FLASH Sync](./.github/workflows/worker-ci.yml) | Relevant pushes, pull requests, and manual runs. | Runs Worker, Python, scaling, OpenAPI, migration, and native Windows build checks. |
-| [Generate Fallen Angel 3D Contribution Graph](./.github/workflows/profile-3d.yml) | Daily schedule, manual, and relevant source changes. | Generates the 3D graph, fetches the GitHub daily calendar, validates the SVG, and commits generated output and source data. |
-| [Build animated Discord profile decorations](./.github/workflows/fetch-shadow-discord-decoration.yml) | Relevant art/script/workflow changes. | Builds synchronized mobile and desktop APNG credits. |
-| [FLASH Claude Contribution Guard](./.github/workflows/claude-contribution-guard.yml) | Pull-request events targeting main. | Detects PRs or commits attributed to the exact official claude[bot] identity. |
+|***[Live GitHub Profile Telemetry](./.github/workflows/live-telemetry.yml)***|***Scheduled at minute 13 and 43 of each hour; manual; selected source changes.***|***Refreshes the committed SVG and JSON profile snapshot.***|
+|***[Validate profile telemetry, CopyGuard and FLASH Sync](./.github/workflows/worker-ci.yml)***|***Relevant pushes, pull requests, and manual runs.***|***Runs Worker, Python, scaling, OpenAPI, migration, and native Windows build checks.***|
+|***[Generate Fallen Angel 3D Contribution Graph](./.github/workflows/profile-3d.yml)***|***Daily schedule, manual, and relevant source changes.***|***Generates the 3D graph, fetches the GitHub daily calendar, validates the SVG, and commits generated output and source data.***|
+|***[Build animated Discord profile decorations](./.github/workflows/fetch-shadow-discord-decoration.yml)***|***Relevant art/script/workflow changes.***|***Builds synchronized mobile and desktop APNG credits.***|
+|***[FLASH Claude Contribution Guard](./.github/workflows/claude-contribution-guard.yml)***|***Pull-request events targeting main.***|***Detects PRs or commits attributed to the exact official claude[bot] identity.***|
 
-Generated files are committed by their owning workflows. The profile snapshot and 3D graph workflows share a concurrency group and use retry/rebase logic to reduce generated-commit races.
+***Generated files are committed by their owning workflows. The profile snapshot and 3D graph workflows share a concurrency group and use retry/rebase logic to reduce generated-commit races.***
 
-## Security and data boundaries
+## ***𝕾𝖊𝖈𝖚𝖗𝖎𝖙𝖞 𝖆𝖓𝖉 𝖉𝖆𝖙𝖆 𝖇𝖔𝖚𝖓𝖉𝖆𝖗𝖎𝖊𝖘***
 
-- **Public-data scope:** telemetry collection is based on public profile/repository data and explicitly configured repository webhooks.
-- **Separate credentials:** GitHub polling, webhook verification, manual sync, and peer federation use distinct credentials.
-- **Webhook validation:** raw-body HMAC-SHA256 verification and delivery deduplication.
-- **Peer validation:** HMAC-signed requests, short replay window, HTTPS peer URLs, bounded payloads, owner allow-lists, and idempotent batches.
-- **Local secrets:** .dev.vars, .secrets.local, and Wrangler state are local-only and excluded from Git.
-- **No false device attribution:** GitHub fork data does not expose a visitor's IP, MAC address, or hardware fingerprint.
-- **Reduced motion:** animated profile and dashboard elements provide reduced-motion handling where implemented.
+- *****Public-data scope:** telemetry collection is based on public profile/repository data and explicitly configured repository webhooks.***
+- *****Separate credentials:** GitHub polling, webhook verification, manual sync, and peer federation use distinct credentials.***
+- *****Webhook validation:** raw-body HMAC-SHA256 verification and delivery deduplication.***
+- *****Peer validation:** HMAC-signed requests, short replay window, HTTPS peer URLs, bounded payloads, owner allow-lists, and idempotent batches.***
+- *****Local secrets:** .dev.vars, .secrets.local, and Wrangler state are local-only and excluded from Git.***
+- *****No false device attribution:** GitHub fork data does not expose a visitor's IP, MAC address, or hardware fingerprint.***
+- *****Reduced motion:** animated profile and dashboard elements provide reduced-motion handling where implemented.***
 
-The local Worker adds security headers and a restrictive Content Security Policy. The optional local production-style bundle is obfuscated for build testing; obfuscation is not encryption and does not make public source confidential.
+***The local Worker adds security headers and a restrictive Content Security Policy. The optional local production-style bundle is obfuscated for build testing; obfuscation is not encryption and does not make public source confidential.***
 
-The [telemetry guide](./docs/LIVE_TELEMETRY.md) documents the GitHub snapshot, local-only runtime, authentication boundaries, and retention behavior. The [visual identity guide](./docs/VISUAL_IDENTITY.md) records the Obsidian / Fallen Angel art direction.
+***The [telemetry guide](./docs/LIVE_TELEMETRY.md) documents the GitHub snapshot, local-only runtime, authentication boundaries, and retention behavior. The [visual identity guide](./docs/VISUAL_IDENTITY.md) records the Obsidian / Fallen Angel art direction.***
 
-## Policies and ownership
+## ***𝕻𝖔𝖑𝖎𝖈𝖎𝖊𝖘 𝖆𝖓𝖉 𝖔𝖜𝖓𝖊𝖗𝖘𝖍𝖎𝖕***
 
-This repository uses a custom restrictive proprietary license for original material owned by FLASH. It is **not an open-source license** and does not grant general permission to reuse original source, README composition, original artwork, or other covered material.
+***This repository uses a custom restrictive proprietary license for original material owned by FLASH. It is **not an open-source license** and does not grant general permission to reuse original source, README composition, original artwork, or other covered material.***
 
-- [Proprietary License](./LICENSE)
-- [AI, Source Code & Automated-Use Policy](./AI-USAGE-POLICY.md)
-- [Claude contribution policy](./.github/CLAUDE-CONTRIBUTION-POLICY.md)
-- [Machine-readable TDM reservation](./.well-known/tdmrep.json)
+- ***[Proprietary License](./LICENSE)***
+- ***[AI, Source Code & Automated-Use Policy](./AI-USAGE-POLICY.md)***
+- ***[Claude contribution policy](./.github/CLAUDE-CONTRIBUTION-POLICY.md)***
+- ***[Machine-readable TDM reservation](./.well-known/tdmrep.json)***
 
-The repository's Claude guard detects the exact official bot account where GitHub attributes a PR or commit to that identity. It cannot reliably identify private AI assistance behind a human-authored commit. Owner-only merge enforcement also requires the owner to enable the documented GitHub branch ruleset and Code Owner settings.
+***The repository's Claude guard detects the exact official bot account where GitHub attributes a PR or commit to that identity. It cannot reliably identify private AI assistance behind a human-authored commit. Owner-only merge enforcement also requires the owner to enable the documented GitHub branch ruleset and Code Owner settings.***
 
-**Important platform boundary:** this repository is public. A custom license, TDM declaration, robots.txt, or crawler filter cannot disable GitHub's own platform permissions, guarantee that every crawler is blocked, or make public source confidential. Third-party images, Discord decorations, trademarks, dependencies, and external data are not claimed as FLASH-owned material.
+*****Important platform boundary:** this repository is public. A custom license, TDM declaration, robots.txt, or crawler filter cannot disable GitHub's own platform permissions, guarantee that every crawler is blocked, or make public source confidential. Third-party images, Discord decorations, trademarks, dependencies, and external data are not claimed as FLASH-owned material.***
 
-## Connect
+## ***𝕮𝖔𝖓𝖓𝖊𝖈𝖙***
 
-- GitHub: [@flashhez777](https://github.com/flashhez777)
-- BadgeMaxxer community: [Discord invite](https://discord.gg/DTEBqvv9fb)
-- Repository automation and releases: [GitHub Actions](https://github.com/flashhez777/flashhez777/actions)
+- ***GitHub: [@flashhez777](https://github.com/flashhez777)***
+- ***BadgeMaxxer community: [Discord invite](https://discord.gg/DTEBqvv9fb)***
+- ***Repository automation and releases: [GitHub Actions](https://github.com/flashhez777/flashhez777/actions)***
 
 <div align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Garnet and ash-silver gothic filigree divider" />
