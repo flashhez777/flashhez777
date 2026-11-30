@@ -46,8 +46,9 @@ python3 adaptive_scaling.py reset
 ```
 
 The agent prompts before changing display state; `--yes` opts into unattended
-application. It stores a best-effort local rollback snapshot. Use `reset` to
-restore the saved NVIDIA GPUScaling value or reset the XRandR transform to 1:1.
+application. It stores a local rollback snapshot before changing the output. Use
+`reset` to restore the saved NVIDIA GPUScaling value or reset the XRandR output
+to its previously active mode and position with a 1:1 transform.
 
 ### Provider matrix
 

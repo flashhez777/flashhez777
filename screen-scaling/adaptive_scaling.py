@@ -18,6 +18,7 @@ from pathlib import Path
 
 LEVELS = ("stretched", "by_gpu", "no_aspect_ratio", "aspect_ratio")
 VENDORS = ("nvidia", "amd", "intel", "apple", "qualcomm", "mediatek", "samsung", "unknown")
+DEFAULT_PLATFORM = {"Windows":"windows", "Linux":"linux", "Darwin":"macos"}.get(platform.system(), "linux")
 
 def run(command, *, input_text=None, check=True, timeout=20):
     result = subprocess.run(command, input=input_text, text=True, capture_output=True, check=False, timeout=timeout)
@@ -40,7 +41,7 @@ def detect_linux_gpus():
     found = []
     drm = Path("/sys/class/drm")
     if drm.exists():
-        for card in sorted(drm.glob("card[0-9]")):
+        for card in sorted((p for p in drm.glob("card[0-9]*") if p.name[4:].isdigit())):
             vendor_file = card / "device" / "vendor"
             device_file = card / "device" / "device"
             if not vendor_file.exists():
@@ -223,14 +224,30 @@ def apply_xrandr(plan, output):
     transform = plan["transform"]
     sx, sy = transform["scale_x"], transform["scale_y"]
     ox, oy = round(transform["offset_x"]), round(transform["offset_y"])
+    source = plan["source"]
     target = plan["target"]
-    # Save the current screen state before mutating the output.
+    # Save the selected output's original mode and position before mutating it.
     snapshot = run(["xrandr","--query"],check=False).stdout
+    output_line = next((line for line in snapshot.splitlines()
+                        if line.startswith(output + " connected")), None)
+    if output_line is None:
+        raise RuntimeError(f"Display output {output!r} is not connected.")
+    geometry = next((part for part in output_line.split()
+                     if "x" in part and "+" in part and part[0].isdigit()), None)
+    original_mode = geometry.split("+", 1)[0] if geometry else None
+    original_position = None
+    if geometry:
+        pieces = geometry.split("+")
+        if len(pieces) >= 3:
+            original_position = pieces[1] + "x" + pieces[2]
     state_dir().mkdir(parents=True,exist_ok=True)
     (state_dir()/"last-display-backup.json").write_text(json.dumps({
-        "provider":"xrandr","output":output,"query":snapshot
+        "provider":"xrandr","output":output,"original_mode":original_mode,
+        "original_position":original_position,"query":snapshot
     },indent=2),encoding="utf-8")
-    command = ["xrandr","--output",output,"--scale",f"{sx:.6f}x{sy:.6f}","--pos",f"{ox}x{oy}","--fb",f"{target['width']}x{target['height']}"]
+    command = ["xrandr","--output",output,"--mode",f"{source['width']}x{source['height']}",
+               "--scale",f"{sx:.6f}x{sy:.6f}","--pos",f"{ox}x{oy}",
+               "--fb",f"{target['width']}x{target['height']}"]
     run(command)
     return {"provider":"xrandr","command":command,"note":"X11 output transform applied; this is not a vendor-driver GPUScaling toggle."}
 
@@ -273,6 +290,8 @@ def apply_plan(plan, output=None, nvidia_dpy=0):
         if result.returncode:
             raise RuntimeError((result.stderr or result.stdout).strip())
         return json.loads(result.stdout)
+    if os_name == "darwin":
+        raise RuntimeError("macOS display scaling is not implemented by this agent yet.")
     raise RuntimeError("Use the Android or iOS companion for application-scoped phone scaling.")
 
 def reset_last():
@@ -285,7 +304,13 @@ def reset_last():
             raise RuntimeError("Previous NVIDIA setting was not readable; refusing guessed reset.")
         run(["nvidia-settings","--assign",f"{backup['target']}={backup['previous_value']}"])
     elif backup["provider"] == "xrandr":
-        run(["xrandr","--output",backup["output"],"--scale","1x1"])
+        command = ["xrandr","--output",backup["output"]]
+        if backup.get("original_mode"):
+            command += ["--mode",backup["original_mode"]]
+        if backup.get("original_position"):
+            command += ["--pos",backup["original_position"]]
+        command += ["--scale","1x1"]
+        run(command)
     else:
         raise RuntimeError("Unknown backup provider.")
     path.unlink(missing_ok=True)
@@ -297,7 +322,7 @@ def main(argv=None):
     subs.add_parser("detect")
     plan = subs.add_parser("plan")
     for item in (plan,):
-        item.add_argument("--platform",choices=("windows","linux","android","ios","macos"),default=platform.system().lower())
+        item.add_argument("--platform",choices=("windows","linux","android","ios","macos"),default=DEFAULT_PLATFORM)
         item.add_argument("--gpu-vendor",choices=VENDORS)
         item.add_argument("--scaling-level",choices=LEVELS,required=True)
         item.add_argument("--source",required=True,help="WIDTHxHEIGHT")
@@ -350,7 +375,8 @@ def main(argv=None):
         if args.api_url:
             result = api_plan(args.api_url,payload,args.api_token)
             plan_result = result
-            plan_data = {**payload,"transform":result["transform"],"effective_mode":result["effective_mode"]}
+            plan_data = {**payload,"source":result["source"],"target":result["target"],
+                         "transform":result["transform"],"effective_mode":result["effective_mode"]}
         else:
             plan_data = calculate_plan(payload)
             plan_result = {"accepted":True,**plan_data}

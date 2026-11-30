@@ -8,6 +8,7 @@ on:
     paths:
       - "worker/**"
       - "scripts/**"
+      - "screen-scaling/**"
       - ".github/workflows/worker-ci.yml"
       - ".github/workflows/claude-contribution-guard.yml"
       - ".github/CODEOWNERS"
@@ -18,6 +19,7 @@ on:
     paths:
       - "worker/**"
       - "scripts/**"
+      - "screen-scaling/**"
       - ".github/workflows/worker-ci.yml"
       - ".github/workflows/claude-contribution-guard.yml"
       - ".github/CODEOWNERS"
@@ -51,6 +53,7 @@ jobs:
           node --check worker/setup.mjs
           node --test worker/test/*.test.js
           python -m unittest discover -s scripts -p "test_*.py" -v
+          python -m unittest discover -s screen-scaling -p "test_*.py" -v
       - name: Install Worker build dependencies
         working-directory: worker
         run: npm install --no-audit --no-fund
