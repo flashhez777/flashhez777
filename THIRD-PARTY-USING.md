@@ -1,144 +1,156 @@
-# FLASH — Third-Party Materials and Use Policy
+# FLASH — Third-Party Materials, Dependencies and Use Policy
 
-**Version:** 1.0  
-**Effective:** 2026-11-30
+**Version:** 2.0  
+**Effective:** 2026-11-30  
+**Scope:** All source files, generated output, assets, builds, documentation and contributions in this repository.
 
-The [LICENSE](./LICENSE) covers only original material that flashhez777 owns
-or is authorized to license. It does not absorb, replace or override the
-terms of a third-party component.
+The [LICENSE](./LICENSE) covers only first-party material that flashhez777
+owns or is authorized to license. It does not absorb, replace or override
+third-party licenses, terms, privacy rights, publicity rights, trademarks,
+database rights or other rights.
 
-## 1. Core rule
+## 1. Mandatory provenance rule
 
-Before copying, embedding, modifying, redistributing or commercially using a
-third-party item, verify its owner, current license or terms, permitted use,
-redistribution rights, attribution/notice requirements and modification rules.
-Public availability on a CDN, GitHub, Discord, a package registry or a search
-engine does not make an item public domain.
+Before copying, embedding, modifying, redistributing, training on, or
+commercially using an external item, establish:
+1. the original creator and current rights holder;
+2. the exact source URL and retrieved/version date;
+3. the license, terms or explicit permission that applies;
+4. whether modification, embedding, redistribution and commercial use are
+   permitted;
+5. attribution, notice, source-offer and share-alike requirements; and
+6. whether the item contains personal data, an identifiable portrait,
+   a trademark, a credential or confidential information.
 
-## 2. Identified third-party material
+A public URL, CDN response, repository, package registry, image search
+result or accessible API does not mean public domain or unrestricted reuse.
 
-### Discord avatars, decorations and identity assets
+## 2. Identified platforms, assets and services
 
-The profile artwork may include Discord-served avatars, portraits, decoration
-animations, names, usernames, logos or other material associated with Discord
-users. Those assets remain owned or controlled by their respective creators,
-users or licensors. The repository's visual composition does not transfer
-ownership of a portrait or decoration to FLASH.
+### 2.1 Discord and user-supplied profile assets
 
-Do not extract, republish, sell, alter or use an individual's portrait or a
-Discord decoration outside the permissions granted by its owner and the
-applicable Discord terms. Displaying an asset supplied for a credit card is
-not a blanket redistribution license.
+Discord-served avatars, portraits, usernames, profile decorations, badges,
+logos and other user-associated media remain subject to the relevant
+creator's, user's, licensor's and platform's rights and terms. A supplied
+avatar or decoration may be displayed for the particular project purpose
+authorized by its source; that does not grant blanket permission to extract,
+sell, republish, train on, or reuse it elsewhere.
 
-### Discord gg sans typeface
+Do not infer that a person has assigned copyright or publicity rights by
+appearing in a public CDN URL. Preserve attribution where required and
+remove or replace an item when its provenance or authorization is disputed.
 
-Discord identifies gg sans as its custom default typeface and states that it
-is not open source. The Discord credit SVGs reference the gg sans family name
-first in a CSS/SVG fallback stack; this repository does not bundle, embed,
-download or redistribute Discord font software.
+### 2.2 Discord gg sans typography
 
-If gg sans is not already available in the viewing environment, the renderer
-uses the listed Helvetica/Arial sans-serif fallbacks. Do not add Discord font
-binaries to this repository without a license that expressly permits the
-intended distribution and use.
+Discord identifies **gg sans** as its custom default typeface and states
+that it is not an open-source font. The visual assets and local dashboard
+may list `gg sans` first in a CSS/SVG font stack, followed by
+`Helvetica Neue`, `Helvetica`, `Arial` and generic `sans-serif`
+fallbacks.
 
-Official notice:
+This repository does not bundle, embed, host, convert, subset, or
+redistribute gg sans font files. Referencing a family name is not a grant
+of permission to distribute the font. When gg sans is not installed or
+available in a viewer, the renderer uses the listed system fallback.
+
+Official reference:
 https://support.discord.com/hc/en-us/articles/9507780972951-gg-sans-Font-Update-FAQ
 
-### Discord trademarks and platform identity
+### 2.3 GitHub names, logos, avatars and public data
 
-Discord names, logos, interface elements, badges and other marks remain
-subject to Discord's trademark and brand rules. References identify a
-platform or source and do not imply sponsorship, endorsement or affiliation.
+GitHub names, logos, service marks, profile images, public profile data,
+repository metadata, API responses and event information remain subject to
+GitHub's applicable terms, API policies and trademark rules. Use official
+interfaces and document the source and retrieval time where relevant.
 
-### GitHub, profile data and badges
+Displaying a GitHub badge or metric does not imply GitHub endorsement.
+Do not claim access to private profile, device, visitor, network or identity
+data that the public interfaces do not provide.
 
-GitHub names, logos, marks, API responses, contribution information, profile
-data and service interfaces remain subject to GitHub's terms, documentation
-and applicable third-party rights. The contribution graph uses GitHub
-contribution-calendar data; FLASH claims no ownership of GitHub's service,
-API, trademarks or underlying user activity data. Shields.io badge images
-and third-party badge content remain subject to their own terms.
+Official terms:
+https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 
-### Upstream 3D contribution generator
+### 2.4 External badges, CDNs and hosted services
 
-The workflow checks out
-[yoshi389111/github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib)
-at pinned revision 7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39. The upstream
-LICENSE declares the MIT License and copyright (c) 2021 SATO, Yoshiyuki.
+Shields.io badges, remote images, APIs, font services and CDN assets are
+third-party responses. They remain subject to the service's current terms,
+availability, rate limits, privacy practices and content rights. A remote
+reference does not make the asset first-party or grant an offline
+redistribution license.
 
-The upstream MIT license remains separate from this FLASH proprietary
-license. It permits use, modification, distribution, sublicensing and sale
-of that upstream software subject to inclusion of its copyright and
-permission notice, and provides the software without warranty. FLASH's
-original modifications and composition do not claim ownership of the
-upstream code.
+### 2.5 Software packages, build tools and GitHub Actions
 
-MIT license source:
-https://github.com/yoshi389111/github-profile-3d-contrib/blob/7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39/LICENSE
+JavaScript packages, Python packages, native toolchains, browser tools,
+FFmpeg, image libraries, GitHub-hosted actions, runner images and upstream
+generator projects retain their own licenses and notices. Their obligations
+are version-specific.
 
-### Google Fonts and authored typography
+Before a release or redistribution of a bundle:
+- inspect lockfiles and exact resolved dependency versions;
+- record SPDX identifiers and license texts where available;
+- preserve required copyright, attribution and NOTICE files;
+- evaluate copyleft, source-offer, patent, attribution and notice duties;
+- pin third-party Actions to reviewed immutable revisions where feasible;
+- review transitive dependencies and install/build scripts; and
+- retain an inventory of software included in the shipped artifact.
 
-The local dashboard imports UnifrakturMaguntia from Google Fonts for its
-gothic visual theme. The externally served font remains subject to its own
-font license and delivery terms. FLASH does not claim ownership of Google
-Fonts or the upstream typeface.
+A package manifest or a dependency name alone is not proof of license
+compatibility. Do not claim that every dependency has been audited unless
+the exact release inventory has been reviewed.
 
-No external font file should be copied into the repository unless its
-license and required notices have been reviewed. Discord's gg sans binary
-is not downloaded or bundled by this repository.
+## 3. Font and asset handling
 
-## 3. Software dependencies
+Prefer system fonts or fonts with an explicit, compatible license. Do not
+copy a proprietary font into this repository merely because a CSS family
+name can be referenced. Do not remove notices, watermarks or attribution
+from third-party artwork. Do not embed an image or animation unless its
+license or permission allows that form of distribution.
 
-The local Worker declares Wrangler, esbuild and javascript-obfuscator as
-direct development dependencies in worker/package.json. Each dependency,
-transitive package and build tool remains under its own license and notices.
-A package manifest is not a replacement for the package's actual license.
+Generated artwork may combine first-party composition with a user-supplied
+portrait, logo, reference image, hosted font or other external element.
+Track the rights for each layer separately.
 
-Before redistributing a bundled build, review the exact installed dependency
-versions, their licenses, notices and special redistribution conditions.
-The repository may also use GitHub-hosted Actions, runner images, Python
-packages, FFmpeg, CairoSVG, browser tooling or other build-time software.
-Their rights and obligations are separate from this License. Consult each
-workflow, package manifest, pinned action revision and dependency metadata
-for the exact version in use.
+## 4. Contributor intake
 
-## 4. Third-party data and external services
+A contributor must be authorized to submit each item in a pull request.
+For third-party material, include:
+- exact upstream URL or package coordinates and version;
+- creator/rightsholder and license or permission basis;
+- required attribution and notice text;
+- modifications or transformations applied;
+- any share-alike or source-distribution obligations; and
+- confirmation that submission and intended repository visibility are
+  compatible with the permission.
 
-Public GitHub data, Discord CDN responses, external profile assets, API
-responses, hosted fonts and badge-service responses are not converted into
-FLASH-owned content by downloading or rendering them. Use each source only
-through documented interfaces and within its applicable terms, rate limits,
-privacy requirements and permissions. Do not claim a data source is
-authoritative beyond what it actually provides.
+Do not submit employer/customer source, private repositories, unreleased
+assets, credentials, private personal data, or confidential material without
+authority and the required agreement. Do not assume a contribution transfers
+copyright to the maintainer.
 
-## 5. Contributions and asset submissions
+## 5. No implied endorsement or sublicense
 
-A contributor must have permission to submit every third-party item included
-in a pull request. Include its source URL, creator/rightsholder, license or
-permission basis, attribution requirements and modification history where
-relevant.
+Third-party names, marks and assets are used only for identification,
+compatibility, attribution or the specific purpose permitted by their owners.
+Nothing here grants a sublicense, assigns a mark, or suggests endorsement
+of FLASH by Discord, GitHub, a package author, a font creator or another
+rights holder.
 
-Do not submit assets downloaded from a CDN without redistribution rights,
-unlicensed fonts, portraits, decorations, logos or music, proprietary
-employer/customer assets, credentials, private data, or assets with
-incompatible license obligations. The Owner may decline or remove material
-whose provenance or permission cannot be established.
+## 6. Conflicts and removal
 
-## 6. No implied endorsement or sublicensing
+If a license conflict, provenance gap, takedown request or rights issue is
+identified, pause distribution of the affected asset, preserve the relevant
+source and build record, and review the issue privately. Remove or replace
+the material where required. Do not reproduce private claims or personal
+data in public issue reports.
 
-Third-party marks and services are used only for identification,
-compatibility, attribution or the specific purpose permitted by their
-owners. Nothing in this policy grants a sublicense to a third-party asset
-or suggests that its owner endorses FLASH or this repository.
+Report a concern with the repository path, commit, asset URL, rights holder
+and factual basis at:
+https://github.com/flashhez777/flashhez777
 
-## 7. Reporting a rights issue
+## 7. Relationship to other policies
 
-Report an asset, attribution or licensing concern through
-https://github.com/flashhez777 with the exact repository path, commit,
-source URL and the rights issue. Avoid posting private personal data or
-confidential information in a public issue.
-
-This policy is a repository notice, not a warranty that every upstream
-license or permission remains unchanged. Verify current upstream terms before
-each new redistribution or commercial deployment.
+This document supplements [LICENSE](./LICENSE),
+[LICENSING.md](./LICENSING.md), [AI-USING-POLICY.md](./AI-USING-POLICY.md),
+[POLICY.md](./POLICY.md) and any applicable signed NDA or contributor
+agreement. For third-party content, the applicable third-party license and
+law control over this repository's first-party rights reservation.

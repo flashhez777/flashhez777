@@ -1,7 +1,7 @@
-<div align="center">
+<div align="center" style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
   <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — animated fallen angel with vast wings shifting from luminous white to ash silver, a fractured halo and moonlit gothic cathedral" />
 
-  <h1 aria-label="FLASH · THE FALLEN ANGEL"><strong><em>✦ 𝕱𝕷𝕬𝕾𝕳 · 𝕿𝕳𝕰 𝕱𝕬𝕷𝕷𝕰𝕹 𝕬𝕹𝕲𝕰𝕷 ✦</em></strong></h1>
+  <h1 aria-label="FLASH · THE FALLEN ANGEL"><strong><em>✦ FLASH · THE FALLEN ANGEL ✦</em></strong></h1>
   <p><strong><em>OBSIDIAN SYSTEMS · GOTHIC ENGINEERING · DARKCORE VISUALS</em></strong></p>
   <p><strong><em>Cross-platform engineering · GPU and display systems · APIs · Observability · Automation · Visual tooling · Obsidian design</em></strong></p>
 
@@ -31,11 +31,11 @@
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Garnet and ash-silver gothic filigree divider" />
 </p>
 
-## ***𝕹𝖆𝖛𝖎𝖌𝖆𝖙𝖎𝖔𝖓***
+## ***Navigation***
 
 [Overview](#overview) · [Projects](#projects) · [Telemetry](#1-live-telemetry--flash-sync) · [CopyGuard](#2-copyguard-and-repository-activity) · [Adaptive Scaling](#3-flash-adaptive-scaling) · [Fallen Silver graph](#4-fallen-silver-3d-contribution-graph) · [Creative pipeline](#5-visual-and-creative-pipeline) · [Development](#engineering-and-development) · [Automation](#automation-and-quality) · [Security](#security-and-data-boundaries) · [Policies](#policies-and-ownership)
 
-## ***𝕺𝖛𝖊𝖗𝖛𝖎𝖊𝖜***
+## ***Overview***
 
 ***This repository is the public GitHub profile and engineering workspace for **FLASH**. It combines cross-platform systems experiments, display and GPU tooling, a telemetry and synchronization service, repository activity analysis, automation, and original visual assets.***
 
@@ -56,13 +56,13 @@
 </p>
 <p align="center">
   <a href="./assets/flash-3d-badges.svg">
-    <img src="./assets/flash-3d-badges.svg" width="100%" alt="FLASH three-dimensional silver technology badges — full-width animated artwork" />
+    <img src="./assets/flash-3d-badges.svg" width="100%" alt="FLASH 4K UHD fully animated three-dimensional silver technology badges" />
   </a>
 </p>
 
-## ***𝕻𝖗𝖔𝖏𝖊𝖈𝖙𝖘***
+## ***Projects***
 
-### ***1. 𝕷𝖎𝖛𝖊 𝖙𝖊𝖑𝖊𝖒𝖊𝖙𝖗𝖞 & 𝕱𝕷𝕬𝕾𝕳 𝕾𝖞𝖓𝖈***
+### ***1. Live telemetry & FLASH Sync***
 
 *****A public-data observability pipeline with a committed GitHub Actions snapshot and a local-only Worker runtime.*****
 
@@ -112,7 +112,7 @@
 
 ***The first local command creates an ignored local-only Wrangler configuration from the committed template. The local database is persisted below `worker/.wrangler/state`. Optional authenticated GitHub polling settings belong in `worker/.dev.vars`; never commit that file. See the [local Worker guide](./worker/README.md) and [local telemetry guide](./docs/LIVE_TELEMETRY.md).***
 
-### ***2. 𝕮𝖔𝖕𝖞𝕲𝖚𝖆𝖗𝖉 𝖆𝖓𝖉 𝖗𝖊𝖕𝖔𝖘𝖎𝖙𝖔𝖗𝖞 𝖆𝖈𝖙𝖎𝖛𝖎𝖙𝖞***
+### ***2. CopyGuard and repository activity***
 
 *****A public-data review and audit workspace for repository activity.*****
 
@@ -130,7 +130,7 @@
 
 ***Implementation and tests: [CopyGuard collector](./worker/src/copyguard-activity.js), [CopyGuard UI](./worker/src/copyguard-ui.js), [Worker route handlers](./worker/src/index.js), and [CopyGuard tests](./worker/test/copyguard-activity.test.js).***
 
-### ***3. 𝕱𝕷𝕬𝕾𝕳 𝕬𝖉𝖆𝖕𝖙𝖎𝖛𝖊 𝕾𝖈𝖆𝖑𝖎𝖓𝖌***
+### ***3. FLASH Adaptive Scaling***
 
 *****A display-scaling control plane paired with device-local providers.*****
 
@@ -176,7 +176,7 @@
 
 ***A successful API plan is not a successful hardware operation. Confirm actual behavior on the target display, GPU, driver, connector, and operating system.***
 
-### ***4. 𝕱𝖆𝖑𝖑𝖊𝖓 𝕾𝖎𝖑𝖛𝖊𝖗 3𝕯 𝖈𝖔𝖓𝖙𝖗𝖎𝖇𝖚𝖙𝖎𝖔𝖓 𝖌𝖗𝖆𝖕𝖍***
+### ***4. Fallen Silver 3D contribution graph***
 
 ***The Fallen Silver contribution graph now targets a 3840 × 2160 (4K UHD) SVG canvas. Its original 1280 × 850 coordinate system and isometric cube geometry are retained with centered, aspect-ratio-preserving rendering; the wider canvas does not stretch or rewrite contribution data.***
 
@@ -184,7 +184,7 @@
 
 <div align="center">
   <a href="https://raw.githubusercontent.com/flashhez777/flashhez777/main/profile-3d-contrib/profile-fallen-silver.svg">
-    <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Fallen Silver 3D contribution calendar with individually linked daily cubes and a language chart" />
+    <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="4K UHD animated Fallen Silver 3D contribution calendar with 365 individually animated and linked daily cubes" />
   </a>
   <p>
     <a href="./profile-3d-contrib/profile-fallen-silver.svg">Open the SVG artifact</a> ·
@@ -198,11 +198,11 @@
 
 ***The generator fetches daily contribution data from GitHub GraphQL, validates date/count/level alignment against the rendered calendar, and rejects mismatched totals. GitHub's contribution calendar is day-granular: it does not provide the exact clock time of each contribution event. Tooltips therefore show the UTC day window rather than fabricated event timestamps.***
 
-***The committed SVG records its actual count source in metadata: `github-graphql` when the exact daily GraphQL export was supplied, or `svg-height-compatibility` when counts were reconstructed from the original 3D cube geometry. The current artifact explicitly reports the latter mode; it is not presented as a fresh GraphQL export. Both modes remain day-granular and do not contain individual contribution event timestamps.***
+***The committed SVG records its actual count source in metadata: `github-graphql` when the exact daily GraphQL export was supplied, or `svg-height-compatibility` when counts were reconstructed from the original 3D cube geometry. The current artifact uses the 3840 × 2160 UHD canvas; its exact contribution-count source remains declared in metadata and is not presented as a fresh GraphQL export unless verified by the workflow. Both modes remain day-granular and do not contain individual contribution event timestamps.***
 
 ***The generator workflow and regression checks are maintained in [profile-3d.yml](./.github/workflows/profile-3d.yml), [profile_svg_engine.py](./scripts/profile_svg_engine.py), [fetch_profile_calendar.py](./scripts/fetch_profile_calendar.py), and [test_profile_svg_engine.py](./scripts/test_profile_svg_engine.py). The SVG is a generated artifact and may lag the newest source-engine revision until the scheduled or manual generator workflow completes.***
 
-### ***5. 𝖁𝖎𝖘𝖚𝖆𝖑 𝖆𝖓𝖉 𝖈𝖗𝖊𝖆𝖙𝖎𝖛𝖊 𝖕𝖎𝖕𝖊𝖑𝖎𝖓𝖊***
+### ***5. Visual and creative pipeline***
 
 *****Discord decoration composition*****
 
@@ -217,7 +217,7 @@
 
 ***The pipeline downloads the configured source animations, normalizes playback timing, composites the desktop/mobile layouts, validates APNG output, and commits generated assets. Third-party portraits, decorations, logos, and platform assets remain subject to their respective owners' rights.***
 
-***The Discord credit-card labels now use a gg sans-first font stack with standard sans-serif fallbacks. Discord identifies gg sans as its default custom typeface and states that it is not open source; this repository references the font family name only and does not bundle or redistribute Discord font files.***
+***All profile SVG typography and the local dashboard now use a gg sans-first font stack with standard sans-serif fallbacks. Discord identifies gg sans as its default custom typeface and states that it is not open source; this repository references the font family name only and does not bundle or redistribute Discord font files.***
 
 *****ComfyUI art direction*****
 
@@ -225,7 +225,7 @@
 
 ***The guide includes a prompt, negative prompt, 16:9 composition requirements, output guidance, and seed/model/version metadata recommendations. It is an art-direction document, not a claim that a hosted ComfyUI job runs continuously.***
 
-## ***𝕷𝖎𝖛𝖊 𝖕𝖗𝖔𝖋𝖎𝖑𝖊 𝖘𝖓𝖆𝖕𝖘𝖍𝖔𝖙***
+## ***Live profile snapshot***
 
 ***The profile uses a committed SVG and JSON snapshot generated by GitHub Actions; no hosted Worker is required.***
 
@@ -242,7 +242,7 @@
 
 *****Follower count setup:** GitHub returns `0` for follower/following totals on profiles with the private-profile setting unless the request is authenticated as that same account. When the card says `HIDDEN`, create a repository Actions secret named `PROFILE_GITHUB_TOKEN` using a token issued by `flashhez777`: open **Settings → Secrets and variables → Actions → New repository secret**. The collector verifies that `/user` identifies as `flashhez777` before publishing the count. The token is read from the Actions secret at run time and is never written to the SVG or JSON. After saving the secret, run the [Live GitHub Profile Telemetry workflow](./.github/workflows/live-telemetry.yml) once; subsequent scheduled runs refresh it automatically.***
 
-## ***𝕰𝖓𝖌𝖎𝖓𝖊𝖊𝖗𝖎𝖓𝖌 𝖆𝖓𝖉 𝖉𝖊𝖛𝖊𝖑𝖔𝖕𝖒𝖊𝖓𝖙***
+## ***Engineering and development***
 
 |***Area***|***Technologies and source***|
 |---|---|
@@ -254,7 +254,7 @@
 |***Creative pipeline***|***ComfyUI workflow guidance, raster assets, authored SVG composition, and APNG generation.***|
 |***Automation***|***GitHub Actions, Python unittest, Node.js test runner, YAML validation, and local build checks.***|
 
-### ***𝕽𝖊𝖕𝖔𝖘𝖎𝖙𝖔𝖗𝖞 𝖒𝖆𝖕***
+### ***Repository map***
 
 |***Path***|***Contents***|
 |---|---|
@@ -272,7 +272,7 @@
 |***[.github/CODEOWNERS](./.github/CODEOWNERS)***|***Repository path ownership declarations.***|
 |***[.github/dependabot.yml](./.github/dependabot.yml)***|***npm and GitHub Actions dependency update configuration.***|
 
-### ***𝕽𝖚𝖓 𝖙𝖍𝖊 𝖙𝖊𝖘𝖙𝖘***
+### ***Run the tests***
 
 ***From the repository root:***
 
@@ -292,19 +292,19 @@
 
 ***The CI workflow also validates workflow YAML and the OpenAPI contract, applies SQL migrations to an in-memory SQLite database, and builds the native Windows bridge projects against their corresponding SDK checkouts. Native CI build success does not replace testing against the actual GPU, driver, monitor, connector, and physical device.***
 
-## ***𝕬𝖚𝖙𝖔𝖒𝖆𝖙𝖎𝖔𝖓 𝖆𝖓𝖉 𝖖𝖚𝖆𝖑𝖎𝖙𝖞***
+## ***Automation and quality***
 
 |***Workflow***|***Trigger***|***Purpose***|
 |---|---|---|
 |***[Live GitHub Profile Telemetry](./.github/workflows/live-telemetry.yml)***|***Scheduled at minute 13 and 43 of each hour; manual; selected source changes.***|***Refreshes the committed SVG and JSON profile snapshot.***|
 |***[Validate profile telemetry, CopyGuard and FLASH Sync](./.github/workflows/worker-ci.yml)***|***Relevant pushes, pull requests, and manual runs.***|***Runs Worker, Python, scaling, OpenAPI, migration, and native Windows build checks.***|
-|***[Generate Fallen Angel 3D Contribution Graph](./.github/workflows/profile-3d.yml)***|***Daily schedule, manual, and relevant source changes.***|***Generates the 3D graph, fetches the GitHub daily calendar, validates the SVG, and commits generated output and source data.***|
+|***[Generate Fallen Angel 4K Animated 3D Contribution Graph](./.github/workflows/profile-3d.yml)***|***Daily schedule, manual, and relevant source changes.***|***Generates the 3D graph, fetches the GitHub daily calendar, validates the SVG, and commits generated output and source data.***|
 |***[Build animated Discord profile decorations](./.github/workflows/fetch-shadow-discord-decoration.yml)***|***Relevant art/script/workflow changes.***|***Builds synchronized mobile and desktop APNG credits.***|
 |***[FLASH Claude Contribution Guard](./.github/workflows/claude-contribution-guard.yml)***|***Pull-request events targeting main.***|***Detects PRs or commits attributed to the exact official claude[bot] identity.***|
 
 ***Generated files are committed by their owning workflows. The profile snapshot and 3D graph workflows share a concurrency group and use retry/rebase logic to reduce generated-commit races.***
 
-## ***𝕾𝖊𝖈𝖚𝖗𝖎𝖙𝖞 𝖆𝖓𝖉 𝖉𝖆𝖙𝖆 𝖇𝖔𝖚𝖓𝖉𝖆𝖗𝖎𝖊𝖘***
+## ***Security and data boundaries***
 
 - *****Public-data scope:** telemetry collection is based on public profile/repository data and explicitly configured repository webhooks.***
 - *****Separate credentials:** GitHub polling, webhook verification, manual sync, and peer federation use distinct credentials.***
@@ -318,7 +318,7 @@
 
 ***The [telemetry guide](./docs/LIVE_TELEMETRY.md) documents the GitHub snapshot, local-only runtime, authentication boundaries, and retention behavior. The [visual identity guide](./docs/VISUAL_IDENTITY.md) records the Obsidian / Fallen Angel art direction.***
 
-## ***𝕻𝖔𝖑𝖎𝖈𝖎𝖊𝖘 𝖆𝖓𝖉 𝖔𝖜𝖓𝖊𝖗𝖘𝖍𝖎𝖕***
+## ***Policies and ownership***
 
 ***Original FLASH material is covered by a custom proprietary, restricted-use rights reservation. It is not an open-source license and grants no general public reuse permission beyond rights independently required by law or GitHub's platform terms.***
 
@@ -327,14 +327,15 @@
 - ***[Third-party materials and use policy](./THIRD-PARTY-USING.md)***
 - ***[AI, model-training and automated-use policy](./AI-USING-POLICY.md)***
 - ***[Repository, confidentiality, NDA and restricted-access policy](./POLICY.md)***
+- ***[FLASH one-way NDA execution template](./NDA-TEMPLATE.md)***
 - ***[Claude contribution policy](./.github/CLAUDE-CONTRIBUTION-POLICY.md)***
 - ***[Machine-readable TDM reservation](./.well-known/tdmrep.json)***
 
 ***The Claude guard detects the exact official bot account where GitHub attributes a PR or commit to that identity; it cannot reliably identify private AI assistance behind a human-authored commit. Owner-only merge enforcement also requires an active GitHub branch ruleset and Code Owner review setting. The policy documents describe the required configuration; they do not activate GitHub repository settings by themselves.***
 
-*****Public-repository boundary:** this repository is public. A license notice, TDM reservation, robots.txt, crawler filter or NDA policy cannot make already-public source confidential, erase GitHub's platform permissions, or guarantee that every crawler is blocked. Actual confidential source, credentials and trade secrets must remain in a private repository or other access-controlled system and be disclosed only under a separately executed agreement. Third-party images, Discord decorations, trademarks, fonts, dependencies and external data are not claimed as FLASH-owned material.***
+*****Public-repository boundary:** this repository is public. A license notice, TDM reservation, robots.txt, crawler filter or unsigned NDA template cannot make already-public source confidential, erase GitHub's platform permissions, or guarantee that every crawler is blocked. Use the NDA template only for specifically identified non-public material and only after both parties complete and sign it. Actual confidential source, credentials and trade secrets must remain in a private repository or other access-controlled system and be disclosed only under a separately executed agreement. Third-party images, Discord decorations, trademarks, fonts, dependencies and external data are not claimed as FLASH-owned material.***
 
-## ***𝕮𝖔𝖓𝖓𝖊𝖈𝖙***
+## ***Connect***
 
 - ***GitHub: [@flashhez777](https://github.com/flashhez777)***
 - ***BadgeMaxxer community: [Discord invite](https://discord.gg/DTEBqvv9fb)***

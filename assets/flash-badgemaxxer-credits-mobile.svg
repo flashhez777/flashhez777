@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1050" viewBox="0 0 780 1050" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1050" viewBox="0 0 780 1050" role="img" aria-labelledby="title desc" style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;">
 <title id="title">Profile cards · mobile</title>
 <desc id="desc">Three stacked circular profiles: Shadow with an animated Discord collectible and muted garnet orbit rings, wept with an animated silver orbit ring and butterfly collectible, and rockykln with an animated Discord collectible and muted plum-silver orbit rings.</desc>
 <defs><filter id="rockyAsh" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>

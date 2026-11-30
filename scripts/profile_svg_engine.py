@@ -22,7 +22,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 Q = lambda name: f"{{{SVG_NS}}}{name}"
 ET.register_namespace("", SVG_NS)
 
-ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V4"
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V5"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 TRANSFORM_RE = re.compile(
     r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
@@ -37,7 +37,11 @@ RGB_COLOR_RE = re.compile(
 )
 
 CSS = r"""
-/* FLASH language-aware motion layer — engine v4 */
+/* FLASH language-aware motion layer — engine v5 */
+* {
+  font-family: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-style: normal !important;
+}
 .language-slice {
   stroke-width: 2.4px;
   stroke-opacity: .84;
@@ -95,7 +99,9 @@ CSS = r"""
 }
 .flash-day-cube {
   opacity: .96;
-  animation: flashDayPulse 12s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flashDayMotion 12s ease-in-out infinite;
   animation-delay: var(--flash-delay, 0s);
 }
 .flash-day-link:hover .cont-top-0,
@@ -138,9 +144,9 @@ CSS = r"""
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
 }
-@keyframes flashDayPulse {
-  0%, 100% { opacity: .91; }
-  50% { opacity: 1; }
+@keyframes flashDayMotion {
+  0%, 100% { opacity: .88; transform: translateY(0px) scale(1); }
+  50% { opacity: 1; transform: translateY(-1.35px) scale(1.015); }
 }
 @keyframes flashRadarBreath {
   0%, 100% { fill-opacity: .42; }
@@ -830,6 +836,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             "/* FLASH language-aware motion layer — engine v2 */",
             "/* FLASH language-aware motion layer — engine v3 */",
             "/* FLASH language-aware motion layer — engine v4 */",
+            "/* FLASH language-aware motion layer — engine v5 */",
         ):
             if marker in style_text:
                 style_text = style_text.split(marker, 1)[0]
@@ -844,7 +851,12 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             root.remove(child)
         elif not isinstance(child.tag, str) and any(
             marker in (child.text or "")
-            for marker in (ENGINE_MARKER, "FLASH_FALLEN_SILVER_ENGINE_V2")
+            for marker in (
+                ENGINE_MARKER,
+                "FLASH_FALLEN_SILVER_ENGINE_V4",
+                "FLASH_FALLEN_SILVER_ENGINE_V3",
+                "FLASH_FALLEN_SILVER_ENGINE_V2",
+            )
         ):
             root.remove(child)
 
@@ -944,7 +956,8 @@ def enhance_svg(
     root.set("width", "3840")
     root.set("height", "2160")
     root.set("preserveAspectRatio", "xMidYMid meet")
-    root.set("data-flash-render-profile", "4k-uhd-vector")
+    root.set("data-flash-render-profile", "4k-uhd-animated-vector")
+    root.set("style", "font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;")
     root_title = root.find(Q("title"))
     root_desc = root.find(Q("desc"))
     if root_title is not None:

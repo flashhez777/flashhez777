@@ -242,5 +242,17 @@ class FallenSilverEngineTests(unittest.TestCase):
         self.assertTrue(all(animation.get("type") == "translate" for animation in animations))
 
 
+    def test_output_is_4k_animated_and_uses_discord_default_font_stack(self):
+        output = engine.enhance_svg(build_sample(), self.palette, "flashhez777")
+        root = ET.fromstring(output)
+        self.assertEqual(root.get("width"), "3840")
+        self.assertEqual(root.get("height"), "2160")
+        self.assertIn("gg sans", root.get("style", ""))
+        style = root.find(Q("style")).text
+        self.assertIn("@keyframes flashDayMotion", style)
+        self.assertIn("animation: flashDayMotion 12s ease-in-out infinite", style)
+        self.assertIn("translateY(-1.35px) scale(1.015)", style)
+        self.assertIn("prefers-reduced-motion: reduce", style)
+
 if __name__ == "__main__":
     unittest.main()

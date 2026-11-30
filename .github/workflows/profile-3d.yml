@@ -1,4 +1,4 @@
-name: Generate Fallen Angel 3D Contribution Graph with Language Colors
+name: Generate Fallen Angel 4K Animated 3D Contribution Graph with Language Colors
 
 on:
   push:
@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   generate:
-    name: Generate animated silver graph with per-language colors
+    name: Generate 4K animated silver graph with per-language colors
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -71,7 +71,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
-      - name: Run FLASH Fallen Silver SVG engine v3 (dated, clickable cubes)
+      - name: Run FLASH Fallen Silver SVG engine v5 (4K animated cubes, dated links and Discord typography)
         run: |
           python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "${{ github.repository_owner }}" --calendar-json data/profile-contribution-calendar.json
 

@@ -1,140 +1,162 @@
-# FLASH — Licensing, Rights and Permission Guide
+# FLASH — Licensing, Rights and Permission Framework
 
-**Version:** 1.0  
+**Version:** 2.0  
 **Effective:** 2026-11-30  
 **Rights holder:** [flashhez777](https://github.com/flashhez777)  
-**Status:** Proprietary / restricted-use; not an open-source project license.
+**Default status:** Proprietary / restricted-use; not an open-source project license.
 
-This guide explains how the repository's license and related policies fit
-together. It is an operational summary, not a substitute for the operative
-[LICENSE](./LICENSE), a signed NDA, or advice from qualified counsel.
+This guide explains the rights and access model. The operative notice is
+[LICENSE](./LICENSE). This guide is not an executed NDA, a substitute for a
+specific signed license, or legal advice.
 
 ## 1. Document hierarchy
 
-| Document | Function |
+| Document | Role |
 |---|---|
-| [LICENSE](./LICENSE) | Reserves rights in original copyrightable material owned by FLASH. |
-| [POLICY.md](./POLICY.md) | Defines repository governance, restricted access and confidentiality procedure. |
-| [AI-USING-POLICY.md](./AI-USING-POLICY.md) | Reserves AI, automated extraction and text/data-mining rights to the extent legally effective. |
-| [THIRD-PARTY-USING.md](./THIRD-PARTY-USING.md) | Identifies external services and materials whose rights remain with their owners. |
-| Separate written permission / NDA / contributor agreement | Controls the specific recipient, confidential material, purpose and scope it expressly covers. |
+| [LICENSE](./LICENSE) | Reserves rights in first-party material owned or licensable by FLASH. |
+| [POLICY.md](./POLICY.md) | Defines repository governance, information classification and access controls. |
+| [NDA-TEMPLATE.md](./NDA-TEMPLATE.md) | Starting form for a separate, signed one-way confidentiality agreement. |
+| [AI-USING-POLICY.md](./AI-USING-POLICY.md) | AI, machine-learning, automated-extraction and TDM reservation. |
+| [THIRD-PARTY-USING.md](./THIRD-PARTY-USING.md) | Third-party provenance, licenses, attribution and restrictions. |
+| Separate written permission / license / contributor agreement | Grants only the specific rights, scope and term it expressly states. |
 
-For a third-party component, its own license or terms govern that component.
-This repository's proprietary license does not relicense third-party software,
-fonts, avatars, decoration assets, trademarks or datasets.
+For a third-party component, its own license and terms govern that component.
+This repository's notice does not replace an upstream license or give FLASH
+rights that the original owner did not grant.
 
-## 2. What is covered
+## 2. Covered material and ownership
 
-Covered Material is limited to original copyrightable expression that
-flashhez777 owns or is authorized to license. Examples include original
-implementation code, authored tests, documentation prose, visual composition,
-original SVG artwork, animation source, and original interface layouts.
+The proprietary reservation applies only to original copyrightable expression
+that flashhez777 owns or is authorized to license. Examples can include
+original implementation code, authored tests, documentation prose, SVG
+composition, original animation source and original interface layouts.
 
-The reservation does not claim ownership of facts, ideas, algorithms as such,
-programming languages, public standards, independently created code, or
-material created by another rights holder.
+It does not claim ownership of ideas, facts, algorithms as such, methods,
+public standards, programming-language syntax, functional requirements,
+independently created work, or material owned by someone else.
 
-A file being present in this repository is not proof that every component
-inside it is owned by FLASH. Generated assets may combine first-party
-composition with third-party portraits, logos, data, dependencies or other
-licensed resources.
+A generated or composite asset may include a first-party arrangement and
+third-party content. Its file-level ownership must not be assumed to extend
+to every portrait, icon, avatar, font, logo, dependency, data item or API
+response embedded in it.
 
 ## 3. Default permission matrix
 
-| Activity | Default position for first-party Covered Material |
+| Activity | First-party Covered Material |
 |---|---|
-| Read the public repository through GitHub | Subject to GitHub's Terms and platform functionality. |
-| Link to a repository page or file | Permitted. |
-| Fork through GitHub | Subject to GitHub Terms, including Section D.5. |
-| Reuse source outside GitHub | No general permission is granted by this License. |
-| Modify, port, adapt or make derivatives | Prior written permission required, except for independent rights under law or platform terms. |
-| Redistribute, mirror or package | No general permission is granted. |
-| Commercial use or resale | Prior written permission required to the extent the Owner can lawfully control it. |
-| AI training, fine-tuning, distillation or dataset ingestion | Expressly reserved; see the AI policy and GitHub platform limitations. |
-| Confidential-source access | Only through a private, access-controlled channel and a separately executed agreement. |
+| View the public repository through GitHub | Available subject to GitHub's Terms and platform functionality. |
+| Link to a repository page | Permitted. |
+| Fork through GitHub | Subject to GitHub's public-repository terms and functionality. |
+| Copy source outside GitHub | No general reuse license is granted. |
+| Modify, port, adapt or make derivatives | Separate written permission required, except where independent legal rights apply. |
+| Redistribute, mirror, package or resell | No general permission is granted. |
+| Commercial integration or sublicensing | Prior written permission required to the extent the rights holder can control it. |
+| AI training, fine-tuning, distillation or dataset ingestion | Expressly reserved to the extent legally effective; see the AI policy and platform limitations. |
+| Confidential-source access | Named access through a private channel and an executed agreement where required. |
 
-This table is a summary. The [LICENSE](./LICENSE) and applicable platform
-terms control if there is any inconsistency.
+The matrix is a summary. LICENSE, the applicable third-party license,
+GitHub's terms, and mandatory law control in their respective scopes.
 
-## 4. Public GitHub is not NDA-protected
+## 4. Public repository is not confidential
 
-The repository is currently public. Public visibility is incompatible with a
-claim that the source is secret or confidential merely because a file says
-"restricted", "private" or "NDA".
+This profile repository is currently public. A label, license notice, TDM
+reservation, robots rule, policy, or unsigned NDA template cannot turn
+already-public files into confidential information or prevent all lawful
+access and copying.
 
-GitHub's Terms effective 2026-04-27 include:
-- **D.4:** rights granted to GitHub and its Affiliates to host, display,
-  analyze and use content for service development, including AI/ML training.
-- **D.5:** a platform license allowing other users to view and fork public
-  repository content.
-- **D.8:** the Terms do not otherwise restrict lawful third-party access to
-  or use of public repository content.
-- **D.9:** a conditional reciprocal-access provision concerning certain
-  automated access for commercial-AI development, subject to the exclusions
-  and thresholds stated in the current Terms.
+GitHub's current Terms of Service include:
+- **D.4:** license rights to GitHub and its Affiliates to host, display,
+  analyze and use content to operate, develop and improve the Service,
+  including the stated AI/ML purposes.
+- **D.5:** permissions for other users to view and fork public content
+  through GitHub's Service.
+- **D.6:** contribution licensing rules for repositories containing license
+  notices, subject to separate agreements.
+- **D.8:** public-repository accessibility and lawful third-party access.
+- **D.9:** a reciprocal-access provision for certain automated access to
+  public content for commercial AI systems, subject to its express
+  exclusions and thresholds.
 
-These provisions are not interchangeable with this repository's license.
-A repository notice cannot cancel rights GitHub has separately received,
-change GitHub's public-repository model, or guarantee that every third party
-is prevented from accessing public material.
+The details and wording of the Terms may change. Check the current
+[GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+before relying on a particular provision. This repository's notice cannot
+cancel GitHub's independent rights or disable GitHub's platform features.
 
-Read the current [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
-before publishing content that must remain confidential.
+## 5. Real restricted-access workflow
 
-## 5. Genuine restricted access
+For information that must remain confidential:
+1. Do not commit it to this public repository, an issue, a public pull
+   request, a public release, or a public CI log.
+2. Store it in a private repository or approved access-controlled storage.
+3. Identify the disclosing party, recipient, actual confidential material,
+   purpose, access period and authorized persons.
+4. Execute the NDA or other required written agreement before disclosure.
+5. Give each recipient the minimum permissions and data necessary.
+6. Apply MFA, secret management, encryption, audit logging and retention
+   controls appropriate to the information.
+7. Revoke access when authorization ends and require return or deletion as
+   the agreement specifies.
+8. Keep signing keys, tokens and production secrets out of source control.
 
-For material that must remain confidential:
-1. Keep it out of this public repository.
-2. Place it in a private repository or approved access-controlled storage.
-3. Identify the owner, the confidential material, permitted purpose and
-   authorized recipients in writing.
-4. Execute an NDA or other confidentiality agreement before disclosure.
-5. Give each recipient the minimum access necessary and revoke access when
-   the approved purpose ends.
-6. Keep credentials, keys, personal data and production secrets in an
-   appropriate secret manager, never in source control.
+A signed NDA binds its actual parties and only within its valid scope. A
+public policy or unsigned form is not an NDA with every person who visits.
 
-A policy, unsigned template or public README is not a substitute for a signed
-agreement. A signed NDA binds only its actual parties and only within its
-valid scope.
+## 6. Permission requests
 
-## 6. Contributions and ownership
-
-A pull request does not automatically transfer copyright to the repository
-owner. GitHub's Terms Section D.6 addresses contributions to repositories
-with a license notice. Contributors must have the rights needed to submit
-their changes under the applicable terms.
-
-Do not submit third-party code, proprietary employer material, private source,
-or assets without the necessary rights. Where the project requires assignment,
-additional confidentiality, or a different licensing arrangement, that
-arrangement must be documented in a separate signed contributor agreement
-before access or merging.
-
-The [CODEOWNERS](./.github/CODEOWNERS) file identifies the intended owner
-reviewer. Actual owner-only enforcement requires the corresponding GitHub
-branch ruleset or protection settings to be active.
-
-## 7. Permission requests
-
-A permission request should identify:
-- the exact repository path, commit or asset;
+A complete request should identify:
+- exact file paths, assets, commit IDs or source ranges;
+- the legal person or organization requesting permission;
 - the intended use and whether it is commercial;
-- the proposed distribution, audience and duration;
-- the territory and any modifications or sublicensing; and
-- the requesting legal person or organization.
+- copying, modification, redistribution and sublicensing plans;
+- audience, territory and duration;
+- proposed attribution and notice placement; and
+- whether AI/ML, data mining, training or dataset ingestion is involved.
 
-Submit requests through [the FLASH GitHub profile](https://github.com/flashhez777).
-No permission exists until an authorized written approval is issued.
+Permission is not granted until the rights holder issues a sufficiently
+specific written authorization. Silence, attribution, a public issue or
+an informal request is not approval.
 
-## 8. Legal and platform references
+## 7. Contributions and provenance
 
-- [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
-- [Directive (EU) 2019/790, Article 4 — text and data mining](https://eur-lex.europa.eu/eli/dir/2019/790/oj/eng)
-- [Repository License](./LICENSE)
-- [Third-party Materials Policy](./THIRD-PARTY-USING.md)
-- [AI Use Policy](./AI-USING-POLICY.md)
+A pull request does not automatically transfer copyright. Contributors must
+have authority to submit every code, image, font, data set, decoration,
+document, and other asset included in a contribution. Identify upstream
+sources, creators, versions, licenses, required notices and modifications.
 
-The rights reservation is intended to operate only to the extent permitted
-by applicable law. Obtain jurisdiction-specific legal review before using
-these documents as a commercial licensing or enforcement instrument.
+If FLASH needs copyright assignment, special confidentiality, additional
+warranties, or a different license grant, execute a separate contributor
+agreement before relying on that grant. Do not imply that this repository
+has a signed CLA unless one actually exists.
+
+See [THIRD-PARTY-USING.md](./THIRD-PARTY-USING.md) for asset and dependency
+handling.
+
+## 8. Third-party rights and trademarks
+
+Discord, GitHub, gg sans, external profile assets, user portraits,
+decorations, package dependencies, fonts, logos, APIs and data retain their
+respective owners and terms. A reference, download, transformation or
+embedding does not create ownership or sublicense rights.
+
+The project references the gg sans family name first for Discord-style
+typography but does not package or distribute the proprietary font. Viewers
+without gg sans installed will receive the system fallbacks in the SVG or UI.
+
+## 9. AI and TDM
+
+The separate AI policy reserves applicable rights in first-party Covered
+Material and describes limits arising from public hosting, third-party
+ownership, platform terms and mandatory law. Do not provide restricted or
+confidential source to an external AI tool unless the disclosure and tool
+terms have been approved for that information class.
+
+## 10. Enforcement and changes
+
+Rights holders may update this guide prospectively. Changes do not
+retroactively create an NDA, transfer third-party rights, or erase rights
+already granted under a platform agreement or valid written license.
+Report a suspected rights issue with exact paths and evidence through
+[the project repository](https://github.com/flashhez777/flashhez777).
+
+This guide is informational and is not legal advice. Obtain qualified legal
+review before using it as a licensing or contract instrument.

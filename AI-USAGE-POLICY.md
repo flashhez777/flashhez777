@@ -1,15 +1,6 @@
-# AI Usage Policy — Superseded
+# Legacy AI-use policy location
 
-This legacy filename is retained for compatibility with older links.
+The canonical, current policy is [AI-USING-POLICY.md](./AI-USING-POLICY.md).
 
-The current policy is [AI-USING-POLICY.md](./AI-USING-POLICY.md), effective
-2026-11-30. It replaces the prior version of this document.
-
-Read the [Proprietary / Restricted-Use License](./LICENSE),
-[Licensing Guide](./LICENSING.md), and
-[Third-Party Materials Policy](./THIRD-PARTY-USING.md) together with the
-current AI policy.
-
-This file does not create an NDA or make public GitHub source confidential.
-See [POLICY.md](./POLICY.md) for the actual restricted-access and
-confidentiality procedure.
+This filename is retained for compatibility with older links. It does not
+create a separate license, NDA, or additional grant of rights.
