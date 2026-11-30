@@ -8,8 +8,8 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_PATH = path.join(ROOT, "wrangler.jsonc");
 const TEMPLATE_PATH = path.join(ROOT, "wrangler.template.jsonc");
 export const LOCAL_D1_ID = "00000000-0000-0000-0000-000000000000";
-const DEFAULT_DATABASE_NAME = "flash-live-telemetry";
-const DEFAULT_WORKER_NAME = "flash-live-telemetry";
+const DEFAULT_DATABASE_NAME = "flash-local-telemetry";
+const DEFAULT_WORKER_NAME = "flash-local-telemetry";
 
 export function validateResourceName(value, label = "Resource name") {
   if (
@@ -25,18 +25,13 @@ export function validateResourceName(value, label = "Resource name") {
   return value;
 }
 
-export function requireRemoteDatabase(config) {
+export function assertLocalDatabase(config) {
   const database = Array.isArray(config && config.d1_databases)
     ? config.d1_databases.find(item => item && item.binding === "DB")
     : null;
-  const id = database && database.database_id;
-  if (
-    typeof id !== "string" ||
-    id === LOCAL_D1_ID ||
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
-  ) {
+  if (!database || database.database_id !== LOCAL_D1_ID) {
     throw new Error(
-      "A valid remote D1 database ID is required for deployment or remote migrations. Run npm run setup first."
+      "This repository supports local-only Worker development. Remote D1 databases and deployments are disabled. Remove worker/wrangler.jsonc and regenerate the local configuration."
     );
   }
   return database;
@@ -56,14 +51,17 @@ export function createLocalConfig(templateText, options = {}) {
 
   const databaseName = validateResourceName(
     options.databaseName || DEFAULT_DATABASE_NAME,
-    "D1 database name"
+    "Local D1 database name"
   );
   const workerName = validateResourceName(
     options.workerName || DEFAULT_WORKER_NAME,
-    "Worker name"
+    "Local Worker name"
   );
 
   config.name = workerName;
+  config.workers_dev = false;
+  delete config.triggers;
+
   if (!Array.isArray(config.d1_databases)) {
     throw new Error("Wrangler template is missing its d1_databases array.");
   }
@@ -80,15 +78,12 @@ export function createLocalConfig(templateText, options = {}) {
 async function ensureConfig() {
   let config;
   try {
-    const source = await readFile(CONFIG_PATH, "utf8");
-    config = JSON.parse(source);
+    config = JSON.parse(await readFile(CONFIG_PATH, "utf8"));
   } catch (error) {
     if (error.code !== "ENOENT") {
-      throw new Error(
-        "Cannot read worker/wrangler.jsonc. Keep it valid JSON or rerun the deployment bootstrap: " +
-        error.message
-      );
+      throw new Error("Cannot read worker/wrangler.jsonc: " + error.message);
     }
+
     const template = await readFile(TEMPLATE_PATH, "utf8");
     config = createLocalConfig(template, {
       databaseName: process.env.D1_DATABASE_NAME || DEFAULT_DATABASE_NAME,
@@ -100,9 +95,9 @@ async function ensureConfig() {
     });
     try {
       await chmod(CONFIG_PATH, 0o600);
-    } catch (chmodError) {
+    } catch (error) {
       await unlink(CONFIG_PATH).catch(() => {});
-      throw new Error("Could not restrict permissions on generated Wrangler config: " + chmodError.message);
+      throw new Error("Could not restrict permissions on local Wrangler config: " + error.message);
     }
     console.log("Created local-only worker/wrangler.jsonc from the committed template.");
   }
@@ -110,23 +105,18 @@ async function ensureConfig() {
   if (!config || typeof config !== "object" || Array.isArray(config)) {
     throw new Error("worker/wrangler.jsonc must contain a JSON object.");
   }
-  const database = Array.isArray(config.d1_databases)
-    ? config.d1_databases.find(item => item && item.binding === "DB")
-    : null;
-  if (!database || typeof database.database_name !== "string" || !database.database_id) {
-    throw new Error("Wrangler config must define the DB D1 binding with a name and database_id.");
-  }
 
+  const database = assertLocalDatabase(config);
   const databaseName = validateResourceName(
     process.env.D1_DATABASE_NAME || database.database_name,
-    "D1 database name"
+    "Local D1 database name"
   );
   if (databaseName !== database.database_name) {
     throw new Error(
-      "D1_DATABASE_NAME does not match worker/wrangler.jsonc. Rerun the setup script or remove the ignored local config before changing databases."
+      "D1_DATABASE_NAME does not match worker/wrangler.jsonc. Remove the ignored local config to regenerate it."
     );
   }
-  return { config, databaseName };
+  return { databaseName };
 }
 
 async function wranglerEntry() {
@@ -152,7 +142,7 @@ async function runWrangler(args) {
   });
   if (result.error) throw result.error;
   if (result.status !== 0) {
-    throw new Error("Wrangler exited with status " + String(result.status));
+    throw new Error("Wrangler local runtime exited with status " + String(result.status));
   }
 }
 
@@ -164,7 +154,7 @@ function buildWorker() {
   });
   if (result.error) throw result.error;
   if (result.status !== 0) {
-    throw new Error("FLASH Worker build failed with status " + String(result.status));
+    throw new Error("FLASH local Worker build failed with status " + String(result.status));
   }
 }
 
@@ -176,34 +166,12 @@ export async function runLocalCommand(command) {
     await runWrangler(["d1", "migrations", "apply", databaseName, "--local", ...configArg]);
     return;
   }
-  if (command === "migrate:remote") {
-    const source = await readFile(CONFIG_PATH, "utf8");
-    const config = JSON.parse(source);
-    requireRemoteDatabase(config);
-    await runWrangler(["d1", "migrations", "apply", databaseName, "--remote", ...configArg]);
-    return;
-  }
-  if (command === "deploy") {
-    const source = await readFile(CONFIG_PATH, "utf8");
-    const config = JSON.parse(source);
-    requireRemoteDatabase(config);
-    buildWorker();
-    await runWrangler(["deploy", ...configArg]);
-    return;
-  }
-  if (command === "tail") {
-    const source = await readFile(CONFIG_PATH, "utf8");
-    const config = JSON.parse(source);
-    requireRemoteDatabase(config);
-    await runWrangler(["tail", ...configArg]);
-    return;
-  }
   if (command === "dev") {
     buildWorker();
     await runWrangler(["dev", "--persist-to", ".wrangler/state", ...configArg]);
     return;
   }
-  throw new Error("Supported commands: dev, migrate:local, migrate:remote, deploy, tail.");
+  throw new Error("Supported local-only commands: dev, migrate:local.");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

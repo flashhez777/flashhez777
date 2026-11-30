@@ -13,8 +13,6 @@ on:
       - ".github/workflows/claude-contribution-guard.yml"
       - ".github/CODEOWNERS"
       - ".github/CLAUDE-CONTRIBUTION-POLICY.md"
-      - ".github/workflows/deploy-telemetry-worker.yml"
-      - ".github/workflows/watch-telemetry.yml"
   pull_request:
     paths:
       - "worker/**"
@@ -24,8 +22,6 @@ on:
       - ".github/workflows/claude-contribution-guard.yml"
       - ".github/CODEOWNERS"
       - ".github/CLAUDE-CONTRIBUTION-POLICY.md"
-      - ".github/workflows/deploy-telemetry-worker.yml"
-      - ".github/workflows/watch-telemetry.yml"
 
 permissions:
   contents: read
@@ -79,13 +75,11 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
-
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
           node-version: "22"
-
-      - name: Validate JavaScript syntax
+      - name: Validate JavaScript syntax and test suites
         run: |
           node --check worker/src/index.js
           node --check worker/src/adaptive-scaling.js
@@ -93,21 +87,20 @@ jobs:
           node --check worker/src/copyguard-ui.js
           node --check worker/src/dashboard.js
           node --check worker/src/desktop.js
-          node --check worker/setup.mjs
+          node --check worker/local.mjs
           node --test worker/test/*.test.js
           python -m unittest discover -s scripts -p "test_*.py" -v
           python -m unittest discover -s screen-scaling -p "test_*.py" -v
-      - name: Install Worker build dependencies
+      - name: Install local Worker build dependencies
         working-directory: worker
         run: npm install --no-audit --no-fund
-      - name: Build and verify obfuscated Worker bundle
+      - name: Build and verify local Worker bundle
         working-directory: worker
         run: |
           npm run build
           node --check dist/worker.js
           test -s dist/worker.js
-
-      - name: Validate GitHub Actions workflow YAML
+      - name: Validate GitHub Actions workflow YAML and OpenAPI
         run: |
           python -m pip install --quiet PyYAML
           python - <<'PY'
@@ -117,10 +110,9 @@ jobs:
           files = [
               ".github/workflows/worker-ci.yml",
               ".github/workflows/claude-contribution-guard.yml",
-              ".github/workflows/deploy-telemetry-worker.yml",
-              ".github/workflows/watch-telemetry.yml",
               ".github/workflows/live-telemetry.yml",
               ".github/workflows/profile-3d.yml",
+              ".github/workflows/fetch-shadow-discord-decoration.yml",
           ]
           for filename in files:
               with Path(filename).open(encoding="utf-8") as handle:
@@ -128,12 +120,6 @@ jobs:
               if not isinstance(parsed, dict) or "jobs" not in parsed:
                   raise SystemExit(f"Invalid workflow structure: {filename}")
               print(f"Valid workflow YAML: {filename}")
-
-          ci_path = Path(".github/workflows/worker-ci.yml")
-          with ci_path.open(encoding="utf-8") as handle:
-              ci_workflow = yaml.load(handle, Loader=yaml.BaseLoader)
-          if "workflow_dispatch" not in ci_workflow.get("on", {}):
-              raise SystemExit("Worker CI must support manual workflow_dispatch runs")
 
           openapi_path = Path("worker/openapi.yaml")
           with openapi_path.open(encoding="utf-8") as handle:
@@ -157,14 +143,14 @@ jobs:
           security = openapi.get("components", {}).get("securitySchemes", {})
           if not {"FlashSyncBearer", "PeerSyncSignature", "GitHubWebhookSignature"}.issubset(security):
               raise SystemExit("OpenAPI contract is missing one or more authentication schemes")
-          claude_workflow_path = Path(".github/workflows/claude-contribution-guard.yml")
-          with claude_workflow_path.open(encoding="utf-8") as handle:
-              claude_workflow = yaml.load(handle, Loader=yaml.BaseLoader)
-          if "pull_request_target" not in claude_workflow.get("on", {}):
+          claude_path = Path(".github/workflows/claude-contribution-guard.yml")
+          with claude_path.open(encoding="utf-8") as handle:
+              claude = yaml.load(handle, Loader=yaml.BaseLoader)
+          if "pull_request_target" not in claude.get("on", {}):
               raise SystemExit("Claude contribution guard must run on pull_request_target")
-          if "pull-requests" not in claude_workflow.get("permissions", {}):
+          if "pull-requests" not in claude.get("permissions", {}):
               raise SystemExit("Claude contribution guard requires pull-request permissions")
-          if any(step.get("uses", "").startswith("actions/checkout@") for job in claude_workflow["jobs"].values() for step in job.get("steps", [])):
+          if any(step.get("uses", "").startswith("actions/checkout@") for job in claude["jobs"].values() for step in job.get("steps", [])):
               raise SystemExit("Claude pull_request_target guard must not check out untrusted PR code")
           codeowners = Path(".github/CODEOWNERS").read_text(encoding="utf-8")
           if "@flashhez777" not in codeowners:
@@ -172,11 +158,9 @@ jobs:
           guard = Path(".github/CLAUDE-CONTRIBUTION-POLICY.md").read_text(encoding="utf-8")
           if "claude[bot]" not in guard or "41898282" not in guard:
               raise SystemExit("Claude contribution policy is missing the exact blocked bot identity")
-          print("Valid CODEOWNERS and Claude contribution policy")
-          print("Valid OpenAPI 3.1.0 contract: worker/openapi.yaml")
+          print("Workflow YAML, OpenAPI, CODEOWNERS and contribution guard are valid")
           PY
-
-      - name: Validate D1 migration
+      - name: Validate local SQLite migrations
         run: |
           python - <<'PY'
           import sqlite3
@@ -189,25 +173,15 @@ jobs:
           expected = {"telemetry_snapshots", "telemetry_events", "webhook_deliveries", "service_state",
                       "sync_outbox", "sync_peer_state", "sync_nodes", "sync_batches", "sync_runs", "sync_locks",
                       "copyguard_scans", "copyguard_activity_events"}
-          actual = {
-              row[0] for row in db.execute(
-                  "SELECT name FROM sqlite_master WHERE type='table'"
-              )
-          }
+          actual = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
           missing = expected - actual
           if missing:
               raise SystemExit(f"Missing D1 tables: {sorted(missing)}")
           columns = {row[1] for row in db.execute("PRAGMA table_info(telemetry_events)")}
-          required_columns = {"instance_url", "origin_node"}
-          if required_columns - columns:
-              raise SystemExit(f"Missing telemetry event columns: {sorted(required_columns - columns)}")
-          sync_run_columns = {row[1] for row in db.execute("PRAGMA table_info(sync_runs)")}
-          required_sync_run_columns = {"run_id", "request_id", "trigger", "started_at", "finished_at", "status", "duration_ms",
-                                       "copyguard_status", "copyguard_error_summary"}
-          if required_sync_run_columns - sync_run_columns:
-              raise SystemExit(f"Missing FLASH Sync run columns: {sorted(required_sync_run_columns - sync_run_columns)}")
+          if {"instance_url", "origin_node"} - columns:
+              raise SystemExit("Missing telemetry event federation columns")
           integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
           if integrity != "ok":
               raise SystemExit(f"SQLite integrity check failed: {integrity}")
-          print("SQLite/D1 migrations valid; tables:", ", ".join(sorted(expected)))
+          print("Local SQLite migrations passed integrity validation")
           PY

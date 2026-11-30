@@ -1,9 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "flash-live-telemetry",
+  "name": "flash-local-telemetry",
   "main": "dist/worker.js",
   "compatibility_date": "2026-11-29",
-  "workers_dev": true,
+  "workers_dev": false,
   "observability": {
     "enabled": true
   },
@@ -13,19 +13,14 @@
     "GITHUB_WEB_URL": "https://github.com",
     "GITHUB_ALLOWED_OWNERS": "flashhez777",
     "GITHUB_TRACKER_REPOSITORY": "flashhez777/flashhez777",
-    "SYNC_NODE_ID": "flashhez777-primary",
+    "SYNC_NODE_ID": "flashhez777-local",
     "SYNC_PEERS": "[]"
-  },
-  "triggers": {
-    "crons": [
-      "* * * * *"
-    ]
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "flash-live-telemetry",
-      "database_id": "GENERATED_BY_SETUP_SCRIPT",
+      "database_name": "flash-local-telemetry",
+      "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
   ]

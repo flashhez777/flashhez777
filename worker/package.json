@@ -1,20 +1,15 @@
 {
-  "name": "flash-live-telemetry",
+  "name": "flash-local-telemetry",
   "private": true,
   "version": "1.0.0",
-  "description": "Always-on Cloudflare Worker and D1 service for the FLASH GitHub profile",
+  "description": "Local-only Fallen Angel telemetry, CopyGuard and Adaptive Scaling development runtime",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "setup": "node setup.mjs",
     "dev": "node local.mjs dev",
-    "deploy": "node local.mjs deploy",
-    "migrate:remote": "node local.mjs migrate:remote",
-    "tail": "node local.mjs tail",
     "db:local:apply": "node local.mjs migrate:local",
-    "db:remote:apply": "node local.mjs migrate:remote",
     "build": "node build.mjs",
     "test": "node --test test/*.test.js"
   },
