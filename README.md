@@ -45,7 +45,7 @@
 
 <div align="center">
   <a href="https://raw.githubusercontent.com/flashhez777/flashhez777/main/profile-3d-contrib/profile-fallen-silver.svg">
-    <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Interactive animated Fallen Silver contribution calendar: each 3D cube links to its exact UTC date, year and daily contribution total" />
+    <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="Interactive animated Fallen Silver contribution calendar: each 3D cube links to its UTC date, year and daily contribution total" />
   </a>
-  <p>The original 3D contribution artwork and Fallen Silver palette are preserved. The language chart displays up to 16 named languages individually, plus an “Other” remainder, using language-specific colors and reduced-motion-aware animation. Open the SVG directly to interact with individual cubes: hover for the date, year, exact daily count and UTC time precision, or click a cube to open that day on GitHub. GitHub supplies daily contribution totals, not individual event clock times.</p>
+  <p>The original 3D contribution artwork and Fallen Silver palette are preserved. The language chart displays up to 16 named languages individually, plus an “Other” remainder, using language-specific colors and reduced-motion-aware animation. Open the SVG directly to interact with individual cubes: hover for the date, year, daily count, contribution level and UTC day window, or click a cube to open that day on GitHub. GitHub supplies daily contribution totals, not individual event clock times.</p>
 </div>
