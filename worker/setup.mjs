@@ -31,7 +31,7 @@ function run(args,input){
  const opts={cwd:ROOT,encoding:"utf8",windowsHide:true,stdio:input===undefined?["inherit","pipe","pipe"]:["pipe","pipe","pipe"],input};
  const result=spawnSync(process.execPath,[wranglerEntry(),...args],opts);
  if(result.error)throw result.error;
- if(result.status!==0)throw new Error("wrangler "+args.join(" ")+" failed:\\n"+(result.stdout||"")+(result.stderr||""));
+ if(result.status!==0)throw new Error("wrangler "+args.join(" ")+" failed:\n"+(result.stdout||"")+(result.stderr||""));
  if(result.stdout)process.stdout.write(result.stdout);
  if(result.stderr)process.stderr.write(result.stderr);
  return result.stdout||"";
