@@ -1,6 +1,7 @@
 import datetime as dt
 import unittest
 
+import fetch_profile_calendar
 from fetch_profile_calendar import extract_svg_period, parse_graphql_calendar
 
 
@@ -32,6 +33,38 @@ def sample_payload(counts=(0, 100000)):
 
 
 class FetchProfileCalendarTests(unittest.TestCase):
+    def test_graphql_client_rejects_redirects_for_bearer_authenticated_requests(self):
+        from urllib.request import Request
+
+        request = Request(
+            "https://api.github.com/graphql",
+            headers={"Authorization": "Bearer test-only"},
+            method="POST",
+        )
+        self.assertIsNone(
+            fetch_profile_calendar._RejectRedirects().redirect_request(
+                request,
+                None,
+                302,
+                "Found",
+                {},
+                "https://attacker.example/collect",
+            )
+        )
+
+    def test_graphql_fetch_validates_owner_and_token_before_network_access(self):
+        start = dt.date(2025, 11, 30)
+        end = dt.date(2025, 12, 1)
+        for token, username in (
+            ("", "flashhez777"),
+            ("bad\ntoken", "flashhez777"),
+            ("valid-token", "../other"),
+            ("valid-token", "name/other"),
+        ):
+            with self.subTest(token=repr(token), username=username):
+                with self.assertRaises(ValueError):
+                    fetch_profile_calendar.fetch_calendar(token, username, start, end)
+
     def test_svg_period_is_used_as_the_exact_graphql_boundary(self):
         import tempfile
         from pathlib import Path
