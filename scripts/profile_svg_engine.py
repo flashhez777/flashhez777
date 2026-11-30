@@ -22,7 +22,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 Q = lambda name: f"{{{SVG_NS}}}{name}"
 ET.register_namespace("", SVG_NS)
 
-ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V2"
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V3"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 TRANSFORM_RE = re.compile(
     r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
@@ -37,7 +37,7 @@ RGB_COLOR_RE = re.compile(
 )
 
 CSS = r"""
-/* FLASH language-aware motion layer — engine v2 */
+/* FLASH language-aware motion layer — engine v3 */
 .language-slice {
   stroke-width: 2.4px;
   stroke-opacity: .84;
@@ -717,14 +717,125 @@ def _decorate_daily_cubes(
         parent.insert(position, anchor)
 
 
+
+def _strip_previous_engine_layer(root: ET.Element) -> None:
+    """Remove only engine-generated wrappers and presentation before a fresh pass.
+
+    This keeps the upstream cube geometry intact while allowing the same SVG to
+    be regenerated with new palette, dates, counts, or animation settings.
+    """
+    parent_map = {
+        child: parent
+        for parent in root.iter()
+        for child in list(parent)
+    }
+
+    for anchor in [
+        node for node in root.iter(Q("a"))
+        if "flash-day-link" in _classes(node)
+    ]:
+        cube = next(
+            (
+                child for child in list(anchor)
+                if child.tag == Q("g") and "flash-day-cube" in _classes(child)
+            ),
+            None,
+        )
+        parent = parent_map.get(anchor)
+        if cube is None or parent is None:
+            raise ValueError("A previous day link is missing its original contribution cube.")
+        position = list(parent).index(anchor)
+        anchor.remove(cube)
+        parent.remove(anchor)
+        parent.insert(position, cube)
+
+    generated_data = {
+        "data-date",
+        "data-year",
+        "data-month",
+        "data-weekday",
+        "data-contributions",
+        "data-contribution-level",
+        "data-timezone",
+        "data-time-precision",
+        "data-time-window",
+        "data-day-url",
+    }
+    generated_classes = {
+        "flash-day-cube",
+        "flash-contrib-pulse",
+        "language-slice",
+        "language-marker",
+        "language-label",
+        "language-orbit",
+        "language-orbit-secondary",
+        "language-center-title",
+        "language-center-subtitle",
+    }
+
+    for element in root.iter():
+        classes = _classes(element) if isinstance(element.tag, str) else set()
+        for token in generated_classes & classes:
+            _set_class(element, token, remove=True)
+
+        if element.get("data-language") is not None:
+            element.attrib.pop("data-language", None)
+        for attribute in generated_data:
+            element.attrib.pop(attribute, None)
+
+        if element.tag == Q("g") and "flash-day-cube" not in _classes(element):
+            style = _style_map(element.get("style", ""))
+            if "--flash-delay" in style:
+                style.pop("--flash-delay", None)
+                if style:
+                    element.set(
+                        "style",
+                        "; ".join(f"{key}: {value}" for key, value in style.items()) + ";",
+                    )
+                else:
+                    element.attrib.pop("style", None)
+
+    for group in root.iter(Q("g")):
+        for child in list(group):
+            if _classes(child) & {
+                "language-orbit",
+                "language-orbit-secondary",
+                "language-center-title",
+                "language-center-subtitle",
+            }:
+                group.remove(child)
+
+    style = root.find(Q("style"))
+    if style is not None and style.text:
+        style_text = style.text
+        for marker in (
+            "/* FLASH language-aware motion layer — engine v2 */",
+            "/* FLASH language-aware motion layer — engine v3 */",
+        ):
+            if marker in style_text:
+                style_text = style_text.split(marker, 1)[0]
+        style.text = style_text.rstrip()
+
+    for child in list(root):
+        if child.tag == Q("metadata") and child.get("id") == "flash-contribution-metadata":
+            root.remove(child)
+        elif child.tag == Q("title") and child.get("id") == "flash-svg-title":
+            root.remove(child)
+        elif child.tag == Q("desc") and child.get("id") == "flash-svg-description":
+            root.remove(child)
+        elif not isinstance(child.tag, str) and ENGINE_MARKER in (child.text or ""):
+            root.remove(child)
+
+    root.attrib.pop("aria-labelledby", None)
+    if root.get("role") == "group":
+        root.attrib.pop("role", None)
+
 def enhance_svg(
     source: str,
     palette: dict[str, str] | None = None,
     username: str = "flashhez777",
     calendar_data: dict[str, object] | None = None,
 ) -> str:
-    if ENGINE_MARKER in source:
-        return source
     if not source.lstrip().startswith("<svg"):
         raise ValueError("Input is not an SVG document.")
     if not re.fullmatch(r"[A-Za-z0-9-]+", username):
@@ -735,6 +846,7 @@ def enhance_svg(
     if root.tag != Q("svg"):
         raise ValueError("Input SVG uses an unexpected root namespace.")
 
+    _strip_previous_engine_layer(root)
     style = root.find(Q("style"))
     if style is None:
         raise ValueError("Generated SVG has no style element.")
