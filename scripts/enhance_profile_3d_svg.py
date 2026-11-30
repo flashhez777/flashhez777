@@ -183,7 +183,9 @@ def enhance_svg(source, palette=None):
     if style_end < 0:
         raise ValueError("The generated SVG has no style element.")
     source = source[:style_end] + CSS + source[style_end:]
-    if "flash-language-spectrum" not in source:
+    # The CSS block itself references this identifier, so checking for the
+    # bare name would always skip the required SVG gradient definition.
+    if 'id="flash-language-spectrum"' not in source:
         style_end = source.find("</style>") + len("</style>")
         source = source[:style_end] + GRADIENT + source[style_end:]
     root = ROOT_RE.search(source)
