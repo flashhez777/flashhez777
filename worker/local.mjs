@@ -25,6 +25,23 @@ export function validateResourceName(value, label = "Resource name") {
   return value;
 }
 
+export function requireRemoteDatabase(config) {
+  const database = Array.isArray(config && config.d1_databases)
+    ? config.d1_databases.find(item => item && item.binding === "DB")
+    : null;
+  const id = database && database.database_id;
+  if (
+    typeof id !== "string" ||
+    id === LOCAL_D1_ID ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+  ) {
+    throw new Error(
+      "A valid remote D1 database ID is required for deployment or remote migrations. Run npm run setup first."
+    );
+  }
+  return database;
+}
+
 export function createLocalConfig(templateText, options = {}) {
   let config;
   try {
@@ -162,13 +179,23 @@ export async function runLocalCommand(command) {
   if (command === "migrate:remote") {
     const source = await readFile(CONFIG_PATH, "utf8");
     const config = JSON.parse(source);
-    const database = config.d1_databases.find(item => item && item.binding === "DB");
-    if (database.database_id === LOCAL_D1_ID) {
-      throw new Error(
-        "The local placeholder database_id cannot be used for remote migrations. Run npm run setup first."
-      );
-    }
+    requireRemoteDatabase(config);
     await runWrangler(["d1", "migrations", "apply", databaseName, "--remote", ...configArg]);
+    return;
+  }
+  if (command === "deploy") {
+    const source = await readFile(CONFIG_PATH, "utf8");
+    const config = JSON.parse(source);
+    requireRemoteDatabase(config);
+    buildWorker();
+    await runWrangler(["deploy", ...configArg]);
+    return;
+  }
+  if (command === "tail") {
+    const source = await readFile(CONFIG_PATH, "utf8");
+    const config = JSON.parse(source);
+    requireRemoteDatabase(config);
+    await runWrangler(["tail", ...configArg]);
     return;
   }
   if (command === "dev") {
@@ -176,7 +203,7 @@ export async function runLocalCommand(command) {
     await runWrangler(["dev", "--persist-to", ".wrangler/state", ...configArg]);
     return;
   }
-  throw new Error("Supported local commands: dev, migrate:local, migrate:remote.");
+  throw new Error("Supported commands: dev, migrate:local, migrate:remote, deploy, tail.");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
