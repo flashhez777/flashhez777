@@ -22,7 +22,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 Q = lambda name: f"{{{SVG_NS}}}{name}"
 ET.register_namespace("", SVG_NS)
 
-ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V7"
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V8"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 TRANSFORM_RE = re.compile(
     r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
@@ -37,7 +37,7 @@ RGB_COLOR_RE = re.compile(
 )
 
 CSS = r"""
-/* FLASH language-aware motion layer — engine v7 */
+/* FLASH language-aware motion layer — engine v8 */
 :root {
   --flash-font-scaling: 1.20;
   --flash-font-minimum: 8px;
@@ -133,8 +133,7 @@ text, tspan {
 }
 .flash-day-cube {
   opacity: .96;
-  transform-box: fill-box;
-  transform-origin: center;
+  /* Keep the SVG translate(x,y) attribute intact; only SMIL moves the cube. */
   animation: flashDayMotion 12s ease-in-out infinite;
   animation-delay: var(--flash-delay, 0s);
 }
@@ -179,8 +178,8 @@ text, tspan {
   to { transform: rotate(0deg); }
 }
 @keyframes flashDayMotion {
-  0%, 100% { opacity: .88; transform: translateY(0px) scale(1); }
-  50% { opacity: 1; transform: translateY(-1.35px) scale(1.015); }
+  0%, 100% { opacity: .88; }
+  50% { opacity: 1; }
 }
 @keyframes flashRadarBreath {
   0%, 100% { fill-opacity: .42; }
@@ -724,6 +723,183 @@ def _enhance_languages(root: ET.Element, palette: dict[str, str]) -> int:
     return len(records)
 
 
+
+def _set_layout_attribute(node: ET.Element, attribute: str, value: str) -> None:
+    marker = f"data-flash-original-{attribute}"
+    if marker not in node.attrib:
+        node.set(marker, node.get(attribute, ""))
+    node.set(attribute, value)
+
+
+def _dashboard_text(parent: ET.Element, content: str, x: float, y: float,
+                    size: float, color_class: str = "fill-fg",
+                    letter_spacing: float = 1.0) -> ET.Element:
+    node = ET.SubElement(parent, Q("text"), {
+        "x": f"{x:g}",
+        "y": f"{y:g}",
+        "font-size": f"{size:g}px",
+        "font-weight": "650",
+        "letter-spacing": f"{letter_spacing:g}px",
+        "class": color_class,
+    })
+    node.text = content
+    return node
+
+
+def _apply_dashboard_layout(root: ET.Element,
+                            cubes: list[tuple[ET.Element, ET.Element, int]]) -> None:
+    """Compose the original isometric calendar into a readable 16:9 profile dashboard."""
+    raw_viewbox = root.get("viewBox", "0 0 1280 850")
+    parts = raw_viewbox.replace(",", " ").split()
+    if len(parts) != 4:
+        raise ValueError("The source SVG has an invalid viewBox for dashboard layout.")
+    try:
+        vb_x, vb_y, _vb_width, vb_height = (float(value) for value in parts)
+    except ValueError as exc:
+        raise ValueError("The source SVG viewBox contains non-numeric dimensions.") from exc
+    if vb_height <= 0:
+        raise ValueError("The source SVG viewBox height must be positive.")
+
+    target_width = vb_height * (16.0 / 9.0)
+    target_viewbox = f"{vb_x:g} {vb_y:g} {target_width:.6f} {vb_height:g}"
+    root.set("data-flash-original-viewbox", raw_viewbox)
+    root.set("viewBox", target_viewbox)
+    root.set("data-flash-layout-profile", "fallen-silver-widescreen-dashboard-v8")
+    root.set("data-flash-animation-transform-safe", "true")
+
+    # Extend the background to the complete 16:9 viewport.
+    background = next(
+        (node for node in list(root)
+         if node.tag == Q("rect") and "fill-bg" in _classes(node)),
+        None,
+    )
+    if background is not None:
+        _set_layout_attribute(background, "width", f"{target_width:.6f}")
+
+    # The 365 linked cubes share one parent. Move and scale that parent only;
+    # every day's original translate(x,y), cube faces, and date link stay intact.
+    parent_map = {
+        child: parent
+        for parent in root.iter()
+        for child in list(parent)
+    }
+    calendar_parents = set()
+    for group, _top, _level in cubes:
+        anchor = parent_map.get(group)
+        parent = parent_map.get(anchor) if anchor is not None else None
+        if parent is None:
+            raise ValueError("A dated contribution cube is missing its calendar parent.")
+        calendar_parents.add(parent)
+    if len(calendar_parents) != 1:
+        raise ValueError("Dated contribution cubes do not share one calendar container.")
+    calendar_parent = next(iter(calendar_parents))
+    _set_layout_attribute(calendar_parent, "transform", "translate(30 78) scale(0.60)")
+
+    # Relocate the repository radar into the upper-right information panel.
+    for group in root.iter(Q("g")):
+        if any(
+            child.tag == Q("polygon") and "radar" in _classes(child)
+            for child in list(group)
+        ):
+            _set_layout_attribute(group, "transform", "translate(1135 305)")
+            break
+
+    # Place the language donut and legend together in the lower-right panel.
+    for group in root.iter(Q("g")):
+        has_marker = any(
+            node.tag == Q("rect") and "language-marker" in _classes(node)
+            for node in group.iter()
+        )
+        has_slice = any(
+            node.tag == Q("path") and "language-slice" in _classes(node)
+            for node in group.iter()
+        )
+        if has_marker and has_slice:
+            _set_layout_attribute(group, "transform", "translate(945 520)")
+            break
+
+    # Reflow the existing profile total, star, fork, and date-range values.
+    for parent in root.iter(Q("g")):
+        children = list(parent)
+        label_index = next((
+            index for index, node in enumerate(children)
+            if node.tag == Q("text") and (node.text or "").strip().casefold() == "contributions"
+        ), None)
+        if label_index is None or label_index == 0:
+            continue
+        total_node = children[label_index - 1]
+        if total_node.tag == Q("text"):
+            _set_layout_attribute(total_node, "x", "200")
+            _set_layout_attribute(total_node, "y", "790")
+            _set_layout_attribute(children[label_index], "x", "210")
+            _set_layout_attribute(children[label_index], "y", "790")
+
+        icons = [
+            (index, node) for index, node in enumerate(children[label_index + 1:], label_index + 1)
+            if node.tag == Q("g") and "scale(2)" in node.get("transform", "")
+        ]
+        for icon_index, (child_index, icon) in enumerate(icons[:2]):
+            x = "420" if icon_index == 0 else "540"
+            _set_layout_attribute(icon, "transform", f"translate({x}, 762), scale(2)")
+            value_node = next(
+                (node for node in children[child_index + 1:] if node.tag == Q("text")),
+                None,
+            )
+            if value_node is not None:
+                _set_layout_attribute(value_node, "x", "456" if icon_index == 0 else "576")
+                _set_layout_attribute(value_node, "y", "790")
+        break
+
+    for node in root.iter(Q("text")):
+        value = "".join(node.itertext()).strip()
+        if PERIOD_RE.search(value):
+            _set_layout_attribute(node, "x", f"{target_width - 30:g}")
+            _set_layout_attribute(node, "y", "48")
+            break
+
+    # A single generated layer holds card surfaces and section labels. It is
+    # removed/rebuilt on every engine run, keeping the SVG byte-stable.
+    dashboard = ET.Element(Q("g"), {
+        "id": "flash-dashboard-layout-v8",
+        "data-flash-dashboard-generated": "true",
+        "pointer-events": "none",
+    })
+    cards = (
+        (20, 135, 740, 490),
+        (20, 665, 740, 160),
+        (790, 76, 690, 395),
+        (790, 486, 690, 315),
+    )
+    for x, y, width, height in cards:
+        ET.SubElement(dashboard, Q("rect"), {
+            "x": str(x), "y": str(y), "width": str(width), "height": str(height),
+            "rx": "18", "fill": "#100D14", "fill-opacity": ".96",
+            "stroke": "#302A38", "stroke-width": "1.5",
+        })
+
+    # Subtle card accents and a quiet header divider.
+    for x, y, height in ((800, 102, 340), (800, 512, 250)):
+        ET.SubElement(dashboard, Q("rect"), {
+            "x": str(x), "y": str(y), "width": "2.5", "height": str(height),
+            "rx": "1.25", "fill": "#796D80", "fill-opacity": ".72",
+        })
+    ET.SubElement(dashboard, Q("line"), {
+        "x1": "42", "y1": "118", "x2": "745", "y2": "118",
+        "stroke": "#403847", "stroke-width": "1.2",
+    })
+
+    _dashboard_text(dashboard, "FALLEN SILVER", 42, 68, 28, "fill-strong", 2.0)
+    _dashboard_text(dashboard, "DEVELOPMENT ACTIVITY / LAST 365 UTC DAYS",
+                    44, 96, 12, "fill-weak", 1.35)
+    _dashboard_text(dashboard, "CONTRIBUTION FIELD", 42, 160, 14, "fill-fg", 1.25)
+    _dashboard_text(dashboard, "REPOSITORY SIGNAL", 820, 111, 14, "fill-fg", 1.25)
+    _dashboard_text(dashboard, "LANGUAGE PROFILE", 820, 518, 14, "fill-fg", 1.25)
+    _dashboard_text(dashboard, "PROFILE TOTALS", 42, 702, 14, "fill-fg", 1.25)
+
+    background_index = list(root).index(background) if background is not None else -1
+    root.insert(background_index + 1, dashboard)
+
+
 def _profile_day_url(username: str, day: dt.date) -> str:
     query = urlencode(
         {"tab": "overview", "from": day.isoformat(), "to": day.isoformat()}
@@ -826,11 +1002,33 @@ def _decorate_daily_cubes(
 
 
 def _strip_previous_engine_layer(root: ET.Element) -> None:
-    """Remove only engine-generated wrappers and presentation before a fresh pass.
+    """Remove engine-generated presentation and restore upstream geometry for a fresh pass."""
+    original_viewbox = root.attrib.pop("data-flash-original-viewbox", None)
+    if original_viewbox:
+        root.set("viewBox", original_viewbox)
 
-    This keeps the upstream cube geometry intact while allowing the same SVG to
-    be regenerated with new palette, dates, counts, or animation settings.
-    """
+    for child in list(root):
+        if child.get("data-flash-dashboard-generated") == "true":
+            root.remove(child)
+
+    # Restore every attribute changed by the dashboard layout before validating
+    # source geometry. This also makes repeated enhancement strictly idempotent.
+    for element in root.iter():
+        for attribute in ("transform", "x", "y", "width"):
+            marker = f"data-flash-original-{attribute}"
+            if marker in element.attrib:
+                original = element.attrib.pop(marker)
+                if original:
+                    element.set(attribute, original)
+                else:
+                    element.attrib.pop(attribute, None)
+
+    for attribute in (
+        "data-flash-layout-profile",
+        "data-flash-animation-transform-safe",
+    ):
+        root.attrib.pop(attribute, None)
+
     parent_map = {
         child: parent
         for parent in root.iter()
@@ -925,6 +1123,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             "/* FLASH language-aware motion layer — engine v5 */",
             "/* FLASH language-aware motion layer — engine v6 */",
             "/* FLASH language-aware motion layer — engine v7 */",
+            "/* FLASH language-aware motion layer — engine v8 */",
         ):
             if marker in style_text:
                 style_text = style_text.split(marker, 1)[0]
@@ -995,6 +1194,7 @@ def enhance_svg(
     daily = _recover_daily_counts(root, start, end, cubes, calendar_data)
     language_count = _enhance_languages(root, palette)
     _decorate_daily_cubes(root, cubes, daily, username)
+    _apply_dashboard_layout(root, cubes)
     _scale_svg_typography(root)
 
     count_description = (
@@ -1003,10 +1203,10 @@ def enhance_svg(
         else "the compatibility-mode daily count reconstructed from the original 3D cube geometry"
     )
     description = (
-        "Original 3D contribution calendar preserved. Every cube is linked to its "
-        f"matching GitHub UTC date and exposes {count_description}, contribution "
-        "level, month, weekday, and year. GitHub's contribution calendar is "
-        "day-granular and does not provide exact event clock times."
+        "Original 3D contribution cube geometry is preserved in a 16:9 dashboard. "
+        "Every cube remains individually linked to its matching GitHub UTC date and "
+        f"exposes {count_description}, contribution level, month, weekday, and year. "
+        "GitHub's contribution calendar is day-granular and does not provide exact event clock times."
     )
     _ensure_root_text(root, "title", "FLASH Fallen Silver — interactive dated contribution profile")
     _ensure_root_text(root, "desc", description)
@@ -1048,7 +1248,16 @@ def enhance_svg(
                 "level_4": "#EEE8F0",
                 "zero_activity_faces": "outlined and visible against #080808",
             },
-            "renderProfile": {"format": "SVG", "profile": "4K UHD", "width": 3840, "height": 2160, "vector": True, "animation": "CSS and SVG SMIL", "preserveAspectRatio": "xMidYMid meet"},
+            "dashboardLayout": {
+                "profile": "16:9 widescreen dashboard",
+                "viewBox": root.get("viewBox"),
+                "calendar": "translate(30 78) scale(0.60)",
+                "radar": "upper-right card",
+                "languages": "lower-right card",
+                "footer": "profile totals card",
+                "animationTransformSafe": True,
+            },
+            "renderProfile": {"format": "SVG", "profile": "4K UHD", "width": 3840, "height": 2160, "vector": True, "animation": "additive SVG motion and CSS opacity pulse", "preserveAspectRatio": "xMidYMid meet", "viewBox": root.get("viewBox")},
         },
         separators=(",", ":"),
     )
@@ -1065,6 +1274,8 @@ def enhance_svg(
     root.set("data-flash-font-scaling", f"{FONT_SCALING:.2f}")
     root.set("data-flash-font-showing", "high-contrast-visible")
     root.set("data-flash-cube-visibility", "all-levels-visible")
+    root.set("data-flash-layout-profile", "fallen-silver-widescreen-dashboard-v8")
+    root.set("data-flash-animation-transform-safe", "true")
     root.set("style", "font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;")
     root_title = root.find(Q("title"))
     root_desc = root.find(Q("desc"))
@@ -1244,7 +1455,7 @@ def main() -> int:
     args.svg.write_text(enhanced, encoding="utf-8")
 
     print(
-        f"FLASH SVG engine v3: {summary['links']} verified clickable daily cubes, "
+        f"FLASH SVG engine v8: {summary['links']} verified clickable daily cubes, "
         f"{summary['totalContributions']} contributions, "
         f"{summary['dateStart']} through {summary['dateEnd']}, "
         f"{len(palette)} palette colors; date/count/link sync is 1:1."

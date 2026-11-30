@@ -132,7 +132,13 @@ class FallenSilverEngineTests(unittest.TestCase):
         original_cube_groups = len(engine._calendar_cubes(ET.fromstring(source)))
         new_cube_groups = len(engine._calendar_cubes(root))
         self.assertEqual(original_cube_groups, new_cube_groups)
-        self.assertIn('viewBox="0 0 1280 850"', output)
+        self.assertEqual(root.get("viewBox"), "0 0 1511.111111 850")
+        self.assertEqual(root.get("data-flash-original-viewbox"), "0 0 1280 850")
+        calendar_parent = next(
+            node for node in root.iter(Q("g"))
+            if any(child.tag == Q("a") and "flash-day-link" in child.get("class", "") for child in list(node))
+        )
+        self.assertEqual(calendar_parent.get("transform"), "translate(30 78) scale(0.60)")
 
     def test_calendar_and_total_must_match_one_to_one(self):
         source = build_sample((0, 11)).replace("2025-12-01", "2025-12-02")
@@ -220,12 +226,18 @@ class FallenSilverEngineTests(unittest.TestCase):
         root = ET.fromstring(engine.enhance_svg(build_sample(), self.palette))
         self.assertEqual(root.get("width"), "3840")
         self.assertEqual(root.get("height"), "2160")
-        self.assertEqual(root.get("viewBox"), "0 0 1280 850")
+        self.assertEqual(root.get("viewBox"), "0 0 1511.111111 850")
+        self.assertEqual(root.get("data-flash-original-viewbox"), "0 0 1280 850")
         self.assertEqual(root.get("preserveAspectRatio"), "xMidYMid meet")
+        self.assertEqual(root.get("data-flash-layout-profile"), "fallen-silver-widescreen-dashboard-v8")
+        self.assertEqual(root.get("data-flash-animation-transform-safe"), "true")
         self.assertEqual(root.get("data-flash-render-profile"), "4k-uhd-animated-vector")
         metadata = json.loads(root.find(Q("metadata")).text)
         self.assertEqual(metadata["renderProfile"]["width"], 3840)
         self.assertEqual(metadata["renderProfile"]["height"], 2160)
+        self.assertEqual(metadata["renderProfile"]["viewBox"], "0 0 1511.111111 850")
+        self.assertEqual(metadata["dashboardLayout"]["profile"], "16:9 widescreen dashboard")
+        self.assertTrue(metadata["dashboardLayout"]["animationTransformSafe"])
 
     def test_each_day_cube_has_staggered_indefinite_float_animation(self):
         root = ET.fromstring(engine.enhance_svg(build_sample((0, 11)), self.palette))
@@ -251,7 +263,10 @@ class FallenSilverEngineTests(unittest.TestCase):
         style = root.find(Q("style")).text
         self.assertIn("@keyframes flashDayMotion", style)
         self.assertIn("animation: flashDayMotion 12s ease-in-out infinite", style)
-        self.assertIn("translateY(-1.35px) scale(1.015)", style)
+        cube_css = style.split(".flash-day-cube {", 1)[1].split("}", 1)[0]
+        motion_css = style.split("@keyframes flashDayMotion", 1)[1].split("}", 1)[0]
+        self.assertNotIn("transform", cube_css + motion_css)
+        self.assertIn("opacity: 1", motion_css)
         self.assertIn("prefers-reduced-motion: reduce", style)
 
     def test_font_scaling_and_visibility_are_high_contrast_and_idempotent(self):
@@ -302,6 +317,34 @@ class FallenSilverEngineTests(unittest.TestCase):
         metadata = json.loads(root.find(Q("metadata")).text)
         self.assertEqual(metadata["contribution_palette"]["zero_activity"], "#4B4853")
         self.assertIn("outlined", metadata["contribution_palette"]["zero_activity_faces"])
+
+
+    def test_css_float_never_overrides_each_svg_cube_translate(self):
+        output = engine.enhance_svg(build_sample((0, 11)), self.palette)
+        root = ET.fromstring(output)
+        day_group = next(node for node in root.iter(Q("g")) if node.get("data-date") == "2025-11-30")
+        self.assertEqual(day_group.get("transform"), "translate(140 154.18)")
+        animation = next(child for child in day_group if child.tag == Q("animateTransform"))
+        self.assertEqual(animation.get("additive"), "sum")
+        style = root.find(Q("style")).text
+        cube_css = style.split(".flash-day-cube {", 1)[1].split("}", 1)[0]
+        motion_css = style.split("@keyframes flashDayMotion", 1)[1].split("}", 1)[0]
+        self.assertNotIn("transform", cube_css + motion_css)
+        self.assertEqual(root.get("data-flash-animation-transform-safe"), "true")
+
+    def test_dashboard_panels_are_present_and_layout_is_idempotent(self):
+        once = engine.enhance_svg(build_sample(), self.palette)
+        root = ET.fromstring(once)
+        layout = next(
+            node for node in root.iter(Q("g"))
+            if node.get("id") == "flash-dashboard-layout-v8"
+        )
+        labels = [node.text for node in layout.iter(Q("text"))]
+        self.assertIn("CONTRIBUTION FIELD", labels)
+        self.assertIn("REPOSITORY SIGNAL", labels)
+        self.assertIn("LANGUAGE PROFILE", labels)
+        self.assertIn("PROFILE TOTALS", labels)
+        self.assertEqual(once, engine.enhance_svg(once, self.palette))
 
 if __name__ == "__main__":
     unittest.main()
