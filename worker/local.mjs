@@ -112,18 +112,27 @@ async function ensureConfig() {
   return { config, databaseName };
 }
 
-function runWrangler(args) {
-  const executable = process.platform === "win32" ? "npx.cmd" : "npx";
-  const result = spawnSync(
-    executable,
-    ["--no-install", "wrangler", ...args],
-    {
-      cwd: ROOT,
-      stdio: "inherit",
-      shell: process.platform === "win32",
-      windowsHide: true
-    }
-  );
+async function wranglerEntry() {
+  const packageRoot = path.join(ROOT, "node_modules", "wrangler");
+  const metadata = JSON.parse(await readFile(path.join(packageRoot, "package.json"), "utf8"));
+  const bin = typeof metadata.bin === "string" ? metadata.bin : metadata.bin && metadata.bin.wrangler;
+  if (typeof bin !== "string" || !bin) {
+    throw new Error("The installed Wrangler package does not expose a CLI entry point. Run npm install in worker/ first.");
+  }
+  const entry = path.resolve(packageRoot, bin);
+  const relative = path.relative(packageRoot, entry);
+  if (relative.startsWith("..") || path.isAbsolute(relative)) {
+    throw new Error("Wrangler CLI entry point resolved outside node_modules/wrangler.");
+  }
+  return entry;
+}
+
+async function runWrangler(args) {
+  const result = spawnSync(process.execPath, [await wranglerEntry(), ...args], {
+    cwd: ROOT,
+    stdio: "inherit",
+    windowsHide: true
+  });
   if (result.error) throw result.error;
   if (result.status !== 0) {
     throw new Error("Wrangler exited with status " + String(result.status));
@@ -147,7 +156,7 @@ export async function runLocalCommand(command) {
   const configArg = ["--config", CONFIG_PATH];
 
   if (command === "migrate:local") {
-    runWrangler(["d1", "migrations", "apply", databaseName, "--local", ...configArg]);
+    await runWrangler(["d1", "migrations", "apply", databaseName, "--local", ...configArg]);
     return;
   }
   if (command === "migrate:remote") {
@@ -159,12 +168,12 @@ export async function runLocalCommand(command) {
         "The local placeholder database_id cannot be used for remote migrations. Run npm run setup first."
       );
     }
-    runWrangler(["d1", "migrations", "apply", databaseName, "--remote", ...configArg]);
+    await runWrangler(["d1", "migrations", "apply", databaseName, "--remote", ...configArg]);
     return;
   }
   if (command === "dev") {
     buildWorker();
-    runWrangler(["dev", "--persist-to", ".wrangler/state", ...configArg]);
+    await runWrangler(["dev", "--persist-to", ".wrangler/state", ...configArg]);
     return;
   }
   throw new Error("Supported local commands: dev, migrate:local, migrate:remote.");
