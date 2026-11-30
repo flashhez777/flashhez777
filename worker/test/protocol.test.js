@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import worker from "../src/index.js";
 import { isAICrawlerUserAgent, TDMREP_RULES } from "../src/copyguard.js";
 import {
+  githubApiUrl,
   configuredPeers,
   configuredOwners,
   repositoryAllowed,
@@ -19,6 +20,40 @@ import {
   getCopyGuardAIActivity,
   persistCopyGuardSnapshot
 } from "../src/index.js";
+
+
+test("GitHub API URLs preserve an Enterprise API prefix and remain same-origin", () => {
+  assert.equal(
+    githubApiUrl("https://git.example.test/api/v3", "/users/flashhez777/repos?per_page=100&page=1"),
+    "https://git.example.test/api/v3/users/flashhez777/repos?per_page=100&page=1"
+  );
+  assert.equal(
+    githubApiUrl("https://api.github.com/", "/users/flashhez777"),
+    "https://api.github.com/users/flashhez777"
+  );
+  assert.equal(
+    githubApiUrl("http://localhost:8787/api/v3", "/user"),
+    "http://localhost:8787/api/v3/user"
+  );
+});
+
+test("GitHub API URL validation rejects insecure remote URLs and embedded credentials", () => {
+  for (const value of [
+    "http://api.github.com",
+    "https://user:password@api.github.com",
+    "https://api.github.com/?token=secret",
+    "https://api.github.com/#fragment",
+    "not-a-url"
+  ]) {
+    assert.throws(() => githubApiUrl(value, "/user"));
+  }
+});
+
+test("GitHub API path validation rejects malformed and cross-origin path forms", () => {
+  for (const value of ["", "user", "//attacker.example/path", "/user\\nX-Test: injected", "/user\\\\@attacker"]) {
+    assert.throws(() => githubApiUrl("https://api.github.com", value));
+  }
+});
 
 test("peer configuration accepts unique HTTPS endpoints only", () => {
   const peers = configuredPeers({
