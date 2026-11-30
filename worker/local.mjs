@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_PATH = path.join(ROOT, "wrangler.jsonc");
 const TEMPLATE_PATH = path.join(ROOT, "wrangler.template.jsonc");
-const LOCAL_D1_ID = "00000000-0000-0000-0000-000000000000";
+export const LOCAL_D1_ID = "00000000-0000-0000-0000-000000000000";
 const DEFAULT_DATABASE_NAME = "flash-live-telemetry";
 const DEFAULT_WORKER_NAME = "flash-live-telemetry";
 
