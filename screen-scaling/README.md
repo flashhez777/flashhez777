@@ -1,19 +1,48 @@
-# FLASH Screen Scaling
-Standalone display detection and scaling-profile helper.
+# FLASH Screen Scaling — Standalone X11 Helper
 
-Modes: aspect (uniform ratio fit), stretched (independent X/Y), gpu (vendor-driver scaling; not generically controllable), none (1:1).
+This directory contains two related tools:
 
-Supported: Linux X11 detection and apply transforms using xrandr; Linux GPU detection via lspci. Windows GPU name detection via PowerShell/CIM only. Wayland apply is compositor-specific; Windows display scaling apply, macOS, GPU vendor scaling, GUI, and hotplug profiles are not implemented yet.
+- **Standalone helper:** flash_screen_scaling.py applies basic XRandR transforms on Linux X11.
+- **Adaptive Scaling agent:** adaptive_scaling.py adds vendor GPU-provider integrations, native Windows bridges, API planning, rollback state, and Android/iOS app-scoped components.
 
-## Use
-```bash
-python3 flash_screen_scaling.py detect
-python3 flash_screen_scaling.py list-profiles
-python3 flash_screen_scaling.py save-profile gaming --mode aspect --source 1280x1024 --target 1920x1080
-python3 flash_screen_scaling.py apply --output HDMI-1 --mode aspect --source 1280x1024 --target 1920x1080
-python3 flash_screen_scaling.py apply --output HDMI-1 --mode stretched --source 1280x1024 --target 1920x1080
-python3 flash_screen_scaling.py apply --output HDMI-1 --mode none --source 1920x1080
-```
-For aspect/stretch, the target argument is the desired display/framebuffer size used to calculate transforms. Applying changes immediately modifies the selected X11 output. Reset with `xrandr --output HDMI-1 --scale 1x1` (replace the output name). Profile JSON is stored at `~/.config/flash-screen-scaling/profiles.json`.
+Use the [Adaptive Scaling implementation guide](./README_ADAPTIVE.md) for GPU-driver scaling and cross-platform provider details. The standalone helper is intentionally smaller and does not claim to control vendor GPU scaling.
 
-Generic GPU scaling APIs are not exposed; the helper explicitly reports unsupported rather than claiming driver-level control.
+## Standalone helper capability
+
+| Platform | Detection | Apply transform |
+|---|---:|---:|
+| Linux X11 | Yes | Yes, through XRandR |
+| Linux Wayland | Limited environment detection | No; use a compositor-specific implementation |
+| Windows | GPU name detection only | No |
+| macOS | No | No |
+| Android / iOS | No | No |
+
+Supported standalone modes:
+
+| Mode | Behavior |
+|---|---|
+| aspect | Uniform scale factors; preserves aspect ratio. |
+| stretched | Independent X/Y factors to fill the target rectangle. |
+| none | 1:1 transform. |
+| gpu | Deliberately rejected by this helper; use the Adaptive Scaling agent and a supported vendor provider. |
+
+## Commands
+
+Run from screen-scaling/:
+
+    python3 flash_screen_scaling.py detect
+    python3 flash_screen_scaling.py list-profiles
+    python3 flash_screen_scaling.py save-profile gaming --mode aspect --source 1280x1024 --target 1920x1080
+    python3 flash_screen_scaling.py apply --output HDMI-1 --mode aspect --source 1280x1024 --target 1920x1080
+    python3 flash_screen_scaling.py apply --output HDMI-1 --mode stretched --source 1280x1024 --target 1920x1080
+    python3 flash_screen_scaling.py apply --output HDMI-1 --mode none --source 1920x1080
+
+For aspect/stretch modes, the target argument is the desired display/framebuffer size used to calculate transforms. Applying a change immediately affects the selected X11 output. Replace HDMI-1 with an output reported by xrandr --query.
+
+Profile JSON is stored under ~/.config/flash-screen-scaling/profiles.json.
+
+## Reset and limitations
+
+The helper reports unsupported operations instead of silently substituting software scaling for a vendor GPU mode. It is an XRandR transform tool, not a universal display driver interface.
+
+For provider-aware operation, capability checks, saved rollback state and native GPU APIs, use [FLASH Adaptive Scaling](./README_ADAPTIVE.md).
