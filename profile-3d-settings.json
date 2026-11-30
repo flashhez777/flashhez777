@@ -2,16 +2,16 @@
   "type": "normal",
   "fileName": "profile-fallen-silver.svg",
   "backgroundColor": "#080808",
-  "foregroundColor": "#dedbd4",
-  "strongColor": "#f7f5f0",
-  "weakColor": "#55534e",
-  "radarColor": "#bcb8ae",
+  "foregroundColor": "#D8D1DA",
+  "strongColor": "#EEE8F0",
+  "weakColor": "#B0A3B5",
+  "radarColor": "#B0A3B5",
   "growingAnimation": true,
   "contribColors": [
-    "#191919",
-    "#343432",
-    "#62615c",
-    "#a19f96",
-    "#e7e4dc"
+    "#4B4853",
+    "#5D5966",
+    "#827D8A",
+    "#B5AFBC",
+    "#EEE8F0"
   ]
 }

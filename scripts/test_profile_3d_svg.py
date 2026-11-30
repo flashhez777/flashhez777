@@ -277,6 +277,7 @@ class FallenSilverEngineTests(unittest.TestCase):
         ))
         self.assertEqual(root.get("data-flash-font-scaling"), "1.20")
         self.assertEqual(root.get("data-flash-font-showing"), "high-contrast-visible")
+        self.assertEqual(root.get("data-flash-cube-visibility"), "all-levels-visible")
         metadata = json.loads(root.find(Q("metadata")).text)
         self.assertEqual(metadata["typography"]["font_scaling"], 1.2)
         self.assertEqual(metadata["typography"]["font_minimum_px"], 8.0)
@@ -284,7 +285,23 @@ class FallenSilverEngineTests(unittest.TestCase):
         style = root.find(Q("style")).text
         self.assertIn(".fill-weak {", style)
         self.assertIn("fill: #B0A3B5 !important", style)
+        self.assertIn("fill: #4B4853 !important", style)
         self.assertEqual(once, engine.enhance_svg(once, self.palette))
+
+
+    def test_all_five_contribution_levels_have_visible_face_colors_and_outlines(self):
+        root = ET.fromstring(engine.enhance_svg(build_sample((0, 11)), self.palette))
+        style = root.find(Q("style")).text
+        palette = ("#4B4853", "#5D5966", "#827D8A", "#B5AFBC", "#EEE8F0")
+        for level, color in enumerate(palette):
+            self.assertIn(f".cont-top-{level} {{ fill: {color} !important;", style)
+            self.assertIn(f".cont-left-{level} {{", style)
+            self.assertIn(f".cont-right-{level} {{", style)
+        self.assertIn("stroke: #8C8694 !important", style)
+        self.assertEqual(root.get("data-flash-cube-visibility"), "all-levels-visible")
+        metadata = json.loads(root.find(Q("metadata")).text)
+        self.assertEqual(metadata["contribution_palette"]["zero_activity"], "#4B4853")
+        self.assertIn("outlined", metadata["contribution_palette"]["zero_activity_faces"])
 
 if __name__ == "__main__":
     unittest.main()

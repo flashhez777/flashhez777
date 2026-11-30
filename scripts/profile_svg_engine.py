@@ -22,7 +22,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 Q = lambda name: f"{{{SVG_NS}}}{name}"
 ET.register_namespace("", SVG_NS)
 
-ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V6"
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V7"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 TRANSFORM_RE = re.compile(
     r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
@@ -37,7 +37,7 @@ RGB_COLOR_RE = re.compile(
 )
 
 CSS = r"""
-/* FLASH language-aware motion layer — engine v6 */
+/* FLASH language-aware motion layer — engine v7 */
 :root {
   --flash-font-scaling: 1.20;
   --flash-font-minimum: 8px;
@@ -55,6 +55,21 @@ text, tspan {
 .fill-weak {
   fill: #B0A3B5 !important;
 }
+.cont-top-0 { fill: #4B4853 !important; stroke: #8C8694 !important; stroke-width: .55px !important; stroke-linejoin: round; }
+.cont-left-0 { fill: #3A3741 !important; stroke: #716B79 !important; stroke-width: .35px !important; }
+.cont-right-0 { fill: #302D37 !important; stroke: #625C69 !important; stroke-width: .35px !important; }
+.cont-top-1 { fill: #5D5966 !important; stroke: #A19AA9 !important; stroke-width: .55px !important; stroke-linejoin: round; }
+.cont-left-1 { fill: #4B4754 !important; stroke: #817A89 !important; stroke-width: .35px !important; }
+.cont-right-1 { fill: #3D3945 !important; stroke: #6C6573 !important; stroke-width: .35px !important; }
+.cont-top-2 { fill: #827D8A !important; stroke: #B5AFBC !important; stroke-width: .55px !important; stroke-linejoin: round; }
+.cont-left-2 { fill: #6C6775 !important; stroke: #98919F !important; stroke-width: .35px !important; }
+.cont-right-2 { fill: #585361 !important; stroke: #807988 !important; stroke-width: .35px !important; }
+.cont-top-3 { fill: #B5AFBC !important; stroke: #D8D1DA !important; stroke-width: .55px !important; stroke-linejoin: round; }
+.cont-left-3 { fill: #9993A1 !important; stroke: #C0B9C6 !important; stroke-width: .35px !important; }
+.cont-right-3 { fill: #7E7886 !important; stroke: #A69FAC !important; stroke-width: .35px !important; }
+.cont-top-4 { fill: #EEE8F0 !important; stroke: #FFFFFF !important; stroke-width: .65px !important; stroke-linejoin: round; }
+.cont-left-4 { fill: #D1CBD6 !important; stroke: #F1ECF3 !important; stroke-width: .40px !important; }
+.cont-right-4 { fill: #B4AEB9 !important; stroke: #E0DAE5 !important; stroke-width: .40px !important; }
 .language-slice {
   stroke-width: 2.4px;
   stroke-opacity: .84;
@@ -96,20 +111,20 @@ text, tspan {
   animation: flashOrbitReverse 42s linear infinite;
 }
 .language-center-title {
-  fill: #dedbd4;
-  font-size: 10px !important;
+  fill: #EEE8F0 !important;
   text-anchor: middle;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 1.25px;
-  opacity: .8;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 1px;
+  opacity: 1;
 }
 .language-center-subtitle {
   fill: #B0A3B5 !important;
-  font-size: 8px !important;
   text-anchor: middle;
-  font-size: 6px;
-  letter-spacing: .9px;
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  letter-spacing: .7px;
+  opacity: 1;
 }
 .flash-day-link {
   cursor: pointer;
@@ -909,6 +924,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             "/* FLASH language-aware motion layer — engine v4 */",
             "/* FLASH language-aware motion layer — engine v5 */",
             "/* FLASH language-aware motion layer — engine v6 */",
+            "/* FLASH language-aware motion layer — engine v7 */",
         ):
             if marker in style_text:
                 style_text = style_text.split(marker, 1)[0]
@@ -925,6 +941,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             marker in (child.text or "")
             for marker in (
                 ENGINE_MARKER,
+                "FLASH_FALLEN_SILVER_ENGINE_V6",
                 "FLASH_FALLEN_SILVER_ENGINE_V5",
                 "FLASH_FALLEN_SILVER_ENGINE_V4",
                 "FLASH_FALLEN_SILVER_ENGINE_V3",
@@ -1023,6 +1040,14 @@ def enhance_svg(
                 "font_minimum_px": FONT_MINIMUM_PX,
                 "font_showing": "high-contrast; visible-by-default",
             },
+            "contribution_palette": {
+                "zero_activity": "#4B4853",
+                "level_1": "#5D5966",
+                "level_2": "#827D8A",
+                "level_3": "#B5AFBC",
+                "level_4": "#EEE8F0",
+                "zero_activity_faces": "outlined and visible against #080808",
+            },
             "renderProfile": {"format": "SVG", "profile": "4K UHD", "width": 3840, "height": 2160, "vector": True, "animation": "CSS and SVG SMIL", "preserveAspectRatio": "xMidYMid meet"},
         },
         separators=(",", ":"),
@@ -1039,6 +1064,7 @@ def enhance_svg(
     root.set("data-flash-render-profile", "4k-uhd-animated-vector")
     root.set("data-flash-font-scaling", f"{FONT_SCALING:.2f}")
     root.set("data-flash-font-showing", "high-contrast-visible")
+    root.set("data-flash-cube-visibility", "all-levels-visible")
     root.set("style", "font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;")
     root_title = root.find(Q("title"))
     root_desc = root.find(Q("desc"))

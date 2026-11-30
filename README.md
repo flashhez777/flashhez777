@@ -180,6 +180,8 @@
 
 ***The Fallen Silver contribution graph now targets a 3840 × 2160 (4K UHD) SVG canvas. Its original 1280 × 850 coordinate system and isometric cube geometry are retained with centered, aspect-ratio-preserving rendering; the wider canvas does not stretch or rewrite contribution data.***
 
+***All five activity levels use a visible ash-silver palette with outlined cube faces. Zero-activity days remain visible against the obsidian background, so the complete 365-day contribution field is readable.***
+
 ***Every dated contribution cube receives its own staggered, seamless vertical-float animation in addition to the existing pulse, language-slice, radar, and orbit motion. SVG/CSS/SMIL animation is embedded in the vector source, and the graph disables motion under prefers-reduced-motion. The SVG remains vector artwork rather than a pre-rendered 4K video or APNG.***
 
 ***Typography is now scaled by the SVG engine at 1.20× with an 8 px minimum source size before UHD rendering. The gg sans-first system stack is applied directly to every text node; labels are semibold and normal-style, secondary legend text is raised to ash-silver for contrast, and language names are visible immediately instead of fading up from zero opacity. The SVG root and metadata expose font_scaling and font_showing settings so these properties can be validated after each rebuild.***
