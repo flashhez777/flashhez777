@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import worker from "../src/index.js";
 import { isAICrawlerUserAgent, TDMREP_RULES } from "../src/copyguard.js";
 import {
+  readBoundedResponse,
   githubApiUrl,
   configuredPeers,
   configuredOwners,
@@ -21,6 +22,40 @@ import {
   persistCopyGuardSnapshot
 } from "../src/index.js";
 
+
+
+test("GitHub API response reader accepts bounded UTF-8 JSON bodies", async () => {
+  const response = new Response(JSON.stringify({ login: "flashhez777" }), {
+    headers: { "content-type": "application/json" }
+  });
+  const body = await readBoundedResponse(response, 1024);
+  assert.deepEqual(JSON.parse(body), { login: "flashhez777" });
+});
+
+test("GitHub API response reader rejects oversized declared content lengths", async () => {
+  const response = new Response("short", {
+    headers: { "content-length": "128" }
+  });
+  await assert.rejects(
+    readBoundedResponse(response, 16),
+    /exceeded 16 bytes/
+  );
+});
+
+test("GitHub API response reader bounds streamed bodies without content length", async () => {
+  const encoder = new TextEncoder();
+  const response = new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoder.encode("12345678"));
+      controller.enqueue(encoder.encode("abcdefgh"));
+      controller.close();
+    }
+  }));
+  await assert.rejects(
+    readBoundedResponse(response, 12),
+    /exceeded 12 bytes/
+  );
+});
 
 test("GitHub API URLs preserve an Enterprise API prefix and remain same-origin", () => {
   assert.equal(
