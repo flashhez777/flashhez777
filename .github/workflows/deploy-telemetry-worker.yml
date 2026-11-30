@@ -43,7 +43,7 @@ jobs:
           [[ -n "$CLOUDFLARE_API_TOKEN" ]] || missing+=("CLOUDFLARE_API_TOKEN secret")
           [[ -n "$GITHUB_API_TOKEN" ]] || missing+=("PROFILE_GITHUB_TOKEN or TELEMETRY_GITHUB_API_TOKEN secret")
           if (( ${#missing[@]} )); then
-            printf 'Missing required GitHub Actions configuration: %s\\n' "${missing[@]}" >&2
+            printf 'Missing required GitHub Actions configuration: %s\n' "${missing[@]}" >&2
             exit 1
           fi
 

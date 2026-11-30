@@ -111,7 +111,7 @@ async function main(){
  run(["d1","migrations","apply",DB_NAME,"--remote","--config",CONFIG_PATH]);
  console.log("\n5. Setting the read-only GitHub token…");
  let token=process.env.GITHUB_API_TOKEN||"";
- if(!token)token=await hiddenPrompt("Paste a GitHub token with read:user scope (hidden input): ");
+ if(!token)token=await hiddenPrompt("Paste a long-lived GitHub token issued by the configured profile owner (hidden input): ");
  if(!token.trim())throw new Error("GitHub read token is required for minute-level API polling.");
  await putSecret("GITHUB_API_TOKEN",token.trim());
  console.log("\n6. Creating webhook signature secret…");
