@@ -201,6 +201,55 @@ DP-1 connected 640x480+1920+0
                 "http://api.example.test/api/v1/adaptive-scaling/plan",
             )
 
+    def test_intel_reset_restores_the_original_enable_flag_and_removes_backup(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import json
+
+        with TemporaryDirectory() as tmp:
+            backup_path = Path(tmp) / "last-display-backup.json"
+            backup_path.write_text(json.dumps({
+                "provider": "intel-igcl",
+                "display_index": 0,
+                "previous_mode": "aspect_ratio",
+                "applied_mode": "stretched",
+                "previous_enabled": False,
+                "applied_enabled": True
+            }), encoding="utf-8")
+            with patch.object(adaptive_scaling, "state_dir", return_value=Path(tmp)), \\
+                 patch.object(adaptive_scaling, "apply_vendor_bridge", return_value={
+                     "success": True,
+                     "applied_mode": "aspect_ratio",
+                     "applied_enabled": False
+                 }) as bridge:
+                result = adaptive_scaling.reset_last()
+                self.assertTrue(result["success"])
+                self.assertEqual(result["provider"], "intel-igcl")
+                bridge.assert_called_once()
+                self.assertEqual(bridge.call_args.kwargs["operation"], "restore")
+                self.assertEqual(bridge.call_args.kwargs["mode"], "aspect_ratio")
+                self.assertIs(bridge.call_args.kwargs["enabled"], False)
+                self.assertFalse(backup_path.exists())
+
+    def test_intel_reset_refuses_backup_without_previous_enable_flag(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import json
+
+        with TemporaryDirectory() as tmp:
+            backup_path = Path(tmp) / "last-display-backup.json"
+            backup_path.write_text(json.dumps({
+                "provider": "intel-igcl",
+                "display_index": 0,
+                "previous_mode": "aspect_ratio"
+            }), encoding="utf-8")
+            with patch.object(adaptive_scaling, "state_dir", return_value=Path(tmp)):
+                with self.assertRaisesRegex(RuntimeError, "previous enable/disable flag"):
+                    adaptive_scaling.reset_last()
+                self.assertTrue(backup_path.exists())
+
     def test_native_vendor_bridge_uses_cli_protocol_and_persists_rollback(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
