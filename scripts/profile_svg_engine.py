@@ -900,7 +900,11 @@ def enhance_svg(
         {
             "engine": ENGINE_MARKER,
             "username": username,
-            "source": "GitHub GraphQL ContributionCalendar",
+            "source": (
+                "GitHub GraphQL ContributionCalendar"
+                if calendar_data is not None
+                else "Original 3D cube geometry compatibility mode"
+            ),
             "dateStart": start.isoformat(),
             "dateEnd": end.isoformat(),
             "days": len(daily),

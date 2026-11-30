@@ -162,6 +162,7 @@ class ProfileSvgEngineTests(unittest.TestCase):
         self.assertIsNotNone(metadata)
         data = json.loads(metadata.text)
         self.assertEqual(data["engine"], engine.ENGINE_MARKER)
+        self.assertEqual(data["source"], "GitHub GraphQL ContributionCalendar")
         self.assertEqual(data["countSource"], "github-graphql")
         self.assertEqual(data["days"], len(self.payload["days"]))
         self.assertEqual(data["totalContributions"], self.payload["totalContributions"])
@@ -304,7 +305,12 @@ class ProfileSvgEngineTests(unittest.TestCase):
         metadata = root.find(Q("metadata"))
         self.assertIsNotNone(description)
         self.assertIn("compatibility-mode daily count reconstructed", description.text)
-        self.assertEqual(json.loads(metadata.text)["countSource"], "svg-height-compatibility")
+        compatibility_metadata = json.loads(metadata.text)
+        self.assertEqual(compatibility_metadata["countSource"], "svg-height-compatibility")
+        self.assertEqual(
+            compatibility_metadata["source"],
+            "Original 3D cube geometry compatibility mode",
+        )
         summary = engine.validate_svg_output(root, "flashhez777", None)
         self.assertEqual(summary["days"], len(self.payload["days"]))
 
