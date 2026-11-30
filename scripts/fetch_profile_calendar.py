@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 GRAPHQL_URL = "https://api.github.com/graphql"
-PERIOD_RE = re.compile(r"(\\d{4}-\\d{2}-\\d{2})\\s*/\\s*(\\d{4}-\\d{2}-\\d{2})")
+PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 QUERY = """
