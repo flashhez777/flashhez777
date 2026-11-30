@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="380" viewBox="0 0 1400 380" role="img" aria-labelledby="title desc">
 <title id="title">FLASH — Live GitHub Telemetry</title>
-<desc id="desc">Automatically refreshed public GitHub profile metrics, public repository totals, seven-day push activity, and the latest public event. Last synchronized 2026-11-29 08:39:27 UTC.</desc>
+<desc id="desc">Automatically refreshed public GitHub profile metrics, public repository totals, seven-day push activity, and the latest public event. Follower count is withheld when GitHub returns an ambiguous private-profile zero. Last synchronized 2026-11-29 08:39:27 UTC.</desc>
 <defs>
   <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient>
   <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".48" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient>
@@ -37,8 +37,8 @@
       <rect x="54" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
       <path d="M68 92 H326" stroke="#F7F5F0" stroke-opacity=".22"/>
       <text x="74" y="119" fill="#A19F96" font-size="10" letter-spacing="2.4">FOLLOWERS</text>
-      <text x="74" y="164" fill="url(#silver)" font-family="Georgia,serif" font-size="38">0</text>
-      <text x="74" y="185" fill="#77756F" font-size="9" letter-spacing="1.2">PUBLIC PROFILE</text>
+      <text x="74" y="164" fill="url(#silver)" font-family="Georgia,serif" font-size="38">—</text>
+      <text x="74" y="185" fill="#77756F" font-size="9" letter-spacing="1.2">OWNER TOKEN REQUIRED</text>
     </g>
     <g>
       <rect x="366" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>

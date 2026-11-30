@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""FLASH Adaptive Scaling local agent.
+
+The Worker creates deterministic plans; this process applies them on the local
+machine. GPU-provider requests never silently fall back to another scaler.
+"""
+from __future__ import annotations
+import argparse
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+LEVELS = ("stretched", "by_gpu", "no_aspect_ratio", "aspect_ratio")
+VENDORS = ("nvidia", "amd", "intel", "apple", "qualcomm", "mediatek", "samsung", "unknown")
+
+def run(command, *, input_text=None, check=True, timeout=20):
+    result = subprocess.run(command, input=input_text, text=True, capture_output=True, check=False, timeout=timeout)
+    if check and result.returncode:
+        raise RuntimeError((result.stderr or result.stdout or f"Command failed: {command[0]}").strip()[:1000])
+    return result
+
+def state_dir():
+    if os.name == "nt":
+        root = Path(os.environ.get("APPDATA", str(Path.home())))
+        return root / "FLASH" / "AdaptiveScaling"
+    if platform.system() == "Darwin":
+        return Path.home() / "Library" / "Application Support" / "FLASH" / "AdaptiveScaling"
+    return Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))) / "flash-adaptive-scaling"
+
+def profile_path():
+    return state_dir() / "profiles.json"
+
+def detect_linux_gpus():
+    found = []
+    drm = Path("/sys/class/drm")
+    if drm.exists():
+        for card in sorted(drm.glob("card[0-9]")):
+            vendor_file = card / "device" / "vendor"
+            device_file = card / "device" / "device"
+            if not vendor_file.exists():
+                continue
+            vendor_id = vendor_file.read_text(encoding="ascii").strip().lower()
+            device_id = device_file.read_text(encoding="ascii").strip().lower() if device_file.exists() else None
+            vendor = {"0x10de":"nvidia", "0x1002":"amd", "0x8086":"intel"}.get(vendor_id, "unknown")
+            found.append({"name":card.name,"vendor":vendor,"vendor_id":vendor_id,"device_id":device_id})
+    if not found and shutil.which("lspci"):
+        output = run(["lspci", "-nn"], check=False).stdout
+        for line in output.splitlines():
+            low = line.lower()
+            if any(word in low for word in ("vga", "3d controller", "display controller")):
+                vendor = "nvidia" if "10de:" in low else "amd" if "1002:" in low else "intel" if "8086:" in low else "unknown"
+                found.append({"name":line.strip(),"vendor":vendor})
+    return found
+
+def detect_windows_gpus():
+    if not shutil.which("powershell"):
+        return []
+    command = "Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion,PNPDeviceID | ConvertTo-Json -Compress"
+    result = run(["powershell", "-NoProfile", "-NonInteractive", "-Command", command], check=False)
+    if result.returncode or not result.stdout.strip():
+        return []
+    try:
+        values = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        return []
+    if isinstance(values, dict):
+        values = [values]
+    found = []
+    for item in values if isinstance(values, list) else []:
+        pnp = str(item.get("PNPDeviceID") or "").upper()
+        vendor = "nvidia" if "VEN_10DE" in pnp else "amd" if "VEN_1002" in pnp else "intel" if "VEN_8086" in pnp else "unknown"
+        found.append({"name":item.get("Name"),"driver_version":item.get("DriverVersion"),"vendor":vendor,"pnp_device_id":pnp})
+    return found
+
+def detect_xrandr_outputs():
+    if not shutil.which("xrandr") or os.environ.get("WAYLAND_DISPLAY"):
+        return []
+    result = run(["xrandr", "--query"], check=False)
+    if result.returncode:
+        return []
+    outputs = []
+    for line in result.stdout.splitlines():
+        pieces = line.split()
+        if len(pieces) >= 2 and pieces[1] == "connected":
+            current = next((token for token in pieces[2:] if "+" in token and "x" in token), None)
+            resolution = current.split("+", 1)[0] if current else None
+            outputs.append({"name":pieces[0],"current":resolution})
+    return outputs
+
+def detect():
+    os_name = platform.system().lower()
+    if os_name == "windows":
+        gpus = detect_windows_gpus()
+        session = "windows"
+    elif os_name == "linux":
+        gpus = detect_linux_gpus()
+        session = "wayland" if os.environ.get("WAYLAND_DISPLAY") else "x11" if os.environ.get("DISPLAY") else "headless"
+    elif os_name == "darwin":
+        gpus = []
+        session = "macos"
+    else:
+        gpus = []
+        session = "unknown"
+    vendors = list(dict.fromkeys(item["vendor"] for item in gpus if item.get("vendor") != "unknown"))
+    vendor = vendors[0] if len(vendors) == 1 else "unknown"
+    capabilities = {
+        "xrandr_transform": os_name == "linux" and session == "x11" and bool(shutil.which("xrandr")),
+        "nvidia_settings_gpu_scaling": os_name == "linux" and session == "x11" and vendor == "nvidia" and bool(shutil.which("nvidia-settings")),
+        "amd_adlx_bridge": bool(shutil.which("flash-amd-scaling")),
+        "intel_igcl_bridge": bool(shutil.which("flash-intel-scaling")),
+        "nvidia_nvapi_bridge": os_name == "windows" and bool(shutil.which("flash-nvidia-scaling.exe")),
+        "windows_display_config_bridge": os_name == "windows" and bool(shutil.which("flash-display-config.exe")),
+        "wayland_compositor": os_name == "linux" and session == "wayland",
+        "mobile_companion": os_name in ("android", "ios")
+    }
+    return {"os":os_name,"session":session,"gpu_vendor":vendor,"gpus":gpus,
+            "outputs":detect_xrandr_outputs(),"capabilities":capabilities}
+
+def calculate_plan(data):
+    platform_name = str(data["platform"]).lower()
+    vendor = str(data.get("gpu_vendor", "unknown")).lower()
+    level = str(data["scaling_level"]).lower()
+    if platform_name not in ("windows","linux","android","ios","macos"):
+        raise ValueError("Unsupported platform.")
+    if vendor not in VENDORS:
+        raise ValueError("Unsupported GPU vendor.")
+    if level not in LEVELS:
+        raise ValueError("scaling_level must be one of " + ", ".join(LEVELS))
+    sw, sh = int(data["source_width"]), int(data["source_height"])
+    tw, th = int(data["target_width"]), int(data["target_height"])
+    if any(n < 1 or n > 16384 for n in (sw, sh, tw, th)):
+        raise ValueError("All dimensions must be between 1 and 16384.")
+    mode = str(data.get("gpu_scaling_mode", "aspect_ratio")).lower() if level == "by_gpu" else level
+    if mode not in ("stretched","no_aspect_ratio","aspect_ratio"):
+        raise ValueError("gpu_scaling_mode must be stretched, no_aspect_ratio or aspect_ratio.")
+    preserve = mode == "aspect_ratio"
+    if preserve:
+        sx = sy = min(tw/sw, th/sh)
+        ox, oy = (tw-sw*sx)/2, (th-sh*sy)/2
+    else:
+        sx, sy, ox, oy = tw/sw, th/sh, 0.0, 0.0
+    return {"platform":platform_name,"gpu_vendor":vendor,"scaling_level":level,
+            "effective_mode":mode,"source":{"width":sw,"height":sh},"target":{"width":tw,"height":th},
+            "display_id":str(data.get("display_id") or "default"),
+            "transform":{"scale_x":round(sx,8),"scale_y":round(sy,8),"offset_x":round(ox,3),"offset_y":round(oy,3),"preserve_aspect_ratio":preserve}}
+
+def api_plan(base_url, payload, token=None):
+    url = base_url.rstrip("/") + "/api/v1/adaptive-scaling/plan"
+    headers = {"Content-Type":"application/json","Accept":"application/json","User-Agent":"FLASH-Adaptive-Scaling/1.0"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        body = error.read(2048).decode("utf-8","replace")
+        raise RuntimeError(f"FLASH API returned HTTP {error.code}: {body}") from error
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise RuntimeError(f"FLASH API request failed: {error}") from error
+    if not result.get("accepted"):
+        raise RuntimeError(result.get("error","FLASH API rejected scaling plan"))
+    return result
+
+def save_profile(name, payload):
+    if not name or len(name) > 80:
+        raise ValueError("Profile name must be 1–80 characters.")
+    path = profile_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        current = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        current = {"schema_version":1,"profiles":{}}
+    current.setdefault("profiles", {})[name] = payload
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(current, indent=2), encoding="utf-8")
+    os.replace(temporary, path)
+
+def list_profiles():
+    try:
+        return json.loads(profile_path().read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"schema_version":1,"profiles":{}}
+
+def nvidia_gpu_scaling(plan, dpy_index):
+    if not shutil.which("nvidia-settings"):
+        raise RuntimeError("nvidia-settings is not installed; refusing GPU-scaling fallback.")
+    mode = plan["effective_mode"]
+    method = 1 if mode in ("stretched","no_aspect_ratio") else 3
+    target = 2  # FLATPANEL_NATIVE target
+    packed = (target << 16) | method
+    selector = f"[dpy:{int(dpy_index)}]/GPUScaling"
+    query = run(["nvidia-settings", "--query", selector, "--terse"], check=False)
+    if query.returncode:
+        raise RuntimeError("NVIDIA GPUScaling attribute is unavailable for this display: " + (query.stderr or query.stdout).strip())
+    old_value = None
+    for part in (query.stdout or "").replace("=", " ").split():
+        if part.lstrip("-").isdigit():
+            old_value = int(part)
+            break
+    backup = {"provider":"nvidia-settings","target":selector,"previous_value":old_value}
+    state_dir().mkdir(parents=True, exist_ok=True)
+    (state_dir()/"last-display-backup.json").write_text(json.dumps(backup, indent=2), encoding="utf-8")
+    result = run(["nvidia-settings","--assign",f"{selector}={packed}"],check=False)
+    if result.returncode:
+        raise RuntimeError("NVIDIA driver rejected GPUScaling request: " + (result.stderr or result.stdout).strip())
+    return {"provider":"nvidia-settings","selector":selector,"packed_value":packed,"previous_value":old_value}
+
+def apply_xrandr(plan, output):
+    if os.environ.get("WAYLAND_DISPLAY"):
+        raise RuntimeError("Wayland detected. Use a compositor-specific adapter; xrandr must not be used under Wayland.")
+    if not shutil.which("xrandr"):
+        raise RuntimeError("xrandr is required for Linux X11.")
+    mode = plan["effective_mode"]
+    if mode == "by_gpu":
+        raise RuntimeError("GPU mode must use a vendor provider; refusing generic XRandR fallback.")
+    transform = plan["transform"]
+    sx, sy = transform["scale_x"], transform["scale_y"]
+    ox, oy = round(transform["offset_x"]), round(transform["offset_y"])
+    target = plan["target"]
+    # Save the current screen state before mutating the output.
+    snapshot = run(["xrandr","--query"],check=False).stdout
+    state_dir().mkdir(parents=True,exist_ok=True)
+    (state_dir()/"last-display-backup.json").write_text(json.dumps({
+        "provider":"xrandr","output":output,"query":snapshot
+    },indent=2),encoding="utf-8")
+    command = ["xrandr","--output",output,"--scale",f"{sx:.6f}x{sy:.6f}","--pos",f"{ox}x{oy}","--fb",f"{target['width']}x{target['height']}"]
+    run(command)
+    return {"provider":"xrandr","command":command,"note":"X11 output transform applied; this is not a vendor-driver GPUScaling toggle."}
+
+def apply_vendor_bridge(vendor, plan):
+    executables = {"nvidia":"flash-nvidia-scaling","amd":"flash-amd-scaling","intel":"flash-intel-scaling"}
+    executable = executables.get(vendor)
+    if not executable or not shutil.which(executable):
+        raise RuntimeError(f"{vendor} native provider bridge is not installed. No display changes were made.")
+    payload = json.dumps({"operation":"apply","plan":plan})
+    result = run([shutil.which(executable)],input_text=payload,check=False,timeout=30)
+    if result.returncode:
+        raise RuntimeError(f"{vendor} provider failed: {(result.stderr or result.stdout).strip()}")
+    try:
+        response = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"{vendor} provider returned invalid JSON.") from None
+    if response.get("success") is not True:
+        raise RuntimeError(response.get("error",f"{vendor} provider did not confirm the change."))
+    return response
+
+def apply_plan(plan, output=None, nvidia_dpy=0):
+    os_name = platform.system().lower()
+    level = plan["scaling_level"]
+    vendor = plan["gpu_vendor"]
+    if os_name == "Linux":
+        if level == "by_gpu":
+            if vendor == "nvidia":
+                if plan.get("session","x11") == "wayland" or os.environ.get("WAYLAND_DISPLAY"):
+                    raise RuntimeError("NVIDIA NV-CONTROL scaling provider requires an X11 session in this agent.")
+                return nvidia_gpu_scaling(plan,nvidia_dpy)
+            return apply_vendor_bridge(vendor,plan)
+        return apply_xrandr(plan,output or plan.get("display_id",""))
+    if os_name == "Windows":
+        if level == "by_gpu":
+            return apply_vendor_bridge(vendor,plan)
+        bridge = shutil.which("flash-display-config")
+        if not bridge:
+            raise RuntimeError("Windows DisplayConfig adapter is not installed. No display changes were made.")
+        result = run([bridge],input_text=json.dumps({"operation":"apply","plan":plan}),check=False,timeout=30)
+        if result.returncode:
+            raise RuntimeError((result.stderr or result.stdout).strip())
+        return json.loads(result.stdout)
+    raise RuntimeError("Use the Android or iOS companion for application-scoped phone scaling.")
+
+def reset_last():
+    path = state_dir()/"last-display-backup.json"
+    if not path.exists():
+        raise RuntimeError("No saved display backup exists.")
+    backup = json.loads(path.read_text(encoding="utf-8"))
+    if backup["provider"] == "nvidia-settings":
+        if backup.get("previous_value") is None:
+            raise RuntimeError("Previous NVIDIA setting was not readable; refusing guessed reset.")
+        run(["nvidia-settings","--assign",f"{backup['target']}={backup['previous_value']}"])
+    elif backup["provider"] == "xrandr":
+        run(["xrandr","--output",backup["output"],"--scale","1x1"])
+    else:
+        raise RuntimeError("Unknown backup provider.")
+    path.unlink(missing_ok=True)
+    return {"restored":True,"provider":backup["provider"]}
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="FLASH Adaptive Scaling local agent")
+    subs = parser.add_subparsers(dest="action",required=True)
+    subs.add_parser("detect")
+    plan = subs.add_parser("plan")
+    for item in (plan,):
+        item.add_argument("--platform",choices=("windows","linux","android","ios","macos"),default=platform.system().lower())
+        item.add_argument("--gpu-vendor",choices=VENDORS)
+        item.add_argument("--scaling-level",choices=LEVELS,required=True)
+        item.add_argument("--source",required=True,help="WIDTHxHEIGHT")
+        item.add_argument("--target",required=True,help="WIDTHxHEIGHT")
+        item.add_argument("--gpu-scaling-mode",choices=("stretched","no_aspect_ratio","aspect_ratio"),default="aspect_ratio")
+        item.add_argument("--display",default="default")
+        item.add_argument("--api-url")
+        item.add_argument("--api-token")
+    apply = subs.add_parser("apply")
+    apply.add_argument("--platform",choices=("windows","linux","android","ios","macos"),default=platform.system().lower())
+    apply.add_argument("--gpu-vendor",choices=VENDORS)
+    apply.add_argument("--scaling-level",choices=LEVELS,required=True)
+    apply.add_argument("--source",required=True)
+    apply.add_argument("--target",required=True)
+    apply.add_argument("--gpu-scaling-mode",choices=("stretched","no_aspect_ratio","aspect_ratio"),default="aspect_ratio")
+    apply.add_argument("--display",default="default")
+    apply.add_argument("--nvidia-dpy",type=int,default=0)
+    apply.add_argument("--api-url")
+    apply.add_argument("--api-token")
+    apply.add_argument("--yes",action="store_true",help="Confirm disruptive display change.")
+    subs.add_parser("profiles")
+    subs.add_parser("reset")
+    save = subs.add_parser("save-profile")
+    save.add_argument("name")
+    save.add_argument("--plan-file",required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.action == "detect":
+            print(json.dumps(detect(),indent=2))
+            return 0
+        if args.action == "profiles":
+            print(json.dumps(list_profiles(),indent=2))
+            return 0
+        if args.action == "reset":
+            print(json.dumps(reset_last(),indent=2))
+            return 0
+        if args.action == "save-profile":
+            payload = json.loads(Path(args.plan_file).read_text(encoding="utf-8"))
+            save_profile(args.name,payload)
+            print("Saved profile:",args.name)
+            return 0
+        source = tuple(int(x) for x in args.source.lower().split("x",1))
+        target = tuple(int(x) for x in args.target.lower().split("x",1))
+        detected = detect()
+        vendor = args.gpu_vendor or detected["gpu_vendor"]
+        payload = {"platform":args.platform,"gpu_vendor":vendor,"session":detected["session"],
+                   "scaling_level":args.scaling_level,"source_width":source[0],"source_height":source[1],
+                   "target_width":target[0],"target_height":target[1],"gpu_scaling_mode":args.gpu_scaling_mode,
+                   "display_id":args.display}
+        if args.api_url:
+            result = api_plan(args.api_url,payload,args.api_token)
+            plan_result = result
+            plan_data = {**payload,"transform":result["transform"],"effective_mode":result["effective_mode"]}
+        else:
+            plan_data = calculate_plan(payload)
+            plan_result = {"accepted":True,**plan_data}
+        if args.action == "plan":
+            print(json.dumps(plan_result,indent=2))
+            return 0
+        if not args.yes:
+            print(json.dumps(plan_result,indent=2))
+            answer = input("Apply this display change now? [y/N] ").strip().lower()
+            if answer not in ("y","yes"):
+                print("Cancelled; no display change was made.")
+                return 0
+        result = apply_plan({**plan_data,"session":detected["session"]},args.display,args.nvidia_dpy)
+        print(json.dumps({"success":True,"applied":result},indent=2))
+        return 0
+    except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError,json.JSONDecodeError) as error:
+        print("FLASH Adaptive Scaling:",str(error),file=sys.stderr)
+        return 2
+
+if __name__ == "__main__":
+    raise SystemExit(main())

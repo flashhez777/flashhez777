@@ -4,9 +4,10 @@
   "visibility": "public_only",
   "generated_at": "2026-11-29T08:39:27Z",
   "profile": {
-    "followers": 0,
+    "followers": null,
     "public_repositories": 3,
-    "following": 5
+    "following": null,
+    "followers_status": "owner_token_required"
   },
   "owned_public_repository_totals": {
     "repositories_observed": 3,

@@ -5,6 +5,7 @@ info:
   summary: Unified GitHub, telemetry, D1 history, webhook and federation API.
   description: >-
     A versioned API for public GitHub profile and repository telemetry,
+    device-local adaptive display scaling plans across desktop and phone platforms,
     signed repository webhooks, normalized activity events, SQLite-compatible
     D1 history, Worker-to-Worker federation, service health and the Fallen
     Angel desktop. Manual full sync is bearer-protected. Federation and
@@ -22,6 +23,8 @@ tags:
     description: Public GitHub profile metrics and normalized event history.
   - name: Operations
     description: Service health, desktop and webhook ingestion.
+  - name: Adaptive Scaling
+    description: Validated scaling plans and device-local GPU/display provider selection.
 paths:
   /:
     get:
@@ -47,6 +50,154 @@ paths:
             text/html:
               schema:
                 type: string
+  /api/v1/adaptive-scaling/manifest:
+    get:
+      tags: [Adaptive Scaling]
+      operationId: getAdaptiveScalingManifest
+      summary: Get the FLASH Adaptive Scaling API contract.
+      responses:
+        "200":
+          description: Scaling modes and device-local execution contract.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, api_version, scaling_levels, endpoints, execution_model, mobile_scope]
+                properties:
+                  service:
+                    const: FLASH ADAPTIVE SCALING API
+                  api_version:
+                    type: string
+                  scaling_levels:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  endpoints:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  execution_model:
+                    type: string
+                  mobile_scope:
+                    type: string
+  /api/v1/adaptive-scaling/capabilities:
+    get:
+      tags: [Adaptive Scaling]
+      operationId: getAdaptiveScalingCapabilities
+      summary: Get supported platform and GPU-provider capabilities.
+      responses:
+        "200":
+          description: Capability matrix; availability is checked again by the local agent.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, api_version, modes, platforms, safety]
+                properties:
+                  service:
+                    const: FLASH ADAPTIVE SCALING CAPABILITIES
+                  api_version:
+                    type: string
+                  modes:
+                    type: array
+                    items:
+                      type: string
+                  platforms:
+                    type: object
+                    additionalProperties: true
+                  safety:
+                    type: object
+                    additionalProperties: true
+  /api/v1/adaptive-scaling/plan:
+    post:
+      tags: [Adaptive Scaling]
+      operationId: createAdaptiveScalingPlan
+      summary: Validate a scaling request and calculate a device-local execution plan.
+      description: >-
+        This endpoint is stateless and never applies a display change. A local
+        device agent must validate the provider and request user confirmation.
+        Android and iOS plans are application-scoped, not device-wide.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [platform, gpu_vendor, scaling_level, source_width, source_height, target_width, target_height]
+              properties:
+                platform:
+                  type: string
+                  enum: [windows, linux, android, ios, macos]
+                gpu_vendor:
+                  type: string
+                  enum: [nvidia, amd, intel, apple, qualcomm, mediatek, samsung, unknown]
+                session:
+                  type: string
+                  maxLength: 16
+                scaling_level:
+                  type: string
+                  enum: [stretched, by_gpu, no_aspect_ratio, aspect_ratio]
+                gpu_scaling_mode:
+                  type: string
+                  enum: [stretched, no_aspect_ratio, aspect_ratio]
+                  default: aspect_ratio
+                source_width:
+                  type: integer
+                  minimum: 1
+                  maximum: 16384
+                source_height:
+                  type: integer
+                  minimum: 1
+                  maximum: 16384
+                target_width:
+                  type: integer
+                  minimum: 1
+                  maximum: 16384
+                target_height:
+                  type: integer
+                  minimum: 1
+                  maximum: 16384
+                display_id:
+                  type: string
+                  maxLength: 128
+      responses:
+        "200":
+          description: Validated scale geometry, provider selection and execution limitations.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [service, api_version, accepted, scaling_level, effective_mode, source, target, transform, provider, execution, limitations]
+                properties:
+                  service:
+                    const: FLASH ADAPTIVE SCALING PLAN
+                  api_version:
+                    type: string
+                  accepted:
+                    const: true
+                  scaling_level:
+                    type: string
+                  effective_mode:
+                    type: string
+                  transform:
+                    type: object
+                    additionalProperties: true
+                  provider:
+                    type: object
+                    additionalProperties: true
+                  execution:
+                    type: object
+                    additionalProperties: true
+                  limitations:
+                    type: array
+                    items:
+                      type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "413":
+          description: Request body exceeds 8 KiB.
   /api/v1/sync:
     get:
       tags: [Sync]

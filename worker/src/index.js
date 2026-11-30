@@ -4,6 +4,7 @@ import {
   assessForkActivity, buildCopyGuardActivityLog, COPYGUARD_IDENTITY_LIMITS,
   buildClaudeActivity, buildCopyGuardTimeline, compareCopyGuardTimeline
 } from "./copyguard-activity.js";
+import { adaptiveScalingManifest, adaptiveScalingCapabilities, createAdaptiveScalingPlan } from "./adaptive-scaling.js";
 const API = "https://api.github.com";
 const MAX_WEBHOOK_BYTES = 1_000_000;
 const MAX_SYNC_BYTES = 256_000;
@@ -738,10 +739,24 @@ async function collectTelemetry(env){
     listOwnedRepositories(env,username),
     pollPublicFeed
       ? githubFetch(env,"/users/"+encodeURIComponent(username)+"/events/public?per_page=100&page=1")
-      : Promise.resolve({skipped:true})
+      : Promise.resolve({skipped:true}),
+    env.GITHUB_API_TOKEN?githubFetch(env,"/user"):Promise.resolve(null)
   ]);
+  let ownerProfileVerified=false;
   if(results[0].status==="fulfilled"){
-    const x=results[0].value;profile={followers:Number(x.followers||0),public_repositories:Number(x.public_repos||0),following:Number(x.following||0)};
+    const x=results[0].value;
+    profile={followers:Number(x.followers||0),public_repositories:Number(x.public_repos||0),following:Number(x.following||0),followers_status:"public_api"};
+    const owner=results[3]&&results[3].status==="fulfilled"?results[3].value:null;
+    if(owner&&String(owner.login||"").toLowerCase()===String(username).toLowerCase()){
+      profile.followers=Number(owner.followers||0);
+      profile.following=Number(owner.following||0);
+      profile.followers_status="verified_owner_token";
+      ownerProfileVerified=true;
+    }else if(profile.followers===0){
+      profile.followers=null;
+      profile.followers_status="owner_token_required";
+    }
+    if(!ownerProfileVerified&&profile.following===0)profile.following=null;
   }else errors.push("profile: "+String(results[0].reason));
   if(results[1].status==="fulfilled"){
     const x=results[1].value;repositories={observed:x.repositories.length,stars:x.repositories.reduce((a,b)=>a+Number(b.stargazers_count||0),0),forks:x.repositories.reduce((a,b)=>a+Number(b.forks_count||0),0),capped:x.capped};
@@ -780,7 +795,7 @@ async function collectTelemetry(env){
     source:"GitHub REST API and verified GitHub repository webhooks"
   };
   await db.prepare("INSERT INTO telemetry_snapshots(collected_at,followers,public_repositories,stars,forks,events_7d,pushes_7d,status,payload) VALUES(?,?,?,?,?,?,?,?,?)")
-    .bind(now,profile.followers,profile.public_repositories,repositories.stars,repositories.forks,snapshot.activity.events_7d,snapshot.activity.pushes_7d,snapshot.status,JSON.stringify(snapshot)).run();
+    .bind(now,Number(profile.followers??0),profile.public_repositories,repositories.stars,repositories.forks,snapshot.activity.events_7d,snapshot.activity.pushes_7d,snapshot.status,JSON.stringify(snapshot)).run();
   await setState(db,"last_attempt",now);
   await setState(db,"sync_health",JSON.stringify({status:snapshot.status,last_attempt:now,last_successful_sync:lastGood,errors}));
   if(errors.length===0){await setState(db,"last_successful_sync",now);await setState(db,"last_error","");}
@@ -855,7 +870,7 @@ async function getDailyPushes(db){
 }
 function renderSVG(data){
   const s=data.snapshot||{},p=s.profile||{},r=s.repositories||{},a=s.activity||{},l=a.latest||{},status=(data.service&&data.service.status)||"waiting";
-  const cards=[["FOLLOWERS",p.followers??"—","PUBLIC PROFILE"],["PUBLIC REPOSITORIES",p.public_repositories??"—","PROFILE TOTAL"],["REPOSITORY STARS",r.stars??"—","OWNED PUBLIC REPOSITORIES"],["REPOSITORY FORKS",r.forks??"—","OWNED PUBLIC REPOSITORIES"]];
+  const cards=[["FOLLOWERS",p.followers??"—",p.followers_status==="verified_owner_token"?"VERIFIED OWNER PROFILE":p.followers===null?"OWNER TOKEN REQUIRED":"PUBLIC PROFILE"],["PUBLIC REPOSITORIES",p.public_repositories??"—","PROFILE TOTAL"],["REPOSITORY STARS",r.stars??"—","OWNED PUBLIC REPOSITORIES"],["REPOSITORY FORKS",r.forks??"—","OWNED PUBLIC REPOSITORIES"]];
   const markup=cards.map((v,i)=>{const x=48+i*326;return '<g><rect x="'+x+'" y="88" width="300" height="106" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".5"/><text x="'+(x+18)+'" y="116" fill="#A19F96" font-size="10" letter-spacing="2">'+esc(v[0])+'</text><text x="'+(x+18)+'" y="160" fill="url(#silver)" font-family="Georgia,serif" font-size="36">'+esc(v[1])+'</text><text x="'+(x+18)+'" y="180" fill="#77756F" font-size="8" letter-spacing="1.2">'+esc(v[2])+'</text></g>';}).join("");
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="330" viewBox="0 0 1400 330" role="img" aria-labelledby="title desc"><title id="title">FLASH — Live GitHub Telemetry</title><desc id="desc">Public GitHub profile metrics refreshed by a Cloudflare Worker. Last poll: '+esc(s.generated_at||"awaiting sync")+'</desc><defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080808"/><stop offset=".55" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F7F5F0"/><stop offset=".5" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient></defs><rect width="1400" height="330" rx="22" fill="url(#background)"/><rect x="1" y="1" width="1398" height="328" rx="21" fill="none" stroke="#A19F96" stroke-opacity=".25"/><g font-family="Arial,Helvetica,sans-serif"><circle cx="55" cy="40" r="5" fill="#E7E4DC"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle><text x="74" y="44" fill="#E7E4DC" font-size="12" letter-spacing="3">LIVE SIGNAL / '+esc(String(status).toUpperCase())+'</text><text x="1345" y="43" text-anchor="end" fill="#A19F96" font-size="9" letter-spacing="2">CLOUDFLARE WORKER · WEBHOOK + 1-MIN POLL</text>'+markup+'<text x="58" y="234" fill="#A19F96" font-size="10" letter-spacing="2">7-DAY ACTIVITY</text><text x="58" y="266" fill="url(#silver)" font-family="Georgia,serif" font-size="30">'+esc(a.pushes_7d??"—")+' PUSHES</text><text x="310" y="266" fill="url(#silver)" font-family="Georgia,serif" font-size="30">'+esc(a.events_7d??"—")+' EVENTS</text><text x="58" y="301" fill="#77756F" font-size="9" letter-spacing="1.2">LAST SUCCESSFUL SYNC: '+esc(s.last_successful_sync||"NOT YET AVAILABLE")+'</text><text x="1345" y="301" text-anchor="end" fill="#77756F" font-size="9" letter-spacing="1.2">'+esc(l.summary||"AWAITING PUBLIC ACTIVITY")+'</text></g></svg>';
 }
@@ -901,6 +916,9 @@ function syncApiManifest(env){
       {method:"GET",path:"/dashboard.svg",auth:"public",purpose:"Machine-rendered telemetry artwork"},
       {method:"GET",path:"/api/v1/sync",auth:"public",purpose:"API manifest and current sync status"},
       {method:"GET",path:"/api/v1/sync/manifest",auth:"public",purpose:"Versioned API contract, data sources, sinks and route map"},
+      {method:"GET",path:"/api/v1/adaptive-scaling/manifest",auth:"public",purpose:"FLASH Adaptive Scaling contract and device-local execution model"},
+      {method:"GET",path:"/api/v1/adaptive-scaling/capabilities",auth:"public",purpose:"Platform and GPU-vendor scaling capability matrix"},
+      {method:"POST",path:"/api/v1/adaptive-scaling/plan",auth:"public",purpose:"Validate scaling request and produce a local-agent plan"},
       {method:"GET",path:"/api/v1/copyguard/tracker",auth:"public",purpose:"Cached fork, pull-request and possible source-copy tracking"},
       {method:"GET",path:"/api/v1/copyguard/activity?limit=100",auth:"public",purpose:"Bounded fork and repository activity audit log with public-profile-only identity metadata"},
       {method:"GET",path:"/api/v1/copyguard/ai-activity",auth:"public",purpose:"Exact Claude Code bot identity and Claude-related workflow activity metadata"},
@@ -1119,6 +1137,24 @@ async function route(request,env){
   if(request.method==="GET"&&url.pathname==="/.well-known/tdmrep.json"){
     return json(TDMREP_RULES,200,{"cache-control":"public, max-age=3600","x-content-type-options":"nosniff"});
   }
+  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,authorization,idempotency-key,x-flash-request-id,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
+  if(url.pathname==="/api/v1/adaptive-scaling/manifest"){
+    return request.method==="GET"?json(adaptiveScalingManifest()):json({error:"GET required"},405);
+  }
+  if(url.pathname==="/api/v1/adaptive-scaling/capabilities"){
+    return request.method==="GET"?json(adaptiveScalingCapabilities()):json({error:"GET required"},405);
+  }
+  if(url.pathname==="/api/v1/adaptive-scaling/plan"){
+    if(request.method!=="POST")return json({error:"POST required"},405);
+    const length=Number(request.headers.get("content-length")||0);
+    if(length>8192)return json({error:"Request body too large"},413);
+    const raw=await request.text();
+    if(new TextEncoder().encode(raw).byteLength>8192)return json({error:"Request body too large"},413);
+    const input=safeParse(raw,null);
+    if(!input||typeof input!=="object"||Array.isArray(input))return json({error:"A JSON object body is required."},400);
+    try{return json(createAdaptiveScalingPlan(input));}
+    catch(error){return json({error:String(error&&error.message||error).slice(0,500),code:"FLASH_ADAPTIVE_SCALING_INVALID_PLAN"},400);}
+  }
   if(request.method==="GET"&&url.pathname==="/api/v1/copyguard/tracker"){
     return json(await getCopyGuardTracker(env.DB));
   }
@@ -1140,7 +1176,6 @@ async function route(request,env){
       comparison:compareCopyGuardTimeline(snapshot.timeline||[],fromIndex,toIndex)
     });
   }
-  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,authorization,idempotency-key,x-flash-request-id,x-hub-signature-256,x-github-event,x-github-delivery,x-flash-sync-timestamp,x-flash-sync-signature"}});
   if(url.pathname==="/webhooks/github")return handleWebhook(request,env);
   if(url.pathname==="/api/v1/sync"){
     if(request.method==="POST")return handleSync(request,env);
@@ -1201,3 +1236,4 @@ export default {
   }
 };
 export {configuredPeers,configuredOwners,repositoryAllowed,verifySyncSignature,eventFingerprint,eventStatements,handleSync,dispatchOutbox,syncApiManifest,constantTimeEqual,validSyncRequestId,deriveSyncHealthStatus,getSyncStatus,getSyncRuns,runUnifiedSync,handleManualSync,getCopyGuardTracker,getCopyGuardActivity,getCopyGuardAIActivity,persistCopyGuardSnapshot,refreshCopyGuardTracker};
+export { adaptiveScalingManifest, adaptiveScalingCapabilities, createAdaptiveScalingPlan };

@@ -62,6 +62,37 @@ The Arch/Kali-inspired terminal is deliberately a **read-only browser console**,
 
 The UI lives in `src/desktop.js`; `src/dashboard.js` remains the stable entry point imported by the Worker. It uses browser-native CSS, SVG and Canvas and the existing same-origin endpoints: `/api/v1/telemetry`, `/api/v1/history`, and `/health`. It has no third-party runtime CDN, remote fonts or remote image dependencies.
 
+### FLASH Adaptive Scaling API
+
+The Worker exposes a stateless adaptive-scaling planner:
+
+- `GET /api/v1/adaptive-scaling/manifest`
+- `GET /api/v1/adaptive-scaling/capabilities`
+- `POST /api/v1/adaptive-scaling/plan`
+
+The plan accepts a platform, GPU vendor, source/target resolution and one of
+`stretched`, `by_gpu`, `no_aspect_ratio` or `aspect_ratio`. It returns
+validated scale factors, offsets, provider selection, scope and limitations.
+The API does not execute display changes. A device-local agent must verify the
+installed provider and request local confirmation.
+
+The implementation includes an X11/XRandR local transform path and NVIDIA
+NV-CONTROL `GPUScaling` support through `nvidia-settings` on supported X11
+systems. AMD ADLX, Intel IGCL and Windows NVAPI/DisplayConfig are surfaced as
+vendor-native provider targets; the local bridge executables must be built and
+installed against the matching vendor SDK. The agent intentionally fails
+closed when that provider is missing rather than pretending a GPU mode was set.
+
+Phone support is app-scoped: the Android companion can transform app content and
+request a supported display mode for its own window; the iOS SwiftUI modifier
+scales app views. On phones, `by_gpu` means GPU/compositor-backed app-content
+transforms, not a physical panel scaling switch. Neither changes device-wide
+display zoom or phone system resolution. Android's requested display mode is a
+window preference which the OS may ignore.
+
+See [the Adaptive Scaling guide](../screen-scaling/README_ADAPTIVE.md) and
+the local agent at [adaptive_scaling.py](../screen-scaling/adaptive_scaling.py).
+
 The topology displays the local GitHub API → Worker → D1 path and only remote peers actually observed by the receiving node. No peer, device, CPU or memory statistics are fabricated. The history chart uses stored snapshots; event rows and node labels are inserted as text or escaped markup. Dashboard polling is five seconds; that is the UI refresh interval, not the upstream collection cadence.
 
 The page route sets a restrictive Content Security Policy, anti-framing headers, no-referrer policy and permissions policy. The UI respects `prefers-reduced-motion`, pauses the ambient canvas when the browser tab is hidden, and adapts to narrow screens. The top-panel fullscreen control uses the browser Fullscreen API; Control Panel provides a separate fullscreen scale preference (`auto`, `match`, or 85–125%). Fullscreen scale is persisted independently as `fullscreen_scaling_value` and recalculated on fullscreen, viewport, visual-viewport and orientation changes.
@@ -311,6 +342,23 @@ Configure a GitHub webhook on every repository whose activity should arrive with
 - SSL verification: enabled
 
 Supported events: push, pull request, issues, issue comments, releases, create, delete, stars, forks, and workflow runs. For fork activity, enable the repository **Forks** event when creating or editing the webhook; the Worker persists verified fork deliveries in the CopyGuard Activity Log. Without that webhook, the fork inventory and audit fallback update on the tracker's 15-minute scan cadence. The public GitHub Events API is also polled as a delayed discovery fallback, but GitHub may delay or truncate that feed. Webhooks are what provide per-repository event delivery between polls.
+
+### Verified follower count
+
+GitHub can return `followers: 0` and `following: 0` for a profile whose
+visibility is private when the request is not authenticated as that same
+account. The automation now verifies the authenticated `GET /user` identity
+against `GITHUB_USERNAME`. It never uses the repository's `GITHUB_TOKEN`
+identity as proof that the profile owner is authenticated.
+
+Add repository Actions secret `PROFILE_GITHUB_TOKEN` containing a token owned
+by `flashhez777` with the `read:user` scope. The live telemetry workflow
+uses it for the authenticated identity check. Also configure the Cloudflare
+Worker secret `GITHUB_API_TOKEN` with the same owner token if the dynamic
+Worker SVG/API should expose the verified count. A missing or mismatched
+owner token is rendered as unavailable, not a misleading zero. The connected
+GitHub integration cannot create or read repository secrets, so the owner
+must add the secret in GitHub Settings.
 
 ## Service API
 

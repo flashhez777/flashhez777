@@ -19,7 +19,7 @@ import urllib.parse
 import urllib.request
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "flashhez777").strip()
-TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+TOKEN = (os.environ.get("PROFILE_GITHUB_TOKEN") or os.environ.get("GITHUB_TOKEN", "")).strip()
 API = "https://api.github.com"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SVG_PATH = ROOT / "assets" / "flash-live-telemetry.svg"
@@ -142,11 +142,44 @@ def atomic_write(path: pathlib.Path, content: str):
     temporary.replace(path)
 
 
+def resolve_follower_metrics(public_profile: dict, authenticated_profile: dict | None, username: str):
+    """Return verified follower/following counts without publishing private-profile zeroes."""
+    if (
+        isinstance(authenticated_profile, dict)
+        and str(authenticated_profile.get("login", "")).lower() == username.lower()
+    ):
+        return {
+            "followers": int(authenticated_profile.get("followers", 0) or 0),
+            "following": int(authenticated_profile.get("following", 0) or 0),
+            "status": "verified_owner_token",
+        }
+    followers = int(public_profile.get("followers", 0) or 0)
+    following = int(public_profile.get("following", 0) or 0)
+    # GitHub documents that private-profile follower/following values may be zero
+    # for requests not authenticated as the account owner. A zero is ambiguous.
+    return {
+        "followers": followers if followers > 0 else None,
+        "following": following if following > 0 else None,
+        "status": "public_api" if followers > 0 or following > 0 else "owner_token_required",
+    }
+
+
 def build_snapshot():
     now = dt.datetime.now(UTC)
     profile = api_get(f"/users/{urllib.parse.quote(USERNAME)}")
     if not isinstance(profile, dict) or profile.get("login", "").lower() != USERNAME.lower():
         raise RuntimeError("GitHub returned an unexpected profile identity.")
+
+    authenticated_profile = None
+    if TOKEN:
+        try:
+            candidate = api_get("/user")
+            if isinstance(candidate, dict) and str(candidate.get("login", "")).lower() == USERNAME.lower():
+                authenticated_profile = candidate
+        except RuntimeError:
+            # Public metrics remain usable; owner-only follower fields will be marked unavailable.
+            authenticated_profile = None
+    follower_metrics = resolve_follower_metrics(profile, authenticated_profile, USERNAME)
 
     repos, repos_capped = get_repositories()
     events, events_capped = get_public_events()
@@ -186,9 +219,10 @@ def build_snapshot():
         "visibility": "public_only",
         "generated_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "profile": {
-            "followers": int(profile.get("followers", 0)),
+            "followers": follower_metrics["followers"],
             "public_repositories": int(profile.get("public_repos", 0)),
-            "following": int(profile.get("following", 0)),
+            "following": follower_metrics["following"],
+            "followers_status": follower_metrics["status"],
         },
         "owned_public_repository_totals": {
             "repositories_observed": len(repos),
@@ -237,7 +271,11 @@ def render_svg(data: dict) -> str:
     capped_note = " · 300-EVENT API LIMIT REACHED" if activity["event_timeline_capped_at_300"] else ""
     repo_note = " · REPO PAGE CAP" if totals["pagination_capped"] else ""
     cards = "".join([
-        metric_card(54, "FOLLOWERS", f"{profile['followers']:,}", "PUBLIC PROFILE"),
+        metric_card(
+            54, "FOLLOWERS",
+            f"{profile['followers']:,}" if profile["followers"] is not None else "—",
+            "VERIFIED OWNER PROFILE" if profile.get("followers_status") == "verified_owner_token" else "OWNER TOKEN REQUIRED" if profile["followers"] is None else "PUBLIC PROFILE",
+        ),
         metric_card(366, "PUBLIC REPOSITORIES", f"{profile['public_repositories']:,}", "PROFILE COUNT"),
         metric_card(678, "REPOSITORY STARS", f"{totals['stars']:,}", "OWNED PUBLIC REPOSITORIES" + repo_note),
         metric_card(990, "REPOSITORY FORKS", f"{totals['forks']:,}", "OWNED PUBLIC REPOSITORIES"),
@@ -322,7 +360,7 @@ def main():
     atomic_write(SVG_PATH, svg + "\n")
     print(
         "Telemetry updated: "
-        f"{data['profile']['followers']} followers, "
+        f"{data['profile']['followers'] if data['profile']['followers'] is not None else 'follower count unavailable (set PROFILE_GITHUB_TOKEN)'} followers, "
         f"{data['profile']['public_repositories']} public repositories, "
         f"{data['public_activity']['pushes_observed_7d']} observed pushes in 7 days."
     )

@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "worker/**"
+      - "scripts/**"
       - ".github/workflows/worker-ci.yml"
       - ".github/workflows/claude-contribution-guard.yml"
       - ".github/CODEOWNERS"
@@ -16,6 +17,7 @@ on:
   pull_request:
     paths:
       - "worker/**"
+      - "scripts/**"
       - ".github/workflows/worker-ci.yml"
       - ".github/workflows/claude-contribution-guard.yml"
       - ".github/CODEOWNERS"
@@ -41,12 +43,14 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check worker/src/index.js
+          node --check worker/src/adaptive-scaling.js
           node --check worker/src/copyguard-activity.js
           node --check worker/src/copyguard-ui.js
           node --check worker/src/dashboard.js
           node --check worker/src/desktop.js
           node --check worker/setup.mjs
           node --test worker/test/*.test.js
+          python -m unittest discover -s scripts -p "test_*.py" -v
       - name: Install Worker build dependencies
         working-directory: worker
         run: npm install --no-audit --no-fund
@@ -91,7 +95,9 @@ jobs:
           if not isinstance(openapi, dict) or openapi.get("openapi") != "3.1.0":
               raise SystemExit("worker/openapi.yaml must be a valid OpenAPI 3.1.0 document")
           required_paths = {
-              "/", "/dashboard", "/health", "/api/v1/sync", "/api/v1/sync/manifest",
+              "/", "/dashboard", "/health",
+              "/api/v1/adaptive-scaling/manifest", "/api/v1/adaptive-scaling/capabilities", "/api/v1/adaptive-scaling/plan",
+              "/api/v1/sync", "/api/v1/sync/manifest",
               "/api/v1/sync/status", "/api/v1/sync/runs", "/api/v1/sync/run",
               "/api/v1/telemetry", "/api/v1/events", "/api/v1/history",
               "/dashboard.svg", "/webhooks/github", "/api/v1/copyguard/tracker",
