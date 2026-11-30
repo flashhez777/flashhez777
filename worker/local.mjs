@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { chmod, readFile, writeFile } from "node:fs/promises";
+import { chmod, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -84,7 +84,7 @@ async function ensureConfig() {
     try {
       await chmod(CONFIG_PATH, 0o600);
     } catch (chmodError) {
-      await import("node:fs/promises").then(fs => fs.unlink(CONFIG_PATH).catch(() => {}));
+      await unlink(CONFIG_PATH).catch(() => {});
       throw new Error("Could not restrict permissions on generated Wrangler config: " + chmodError.message);
     }
     console.log("Created local-only worker/wrangler.jsonc from the committed template.");
