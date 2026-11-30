@@ -1,0 +1,747 @@
+#!/usr/bin/env python3
+"""FLASH Fallen Silver SVG engine with exact, clickable UTC-day metadata.
+
+The upstream renderer remains the source of the original 3D geometry. This engine
+binds each cube to its calendar date, reverses the renderer's logarithmic height
+formula to recover the exact integer daily count, and fails closed unless the
+cube count, calendar positions, and displayed total agree 1:1.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import re
+from pathlib import Path
+from urllib.parse import quote, urlencode
+import xml.etree.ElementTree as ET
+
+SVG_NS = "http://www.w3.org/2000/svg"
+Q = lambda name: f"{{{SVG_NS}}}{name}"
+ET.register_namespace("", SVG_NS)
+
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V2"
+PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
+TRANSFORM_RE = re.compile(
+    r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
+    r"([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*\)"
+)
+LEVEL_RE = re.compile(r"(?:^|\s)cont-top-([0-4])(?:\s|$)")
+LANGUAGE_TITLE_RE = re.compile(r"^(.+?)\s+([\d,]+)$")
+HEX_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+RGB_COLOR_RE = re.compile(
+    r"^rgb\(\s*(?:\d{1,3})\s*,\s*(?:\d{1,3})\s*,\s*(?:\d{1,3})\s*\)$",
+    re.IGNORECASE,
+)
+
+CSS = r"""
+/* FLASH language-aware motion layer — engine v2 */
+.language-slice {
+  stroke-width: 2.4px;
+  stroke-opacity: .84;
+  stroke-linejoin: round;
+  animation: flashLangSlice 5.8s ease-in-out infinite;
+}
+.language-marker {
+  animation: flashLangMarker 5.8s ease-in-out infinite;
+  animation-delay: var(--flash-delay, 0s);
+}
+.language-label {
+  font-weight: 600;
+  letter-spacing: .2px;
+  animation: flashLangLabel 5.8s ease-in-out infinite;
+  animation-delay: var(--flash-delay, 0s);
+}
+.language-orbit {
+  fill: none;
+  stroke: url(#flash-language-spectrum);
+  stroke-width: 1.8px;
+  stroke-dasharray: 4 9;
+  opacity: .78;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flashOrbit 30s linear infinite;
+}
+.language-orbit-secondary {
+  fill: none;
+  stroke: #dedbd4;
+  stroke-width: .8px;
+  stroke-dasharray: 1 11;
+  opacity: .34;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flashOrbitReverse 42s linear infinite;
+}
+.language-center-title {
+  fill: #dedbd4;
+  text-anchor: middle;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.25px;
+  opacity: .8;
+}
+.language-center-subtitle {
+  fill: #77746c;
+  text-anchor: middle;
+  font-size: 6px;
+  letter-spacing: .9px;
+}
+.flash-day-link {
+  cursor: pointer;
+  pointer-events: all;
+  text-decoration: none;
+}
+.flash-day-cube {
+  opacity: .96;
+  animation: flashDayPulse 12s ease-in-out infinite;
+  animation-delay: var(--flash-delay, 0s);
+}
+.flash-day-link:hover .cont-top-0,
+.flash-day-link:hover .cont-top-1,
+.flash-day-link:hover .cont-top-2,
+.flash-day-link:hover .cont-top-3,
+.flash-day-link:hover .cont-top-4 {
+  filter: brightness(1.24);
+  stroke: #fff;
+  stroke-width: 1px;
+}
+.flash-day-link:focus .cont-top-0,
+.flash-day-link:focus .cont-top-1,
+.flash-day-link:focus .cont-top-2,
+.flash-day-link:focus .cont-top-3,
+.flash-day-link:focus .cont-top-4 {
+  stroke: #fff;
+  stroke-width: 1.6px;
+}
+.radar {
+  animation: flashRadarBreath 8s ease-in-out infinite;
+}
+@keyframes flashLangSlice {
+  0%, 100% { opacity: .91; stroke-width: 2.2px; }
+  50% { opacity: 1; stroke-width: 3.8px; }
+}
+@keyframes flashLangMarker {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+@keyframes flashLangLabel {
+  0%, 100% { opacity: .82; }
+  50% { opacity: 1; }
+}
+@keyframes flashOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes flashOrbitReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes flashDayPulse {
+  0%, 100% { opacity: .91; }
+  50% { opacity: 1; }
+}
+@keyframes flashRadarBreath {
+  0%, 100% { fill-opacity: .42; }
+  50% { fill-opacity: .62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash-day-cube,
+  .language-slice,
+  .language-marker,
+  .language-label,
+  .language-orbit,
+  .language-orbit-secondary,
+  .radar {
+    animation: none !important;
+  }
+  animate,
+  animateTransform {
+    display: none !important;
+  }
+}
+"""
+
+
+def _valid_color(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    color = value.strip()
+    return bool(HEX_COLOR_RE.fullmatch(color) or RGB_COLOR_RE.fullmatch(color))
+
+
+def load_palette(path: Path | None) -> dict[str, str]:
+    if path is None or not path.is_file():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError("Language palette must be a JSON object.")
+    palette: dict[str, str] = {}
+    for name, value in raw.items():
+        if isinstance(name, str) and _valid_color(value):
+            palette[name.casefold()] = value.strip()
+    return palette
+
+
+def _classes(element: ET.Element) -> set[str]:
+    return set(element.get("class", "").split())
+
+
+def _set_class(element: ET.Element, token: str, *, remove: bool = False) -> None:
+    values = _classes(element)
+    if remove:
+        values.discard(token)
+    else:
+        values.add(token)
+    if values:
+        element.set("class", " ".join(sorted(values)))
+    else:
+        element.attrib.pop("class", None)
+
+
+def _set_style(element: ET.Element, name: str, value: str) -> None:
+    declarations: dict[str, str] = {}
+    for part in element.get("style", "").split(";"):
+        if ":" in part:
+            key, current = part.split(":", 1)
+            declarations[key.strip()] = current.strip()
+    declarations[name] = value
+    element.set(
+        "style",
+        "; ".join(f"{key}: {current}" for key, current in declarations.items()) + ";",
+    )
+
+
+def _style_map(value: str) -> dict[str, str]:
+    declarations: dict[str, str] = {}
+    for part in value.split(";"):
+        if ":" in part:
+            key, current = part.split(":", 1)
+            declarations[key.strip()] = current.strip()
+    return declarations
+
+
+def _extract_period(root: ET.Element) -> tuple[dt.date, dt.date]:
+    for node in root.iter(Q("text")):
+        text = "".join(node.itertext()).strip()
+        match = PERIOD_RE.search(text)
+        if match:
+            start = dt.date.fromisoformat(match.group(1))
+            end = dt.date.fromisoformat(match.group(2))
+            if end < start:
+                raise ValueError("SVG contribution date range ends before it starts.")
+            return start, end
+    raise ValueError("Could not find the SVG's ISO contribution date range.")
+
+
+def _viewbox_size(root: ET.Element) -> tuple[float, float]:
+    raw = root.get("viewBox", "")
+    values = raw.replace(",", " ").split()
+    if len(values) == 4:
+        try:
+            return float(values[2]), float(values[3])
+        except ValueError:
+            pass
+    width = re.match(r"^\s*([\d.]+)", root.get("width", ""))
+    height = re.match(r"^\s*([\d.]+)", root.get("height", ""))
+    if not width or not height:
+        raise ValueError("SVG must provide a numeric viewBox or width and height.")
+    return float(width.group(1)), float(height.group(1))
+
+
+def _calendar_cubes(root: ET.Element) -> list[tuple[ET.Element, ET.Element, int]]:
+    found: list[tuple[ET.Element, ET.Element, int]] = []
+    for group in root.iter(Q("g")):
+        top_faces = []
+        for child in list(group):
+            if child.tag != Q("rect"):
+                continue
+            match = LEVEL_RE.search(child.get("class", ""))
+            if match:
+                top_faces.append((child, int(match.group(1))))
+        if len(top_faces) == 1:
+            found.append((group, top_faces[0][0], top_faces[0][1]))
+    return found
+
+
+def _extract_displayed_total(root: ET.Element) -> int | None:
+    for parent in root.iter():
+        children = list(parent)
+        for index in range(len(children) - 1):
+            current, following = children[index], children[index + 1]
+            if current.tag != Q("text") or following.tag != Q("text"):
+                continue
+            number_text = "".join(current.itertext()).strip()
+            label_text = "".join(following.itertext()).strip().casefold()
+            if "contribution" not in label_text or not re.fullmatch(r"[\d, ]+", number_text):
+                continue
+            return int(re.sub(r"\D", "", number_text))
+    return None
+
+
+def _parse_translation(group: ET.Element) -> tuple[float, float]:
+    match = TRANSFORM_RE.search(group.get("transform", ""))
+    if not match:
+        raise ValueError("A contribution cube is missing its translate(x y) transform.")
+    return float(match.group(1)), float(match.group(2))
+
+
+def _recover_daily_counts(
+    root: ET.Element,
+    start: dt.date,
+    end: dt.date,
+    cubes: list[tuple[ET.Element, ET.Element, int]],
+) -> list[dict[str, object]]:
+    expected_days = (end - start).days + 1
+    if len(cubes) != expected_days:
+        raise ValueError(
+            f"Calendar sync mismatch: {len(cubes)} cubes for {expected_days} UTC dates."
+        )
+
+    width, height = _viewbox_size(root)
+    dx = width / 64.0
+    dy = dx * math.tan(math.radians(30.0))
+    first_dow = (start.weekday() + 1) % 7  # GitHub calendar: Sunday = 0.
+    week_count = math.ceil((expected_days + first_dow) / 7.0)
+    offset_x = dx * 7.0
+    offset_y = height - (week_count + 7) * dy
+
+    daily: list[dict[str, object]] = []
+    for index, (group, _top_face, level) in enumerate(cubes):
+        day = start + dt.timedelta(days=index)
+        week = (index + first_dow) // 7
+        day_of_week = (first_dow + index) % 7
+        expected_x = round(offset_x + (week - day_of_week) * dx, 2)
+        base_y = offset_y + (week + day_of_week) * dy
+        actual_x, actual_y = _parse_translation(group)
+
+        if abs(actual_x - expected_x) > 0.06:
+            raise ValueError(
+                f"Calendar order/geometry mismatch at {day.isoformat()}: "
+                f"expected x={expected_x:.2f}, found x={actual_x:.2f}."
+            )
+
+        encoded_height = base_y - actual_y
+        if encoded_height < 2.90:
+            raise ValueError(
+                f"Invalid contribution height for {day.isoformat()}: {encoded_height:.3f}."
+            )
+        raw_count = 20.0 * (10.0 ** ((encoded_height - 3.0) / 144.0) - 1.0)
+        if raw_count < -0.5 or raw_count > 100_000_000:
+            raise ValueError(f"Unrecoverable contribution count for {day.isoformat()}.")
+        count = max(0, int(round(raw_count)))
+
+        if (level == 0 and count != 0) or (level > 0 and count == 0):
+            raise ValueError(
+                f"Contribution level/count mismatch for {day.isoformat()}: "
+                f"level {level}, reconstructed count {count}."
+            )
+
+        daily.append(
+            {
+                "date": day,
+                "count": count,
+                "level": level,
+                "weekday": day.strftime("%A"),
+                "month": day.strftime("%B"),
+            }
+        )
+
+    displayed_total = _extract_displayed_total(root)
+    reconstructed_total = sum(int(item["count"]) for item in daily)
+    if displayed_total is None:
+        raise ValueError("Could not locate the displayed contribution total for 1:1 validation.")
+    if reconstructed_total != displayed_total:
+        raise ValueError(
+            "Contribution total mismatch: recovered daily counts sum to "
+            f"{reconstructed_total}, while the SVG displays {displayed_total}."
+        )
+    return daily
+
+
+def _ensure_root_text(root: ET.Element, tag: str, content: str) -> None:
+    node = root.find(Q(tag))
+    if node is None:
+        node = ET.Element(Q(tag))
+        style = root.find(Q("style"))
+        index = list(root).index(style) if style is not None else len(root)
+        root.insert(index, node)
+    node.text = content
+
+
+def _ensure_gradient(root: ET.Element) -> None:
+    if any(
+        node.tag == Q("linearGradient") and node.get("id") == "flash-language-spectrum"
+        for node in root.iter()
+    ):
+        return
+    defs = root.find(Q("defs"))
+    if defs is None:
+        defs = ET.Element(Q("defs"))
+        root.insert(0, defs)
+    gradient = ET.SubElement(
+        defs,
+        Q("linearGradient"),
+        {"id": "flash-language-spectrum", "x1": "0%", "y1": "0%", "x2": "100%", "y2": "100%"},
+    )
+    for offset, color in [
+        ("0%", "#f1e05a"),
+        ("22%", "#3178c6"),
+        ("43%", "#00add8"),
+        ("64%", "#f34b7d"),
+        ("82%", "#a97bff"),
+        ("100%", "#e34c26"),
+    ]:
+        ET.SubElement(gradient, Q("stop"), {"offset": offset, "stop-color": color})
+
+
+def _enhance_languages(root: ET.Element, palette: dict[str, str]) -> int:
+    records: list[dict[str, object]] = []
+    for path in root.iter(Q("path")):
+        title_node = next((child for child in list(path) if child.tag == Q("title")), None)
+        if title_node is None or not title_node.text:
+            continue
+        match = LANGUAGE_TITLE_RE.fullmatch(title_node.text.strip())
+        if not match:
+            continue
+        name = match.group(1).strip()
+        declarations = _style_map(path.get("style", ""))
+        original_color = declarations.get("fill") or path.get("fill") or "#dedbd4"
+        color = palette.get(name.casefold(), original_color)
+        if not _valid_color(color):
+            color = "#dedbd4"
+        declarations["fill"] = color
+        declarations["stroke"] = color
+        declarations["stroke-linejoin"] = "round"
+        path.set(
+            "style",
+            "; ".join(f"{key}: {value}" for key, value in declarations.items()) + ";",
+        )
+        path.set("data-language", name)
+        _set_class(path, "language-slice")
+        records.append({"name": name, "color": color})
+
+    if not records:
+        return 0
+
+    legend_candidates: list[tuple[int, list[ET.Element], list[ET.Element]]] = []
+    names = {str(record["name"]) for record in records}
+    for group in root.iter(Q("g")):
+        direct = list(group)
+        markers = [
+            child for child in direct
+            if child.tag == Q("rect") and "stroke-bg" in _classes(child)
+        ]
+        labels = [
+            child for child in direct
+            if child.tag == Q("text") and (child.text or "").strip()
+        ]
+        overlap = sum(1 for label in labels if (label.text or "").strip() in names)
+        if markers and overlap:
+            legend_candidates.append((overlap, markers, labels))
+
+    legend = max(legend_candidates, key=lambda item: item[0]) if legend_candidates else None
+    markers = legend[1] if legend else []
+    labels = legend[2] if legend else []
+
+    for index, record in enumerate(records):
+        name = str(record["name"])
+        color = str(record["color"])
+        delay = (index * 0.42) % 3.0
+
+        marker = next(
+            (item for item in markers if item.get("data-language") == name),
+            markers[index] if index < len(markers) else None,
+        )
+        if marker is not None:
+            marker.set("fill", color)
+            marker.set("data-language", name)
+            _set_class(marker, "language-marker")
+            _set_style(marker, "--flash-delay", f"-{delay:.2f}s")
+
+        label = next(
+            (
+                item for item in labels
+                if item.get("data-language") == name or (item.text or "").strip() == name
+            ),
+            None,
+        )
+        if label is not None:
+            label.set("data-language", name)
+            label.set("fill", color)
+            _set_class(label, "language-label")
+            _set_style(label, "--flash-delay", f"-{delay:.2f}s")
+
+    _ensure_gradient(root)
+    center_group = None
+    for group in root.iter(Q("g")):
+        translation = TRANSFORM_RE.search(group.get("transform", ""))
+        if not translation:
+            continue
+        if abs(float(translation.group(1)) - 130.0) > 0.05:
+            continue
+        if abs(float(translation.group(2)) - 130.0) > 0.05:
+            continue
+        if any(
+            child.tag == Q("path") and "language-slice" in _classes(child)
+            for child in list(group)
+        ):
+            center_group = group
+            break
+
+    if center_group is not None:
+        for child in list(center_group):
+            if _classes(child) & {
+                "language-orbit",
+                "language-orbit-secondary",
+                "language-center-title",
+                "language-center-subtitle",
+            }:
+                center_group.remove(child)
+
+        center_group.insert(
+            0,
+            ET.Element(
+                Q("circle"),
+                {"cx": "0", "cy": "0", "r": "126", "class": "language-orbit-secondary"},
+            ),
+        )
+        center_group.insert(
+            0,
+            ET.Element(
+                Q("circle"),
+                {"cx": "0", "cy": "0", "r": "122.5", "class": "language-orbit"},
+            ),
+        )
+
+        center_title = ET.SubElement(
+            center_group,
+            Q("text"),
+            {"x": "0", "y": "-4", "class": "language-center-title"},
+        )
+        center_title.text = "LANGUAGE"
+        center_subtitle = ET.SubElement(
+            center_group,
+            Q("text"),
+            {"x": "0", "y": "9", "class": "language-center-subtitle"},
+        )
+        center_subtitle.text = "STACK / ACTIVE"
+
+    return len(records)
+
+
+def _profile_day_url(username: str, day: dt.date) -> str:
+    query = urlencode(
+        {"tab": "overview", "from": day.isoformat(), "to": day.isoformat()}
+    )
+    return f"https://github.com/{quote(username, safe='-')}?{query}"
+
+
+def _decorate_daily_cubes(
+    root: ET.Element,
+    cubes: list[tuple[ET.Element, ET.Element, int]],
+    daily: list[dict[str, object]],
+    username: str,
+) -> None:
+    parent_map = {
+        child: parent
+        for parent in root.iter()
+        for child in list(parent)
+    }
+
+    for index, ((group, _top_face, _level), item) in enumerate(zip(cubes, daily)):
+        day = item["date"]
+        if not isinstance(day, dt.date):
+            raise TypeError("Daily date metadata is not a date.")
+        count = int(item["count"])
+        level = int(item["level"])
+        weekday = str(item["weekday"])
+        month = str(item["month"])
+        iso_date = day.isoformat()
+        date_label = day.strftime("%A, %B %d, %Y")
+        time_label = (
+            "UTC day window: 00:00–23:59. GitHub's contribution calendar "
+            "does not expose individual event clock times."
+        )
+        details = (
+            f"{date_label} | Year {day.year} | {count} contributions | "
+            f"Level {level} | {time_label}"
+        )
+        url = _profile_day_url(username, day)
+
+        group.set("data-date", iso_date)
+        group.set("data-year", str(day.year))
+        group.set("data-month", month)
+        group.set("data-weekday", weekday)
+        group.set("data-contributions", str(count))
+        group.set("data-contribution-level", str(level))
+        group.set("data-timezone", "UTC")
+        group.set("data-time-precision", "date-only")
+        group.set("data-time-window", "00:00-23:59 UTC")
+        group.set("data-day-url", url)
+
+        _set_class(group, "flash-contrib-pulse", remove=True)
+        _set_class(group, "flash-day-cube")
+        _set_style(group, "--flash-delay", f"-{(index * 0.037) % 12.0:.3f}s")
+
+        parent = parent_map.get(group)
+        if parent is None:
+            raise ValueError(f"Calendar cube {iso_date} has no SVG parent.")
+        position = list(parent).index(group)
+        parent.remove(group)
+
+        anchor = ET.Element(
+            Q("a"),
+            {
+                "href": url,
+                "target": "_blank",
+                "rel": "noopener noreferrer",
+                "class": "flash-day-link",
+                "role": "link",
+                "tabindex": "0",
+                "aria-label": details,
+                "data-date": iso_date,
+                "data-year": str(day.year),
+            },
+        )
+        title = ET.SubElement(anchor, Q("title"))
+        title.text = details
+        description = ET.SubElement(anchor, Q("desc"))
+        description.text = (
+            "Open this UTC day on the GitHub contribution profile. "
+            "The contribution calendar contains daily totals, not per-event timestamps."
+        )
+        anchor.append(group)
+        parent.insert(position, anchor)
+
+
+def enhance_svg(
+    source: str,
+    palette: dict[str, str] | None = None,
+    username: str = "flashhez777",
+) -> str:
+    if ENGINE_MARKER in source:
+        return source
+    if not source.lstrip().startswith("<svg"):
+        raise ValueError("Input is not an SVG document.")
+    if not re.fullmatch(r"[A-Za-z0-9-]+", username):
+        raise ValueError("GitHub username contains unsupported characters.")
+
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.fromstring(source, parser=parser)
+    if root.tag != Q("svg"):
+        raise ValueError("Input SVG uses an unexpected root namespace.")
+
+    style = root.find(Q("style"))
+    if style is None:
+        raise ValueError("Generated SVG has no style element.")
+    style_text = style.text or ""
+    old_css_marker = "/* FLASH language-aware motion layer"
+    if old_css_marker in style_text:
+        style_text = style_text.split(old_css_marker, 1)[0]
+    style.text = style_text.rstrip() + "\n" + CSS
+
+    palette = {
+        key.casefold(): value
+        for key, value in (palette or {}).items()
+        if isinstance(key, str) and _valid_color(value)
+    }
+
+    start, end = _extract_period(root)
+    cubes = _calendar_cubes(root)
+    daily = _recover_daily_counts(root, start, end, cubes)
+    language_count = _enhance_languages(root, palette)
+    _decorate_daily_cubes(root, cubes, daily, username)
+
+    description = (
+        "Original 3D contribution calendar preserved. Every cube is linked to its "
+        "matching GitHub UTC date and exposes the exact daily contribution total, "
+        "contribution level, month, weekday, and year. GitHub's contribution calendar "
+        "is day-granular and does not provide exact event clock times."
+    )
+    _ensure_root_text(root, "title", "FLASH Fallen Silver — interactive dated contribution profile")
+    _ensure_root_text(root, "desc", description)
+
+    metadata = root.find(Q("metadata"))
+    if metadata is None:
+        metadata = ET.Element(Q("metadata"), {"id": "flash-contribution-metadata"})
+        style_position = list(root).index(style)
+        root.insert(style_position, metadata)
+    metadata.set("id", "flash-contribution-metadata")
+    metadata.text = json.dumps(
+        {
+            "engine": ENGINE_MARKER,
+            "username": username,
+            "source": "GitHub GraphQL ContributionCalendar",
+            "dateStart": start.isoformat(),
+            "dateEnd": end.isoformat(),
+            "days": len(daily),
+            "totalContributions": sum(int(item["count"]) for item in daily),
+            "languageSlices": language_count,
+            "timezone": "UTC",
+            "timePrecision": "date-only",
+        },
+        separators=(",", ":"),
+    )
+
+    root.insert(0, ET.Comment(f" {ENGINE_MARKER} "))
+    root.set("role", "img")
+    root.set("aria-labelledby", "flash-svg-title flash-svg-description")
+    root_title = root.find(Q("title"))
+    root_desc = root.find(Q("desc"))
+    if root_title is not None:
+        root_title.set("id", "flash-svg-title")
+    if root_desc is not None:
+        root_desc.set("id", "flash-svg-description")
+
+    return ET.tostring(root, encoding="unicode", short_empty_elements=False)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Preserve and enhance the FLASH Fallen Silver 3D contribution SVG."
+    )
+    parser.add_argument(
+        "svg",
+        nargs="?",
+        type=Path,
+        default=Path("profile-3d-contrib/profile-fallen-silver.svg"),
+    )
+    parser.add_argument(
+        "--colors",
+        type=Path,
+        default=Path("profile-language-colors.json"),
+    )
+    parser.add_argument(
+        "--username",
+        default=os.environ.get("GITHUB_REPOSITORY_OWNER") or "flashhez777",
+        help="GitHub profile owner used for per-day links.",
+    )
+    args = parser.parse_args()
+    if not args.svg.is_file():
+        parser.error(f"SVG file not found: {args.svg}")
+
+    palette = load_palette(args.colors)
+    source = args.svg.read_text(encoding="utf-8")
+    enhanced = enhance_svg(source, palette, args.username)
+    args.svg.write_text(enhanced, encoding="utf-8")
+
+    root = ET.fromstring(enhanced)
+    cubes = _calendar_cubes(root)
+    start, end = _extract_period(root)
+    total = sum(
+        int(group.get("data-contributions", "0"))
+        for group in root.iter(Q("g"))
+        if group.get("data-date")
+    )
+    print(
+        f"FLASH SVG engine v2: {len(cubes)} linked daily cubes, "
+        f"{total} contributions, {start.isoformat()} through "
+        f"{end.isoformat()}, {len(palette)} palette colors."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

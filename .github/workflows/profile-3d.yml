@@ -10,6 +10,8 @@ on:
       - "profile-language-colors.json"
       - "scripts/enhance_profile_3d_svg.py"
       - "scripts/patch_profile_3d_generator.py"
+      - "scripts/profile_svg_engine.py"
+      - "scripts/test_profile_3d_svg.py"
       - ".github/workflows/profile-3d.yml"
   schedule:
     - cron: "17 2 * * *"
@@ -38,8 +40,9 @@ jobs:
           path: .cache/profile-3d-contrib
           persist-credentials: false
 
-      - name: Test profile SVG and upstream bundle patchers
+      - name: Test dated SVG engine and upstream bundle patchers
         run: |
+          python3 -m py_compile scripts/profile_svg_engine.py scripts/enhance_profile_3d_svg.py
           python3 -m unittest discover -s scripts -p "test_profile_3d_svg.py" -v
           python3 -m unittest discover -s scripts -p "test_profile_3d_generator_patch.py" -v
 
@@ -57,7 +60,7 @@ jobs:
 
       - name: Apply FLASH language palette and enhanced animation
         run: |
-          python3 scripts/enhance_profile_3d_svg.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json
+          python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "${{ github.repository_owner }}"
 
       - name: Validate generated SVG XML
         run: |

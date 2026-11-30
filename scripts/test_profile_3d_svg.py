@@ -1,94 +1,171 @@
+import datetime as dt
 import json
-import re
+import math
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import enhance_profile_3d_svg as enhancer
+import profile_svg_engine as engine
+
+NS = "http://www.w3.org/2000/svg"
+Q = lambda name: f"{{{NS}}}{name}"
 
 
-SAMPLE = """<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="0 0 520 260">
-<style>.fill-fg { fill: #dedbd4; }</style>
-<rect x="0" y="0" width="520" height="260"/>
-<g transform="translate(130, 130)">
-<path d="M0,-117A117,117,0,1,1,-97,-65Z" style="fill: #abc123;" class="stroke-bg" stroke-width="2px"><title>JavaScript 42</title></path>
-<path d="M0,-117A117,117,0,1,1,-97,-65Z" style="fill: #3572A5;" class="stroke-bg" stroke-width="2px"><title>Python 12</title></path>
-</g>
-<g transform="translate(273, 0)">
-<rect x="0" y="10" width="20" height="20" fill="#abc123" class="stroke-bg"/>
-<rect x="0" y="40" width="20" height="20" fill="#3572A5" class="stroke-bg"/>
-<text x="26" y="20" class="fill-fg">JavaScript<animate attributeName="fill-opacity" values="0;1" dur="3s"/></text>
-<text x="26" y="50" class="fill-fg">Python<animate attributeName="fill-opacity" values="0;1" dur="3s"/></text>
-</g>
-<g transform="translate(120 200)"><rect x="0" y="0" width="18" height="18" class="cont-top-2"/></g>
-<g transform="translate(140 210)"><rect x="0" y="0" width="18" height="18" class="cont-top-4"/></g>
-</svg>"""
+def build_sample(counts=(0, 11)):
+    start = dt.date(2025, 11, 30)
+    total_days = len(counts)
+    first_dow = (start.weekday() + 1) % 7
+    week_count = math.ceil((total_days + first_dow) / 7.0)
+    dx = 1280 / 64.0
+    dy = dx * math.tan(math.radians(30.0))
+    offset_x = dx * 7.0
+    offset_y = 850 - (week_count + 7) * dy
+
+    cells = []
+    for index, count in enumerate(counts):
+        day = start + dt.timedelta(days=index)
+        week = (index + first_dow) // 7
+        dow = (first_dow + index) % 7
+        x = round(offset_x + (week - dow) * dx, 2)
+        base_y = offset_y + (week + dow) * dy
+        cube_height = math.log10(count / 20.0 + 1.0) * 144.0 + 3.0
+        y = round(base_y - cube_height, 2)
+        level = 0 if count == 0 else 4
+        cells.append(
+            f'<g transform="translate({x:g} {y:.2f})">'
+            f'<rect x="0" y="0" width="18" height="18" class="cont-top-{level}"/>'
+            '<rect x="0" y="0" width="18" height="2.6" class="cont-left-0"/>'
+            '<rect x="0" y="0" width="18" height="2.6" class="cont-right-0"/>'
+            '</g>'
+        )
+
+    end = start + dt.timedelta(days=total_days - 1)
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="850" '
+        'viewBox="0 0 1280 850">'
+        '<title>Original</title><desc>Original description</desc>'
+        '<style>.fill-fg { fill: #dedbd4; }</style>'
+        '<rect x="0" y="0" width="1280" height="850" class="fill-bg"/>'
+        '<g>' + ''.join(cells) + '</g>'
+        '<g transform="translate(40, 520)">'
+        '<g transform="translate(273, 0)">'
+        '<rect x="0" y="10" width="20" height="20" fill="#abc123" class="stroke-bg"/>'
+        '<text x="26" y="20" class="fill-fg">JavaScript</text>'
+        '</g>'
+        '<g transform="translate(130, 130)">'
+        '<path d="M0,-117A117,117,0,1,1,-97,-65Z" '
+        'style="fill: #abc123; stroke: #abc123;">'
+        '<title>JavaScript 10</title></path>'
+        '</g></g>'
+        '<g><text>' + str(sum(counts)) + '</text><text>contributions</text></g>'
+        '<text x="1260" y="20">' + start.isoformat() + ' / ' + end.isoformat() + '</text>'
+        '</svg>'
+    )
 
 
-class FallenSilverEnhancerTests(unittest.TestCase):
+class FallenSilverEngineTests(unittest.TestCase):
     def setUp(self):
-        self.palette = {"javascript": "#f1e05a", "python": "#3572A5"}
+        self.palette = {"javascript": "#f1e05a"}
 
-    def test_language_slices_use_language_palette(self):
-        output = enhancer.enhance_svg(SAMPLE, self.palette)
-        self.assertIn('data-language="JavaScript"', output)
-        self.assertIn('style="fill: #f1e05a; stroke: #f1e05a; stroke-linejoin: round;"', output)
-        self.assertIn('data-language="Python"', output)
-        self.assertIn('fill: #3572A5', output)
+    def test_every_cube_is_linked_to_its_exact_utc_date(self):
+        output = engine.enhance_svg(build_sample(), self.palette, "flashhez777")
+        root = ET.fromstring(output)
+        anchors = list(root.iter(Q("a")))
+        self.assertEqual(len(anchors), 2)
+        self.assertEqual(anchors[0].get("data-date"), "2025-11-30")
+        self.assertEqual(anchors[0].get("data-year"), "2025")
+        self.assertEqual(anchors[1].get("data-date"), "2025-12-01")
+        self.assertIn("from=2025-11-30", anchors[0].get("href"))
+        self.assertIn("to=2025-11-30", anchors[0].get("href"))
+        self.assertEqual(anchors[0].get("target"), "_blank")
+        self.assertEqual(anchors[0].get("rel"), "noopener noreferrer")
 
-    def test_legend_markers_and_labels_match_slice_colors(self):
-        output = enhancer.enhance_svg(SAMPLE, self.palette)
-        self.assertIn('fill="#f1e05a" class="stroke-bg language-marker"', output)
-        self.assertIn('class="fill-fg language-label" data-language="JavaScript" fill="#f1e05a"', output)
+    def test_count_is_reconstructed_exactly_from_original_cube_height(self):
+        output = engine.enhance_svg(build_sample((0, 11)), self.palette)
+        root = ET.fromstring(output)
+        cubes = [node for node in root.iter(Q("g")) if node.get("data-date")]
+        self.assertEqual([node.get("data-contributions") for node in cubes], ["0", "11"])
+        self.assertEqual([node.get("data-contribution-level") for node in cubes], ["0", "4"])
+        metadata = root.find(Q("metadata"))
+        info = json.loads(metadata.text)
+        self.assertEqual(info["totalContributions"], 11)
+        self.assertEqual(info["days"], 2)
 
-    def test_duplicate_upstream_colors_keep_language_marker_order(self):
-        sample = SAMPLE.replace('style="fill: #3572A5;"', 'style="fill: #abc123;"')
-        sample = sample.replace('fill="#3572A5"', 'fill="#abc123"')
-        output = enhancer.enhance_svg(sample, self.palette)
-        markers = re.findall(r'<rect\b[^>]*class="stroke-bg language-marker"[^>]*>', output)
-        self.assertEqual(len(markers), 2)
-        self.assertIn('fill="#f1e05a"', markers[0])
-        self.assertIn('fill="#3572A5"', markers[1])
+    def test_tooltip_exposes_year_utc_day_and_time_precision_without_faking_clock_time(self):
+        output = engine.enhance_svg(build_sample(), self.palette)
+        root = ET.fromstring(output)
+        anchor = next(root.iter(Q("a")))
+        title = anchor.find(Q("title")).text
+        self.assertIn("Year 2025", title)
+        self.assertIn("UTC day window", title)
+        self.assertIn("does not expose individual event clock times", title)
+        self.assertEqual(anchor.find(Q("g")).get("data-time-precision"), "date-only")
+        self.assertEqual(anchor.find(Q("g")).get("data-timezone"), "UTC")
 
-    def test_language_orbit_and_center_labels_are_added(self):
-        output = enhancer.enhance_svg(SAMPLE, self.palette)
-        self.assertIn('id="flash-language-spectrum"', output)
-        self.assertIn('class="language-orbit"', output)
-        self.assertIn('LANGUAGE</text>', output)
-        self.assertIn('STACK / ACTIVE</text>', output)
+    def test_language_slice_legend_and_center_use_palette_and_correct_origin(self):
+        output = engine.enhance_svg(build_sample(), self.palette)
+        root = ET.fromstring(output)
+        path = next(node for node in root.iter(Q("path")) if node.find(Q("title")) is not None)
+        self.assertIn("fill: #f1e05a", path.get("style"))
+        marker = next(node for node in root.iter(Q("rect")) if "language-marker" in node.get("class", ""))
+        self.assertEqual(marker.get("fill"), "#f1e05a")
+        center = next(
+            node for node in root.iter(Q("g"))
+            if node.get("transform") == "translate(130, 130)"
+        )
+        orbit = next(node for node in center if node.get("class") == "language-orbit")
+        self.assertEqual((orbit.get("cx"), orbit.get("cy")), ("0", "0"))
+        center_title = next(node for node in center if "language-center-title" in node.get("class", ""))
+        self.assertEqual(center_title.get("x"), "0")
 
-    def test_selected_contribution_cubes_get_staggered_motion(self):
-        output = enhancer.enhance_svg(SAMPLE, self.palette)
-        self.assertEqual(output.count('class="flash-contrib-pulse"'), 2)
-        self.assertIn("@keyframes flashCubePulse", output)
+    def test_reduced_motion_disables_css_and_smil_animations(self):
+        output = engine.enhance_svg(build_sample(), self.palette)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", output)
+        self.assertIn("animation: none !important", output)
+        self.assertIn("animateTransform", output)
 
-    def test_motion_respects_reduced_motion_preference(self):
-        output = enhancer.enhance_svg(SAMPLE, self.palette)
-        self.assertIn("@media (prefers-reduced-motion:reduce)", output)
-        self.assertIn("animation:none !important", output)
+    def test_svg_is_well_formed_and_keeps_original_geometry(self):
+        source = build_sample()
+        output = engine.enhance_svg(source, self.palette)
+        root = ET.fromstring(output)
+        original_cube_groups = len(engine._calendar_cubes(ET.fromstring(source)))
+        new_cube_groups = len(engine._calendar_cubes(root))
+        self.assertEqual(original_cube_groups, new_cube_groups)
+        self.assertIn('viewBox="0 0 1280 850"', output)
 
-    def test_unmapped_language_keeps_upstream_language_color(self):
-        sample = SAMPLE.replace("JavaScript 42", "UnlistedLang 42").replace("#abc123", "#123456")
-        output = enhancer.enhance_svg(sample, self.palette)
-        self.assertIn('style="fill: #123456; stroke: #123456; stroke-linejoin: round;"', output)
+    def test_calendar_and_total_must_match_one_to_one(self):
+        source = build_sample((0, 11)).replace("2025-12-01", "2025-12-02")
+        with self.assertRaisesRegex(ValueError, "cubes for"):
+            engine.enhance_svg(source, self.palette)
 
-    def test_enhancement_is_idempotent(self):
-        once = enhancer.enhance_svg(SAMPLE, self.palette)
-        twice = enhancer.enhance_svg(once, self.palette)
+    def test_bad_geometry_fails_closed(self):
+        source = build_sample((0, 11)).replace("translate(120 ", "translate(999 ", 1)
+        with self.assertRaisesRegex(ValueError, "geometry mismatch"):
+            engine.enhance_svg(source, self.palette)
+
+    def test_engine_is_idempotent(self):
+        once = engine.enhance_svg(build_sample(), self.palette)
+        twice = engine.enhance_svg(once, self.palette)
         self.assertEqual(once, twice)
 
-    def test_enhanced_svg_remains_well_formed_xml(self):
-        output = enhancer.enhance_svg(SAMPLE, self.palette)
-        root = ET.fromstring(output)
-        self.assertTrue(root.tag.endswith("svg"))
-        self.assertIsNotNone(root.find(".//{http://www.w3.org/2000/svg}defs"))
-
-    def test_palette_loader_rejects_non_hex_and_non_rgb_colors(self):
+    def test_palette_loader_rejects_unsafe_colors(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "colors.json"
-            path.write_text(json.dumps({"JavaScript": "#f1e05a", "Bad": "url(javascript:alert(1))"}), encoding="utf-8")
-            self.assertEqual(enhancer.load_palette(path), {"javascript": "#f1e05a"})
+            path.write_text(
+                json.dumps(
+                    {
+                        "JavaScript": "#f1e05a",
+                        "Unsafe": "url(javascript:alert(1))",
+                        "Python": "rgb(53, 114, 165)",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                engine.load_palette(path),
+                {"javascript": "#f1e05a", "python": "rgb(53, 114, 165)"},
+            )
 
 
 if __name__ == "__main__":
