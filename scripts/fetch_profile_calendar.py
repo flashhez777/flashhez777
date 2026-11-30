@@ -15,14 +15,18 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
 GRAPHQL_URL = "https://api.github.com/graphql"
+PERIOD_RE = re.compile(r"(\\d{4}-\\d{2}-\\d{2})\\s*/\\s*(\\d{4}-\\d{2}-\\d{2})")
+SVG_NS = "{http://www.w3.org/2000/svg}"
+
 QUERY = """
-query($login: String!) {
+query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
-    contributionsCollection {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
         weeks {
@@ -39,7 +43,28 @@ query($login: String!) {
 """
 
 
-def parse_graphql_calendar(payload: dict[str, Any], username: str) -> dict[str, Any]:
+def extract_svg_period(svg_path: Path) -> tuple[dt.date, dt.date]:
+    """Read the exact date range from the SVG produced by the upstream generator."""
+    if not svg_path.is_file():
+        raise FileNotFoundError(f"Generated contribution SVG not found: {svg_path}")
+    root = ET.parse(svg_path).getroot()
+    for node in root.iter(f"{SVG_NS}text"):
+        match = PERIOD_RE.search("".join(node.itertext()).strip())
+        if match:
+            start = dt.date.fromisoformat(match.group(1))
+            end = dt.date.fromisoformat(match.group(2))
+            if end < start:
+                raise ValueError("Generated SVG period ends before it starts.")
+            return start, end
+    raise ValueError("Could not read the generated SVG's ISO contribution period.")
+
+
+def parse_graphql_calendar(
+    payload: dict[str, Any],
+    username: str,
+    expected_start: dt.date | None = None,
+    expected_end: dt.date | None = None,
+) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("GitHub GraphQL response is not a JSON object.")
     errors = payload.get("errors")
@@ -96,6 +121,17 @@ def parse_graphql_calendar(payload: dict[str, Any], username: str) -> dict[str, 
     dates = [dt.date.fromisoformat(item["date"]) for item in days]
     if dates != sorted(dates):
         raise ValueError("GitHub GraphQL contribution days are not in chronological order.")
+    if expected_start is not None or expected_end is not None:
+        if expected_start is None or expected_end is None:
+            raise ValueError("Both expected SVG period boundaries must be supplied.")
+        expected_dates = [
+            expected_start + dt.timedelta(days=index)
+            for index in range((expected_end - expected_start).days + 1)
+        ]
+        if dates != expected_dates:
+            raise ValueError(
+                "GitHub GraphQL date range does not match the generated SVG period exactly."
+            )
     if sum(item["contributionCount"] for item in days) != total:
         raise ValueError("GitHub GraphQL daily counts do not sum to totalContributions.")
     if not re.fullmatch(r"[A-Za-z0-9-]+", username):
@@ -114,11 +150,23 @@ def parse_graphql_calendar(payload: dict[str, Any], username: str) -> dict[str, 
     }
 
 
-def fetch_calendar(token: str, username: str) -> dict[str, Any]:
+def fetch_calendar(
+    token: str,
+    username: str,
+    start_date: dt.date,
+    end_date: dt.date,
+) -> dict[str, Any]:
     if not token:
         raise ValueError("GITHUB_TOKEN is required.")
+    if end_date < start_date:
+        raise ValueError("Contribution calendar end date is before its start date.")
+    variables = {
+        "login": username,
+        "from": f"{start_date.isoformat()}T00:00:00Z",
+        "to": f"{end_date.isoformat()}T23:59:59Z",
+    }
     request_body = json.dumps(
-        {"query": QUERY, "variables": {"login": username}}
+        {"query": QUERY, "variables": variables}
     ).encode("utf-8")
     request = urllib.request.Request(
         GRAPHQL_URL,
@@ -141,7 +189,7 @@ def fetch_calendar(token: str, username: str) -> dict[str, Any]:
         raise RuntimeError(f"Could not reach GitHub GraphQL: {exc.reason}") from None
     except (TimeoutError, OSError) as exc:
         raise RuntimeError(f"GitHub GraphQL request failed: {exc}") from None
-    return parse_graphql_calendar(payload, username)
+    return parse_graphql_calendar(payload, username, start_date, end_date)
 
 
 def write_json_atomic(output: Path, payload: dict[str, Any]) -> None:
@@ -176,6 +224,12 @@ def main() -> int:
         help="GitHub profile owner.",
     )
     parser.add_argument(
+        "--svg",
+        type=Path,
+        default=Path("profile-3d-contrib/profile-fallen-silver.svg"),
+        help="Generated upstream SVG whose exact date range must be fetched.",
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=Path("/tmp/flash-contribution-calendar.json"),
@@ -186,7 +240,8 @@ def main() -> int:
     if not args.username:
         parser.error("Set USERNAME or GITHUB_REPOSITORY_OWNER.")
     try:
-        payload = fetch_calendar(token, args.username)
+        start_date, end_date = extract_svg_period(args.svg)
+        payload = fetch_calendar(token, args.username, start_date, end_date)
         write_json_atomic(args.output, payload)
     except (ValueError, RuntimeError, OSError, json.JSONDecodeError) as exc:
         print(f"Contribution calendar export failed: {exc}", file=sys.stderr)

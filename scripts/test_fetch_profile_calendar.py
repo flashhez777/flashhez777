@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from fetch_profile_calendar import parse_graphql_calendar
+from fetch_profile_calendar import extract_svg_period, parse_graphql_calendar
 
 
 def sample_payload(counts=(0, 100000)):
@@ -32,6 +32,31 @@ def sample_payload(counts=(0, 100000)):
 
 
 class FetchProfileCalendarTests(unittest.TestCase):
+    def test_svg_period_is_used_as_the_exact_graphql_boundary(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as directory:
+            svg = Path(directory) / "profile.svg"
+            svg.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg">'
+                '<text>2025-11-30 / 2026-11-29</text></svg>',
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                extract_svg_period(svg),
+                (dt.date(2025, 11, 30), dt.date(2026, 11, 29)),
+            )
+
+    def test_graphql_parser_rejects_a_period_shift(self):
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            parse_graphql_calendar(
+                sample_payload(),
+                "flashhez777",
+                dt.date(2025, 11, 29),
+                dt.date(2025, 11, 30),
+            )
+
     def test_graphql_calendar_exports_exact_daily_counts(self):
         result = parse_graphql_calendar(sample_payload(), "flashhez777")
         self.assertEqual(result["username"], "flashhez777")

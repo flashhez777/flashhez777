@@ -54,18 +54,18 @@ jobs:
           python3 scripts/patch_profile_3d_generator.py .cache/profile-3d-contrib/dist/index.js
           node --check .cache/profile-3d-contrib/dist/index.js
 
-      - name: Fetch exact daily contribution data from GitHub GraphQL
-        run: python3 scripts/fetch_profile_calendar.py --output /tmp/flash-contribution-calendar.json
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-
       - name: Generate 3D contribution graph
         run: node .cache/profile-3d-contrib/dist/index.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: ./profile-3d-settings.json
+
+      - name: Fetch exact daily contribution data for the generated SVG period
+        run: python3 scripts/fetch_profile_calendar.py --svg profile-3d-contrib/profile-fallen-silver.svg --output /tmp/flash-contribution-calendar.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
 
       - name: Apply FLASH language palette and enhanced animation
         run: |
