@@ -83,8 +83,8 @@
   <circle cx="142" cy="851" r="75" fill="none" stroke="#796D80" stroke-width="1.1" stroke-dasharray="2 13" opacity=".50"><animateTransform attributeName="transform" type="rotate" from="360 142 851" to="0 142 851" dur="28s" repeatCount="indefinite"/></circle>
   <rect x="455" y="805" width="58" height="23" rx="11.5" fill="#796D80" fill-opacity=".17" stroke="#796D80" stroke-opacity=".78" stroke-width="1"/>
   <text x="484" y="823" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="9" font-weight="900" letter-spacing="2" fill="#D8C6DC" font-style="italic">DEV</text>
-  <text x="484" y="890" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="48" letter-spacing=".8" fill="#796D80" font-weight="900" font-style="italic">rockykln</text>
-  <text x="484" y="925" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="14" letter-spacing="1.1" fill="#796D80" font-weight="900" font-style="italic">github.com/Rockykln</text>
+  <text x="484" y="890" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="48" letter-spacing=".8" fill="#D8D1DA" font-weight="900" font-style="italic">rockykln</text>
+  <text x="484" y="925" text-anchor="middle" font-family="'UnifrakturMaguntia','Old English Text MT','Cloister Black',Georgia,serif" font-size="14" letter-spacing="1.1" fill="#B0A3B5" font-weight="900" font-style="italic">github.com/Rockykln</text>
   <path d="M258 962H710" stroke="#f4f1f7" stroke-opacity=".13"/>
   </g>
 </svg>
