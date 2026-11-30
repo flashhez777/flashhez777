@@ -15,7 +15,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -183,6 +183,35 @@ def svg_dimensions(svg_path: Path) -> tuple[int, int]:
     return int(match.group(1)), int(match.group(2))
 
 
+def desaturate_rocky_portrait(base_png: Path, layout_name: str) -> None:
+    """Remove blue chroma from Rocky's circular portrait, preserving the card frame."""
+    positions = {
+        "desktop": (978, 108, 116),
+        "mobile": (74, 783, 136),
+    }
+    try:
+        x, y, size = positions[layout_name]
+    except KeyError as exc:
+        raise ValueError(f"Unknown profile layout: {layout_name}") from exc
+
+    with Image.open(base_png) as source:
+        canvas = source.convert("RGBA")
+
+    if x < 0 or y < 0 or x + size > canvas.width or y + size > canvas.height:
+        raise RuntimeError(
+            f"{layout_name}: Rocky portrait bounds {(x, y, size)} exceed "
+            f"the rendered SVG canvas {canvas.size}"
+        )
+
+    bounds = (x, y, x + size, y + size)
+    portrait = canvas.crop(bounds).convert("RGB")
+    neutral = ImageOps.grayscale(portrait).convert("RGB")
+    circular_mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(circular_mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+    canvas.paste(neutral, (x, y), circular_mask)
+    canvas.save(base_png, format="PNG")
+
+
 def render_layout(
     layout: dict,
     shadow_path: Path,
@@ -209,6 +238,7 @@ def render_layout(
         ring_apng = temp_dir / "wept-silver-ring.png"
         import cairosvg
         cairosvg.svg2png(url=str(svg_path), write_to=str(base_png))
+        desaturate_rocky_portrait(base_png, layout['name'])
         build_silver_ring_apng(ring_apng, temp_dir)
 
         shadow_x, shadow_y, shadow_size = positions["shadow"]
@@ -228,7 +258,7 @@ def render_layout(
             (
                 f"[1:v]setpts=PTS*{playback_factors['Shadow']:.9f},scale={shadow_size}:{shadow_size}:flags=lanczos[shadow];"
                 f"[2:v]setpts=PTS*{playback_factors['wept']:.9f},scale={wept_size}:{wept_size}:flags=lanczos[wept];"
-                f"[3:v]setpts=PTS*{playback_factors['rockykln']:.9f},scale={rocky_size}:{rocky_size}:flags=lanczos[rocky];"
+                f"[3:v]setpts=PTS*{playback_factors['rockykln']:.9f},scale={rocky_size}:{rocky_size}:flags=lanczos,hue=s=0[rocky];"
                 f"[4:v]scale={ring_size}:{ring_size}:flags=lanczos,format=rgba[ring];"
                 f"[0:v][shadow]overlay=x={shadow_x}:y={shadow_y}[a];"
                 f"[a][wept]overlay=x={wept_x}:y={wept_y}[b];"
