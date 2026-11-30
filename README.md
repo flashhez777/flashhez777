@@ -1,23 +1,21 @@
 <div align="center">
   <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — Fallen Angel, silver wings, obsidian architecture and a celestial halo" />
 
-  <h1>FLASH · FALLEN ANGEL</h1>
-  <p><strong>Independent engineering portfolio and systems workspace</strong></p>
-  <p>Cross-platform engineering · GPU and display systems · APIs · Observability · Automation · Visual tooling</p>
+  <h1>✦ FLASH · THE FALLEN ANGEL ✦</h1>
+  <p><strong>OBSIDIAN SYSTEMS · GOTHIC ENGINEERING · DARKCORE VISUALS</strong></p>
+  <p>Cross-platform engineering · GPU and display systems · APIs · Observability · Automation · Visual tooling · Obsidian design</p>
 
-  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-222222?style=for-the-badge&logo=github&logoColor=F7F5F0" alt="GitHub profile" /></a>
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/BADGEMAXXER-COMMUNITY-45443F?style=for-the-badge&logo=discord&logoColor=F7F5F0" alt="BadgeMaxxer Discord community" /></a>
-  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=FOLLOWERS&color=55534E" alt="GitHub followers" />
-  <img src="https://img.shields.io/github/stars/flashhez777/flashhez777?style=for-the-badge&logo=github&logoColor=F7F5F0&label=STARS&color=55534E" alt="Repository stars" />
-  <img src="https://img.shields.io/github/last-commit/flashhez777/flashhez777?style=for-the-badge&logo=git&logoColor=F7F5F0&label=LAST%20COMMIT&color=45443F" alt="Last commit" />
+  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-FLASHHEZ777-24131E?style=for-the-badge&logo=github&logoColor=E7DDE8" alt="GitHub profile" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/BADGEMAXXER-COMMUNITY-512338?style=for-the-badge&logo=discord&logoColor=E7DDE8" alt="BadgeMaxxer Discord community" /></a>
+  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=E7DDE8&label=FOLLOWERS&color=30202F" alt="GitHub followers" />
+  <img src="https://img.shields.io/github/stars/flashhez777/flashhez777?style=for-the-badge&logo=github&logoColor=E7DDE8&label=STARS&color=30202F" alt="Repository stars" />
+  <img src="https://img.shields.io/github/last-commit/flashhez777/flashhez777?style=for-the-badge&logo=git&logoColor=E7DDE8&label=LAST%20COMMIT&color=512338" alt="Last commit" />
 </div>
 
 <div align="center">
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=PROFILE%20SNAPSHOT" alt="Profile snapshot workflow" /></a>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/watch-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/watch-telemetry.yml?branch=main&style=for-the-badge&label=WATCHDOG" alt="Telemetry watchdog workflow" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=ENGINEERING%20CI" alt="Engineering CI workflow" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/profile-3d.yml?branch=main&style=for-the-badge&label=ACTIVITY%203D" alt="3D contribution workflow" /></a>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/deploy-telemetry-worker.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/deploy-telemetry-worker.yml?branch=main&style=for-the-badge&label=WORKER%20DEPLOY" alt="Worker deployment workflow" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/fetch-shadow-discord-decoration.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/fetch-shadow-discord-decoration.yml?branch=main&style=for-the-badge&label=DECORATION%20BUILD" alt="Discord decoration build workflow" /></a>
 </div>
 
@@ -30,7 +28,7 @@
 </div>
 
 <p align="center">
-  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Silver ornamental divider" />
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Garnet and ash-silver gothic filigree divider" />
 </p>
 
 ## Navigation
@@ -49,7 +47,7 @@ The work is organized around five engineering themes:
 - **Automation:** reproducible builds, scheduled data generation, regression tests, and GitHub Actions workflows.
 - **Visual engineering:** animated SVG, profile artwork, image-generation workflows, and responsive presentation.
 
-The repository distinguishes source code, automated test coverage, deployment configuration, and physical-device validation. A source implementation or passing mock-based test is not a claim that a particular Cloudflare account, GPU, monitor, driver, or mobile device has been deployed or hardware-tested.
+The repository separates source code, automated test coverage, local runtime behavior, and physical-device validation. A passing test is not a claim that a particular GPU, monitor, driver, or mobile device has been hardware-tested.
 
 <p align="center">
   <a href="./assets/flash-skill-insignia.svg">
@@ -66,54 +64,53 @@ The repository distinguishes source code, automated test coverage, deployment co
 
 ### 1. Live telemetry & FLASH Sync
 
-**A public GitHub observability service built around Cloudflare Workers and D1.**
+**A public-data observability pipeline with a committed GitHub Actions snapshot and a local-only Worker runtime.**
 
-The collector gathers public profile and owned-repository metrics, normalizes activity, stores history in a SQLite-compatible D1 database, and exposes a dashboard and versioned API. Repository webhooks provide event-driven delivery; the public GitHub Events API is a delayed and potentially incomplete fallback.
+The scheduled snapshot collector gathers public profile, owned-public-repository, and public event data, then commits the SVG and JSON shown here. The retained JavaScript Worker is a local development environment for the dashboard, telemetry API, webhook validation, CopyGuard, and FLASH Sync code. This repository intentionally has no hosted Worker deployment path.
 
 | Component | Responsibility |
 |---|---|
-| GitHub Actions snapshot | Generates the committed SVG and JSON fallback used by this profile README. |
-| Cloudflare Worker | Serves the dashboard, health checks, telemetry API, webhook receiver, and FLASH Sync API. |
-| Cloudflare D1 | Persists metric snapshots, normalized events, webhook delivery IDs, sync history, and the optional federation outbox. |
-| Watchdog workflow | Probes service health and FLASH Sync freshness when a Worker URL is configured. |
-| Optional federation | Replicates normalized activity events between explicitly configured Worker nodes using HMAC-authenticated requests. |
+| GitHub Actions snapshot | Generates and commits the profile SVG and JSON from public GitHub API data. |
+| Local Worker runtime | Runs the Fallen Angel desktop dashboard, telemetry routes, CopyGuard, and API locally for development and testing. |
+| Local D1 emulator | Persists local development state using Wrangler's SQLite-backed D1 emulator under the ignored `worker/.wrangler/state` directory. |
+| Worker CI | Runs JavaScript, Python, OpenAPI, migration, bundle, and native bridge validation. It does not deploy a service. |
 
-**Data flow:** GitHub REST API and signed repository webhooks → FLASH Worker → D1 → telemetry API, dashboard, history, and optional authenticated peers. A separate Actions snapshot workflow maintains committed SVG/JSON fallback files.
+**Data flow:** GitHub REST API → scheduled GitHub Actions snapshot → committed SVG/JSON. For local service development: GitHub REST API → local Worker process → local SQLite-backed D1 emulator.
 
 **Dashboard and API routes**
 
 | Route | Purpose |
 |---|---|
 | / and /dashboard | Fallen Angel desktop-style telemetry interface. |
-| /health | Collector freshness, errors, database state, and peer health. |
+| /health | Local collector freshness, errors, database state, and peer health. |
 | /api/v1/telemetry | Current metrics, latest activity, and seven-day push data. |
 | /api/v1/events | Recent normalized event trace. |
 | /api/v1/history | Historical metric snapshots. |
 | /dashboard.svg | Dynamically rendered monochrome dashboard image. |
-| /webhooks/github | HMAC-SHA256 verified GitHub webhook receiver. |
-| /api/v1/sync | Manifest/status read endpoint and signed peer-batch receiver. |
+| /webhooks/github | HMAC-SHA256 verified webhook receiver for local integration tests. |
+| /api/v1/sync | Manifest/status and signed peer-batch receiver. |
 | /api/v1/sync/manifest | Versioned FLASH Sync contract. |
 | /api/v1/sync/status | Source freshness, storage counts, last run, and federation state. |
 | /api/v1/sync/runs | Recent orchestration history. |
-| /api/v1/sync/run | Bearer-authenticated manual full-sync trigger. |
+| /api/v1/sync/run | Bearer-authenticated manual local sync trigger. |
 | /api/v1/adaptive-scaling/manifest | Adaptive Scaling API description. |
 | /api/v1/adaptive-scaling/capabilities | Supported scaling modes and scope. |
 | /api/v1/adaptive-scaling/plan | Stateless display-scaling plan calculation. |
 
 The full route, request, response, and authentication contract is maintained in the [OpenAPI 3.1 specification](./worker/openapi.yaml).
 
-**Deployment and local development**
+**Local development only**
 
-The Worker source and deployment workflow are included in this repository. A live Cloudflare deployment additionally requires the Cloudflare account, D1 database, repository secrets, GitHub token, webhook configuration, and Worker URL described in the [telemetry deployment guide](./docs/LIVE_TELEMETRY.md). The committed profile snapshot is a fallback; it should not be mistaken for proof that a live Worker URL is configured.
+The Worker is retained for local development and regression testing. Remote Cloudflare deployment, remote D1 provisioning, remote log tailing, and the hosted-service watchdog have been removed. No Cloudflare account or Cloudflare API token is needed.
 
-Local development does not require Cloudflare authentication. From the repository root:
+From the repository root:
 
     cd worker
     npm install
     npm run db:local:apply
     npm run dev
 
-The first local command creates the ignored Wrangler configuration from the committed template when necessary. Local D1 state is persisted below worker/.wrangler/state. Optional authenticated polling settings belong in worker/.dev.vars; never commit that file. See the [Worker guide](./worker/README.md) and [local bootstrap](./worker/local.mjs).
+The first local command creates an ignored local-only Wrangler configuration from the committed template. The local database is persisted below `worker/.wrangler/state`. Optional authenticated GitHub polling settings belong in `worker/.dev.vars`; never commit that file. See the [local Worker guide](./worker/README.md) and [local telemetry guide](./docs/LIVE_TELEMETRY.md).
 
 ### 2. CopyGuard and repository activity
 
@@ -137,7 +134,7 @@ Implementation and tests: [CopyGuard collector](./worker/src/copyguard-activity.
 
 **A display-scaling control plane paired with device-local providers.**
 
-The Worker API validates a scaling request and calculates scale factors, offsets, provider selection, scope, and limitations. The API does not remotely change a monitor or GPU. Actual display operations are performed by the local agent after capability checks and local confirmation.
+The local Worker API validates a scaling request and calculates scale factors, offsets, provider selection, scope, and limitations. The API does not remotely change a monitor or GPU. Actual display operations are performed by the local agent after capability checks and local confirmation.
 
 | Mode | Behavior |
 |---|---|
@@ -226,14 +223,14 @@ The guide includes a prompt, negative prompt, 16:9 composition requirements, out
 
 ## Live profile snapshot
 
-The README uses a committed SVG and JSON fallback so the profile remains readable without a deployed Worker.
+The profile uses a committed SVG and JSON snapshot generated by GitHub Actions; no hosted Worker is required.
 
 <div align="center">
   <img src="./assets/flash-live-telemetry.svg" width="100%" alt="FLASH public GitHub profile, repository and observed activity telemetry snapshot" />
   <p>
     <a href="./data/live-telemetry.json">Open telemetry JSON</a> ·
     <a href="./scripts/profile_telemetry.py">Snapshot generator</a> ·
-    <a href="./docs/LIVE_TELEMETRY.md">Collection and deployment guide</a>
+    <a href="./docs/LIVE_TELEMETRY.md">Profile telemetry and local development guide</a>
   </p>
 </div>
 
@@ -245,19 +242,19 @@ The snapshot is generated by GitHub Actions from public profile, owned-public-re
 
 | Area | Technologies and source |
 |---|---|
-| Worker and API | JavaScript modules, Node.js 20+, Cloudflare Workers, Wrangler, D1, SQLite-compatible SQL. |
+| Local Worker and API | JavaScript modules, Node.js 20+, Wrangler local runtime, SQLite-backed D1 emulator. |
 | Cross-platform agent | Python, XRandR, Linux DRM/KMS interfaces, and local provider bridges. |
 | Native Windows providers | C/C++, CMake, NVIDIA NVAPI, AMD ADLX, Intel IGCL SDKs. |
 | Mobile integration | Kotlin/Android app layout component and Swift/SwiftUI view modifier. |
 | Profile graphics | SVG, CSS animation, GitHub GraphQL, Python generation and validation scripts. |
 | Creative pipeline | ComfyUI workflow guidance, raster assets, authored SVG composition, and APNG generation. |
-| Automation | GitHub Actions, Python unittest, Node.js test runner, YAML validation, and build checks. |
+| Automation | GitHub Actions, Python unittest, Node.js test runner, YAML validation, and local build checks. |
 
 ### Repository map
 
 | Path | Contents |
 |---|---|
-| [worker/](./worker/README.md) | FLASH Worker, D1 migrations, dashboard, API, tests, local bootstrap and deployment tooling. |
+| [worker/](./worker/README.md) | Local-only FLASH Worker runtime, D1 migrations, desktop UI, API, tests, and local development tooling. |
 | [worker/src/](./worker/src/index.js) | Worker routing, telemetry collection, webhooks, sync, CopyGuard and API modules. |
 | [worker/test/](./worker/test/dashboard.test.js) | Node.js regression tests for routes, protocol, dashboard and local config. |
 | [screen-scaling/](./screen-scaling/README_ADAPTIVE.md) | Adaptive scaling agent, standalone helper, native bridges, and mobile components. |
@@ -265,9 +262,9 @@ The snapshot is generated by GitHub Actions from public profile, owned-public-re
 | [profile-3d-contrib/](./profile-3d-contrib/profile-fallen-silver.svg) | Generated Fallen Silver contribution graphic. |
 | [assets/](./assets/flash-fallen-hero.svg) | Original profile artwork, dividers, badges, telemetry graphic, and decoration assets. |
 | [data/](./data/live-telemetry.json) | Committed telemetry snapshot and machine-readable data. |
-| [docs/](./docs/LIVE_TELEMETRY.md) | Architecture and operational documentation. |
+| [docs/](./docs/LIVE_TELEMETRY.md) | Local telemetry operations and the Gothic visual identity system. |
 | [comfyui/](./comfyui/README.md) | Reproducible ComfyUI visual direction and prompt notes. |
-| [.github/workflows/](./.github/workflows/worker-ci.yml) | CI, snapshot, watchdog, deployment, and asset-generation automation. |
+| [.github/workflows/](./.github/workflows/worker-ci.yml) | CI, profile snapshot, contribution graph, contribution guard, and visual asset automation. |
 | [.github/CODEOWNERS](./.github/CODEOWNERS) | Repository path ownership declarations. |
 | [.github/dependabot.yml](./.github/dependabot.yml) | npm and GitHub Actions dependency update configuration. |
 
@@ -283,7 +280,7 @@ From the repository root:
     python3 -m unittest discover -s scripts -p "test_*.py" -v
     python3 -m unittest discover -s screen-scaling -p "test_*.py" -v
 
-The Worker build can be checked separately:
+The local Worker bundle can be checked separately:
 
     cd worker
     npm run build
@@ -296,10 +293,8 @@ The CI workflow also validates workflow YAML and the OpenAPI contract, applies S
 | Workflow | Trigger | Purpose |
 |---|---|---|
 | [Live GitHub Profile Telemetry](./.github/workflows/live-telemetry.yml) | Scheduled at minute 13 and 43 of each hour; manual; selected source changes. | Refreshes the committed SVG and JSON profile snapshot. |
-| [Watch FLASH Live Telemetry](./.github/workflows/watch-telemetry.yml) | Every five minutes; manual. | Checks deployed Worker health and FLASH Sync freshness when TELEMETRY_WORKER_URL is configured. |
 | [Validate profile telemetry, CopyGuard and FLASH Sync](./.github/workflows/worker-ci.yml) | Relevant pushes, pull requests, and manual runs. | Runs Worker, Python, scaling, OpenAPI, migration, and native Windows build checks. |
 | [Generate Fallen Angel 3D Contribution Graph](./.github/workflows/profile-3d.yml) | Daily schedule, manual, and relevant source changes. | Generates the 3D graph, fetches the GitHub daily calendar, validates the SVG, and commits generated output and source data. |
-| [Deploy FLASH Live Telemetry](./.github/workflows/deploy-telemetry-worker.yml) | Manual dispatch. | Provisions D1, stores Worker secrets, and deploys the Cloudflare Worker. |
 | [Build animated Discord profile decorations](./.github/workflows/fetch-shadow-discord-decoration.yml) | Relevant art/script/workflow changes. | Builds synchronized mobile and desktop APNG credits. |
 | [FLASH Claude Contribution Guard](./.github/workflows/claude-contribution-guard.yml) | Pull-request events targeting main. | Detects PRs or commits attributed to the exact official claude[bot] identity. |
 
@@ -315,9 +310,9 @@ Generated files are committed by their owning workflows. The profile snapshot an
 - **No false device attribution:** GitHub fork data does not expose a visitor's IP, MAC address, or hardware fingerprint.
 - **Reduced motion:** animated profile and dashboard elements provide reduced-motion handling where implemented.
 
-The deployed Worker adds security headers and a restrictive Content Security Policy. Its production bundle is obfuscated to increase reverse-engineering effort; obfuscation is not encryption and does not make public source confidential.
+The local Worker adds security headers and a restrictive Content Security Policy. The optional local production-style bundle is obfuscated for build testing; obfuscation is not encryption and does not make public source confidential.
 
-The [telemetry guide](./docs/LIVE_TELEMETRY.md) documents the secret model, endpoint authentication, retention windows, deployment prerequisites, and federation protocol. The [Cloudflare ↔ ChatGPT integration guide](./docs/CLOUDFLARE_CHATGPT_INTEGRATION.md) documents the official MCP OAuth connection and the separate GitHub Actions deployment token.
+The [telemetry guide](./docs/LIVE_TELEMETRY.md) documents the GitHub snapshot, local-only runtime, authentication boundaries, and retention behavior. The [visual identity guide](./docs/VISUAL_IDENTITY.md) records the Obsidian / Fallen Angel art direction.
 
 ## Policies and ownership
 
@@ -339,7 +334,7 @@ The repository's Claude guard detects the exact official bot account where GitHu
 - Repository automation and releases: [GitHub Actions](https://github.com/flashhez777/flashhez777/actions)
 
 <div align="center">
-  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Silver ornamental divider" />
-  <img src="./assets/flash-fallen-footer.svg" width="100%" alt="FLASH Fallen Angel silver ornamental footer" />
+  <img src="./assets/flash-silver-divider.svg" width="100%" alt="Garnet and ash-silver gothic filigree divider" />
+  <img src="./assets/flash-fallen-footer.svg" width="100%" alt="FLASH Fallen Angel darkcore garnet and ash-silver ornamental footer" />
   <sub>© 2026 <a href="https://github.com/flashhez777">flashhez777</a> · Original source and visual identity reserved · <a href="./LICENSE">Proprietary License</a> · <a href="./AI-USAGE-POLICY.md">AI Usage Policy</a></sub>
 </div>

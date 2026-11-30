@@ -67,10 +67,10 @@
   </g>
 
   <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#ff647c"/><stop offset="16%" stop-color="#ffb86b"/>
-    <stop offset="32%" stop-color="#f0e78a"/><stop offset="48%" stop-color="#8de0a7"/>
-    <stop offset="64%" stop-color="#80d9e8"/><stop offset="80%" stop-color="#91a8ff"/>
-    <stop offset="100%" stop-color="#d49aff"/>
+    <stop offset="0%" stop-color="#5D2037"/><stop offset="16%" stop-color="#78505D"/>
+    <stop offset="32%" stop-color="#A88F9D"/><stop offset="48%" stop-color="#C2B5C0"/>
+    <stop offset="64%" stop-color="#9D8FA2"/><stop offset="80%" stop-color="#74637D"/>
+    <stop offset="100%" stop-color="#442A40"/>
   </linearGradient>
   <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
     <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -189,17 +189,17 @@
 
 <defs>
   <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#90E9EF">
-      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="40.32s" repeatCount="indefinite"/>
+    <stop offset="0%" stop-color="#A99AA9">
+      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="34%" stop-color="#B9A7FF">
-      <animate attributeName="stop-color" values="#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
+    <stop offset="34%" stop-color="#8D718C">
+      <animate attributeName="stop-color" values="#8D718C;#673149;#B9AAB6;#A99AA9;#8D718C" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="68%" stop-color="#F1B6D7">
-      <animate attributeName="stop-color" values="#F1B6D7;#A8DEC8;#90E9EF;#B9A7FF;#F1B6D7" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
+    <stop offset="68%" stop-color="#673149">
+      <animate attributeName="stop-color" values="#673149;#B9AAB6;#A99AA9;#8D718C;#673149" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="100%" stop-color="#90E9EF">
-      <animate attributeName="stop-color" values="#90E9EF;#B9A7FF;#F1B6D7;#A8DEC8;#90E9EF" dur="40.32s" repeatCount="indefinite"/>
+    <stop offset="100%" stop-color="#A99AA9">
+      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
     </stop>
   </linearGradient>
 </defs>
