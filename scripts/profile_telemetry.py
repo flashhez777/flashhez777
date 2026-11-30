@@ -300,12 +300,27 @@ def render_svg(data: dict) -> str:
     latest = activity["latest"]
     capped_note = " · 300-EVENT API LIMIT REACHED" if activity["event_timeline_capped_at_300"] else ""
     repo_note = " · REPO PAGE CAP" if totals["pagination_capped"] else ""
+    follower_value = (
+        f"{profile['followers']:,}"
+        if profile["followers"] is not None
+        else "HIDDEN"
+    )
+    follower_note = (
+        "VERIFIED OWNER PROFILE"
+        if profile.get("followers_status") == "verified_owner_token"
+        else "PROFILE_GITHUB_TOKEN REQUIRED"
+        if profile["followers"] is None
+        else "PUBLIC PROFILE"
+    )
+    follower_description = (
+        "Followers are verified through the owner-authenticated GitHub profile."
+        if profile.get("followers_status") == "verified_owner_token"
+        else "The follower total is hidden until PROFILE_GITHUB_TOKEN authenticates as the profile owner."
+        if profile["followers"] is None
+        else "Follower total is sourced from the public GitHub profile."
+    )
     cards = "".join([
-        metric_card(
-            54, "FOLLOWERS",
-            f"{profile['followers']:,}" if profile["followers"] is not None else "—",
-            "VERIFIED OWNER PROFILE" if profile.get("followers_status") == "verified_owner_token" else "OWNER TOKEN REQUIRED" if profile["followers"] is None else "PUBLIC PROFILE",
-        ),
+        metric_card(54, "FOLLOWERS", follower_value, follower_note),
         metric_card(366, "PUBLIC REPOSITORIES", f"{profile['public_repositories']:,}", "PROFILE COUNT"),
         metric_card(678, "REPOSITORY STARS", f"{totals['stars']:,}", "OWNED PUBLIC REPOSITORIES" + repo_note),
         metric_card(990, "REPOSITORY FORKS", f"{totals['forks']:,}", "OWNED PUBLIC REPOSITORIES"),
@@ -333,7 +348,7 @@ def render_svg(data: dict) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="380" viewBox="0 0 1400 380" role="img" aria-labelledby="title desc">
 <title id="title">FLASH — Live GitHub Telemetry</title>
-<desc id="desc">Automatically refreshed public GitHub profile metrics, public repository totals, seven-day push activity, and the latest public event. Last synchronized {esc(generated_label)}.</desc>
+<desc id="desc">Automatically refreshed public GitHub profile metrics, public repository totals, seven-day push activity, and the latest public event. {esc(follower_description)} Last synchronized {esc(generated_label)}.</desc>
 <defs>
   <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient>
   <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".48" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient>

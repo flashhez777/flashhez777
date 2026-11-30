@@ -65,5 +65,73 @@ class FollowerMetricTests(unittest.TestCase):
         self.assertEqual(result["followers"], 0)
         self.assertEqual(result["status"], "verified_owner_token")
 
+    def test_svg_marks_ambiguous_private_profile_followers_as_hidden(self):
+        data = {
+            "generated_at": "2026-11-30T12:00:00Z",
+            "profile": {
+                "followers": None,
+                "public_repositories": 3,
+                "followers_status": "owner_token_required",
+            },
+            "owned_public_repository_totals": {
+                "stars": 3,
+                "forks": 0,
+                "pagination_capped": False,
+            },
+            "public_activity": {
+                "event_timeline_capped_at_300": False,
+                "events_observed_30d": 0,
+                "events_observed_7d": 0,
+                "pushes_observed_7d": 0,
+                "latest": {
+                    "label": "NO RECENT PUBLIC EVENT",
+                    "repository": "No public activity yet",
+                    "relative": "NO RECENT PUBLIC EVENT",
+                },
+                "pushes_by_day_7d": [
+                    {"day": day, "pushes": 0}
+                    for day in ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+                ],
+            },
+        }
+        svg = profile_telemetry.render_svg(data)
+        self.assertIn(">HIDDEN</text>", svg)
+        self.assertIn("PROFILE_GITHUB_TOKEN REQUIRED", svg)
+        self.assertIn("hidden until PROFILE_GITHUB_TOKEN authenticates", svg)
+        self.assertNotIn(">—</text>", svg)
+
+    def test_svg_renders_the_verified_owner_follower_count(self):
+        data = {
+            "generated_at": "2026-11-30T12:00:00Z",
+            "profile": {
+                "followers": 1234,
+                "public_repositories": 3,
+                "followers_status": "verified_owner_token",
+            },
+            "owned_public_repository_totals": {
+                "stars": 3,
+                "forks": 0,
+                "pagination_capped": False,
+            },
+            "public_activity": {
+                "event_timeline_capped_at_300": False,
+                "events_observed_30d": 0,
+                "events_observed_7d": 0,
+                "pushes_observed_7d": 0,
+                "latest": {
+                    "label": "NO RECENT PUBLIC EVENT",
+                    "repository": "No public activity yet",
+                    "relative": "NO RECENT PUBLIC EVENT",
+                },
+                "pushes_by_day_7d": [
+                    {"day": day, "pushes": 0}
+                    for day in ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+                ],
+            },
+        }
+        svg = profile_telemetry.render_svg(data)
+        self.assertIn(">1,234</text>", svg)
+        self.assertIn("VERIFIED OWNER PROFILE", svg)
+
 if __name__ == "__main__":
     unittest.main()
