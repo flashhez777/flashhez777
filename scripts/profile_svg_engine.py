@@ -287,11 +287,69 @@ def _parse_translation(group: ET.Element) -> tuple[float, float]:
     return float(match.group(1)), float(match.group(2))
 
 
+def load_calendar_data(path: Path | None) -> dict[str, object] | None:
+    """Load exact daily counts from the GitHub GraphQL ContributionCalendar."""
+    if path is None:
+        return None
+    if not path.is_file():
+        raise FileNotFoundError(f"Contribution calendar JSON not found: {path}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError("Contribution calendar JSON must be an object.")
+    days = raw.get("days")
+    total = raw.get("totalContributions")
+    username = raw.get("username")
+    if not isinstance(days, list) or type(total) is not int or total < 0:
+        raise ValueError("Contribution calendar JSON has an invalid days array or total.")
+    if not isinstance(username, str) or not re.fullmatch(r"[A-Za-z0-9-]+", username):
+        raise ValueError("Contribution calendar JSON has an invalid username.")
+    levels = {
+        "NONE": 0,
+        "FIRST_QUARTILE": 1,
+        "SECOND_QUARTILE": 2,
+        "THIRD_QUARTILE": 3,
+        "FOURTH_QUARTILE": 4,
+    }
+    by_date: dict[str, dict[str, object]] = {}
+    for item in days:
+        if not isinstance(item, dict):
+            raise ValueError("Contribution calendar day must be an object.")
+        date_value = item.get("date")
+        count = item.get("contributionCount")
+        level_name = item.get("contributionLevel")
+        if not isinstance(date_value, str):
+            raise ValueError("Contribution calendar day is missing its ISO date.")
+        day = dt.date.fromisoformat(date_value[:10])
+        iso_date = day.isoformat()
+        if iso_date in by_date:
+            raise ValueError(f"Duplicate contribution calendar date: {iso_date}")
+        if type(count) is not int or count < 0:
+            raise ValueError(f"Invalid daily contribution count for {iso_date}.")
+        if level_name not in levels:
+            raise ValueError(f"Invalid contribution level for {iso_date}: {level_name!r}")
+        by_date[iso_date] = {
+            "contributionCount": count,
+            "contributionLevel": levels[level_name],
+        }
+    if sum(int(item["contributionCount"]) for item in by_date.values()) != total:
+        raise ValueError("Contribution calendar source total does not equal the sum of its daily counts.")
+    ordered_dates = list(by_date)
+    if ordered_dates != sorted(ordered_dates):
+        raise ValueError("Contribution calendar dates are not in chronological order.")
+    return {
+        "username": username,
+        "totalContributions": total,
+        "daysByDate": by_date,
+        "source": raw.get("source", "GitHub GraphQL ContributionCalendar"),
+    }
+
+
 def _recover_daily_counts(
     root: ET.Element,
     start: dt.date,
     end: dt.date,
     cubes: list[tuple[ET.Element, ET.Element, int]],
+    calendar_data: dict[str, object] | None = None,
 ) -> list[dict[str, object]]:
     expected_days = (end - start).days + 1
     if len(cubes) != expected_days:
@@ -306,6 +364,19 @@ def _recover_daily_counts(
     week_count = math.ceil((expected_days + first_dow) / 7.0)
     offset_x = dx * 7.0
     offset_y = height - (week_count + 7) * dy
+
+    source_days = calendar_data.get("daysByDate") if calendar_data is not None else None
+    if calendar_data is not None and not isinstance(source_days, dict):
+        raise ValueError("Exact contribution calendar is missing its date-indexed day map.")
+    if source_days is not None:
+        expected_dates = {
+            (start + dt.timedelta(days=index)).isoformat()
+            for index in range(expected_days)
+        }
+        if set(source_days) != expected_dates:
+            raise ValueError(
+                "GraphQL/SVG calendar date sets do not match exactly; refusing a partial or shifted sync."
+            )
 
     daily: list[dict[str, object]] = []
     for index, (group, _top_face, level) in enumerate(cubes):
@@ -327,10 +398,33 @@ def _recover_daily_counts(
             raise ValueError(
                 f"Invalid contribution height for {day.isoformat()}: {encoded_height:.3f}."
             )
-        raw_count = 20.0 * (10.0 ** ((encoded_height - 3.0) / 144.0) - 1.0)
-        if raw_count < -0.5 or raw_count > 100_000_000:
-            raise ValueError(f"Unrecoverable contribution count for {day.isoformat()}.")
-        count = max(0, int(round(raw_count)))
+        if source_days is not None:
+            source_day = source_days.get(day.isoformat())
+            if not isinstance(source_day, dict):
+                raise ValueError(f"Exact GraphQL calendar is missing {day.isoformat()}.")
+            count = source_day.get("contributionCount")
+            source_level = source_day.get("contributionLevel")
+            if type(count) is not int or count < 0:
+                raise ValueError(f"Invalid exact GraphQL contribution count for {day.isoformat()}.")
+            if type(source_level) is not int or source_level not in range(5):
+                raise ValueError(f"Invalid exact GraphQL contribution level for {day.isoformat()}.")
+            if source_level != level:
+                raise ValueError(
+                    f"Contribution level mismatch for {day.isoformat()}: "
+                    f"GraphQL {source_level}, SVG {level}."
+                )
+            expected_height = math.log10(count / 20.0 + 1.0) * 144.0 + 3.0
+            expected_y = round(base_y - expected_height, 2)
+            if abs(actual_y - expected_y) > 0.021:
+                raise ValueError(
+                    f"Contribution geometry/count mismatch for {day.isoformat()}: "
+                    f"GraphQL count {count} expects y={expected_y:.2f}, found y={actual_y:.2f}."
+                )
+        else:
+            raw_count = 20.0 * (10.0 ** ((encoded_height - 3.0) / 144.0) - 1.0)
+            if raw_count < -0.5 or raw_count > 100_000_000:
+                raise ValueError(f"Unrecoverable contribution count for {day.isoformat()}.")
+            count = max(0, int(round(raw_count)))
 
         if (level == 0 and count != 0) or (level > 0 and count == 0):
             raise ValueError(
@@ -357,6 +451,13 @@ def _recover_daily_counts(
             "Contribution total mismatch: recovered daily counts sum to "
             f"{reconstructed_total}, while the SVG displays {displayed_total}."
         )
+    if calendar_data is not None:
+        source_total = calendar_data.get("totalContributions")
+        if source_total != reconstructed_total:
+            raise ValueError(
+                f"GraphQL/SVG total mismatch: GraphQL reports {source_total}, "
+                f"but the SVG displays {reconstructed_total}."
+            )
     return daily
 
 
@@ -620,6 +721,7 @@ def enhance_svg(
     source: str,
     palette: dict[str, str] | None = None,
     username: str = "flashhez777",
+    calendar_data: dict[str, object] | None = None,
 ) -> str:
     if ENGINE_MARKER in source:
         return source
@@ -650,7 +752,11 @@ def enhance_svg(
 
     start, end = _extract_period(root)
     cubes = _calendar_cubes(root)
-    daily = _recover_daily_counts(root, start, end, cubes)
+    if calendar_data is not None and calendar_data.get("username") != username:
+        raise ValueError(
+            "Exact GraphQL contribution calendar owner does not match the requested SVG owner."
+        )
+    daily = _recover_daily_counts(root, start, end, cubes, calendar_data)
     language_count = _enhance_languages(root, palette)
     _decorate_daily_cubes(root, cubes, daily, username)
 
@@ -679,6 +785,7 @@ def enhance_svg(
             "days": len(daily),
             "totalContributions": sum(int(item["count"]) for item in daily),
             "languageSlices": language_count,
+            "countSource": "github-graphql" if calendar_data is not None else "svg-height-compatibility",
             "timezone": "UTC",
             "timePrecision": "date-only",
         },
@@ -686,7 +793,9 @@ def enhance_svg(
     )
 
     root.insert(0, ET.Comment(f" {ENGINE_MARKER} "))
-    root.set("role", "img")
+    # Keep descendant SVG links exposed to assistive technology; role="img"
+    # would flatten interactive cube anchors in many accessibility trees.
+    root.set("role", "group")
     root.set("aria-labelledby", "flash-svg-title flash-svg-description")
     root_title = root.find(Q("title"))
     root_desc = root.find(Q("desc"))
@@ -718,13 +827,20 @@ def main() -> int:
         default=os.environ.get("GITHUB_REPOSITORY_OWNER") or "flashhez777",
         help="GitHub profile owner used for per-day links.",
     )
+    parser.add_argument(
+        "--calendar-json",
+        type=Path,
+        default=None,
+        help="Exact per-day counts exported from GitHub GraphQL ContributionCalendar.",
+    )
     args = parser.parse_args()
     if not args.svg.is_file():
         parser.error(f"SVG file not found: {args.svg}")
 
     palette = load_palette(args.colors)
+    calendar_data = load_calendar_data(args.calendar_json)
     source = args.svg.read_text(encoding="utf-8")
-    enhanced = enhance_svg(source, palette, args.username)
+    enhanced = enhance_svg(source, palette, args.username, calendar_data)
     args.svg.write_text(enhanced, encoding="utf-8")
 
     root = ET.fromstring(enhanced)

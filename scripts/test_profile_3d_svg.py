@@ -149,6 +149,55 @@ class FallenSilverEngineTests(unittest.TestCase):
         twice = engine.enhance_svg(once, self.palette)
         self.assertEqual(once, twice)
 
+    def test_exact_graphql_calendar_keeps_large_daily_counts(self):
+        calendar = {
+            "username": "flashhez777",
+            "totalContributions": 100000,
+            "daysByDate": {
+                "2025-11-30": {"contributionCount": 0, "contributionLevel": 0},
+                "2025-12-01": {"contributionCount": 100000, "contributionLevel": 4},
+            },
+            "source": "GitHub GraphQL ContributionCalendar",
+        }
+        output = engine.enhance_svg(
+            build_sample((0, 100000)), self.palette, "flashhez777", calendar
+        )
+        root = ET.fromstring(output)
+        cubes = [node for node in root.iter(Q("g")) if node.get("data-date")]
+        self.assertEqual([node.get("data-contributions") for node in cubes], ["0", "100000"])
+        metadata = json.loads(root.find(Q("metadata")).text)
+        self.assertEqual(metadata["countSource"], "github-graphql")
+
+    def test_graphql_level_and_geometry_are_checked_against_each_cube(self):
+        calendar = {
+            "username": "flashhez777",
+            "totalContributions": 11,
+            "daysByDate": {
+                "2025-11-30": {"contributionCount": 0, "contributionLevel": 0},
+                "2025-12-01": {"contributionCount": 11, "contributionLevel": 3},
+            },
+        }
+        with self.assertRaisesRegex(ValueError, "level mismatch"):
+            engine.enhance_svg(build_sample((0, 11)), self.palette, "flashhez777", calendar)
+
+    def test_graphql_owner_must_match_profile_owner(self):
+        calendar = {
+            "username": "someone-else",
+            "totalContributions": 11,
+            "daysByDate": {
+                "2025-11-30": {"contributionCount": 0, "contributionLevel": 0},
+                "2025-12-01": {"contributionCount": 11, "contributionLevel": 4},
+            },
+        }
+        with self.assertRaisesRegex(ValueError, "owner does not match"):
+            engine.enhance_svg(build_sample((0, 11)), self.palette, "flashhez777", calendar)
+
+    def test_root_role_keeps_clickable_cubes_accessible(self):
+        root = ET.fromstring(engine.enhance_svg(build_sample(), self.palette))
+        self.assertEqual(root.get("role"), "group")
+        self.assertTrue(root.get("aria-labelledby"))
+        self.assertEqual(len(list(root.iter(Q("a")))), 2)
+
     def test_palette_loader_rejects_unsafe_colors(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "colors.json"
