@@ -17,8 +17,9 @@ jobs:
     timeout-minutes: 15
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-      GITHUB_API_TOKEN: ${{ secrets.TELEMETRY_GITHUB_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROFILE_OWNER_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN }}
+      GITHUB_API_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN || secrets.TELEMETRY_GITHUB_API_TOKEN }}
       GITHUB_WEBHOOK_SECRET: ${{ secrets.GITHUB_WEBHOOK_SECRET }}
       FLASH_SYNC_API_TOKEN: ${{ secrets.FLASH_SYNC_API_TOKEN }}
       GITHUB_USERNAME: ${{ vars.GITHUB_USERNAME }}
@@ -38,11 +39,28 @@ jobs:
       - name: Check required deployment credentials
         shell: bash
         run: |
-          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN repository secret." >&2; exit 1; }
-          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID repository variable." >&2; exit 1; }
-          test -n "$GITHUB_API_TOKEN" || { echo "Missing TELEMETRY_GITHUB_API_TOKEN repository secret." >&2; exit 1; }
-          test -n "$GITHUB_WEBHOOK_SECRET" || { echo "Missing GITHUB_WEBHOOK_SECRET repository secret." >&2; exit 1; }
-          test -n "$FLASH_SYNC_API_TOKEN" || { echo "Missing FLASH_SYNC_API_TOKEN repository secret. Use a high-entropy token of at least 32 characters." >&2; exit 1; }
+          missing=()
+          [[ -n "$CLOUDFLARE_API_TOKEN" ]] || missing+=("CLOUDFLARE_API_TOKEN secret")
+          [[ -n "$GITHUB_API_TOKEN" ]] || missing+=("PROFILE_GITHUB_TOKEN or TELEMETRY_GITHUB_API_TOKEN secret")
+          if (( ${#missing[@]} )); then
+            printf 'Missing required GitHub Actions configuration: %s\\n' "${missing[@]}" >&2
+            exit 1
+          fi
+
+          if [[ -z "$PROFILE_OWNER_TOKEN" ]]; then
+            echo "::warning::PROFILE_GITHUB_TOKEN is not configured. Deployment can continue with TELEMETRY_GITHUB_API_TOKEN, but private-profile follower totals remain hidden unless that token authenticates as flashhez777."
+          else
+            echo "Owner-authenticated profile token is configured."
+          fi
+
+          if [[ -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "Cloudflare account ID will be discovered from the API token. If multiple accounts are accessible, set the CLOUDFLARE_ACCOUNT_ID repository variable."
+          else
+            echo "Using the configured Cloudflare account ID."
+          fi
+
+          [[ -n "$GITHUB_WEBHOOK_SECRET" ]] || echo "::notice::GITHUB_WEBHOOK_SECRET is absent; the bootstrap generates a random Worker secret. Configure this secret manually when registering GitHub webhooks."
+          [[ -n "$FLASH_SYNC_API_TOKEN" ]] || echo "::notice::FLASH_SYNC_API_TOKEN is absent; the bootstrap generates a random Worker bearer secret. Configure it manually before using the protected manual-sync endpoint."
 
       - name: Set up Node.js
         uses: actions/setup-node@v5

@@ -317,7 +317,7 @@ Generated files are committed by their owning workflows. The profile snapshot an
 
 The deployed Worker adds security headers and a restrictive Content Security Policy. Its production bundle is obfuscated to increase reverse-engineering effort; obfuscation is not encryption and does not make public source confidential.
 
-The [telemetry guide](./docs/LIVE_TELEMETRY.md) documents the secret model, endpoint authentication, retention windows, deployment prerequisites, and federation protocol.
+The [telemetry guide](./docs/LIVE_TELEMETRY.md) documents the secret model, endpoint authentication, retention windows, deployment prerequisites, and federation protocol. The [Cloudflare ↔ ChatGPT integration guide](./docs/CLOUDFLARE_CHATGPT_INTEGRATION.md) documents the official MCP OAuth connection and the separate GitHub Actions deployment token.
 
 ## Policies and ownership
 

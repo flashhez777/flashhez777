@@ -81,16 +81,19 @@ All public API/dashboard responses are sent with no-store caching headers. The f
 
 ## Deploy the primary GitHub.com node
 
-**One-time account setup is still required.** In GitHub repository **Settings → Secrets and variables → Actions**, configure:
+**One-time credential authorization is required.** In GitHub repository **Settings → Secrets and variables → Actions**, add:
 
-**Required repository secrets**
-- `CLOUDFLARE_API_TOKEN`: account-scoped Cloudflare token with Workers Scripts Admin and D1 Edit permissions for the target account.
-- `TELEMETRY_GITHUB_API_TOKEN`: GitHub read-only token for profile/API polling.
-- `GITHUB_WEBHOOK_SECRET`: high-entropy secret used by the GitHub repository webhooks.
-- `FLASH_SYNC_API_TOKEN`: high-entropy bearer token required by the manual full-sync API route.
+**Required repository secret**
+- `CLOUDFLARE_API_TOKEN`: account-scoped Cloudflare API token with **Workers Admin**, **D1 Edit**, and **Account Settings Read** on the target account. Workers Admin is needed when the bootstrap must create the Worker; D1 Edit allows the bootstrap to find/create the database and apply migrations. Account Settings Read enables safe account discovery when no account ID is configured.
 
-**Required repository variable**
-- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
+**GitHub polling secret**
+- `PROFILE_GITHUB_TOKEN` (recommended): a long-lived token issued by `flashhez777`. The deploy workflow prefers this token for the Worker and the profile snapshot. It must authenticate as the profile owner for GitHub to return the true follower/following totals when the profile's privacy setting otherwise masks them.
+- `TELEMETRY_GITHUB_API_TOKEN` (fallback): a separate long-lived GitHub token for Worker polling. It can replace `PROFILE_GITHUB_TOKEN` for service deployment, but the follower card will remain hidden unless it authenticates as `flashhez777`.
+
+The deploy bootstrap creates random webhook and FLASH Sync secrets when their matching GitHub secrets are absent. For webhook registration and manual API access that you need to know in advance, set `GITHUB_WEBHOOK_SECRET` and `FLASH_SYNC_API_TOKEN` explicitly before deployment.
+
+**Optional repository variable**
+- `CLOUDFLARE_ACCOUNT_ID`: set this when your Cloudflare token can access multiple accounts or does not have Account Settings Read. If omitted, the bootstrap queries Cloudflare and selects the account only when exactly one account is returned. It never silently chooses the first of multiple accounts.
 
 Then run **Actions → Deploy FLASH Live Telemetry → Run workflow** on `main`. The workflow provisions or reuses the D1 database, applies all numbered migrations, stores secrets through Wrangler, and deploys the Worker with a one-minute Cron Trigger. It does not commit credentials.
 
