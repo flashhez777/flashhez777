@@ -353,12 +353,15 @@ identity as proof that the profile owner is authenticated.
 
 Add repository Actions secret `PROFILE_GITHUB_TOKEN` containing a token owned
 by `flashhez777` with the `read:user` scope. The live telemetry workflow
-uses it for the authenticated identity check. Also configure the Cloudflare
-Worker secret `GITHUB_API_TOKEN` with the same owner token if the dynamic
-Worker SVG/API should expose the verified count. A missing or mismatched
-owner token is rendered as unavailable, not a misleading zero. The connected
-GitHub integration cannot create or read repository secrets, so the owner
-must add the secret in GitHub Settings.
+uses it for the authenticated identity check. For the Worker deployment,
+add repository Actions secret `TELEMETRY_GITHUB_API_TOKEN` with the same
+owner token; the `Deploy FLASH Live Telemetry` workflow maps it to the Worker
+secret `GITHUB_API_TOKEN`. Run that workflow manually from Actions after
+adding the secret to deploy the updated Worker and verify the live count.
+A missing or mismatched owner token is rendered as unavailable, not a
+misleading zero. The connected GitHub integration cannot create or read
+repository secrets or dispatch that deployment workflow, so the owner must
+add the secret and run the workflow in GitHub.
 
 ## Service API
 
