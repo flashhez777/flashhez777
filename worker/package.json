@@ -10,9 +10,9 @@
   "scripts": {
     "setup": "node setup.mjs",
     "dev": "node local.mjs dev",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "node local.mjs deploy",
     "migrate:remote": "node local.mjs migrate:remote",
-    "tail": "wrangler tail",
+    "tail": "node local.mjs tail",
     "db:local:apply": "node local.mjs migrate:local",
     "db:remote:apply": "node local.mjs migrate:remote",
     "build": "node build.mjs",
