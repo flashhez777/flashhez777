@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
-const DB_NAME=process.env.D1_DATABASE_NAME||"flash-live-telemetry";
-const WORKER_NAME=process.env.WORKER_NAME||"flash-live-telemetry";
+const DB_NAME=validateResourceName(process.env.D1_DATABASE_NAME||"flash-live-telemetry","D1 database name");
+const WORKER_NAME=validateResourceName(process.env.WORKER_NAME||"flash-live-telemetry","Worker name");
 const CONFIG_PATH=path.join(ROOT,"wrangler.jsonc");
 const SECRET_PATH=path.join(ROOT,".secrets.local");
 const WRANGLER_ROOT=path.join(ROOT,"node_modules","wrangler");
@@ -70,8 +70,6 @@ function buildWorker(){
 async function putSecret(name,value){
  run(["secret","put",name,"--config",CONFIG_PATH],value);
 }
-const DB_NAME=validateResourceName(process.env.D1_DATABASE_NAME||"flash-live-telemetry","D1 database name");
-const WORKER_NAME=validateResourceName(process.env.WORKER_NAME||"flash-live-telemetry","Worker name");
 const GITHUB_USERNAME=process.env.GITHUB_USERNAME||"flashhez777";
 if(!/^[A-Za-z0-9-]{1,39}$/.test(GITHUB_USERNAME))throw new Error("GITHUB_USERNAME is not a valid GitHub login.");
 async function main(){
