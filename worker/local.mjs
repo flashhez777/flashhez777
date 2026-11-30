@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { chmod, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const CONFIG_PATH = path.join(ROOT, "wrangler.jsonc");
@@ -170,7 +170,7 @@ export async function runLocalCommand(command) {
   throw new Error("Supported local commands: dev, migrate:local, migrate:remote.");
 }
 
-if (process.argv[1] && import.meta.url === new URL("file://" + path.resolve(process.argv[1])).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   runLocalCommand(process.argv[2] || "")
     .catch(error => {
       console.error("FLASH local Worker command failed: " + (error && error.message ? error.message : String(error)));
