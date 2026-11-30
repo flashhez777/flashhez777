@@ -876,11 +876,16 @@ def enhance_svg(
     language_count = _enhance_languages(root, palette)
     _decorate_daily_cubes(root, cubes, daily, username)
 
+    count_description = (
+        "the exact daily contribution count from GitHub GraphQL"
+        if calendar_data is not None
+        else "the compatibility-mode daily count reconstructed from the original 3D cube geometry"
+    )
     description = (
         "Original 3D contribution calendar preserved. Every cube is linked to its "
-        "matching GitHub UTC date and exposes the exact daily contribution total, "
-        "contribution level, month, weekday, and year. GitHub's contribution calendar "
-        "is day-granular and does not provide exact event clock times."
+        f"matching GitHub UTC date and exposes {count_description}, contribution "
+        "level, month, weekday, and year. GitHub's contribution calendar is "
+        "day-granular and does not provide exact event clock times."
     )
     _ensure_root_text(root, "title", "FLASH Fallen Silver — interactive dated contribution profile")
     _ensure_root_text(root, "desc", description)
