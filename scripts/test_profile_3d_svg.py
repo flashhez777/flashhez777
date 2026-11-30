@@ -216,6 +216,31 @@ class FallenSilverEngineTests(unittest.TestCase):
                 {"javascript": "#f1e05a", "python": "rgb(53, 114, 165)"},
             )
 
+    def test_4k_uhd_canvas_preserves_original_isometric_viewbox(self):
+        root = ET.fromstring(engine.enhance_svg(build_sample(), self.palette))
+        self.assertEqual(root.get("width"), "3840")
+        self.assertEqual(root.get("height"), "2160")
+        self.assertEqual(root.get("viewBox"), "0 0 1280 850")
+        self.assertEqual(root.get("preserveAspectRatio"), "xMidYMid meet")
+        self.assertEqual(root.get("data-flash-render-profile"), "4k-uhd-vector")
+        metadata = json.loads(root.find(Q("metadata")).text)
+        self.assertEqual(metadata["renderProfile"]["width"], 3840)
+        self.assertEqual(metadata["renderProfile"]["height"], 2160)
+
+    def test_each_day_cube_has_staggered_indefinite_float_animation(self):
+        root = ET.fromstring(engine.enhance_svg(build_sample((0, 11)), self.palette))
+        cubes = [node for node in root.iter(Q("g")) if node.get("data-date")]
+        self.assertEqual(len(cubes), 2)
+        animations = [
+            next(child for child in cube if child.tag == Q("animateTransform"))
+            for cube in cubes
+        ]
+        self.assertEqual(len({animation.get("id") for animation in animations}), 2)
+        self.assertTrue(all(animation.get("repeatCount") == "indefinite" for animation in animations))
+        self.assertTrue(all(animation.get("additive") == "sum" for animation in animations))
+        self.assertNotEqual(animations[0].get("begin"), animations[1].get("begin"))
+        self.assertTrue(all(animation.get("type") == "translate" for animation in animations))
+
 
 if __name__ == "__main__":
     unittest.main()

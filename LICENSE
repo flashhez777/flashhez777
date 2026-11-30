@@ -1,139 +1,215 @@
-FLASHHEZ777 PROPRIETARY SOURCE CODE, README & VISUAL IDENTITY LICENSE
-Version 2.0
+FLASHHEZ777 PROPRIETARY / RESTRICTED-USE LICENSE
+Version 3.0
+Effective date: 2026-11-30
 Copyright (c) 2026 flashhez777 (@flashhez777). All rights reserved.
 
-IMPORTANT
-This is a custom restrictive proprietary license, not an open-source license.
-No general public permission is granted to reuse Covered Material.
+IMPORTANT — NOT OPEN SOURCE; NO GENERAL PUBLIC REUSE LICENSE
 
-1. OWNER AND COVERED MATERIAL
+This is a custom proprietary rights reservation. It is not an OSI-approved
+open-source license and is not intended to grant a public software license.
+It does not create an NDA merely because this file is published or read.
+The public-repository and third-party limitations in Sections 8 and 9 are
+material parts of this notice.
 
-"Owner" means flashhez777, operating GitHub account @flashhez777.
+1. OWNER AND DEFINITIONS
 
-"Covered Material" means only original copyrightable expression created and
-owned by the Owner in this repository, including:
-  (a) the root README.md's original text, descriptions, custom markup,
-      authored structure and original selection/arrangement;
-  (b) original Worker/API implementation, dashboard and client code, scripts,
-      tests, setup tooling, original configuration expression, migrations,
-      OpenAPI descriptions and technical documentation;
-  (c) original interface composition, custom visual layouts, SVG artwork,
-      animations, graphics and presentation assets; and
-  (d) other files demonstrably created and owned by the Owner.
+"Owner" means the copyright holder flashhez777, operating the GitHub account
+@flashhez777, only to the extent the Owner owns or is authorized to license
+the relevant material.
 
-This License does not claim ownership of ideas, facts, methods, functional
-behaviour, programming languages, public standards, API conventions or
-material not protected by copyright.
+"Covered Material" means original copyrightable expression in this
+repository that is demonstrably created and owned by the Owner, including:
+  (a) original prose, authored structure, documentation and visual
+      composition;
+  (b) original source code, scripts, tests, local tooling, authored
+      configuration, migrations and API descriptions;
+  (c) original SVG artwork, interface layouts, animation source, graphics,
+      profile compositions and other visual assets; and
+  (d) other original material for which the Owner holds the relevant rights.
 
-THIRD-PARTY EXCLUSIONS
-No rights are claimed over Discord decorations, third-party photographs,
-portraits, avatars, logos, trademarks, badges, external data, open-source
-software, dependencies, third-party code or separately licensed material.
-Such materials remain governed by their owners' rights and licenses.
+Covered Material excludes ideas, facts, methods, algorithms as such,
+functional requirements, programming languages, public standards, API
+conventions, independently created material, public data, and any material
+that the Owner does not own or cannot license.
 
-2. OWNERSHIP
-The Owner retains all rights in Covered Material. Viewing this repository,
-using GitHub, or calling a public telemetry endpoint transfers no ownership.
+2. RIGHTS RESERVED; NO GENERAL LICENSE
 
-3. NO GENERAL PUBLIC REUSE PERMISSION
-Except for GitHub platform permissions in Section 7 and rights that cannot
-lawfully be restricted, no permission is granted to anyone other than the
-Owner to copy, reproduce, publish, distribute, modify, adapt, translate,
-port, remix, customize, create derivatives, mirror, rehost, sublicense,
-sell, package, commercially exploit, or reuse Covered Material in another
-project, product, repository, website, package, model or service.
-Removing or concealing applicable ownership notices is also prohibited.
+All copyright and other intellectual-property rights in Covered Material
+are reserved by the Owner, subject to applicable law and the independent
+platform rights described in Section 8.
 
-These restrictions apply to commercial and non-commercial use to the extent
-permitted by applicable law and subject to Section 7.
+Except for (i) rights expressly granted in a separate written authorization
+signed by the Owner, (ii) permissions independently required by the GitHub
+Terms of Service or another applicable platform agreement, and (iii) rights
+that cannot lawfully be restricted, no license or other permission is
+granted to reproduce, copy, modify, adapt, translate, port, remix, create
+derivative works, distribute, publish, sublicense, sell, commercially
+exploit, rehost, mirror, package, train on, or otherwise reuse Covered
+Material.
 
-4. EXPRESS AI / TEXT-AND-DATA-MINING RIGHTS RESERVATION
+Attribution, a public link, access to a file, an open pull request, silence,
+or the absence of a watermark does not create permission. Ordinary linking
+to this repository is permitted.
 
-The Owner expressly reserves text-and-data-mining (TDM), automated analysis,
-and machine-learning rights in Covered Material, including the reservation
-contemplated by Article 4(3) of Directive (EU) 2019/790 where applicable.
-This reservation is intended to be communicated in machine-readable form
-where the hosting platform supports it.
+3. RESTRICTED ACTIVITIES
 
-Without prior explicit written authorization, no person, company, AI
-provider, model developer, dataset operator, crawler, scraper or automated
-agent is granted permission under this License to use Covered Material for:
-  (a) AI/ML pre-training, training, fine-tuning, reinforcement learning,
-      distillation, evaluation or model improvement;
-  (b) building or enriching training corpora, code datasets, synthetic
-      datasets, benchmark sets, embeddings, vector stores or RAG indexes;
-  (c) automated source harvesting, scraping, bulk extraction, mirroring,
-      indexing or ingestion for AI, code-generation or model-development use;
-  (d) supplying Covered Material to an AI system or coding agent to clone,
-      reproduce, port or generate a substitute that copies protected
-      expression from Covered Material;
+To the extent not independently permitted by law or a platform agreement,
+the Owner does not authorize a person to:
+  (a) redistribute or republish Covered Material outside the permitted
+      GitHub Service functionality;
+  (b) incorporate Covered Material into another product, repository,
+      package, model, dataset, service or commercial offering;
+  (c) remove, conceal or falsify copyright, provenance or ownership notices;
+  (d) use Covered Material to create a substitute that reproduces protected
+      expression from the original;
+  (e) circumvent authentication, rate controls, access controls or other
+      technical safeguards protecting a separate service; or
+  (f) represent Covered Material or the Owner's work as that person's own.
+
+This section is a reservation of rights, not a claim that every listed
+activity can be prohibited in every jurisdiction or on every platform.
+
+4. OWNER-ONLY AUTHORIZATION
+
+The Owner may authorize use of Covered Material by a separate written
+instrument. Any authorization must identify the material, recipient,
+permitted purpose, scope, duration, territory (if relevant), sublicensing
+position and any applicable fee or attribution conditions.
+
+No contributor's rights are transferred to the Owner by this License merely
+because their contribution appears in the repository. Contributions remain
+subject to the contributor's rights and applicable platform terms unless a
+separate signed contributor agreement states otherwise. The Owner may
+modify only material the Owner owns or is authorized to modify.
+
+5. AI, MACHINE LEARNING AND TEXT-AND-DATA-MINING RESERVATION
+
+To the maximum extent permitted by applicable law, the Owner expressly
+reserves rights in Covered Material against text and data mining, automated
+extraction, and AI/ML use, including the reservation contemplated by
+Article 4(3) of Directive (EU) 2019/790 where applicable.
+
+Without prior explicit written authorization from the Owner, this License
+does not grant permission to use Covered Material for:
+  (a) pre-training, training, fine-tuning, reinforcement learning,
+      distillation, evaluation, benchmarking or improvement of an AI/ML
+      model or commercial AI system;
+  (b) building or enriching datasets, code corpora, embeddings, vector
+      databases, retrieval indexes, RAG systems or synthetic datasets;
+  (c) bulk scraping, harvesting, mirroring, extraction or ingestion for
+      model development or code-generation purposes;
+  (d) prompting or directing a model or coding agent to reproduce,
+      translate, port or clone protected expression from Covered Material;
   (e) generating or distributing outputs that reproduce a substantial
       protected portion of Covered Material; or
-  (f) intentionally evading the Owner's published TDM reservations or
-      technical access controls.
+  (f) evading an applicable rights reservation or technical access control.
 
-This reservation does not claim that crawler filters can identify every AI
-system or prevent all copying. User-agent controls and robots.txt are
-best-effort technical signals, not proof of identity or cryptographic
-protection. Mandatory statutory exceptions, limitations and rights that
-cannot lawfully be restricted remain unaffected.
+This reservation does not override the separate rights granted to GitHub
+and its Affiliates under the GitHub Terms of Service, statutory exceptions,
+limitations, lawful research rights, or any other rights that cannot be
+excluded by contract. See Section 8 and the separate AI policy.
 
-5. EXCLUSIVE OWNER CUSTOMIZATION RIGHT
-The Owner, @flashhez777, retains the exclusive permission under this License
-to fork, copy, edit, customize, adapt, redesign, port and create derivatives
-of Covered Material. Others receive no separate copyright permission to do
-so unless the Owner expressly authorizes it in writing. This Section does
-not override GitHub platform permissions in Section 7.
+6. CONFIDENTIALITY AND NDA LIMITATION
 
-6. FLASH API AND SERVICE ACCESS
-Access to public FLASH Sync telemetry or service metadata is not a license to
-obtain, copy, reverse-engineer, republish or reproduce Covered Material.
-Authentication, HMAC verification, rate controls and other technical
-safeguards must not be bypassed. No permission is granted to extract secrets,
-credentials, private data or implementation details not deliberately exposed
-by the documented public API. The Owner may change, restrict, suspend or
-remove API access, subject to applicable law and separate service agreements.
+Material already published in this public repository is public material.
+It is not converted into confidential information or a trade secret by this
+License, a README notice, a TDM reservation, or a unilateral NDA statement.
 
-7. GITHUB PUBLIC-REPOSITORY PLATFORM NOTICE
-This repository is public. GitHub's Terms of Service grant users platform
-permissions to view and fork public repositories within the GitHub Service.
-Those permissions arise from GitHub's Terms, not this License. This License
-cannot disable GitHub's Fork button, prevent platform-level forks, or narrow
-permissions GitHub itself grants. A GitHub-hosted fork is not a general
-copyright license to republish, mirror, exploit or reuse Covered Material
-outside GitHub's platform permissions.
+A confidentiality duty applies only where the relevant recipient has
+actually entered into a separate, valid written confidentiality or
+non-disclosure agreement (NDA), or another enforceable agreement that
+expressly identifies the confidential information and binds that recipient.
+A template or policy document is not a signed NDA.
 
-Separate GitHub license grants remain in effect. In particular, Section D.4
-of GitHub's Terms grants GitHub and its Affiliates rights to process
-user-generated content to provide, develop and improve GitHub services,
-including AI features and AI/ML models. Section D.5 separately permits
-public repository viewing and forking. This custom License and its TDM
-reservation do not revoke or narrow rights independently granted to GitHub
-by the account holder under GitHub's Terms. The Terms may also contain
-additional provisions governing automated access and reciprocal rights.
+Do not publish secrets, credentials, private keys, unreleased source,
+personal data or trade secrets in this public repository. Keep confidential
+material in a private repository or other access-controlled system and
+grant access only to authorized recipients under the applicable agreement.
 
-Current GitHub Terms:
+7. THIRD-PARTY MATERIALS
+
+This License does not grant, transfer or claim ownership of any third-party
+material. Discord decorations, avatars, names, brand assets, trademarks,
+logos, custom fonts, open-source dependencies, upstream generator code,
+external data, GitHub content and other separately licensed material remain
+subject to their respective owners' rights, terms and licenses.
+
+The applicable notices and handling rules are described in
+THIRD-PARTY-USING.md. A third-party license takes precedence for the
+third-party component it covers; this License applies only to original
+Covered Material owned by the Owner.
+
+8. GITHUB PLATFORM TERMS AND PUBLIC-REPOSITORY LIMITS
+
+This repository is hosted publicly on GitHub. The GitHub Terms of Service
+effective 2026-04-27 grant GitHub and its Affiliates rights under Section D.4,
+including rights to host, display, parse, analyze and use content to develop,
+train and improve GitHub AI Features and related AI/ML technologies.
+
+Section D.5 grants other GitHub users a non-exclusive, worldwide license to
+view and fork public repository content through GitHub's Service as permitted
+by GitHub functionality. Section D.8 states that the Terms do not otherwise
+restrict lawful access to or use of public repository content by third
+parties, GitHub or its Affiliates. Section D.9 contains a conditional
+access-reciprocity provision concerning certain automated access to public
+GitHub content for commercial-AI development, subject to the exceptions and
+thresholds in the current Terms.
+
+This License cannot revoke, narrow or override rights independently granted
+under the GitHub Terms, GitHub's technical functionality, or applicable law.
+The Terms may change; consult the current text before relying on this summary:
 https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
 
-8. NO IMPLIED LICENSE
-No permission is granted by implication, silence, attribution, repository
-visibility or the absence of a watermark, except for Section 7 and rights
-that cannot lawfully be restricted. Ordinary linking is permitted.
+A public repository is not a confidential repository. A restrictive notice
+cannot disable GitHub's public viewing/forking functionality, guarantee
+complete crawler exclusion, or make public source private. For actual
+confidentiality, use a private repository and the controls GitHub provides.
 
-9. APPLICABLE LAW AND THIRD-PARTY RIGHTS
-This License does not grant rights to third-party material or limit
-mandatory statutory rights, exceptions or limitations.
+9. NO CLAIM OVER PLATFORM OR THIRD-PARTY RIGHTS
 
-10. TERMINATION
-Permissions granted by separate written authorization terminate on material
-breach of their stated conditions, subject to applicable law.
+No rights are claimed in GitHub, Discord, Google, Microsoft, shields.io or
+other third-party names, products, services, logos, APIs or trademarks.
+References are for identification and interoperability only and do not
+imply sponsorship, affiliation or endorsement.
 
-11. DISCLAIMER
-To the maximum extent permitted by law, Covered Material is provided "AS IS"
-without warranties of any kind.
+10. NO IMPLIED LICENSE; SEPARATE PERMISSION
 
-12. PERMISSION
-For additional permission, contact @flashhez777:
+No permission is granted by implication, estoppel, attribution, silence,
+repository visibility or participation in a discussion, except for
+independent platform permissions and rights that cannot lawfully be
+restricted. Permission requests may be submitted through:
 https://github.com/flashhez777
 
-Unless the Owner gives explicit written authorization, all rights are reserved.
+A permission is effective only when the Owner has expressly approved it in
+writing and the terms identify the Covered Material and permitted scope.
+
+11. DISCLAIMER
+
+To the maximum extent permitted by law, Covered Material is provided "AS IS"
+and "AS AVAILABLE", without warranties of any kind, express or implied,
+including title, non-infringement, merchantability, fitness for a particular
+purpose, accuracy or uninterrupted availability.
+
+12. LIMITATION OF LIABILITY
+
+To the maximum extent permitted by law, the Owner is not liable for indirect,
+incidental, special, consequential, exemplary or punitive damages, or for
+loss of profits, data, goodwill or business interruption arising from use
+or inability to use Covered Material. Nothing in this License excludes
+liability that cannot lawfully be excluded.
+
+13. TERMINATION
+
+Any separate permission may be terminated in accordance with its written
+terms and applicable law. Termination does not extinguish rights or
+obligations that by their nature or applicable law survive termination.
+
+14. GOVERNING LAW AND MANDATORY RIGHTS
+
+This License does not select a governing law or court merely by being
+published in a public repository. Applicable mandatory law, jurisdictional
+rules and non-waivable consumer or statutory rights remain unaffected.
+A separate signed agreement may specify governing law and dispute
+resolution to the extent permitted by law.
+
+END OF LICENSE

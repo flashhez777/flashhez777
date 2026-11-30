@@ -178,7 +178,9 @@
 
 ### ***4. 𝕱𝖆𝖑𝖑𝖊𝖓 𝕾𝖎𝖑𝖛𝖊𝖗 3𝕯 𝖈𝖔𝖓𝖙𝖗𝖎𝖇𝖚𝖙𝖎𝖔𝖓 𝖌𝖗𝖆𝖕𝖍***
 
-***The profile contribution graphic preserves the original 3D calendar geometry and the monochrome Fallen Silver visual direction. The generator expands the language chart to as many as 16 named languages plus the upstream remainder bucket, and applies the language colors maintained in [profile-language-colors.json](./profile-language-colors.json).***
+***The Fallen Silver contribution graph now targets a 3840 × 2160 (4K UHD) SVG canvas. Its original 1280 × 850 coordinate system and isometric cube geometry are retained with centered, aspect-ratio-preserving rendering; the wider canvas does not stretch or rewrite contribution data.***
+
+***Every dated contribution cube receives its own staggered, seamless vertical-float animation in addition to the existing pulse, language-slice, radar, and orbit motion. SVG/CSS/SMIL animation is embedded in the vector source, and the graph disables motion under prefers-reduced-motion. The SVG remains vector artwork rather than a pre-rendered 4K video or APNG.***
 
 <div align="center">
   <a href="https://raw.githubusercontent.com/flashhez777/flashhez777/main/profile-3d-contrib/profile-fallen-silver.svg">
@@ -214,6 +216,8 @@
 - ***[Decoration build workflow](./.github/workflows/fetch-shadow-discord-decoration.yml)***
 
 ***The pipeline downloads the configured source animations, normalizes playback timing, composites the desktop/mobile layouts, validates APNG output, and commits generated assets. Third-party portraits, decorations, logos, and platform assets remain subject to their respective owners' rights.***
+
+***The Discord credit-card labels now use a gg sans-first font stack with standard sans-serif fallbacks. Discord identifies gg sans as its default custom typeface and states that it is not open source; this repository references the font family name only and does not bundle or redistribute Discord font files.***
 
 *****ComfyUI art direction*****
 
@@ -316,16 +320,19 @@
 
 ## ***𝕻𝖔𝖑𝖎𝖈𝖎𝖊𝖘 𝖆𝖓𝖉 𝖔𝖜𝖓𝖊𝖗𝖘𝖍𝖎𝖕***
 
-***This repository uses a custom restrictive proprietary license for original material owned by FLASH. It is **not an open-source license** and does not grant general permission to reuse original source, README composition, original artwork, or other covered material.***
+***Original FLASH material is covered by a custom proprietary, restricted-use rights reservation. It is not an open-source license and grants no general public reuse permission beyond rights independently required by law or GitHub's platform terms.***
 
-- ***[Proprietary License](./LICENSE)***
-- ***[AI, Source Code & Automated-Use Policy](./AI-USAGE-POLICY.md)***
+- ***[Proprietary restricted-use License](./LICENSE)***
+- ***[Licensing guide and rights matrix](./LICENSING.md)***
+- ***[Third-party materials and use policy](./THIRD-PARTY-USING.md)***
+- ***[AI, model-training and automated-use policy](./AI-USING-POLICY.md)***
+- ***[Repository, confidentiality, NDA and restricted-access policy](./POLICY.md)***
 - ***[Claude contribution policy](./.github/CLAUDE-CONTRIBUTION-POLICY.md)***
 - ***[Machine-readable TDM reservation](./.well-known/tdmrep.json)***
 
-***The repository's Claude guard detects the exact official bot account where GitHub attributes a PR or commit to that identity. It cannot reliably identify private AI assistance behind a human-authored commit. Owner-only merge enforcement also requires the owner to enable the documented GitHub branch ruleset and Code Owner settings.***
+***The Claude guard detects the exact official bot account where GitHub attributes a PR or commit to that identity; it cannot reliably identify private AI assistance behind a human-authored commit. Owner-only merge enforcement also requires an active GitHub branch ruleset and Code Owner review setting. The policy documents describe the required configuration; they do not activate GitHub repository settings by themselves.***
 
-*****Important platform boundary:** this repository is public. A custom license, TDM declaration, robots.txt, or crawler filter cannot disable GitHub's own platform permissions, guarantee that every crawler is blocked, or make public source confidential. Third-party images, Discord decorations, trademarks, dependencies, and external data are not claimed as FLASH-owned material.***
+*****Public-repository boundary:** this repository is public. A license notice, TDM reservation, robots.txt, crawler filter or NDA policy cannot make already-public source confidential, erase GitHub's platform permissions, or guarantee that every crawler is blocked. Actual confidential source, credentials and trade secrets must remain in a private repository or other access-controlled system and be disclosed only under a separately executed agreement. Third-party images, Discord decorations, trademarks, fonts, dependencies and external data are not claimed as FLASH-owned material.***
 
 ## ***𝕮𝖔𝖓𝖓𝖊𝖈𝖙***
 
@@ -336,5 +343,5 @@
 <div align="center">
   <img src="./assets/flash-silver-divider.svg" width="100%" alt="Garnet and ash-silver gothic filigree divider" />
   <img src="./assets/flash-fallen-footer.svg" width="100%" alt="FLASH Fallen Angel darkcore garnet and ash-silver ornamental footer" />
-  <sub>© 2026 <a href="https://github.com/flashhez777">flashhez777</a> · Original source and visual identity reserved · <a href="./LICENSE">Proprietary License</a> · <a href="./AI-USAGE-POLICY.md">AI Usage Policy</a></sub>
+  <sub>© 2026 <a href="https://github.com/flashhez777">flashhez777</a> · Original source and visual identity reserved · <a href="./LICENSE">Restricted-use License</a> · <a href="./LICENSING.md">Licensing</a> · <a href="./POLICY.md">Restricted-access policy</a></sub>
 </div>

@@ -22,7 +22,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 Q = lambda name: f"{{{SVG_NS}}}{name}"
 ET.register_namespace("", SVG_NS)
 
-ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V3"
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V4"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 TRANSFORM_RE = re.compile(
     r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
@@ -37,7 +37,7 @@ RGB_COLOR_RE = re.compile(
 )
 
 CSS = r"""
-/* FLASH language-aware motion layer — engine v3 */
+/* FLASH language-aware motion layer — engine v4 */
 .language-slice {
   stroke-width: 2.4px;
   stroke-opacity: .84;
@@ -686,6 +686,21 @@ def _decorate_daily_cubes(
         _set_class(group, "flash-day-cube")
         _set_style(group, "--flash-delay", f"-{(index * 0.037) % 12.0:.3f}s")
 
+        # Staggered additive float; preserve the upstream translate(x y).
+        ET.SubElement(group, Q("animateTransform"), {
+            "id": f"flash-day-float-{index}",
+            "attributeName": "transform",
+            "type": "translate",
+            "values": "0 0;0 -2.4;0 0;0 2.4;0 0",
+            "dur": "8s",
+            "begin": f"-{((index * 37) % 8000) / 1000:.3f}s",
+            "repeatCount": "indefinite",
+            "additive": "sum",
+            "calcMode": "spline",
+            "keyTimes": "0;.25;.5;.75;1",
+            "keySplines": "0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1",
+        })
+
         parent = parent_map.get(group)
         if parent is None:
             raise ValueError(f"Calendar cube {iso_date} has no SVG parent.")
@@ -771,6 +786,8 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
         for child in list(group):
             if _classes(child) & overlay_classes:
                 group.remove(child)
+            elif child.tag == Q("animateTransform") and child.get("id", "").startswith("flash-day-float-"):
+                group.remove(child)
 
     generated_classes = {
         "flash-day-cube",
@@ -812,6 +829,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
         for marker in (
             "/* FLASH language-aware motion layer — engine v2 */",
             "/* FLASH language-aware motion layer — engine v3 */",
+            "/* FLASH language-aware motion layer — engine v4 */",
         ):
             if marker in style_text:
                 style_text = style_text.split(marker, 1)[0]
@@ -913,6 +931,7 @@ def enhance_svg(
             "countSource": "github-graphql" if calendar_data is not None else "svg-height-compatibility",
             "timezone": "UTC",
             "timePrecision": "date-only",
+            "renderProfile": {"format": "SVG", "profile": "4K UHD", "width": 3840, "height": 2160, "vector": True, "animation": "CSS and SVG SMIL", "preserveAspectRatio": "xMidYMid meet"},
         },
         separators=(",", ":"),
     )
@@ -922,6 +941,10 @@ def enhance_svg(
     # would flatten interactive cube anchors in many accessibility trees.
     root.set("role", "group")
     root.set("aria-labelledby", "flash-svg-title flash-svg-description")
+    root.set("width", "3840")
+    root.set("height", "2160")
+    root.set("preserveAspectRatio", "xMidYMid meet")
+    root.set("data-flash-render-profile", "4k-uhd-vector")
     root_title = root.find(Q("title"))
     root_desc = root.find(Q("desc"))
     if root_title is not None:
