@@ -32,6 +32,7 @@ jobs:
   generate:
     name: Generate animated silver graph with per-language colors
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v5
