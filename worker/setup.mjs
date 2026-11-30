@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { chmod, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
@@ -8,12 +9,29 @@ const DB_NAME=process.env.D1_DATABASE_NAME||"flash-live-telemetry";
 const WORKER_NAME=process.env.WORKER_NAME||"flash-live-telemetry";
 const CONFIG_PATH=path.join(ROOT,"wrangler.jsonc");
 const SECRET_PATH=path.join(ROOT,".secrets.local");
-const WRANGLER=process.platform==="win32"?"npx.cmd":"npx";
+const WRANGLER_ROOT=path.join(ROOT,"node_modules","wrangler");
+const WRANGLER_PACKAGE=path.join(WRANGLER_ROOT,"package.json");
+function wranglerEntry(){
+ const metadata=JSON.parse(readFileSync(WRANGLER_PACKAGE,"utf8"));
+ const bin=typeof metadata.bin==="string"?metadata.bin:metadata.bin&&metadata.bin.wrangler;
+ if(typeof bin!=="string"||!bin)throw new Error("The installed Wrangler package does not expose a CLI entry point. Run npm install in worker/ first.");
+ const entry=path.resolve(WRANGLER_ROOT,bin);
+ const relative=path.relative(WRANGLER_ROOT,entry);
+ if(relative.startsWith("..")||path.isAbsolute(relative))throw new Error("Wrangler CLI entry point resolved outside node_modules/wrangler.");
+ return entry;
+}
+function validateResourceName(value,label){
+ if(typeof value!=="string"||value.length<1||value.length>63||!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(value)){
+  throw new Error(label+" must be 1–63 lowercase letters, numbers, or hyphens and must start and end with a letter or number.");
+ }
+ return value;
+}
+
 function run(args,input){
- const opts={cwd:ROOT,encoding:"utf8",shell:process.platform==="win32",stdio:input===undefined?["inherit","pipe","pipe"]:["pipe","pipe","pipe"],input};
- const result=spawnSync(WRANGLER,["wrangler",...args],opts);
+ const opts={cwd:ROOT,encoding:"utf8",windowsHide:true,stdio:input===undefined?["inherit","pipe","pipe"]:["pipe","pipe","pipe"],input};
+ const result=spawnSync(process.execPath,[wranglerEntry(),...args],opts);
  if(result.error)throw result.error;
- if(result.status!==0)throw new Error("wrangler "+args.join(" ")+" failed:\n"+(result.stdout||"")+(result.stderr||""));
+ if(result.status!==0)throw new Error("wrangler "+args.join(" ")+" failed:\\n"+(result.stdout||"")+(result.stderr||""));
  if(result.stdout)process.stdout.write(result.stdout);
  if(result.stderr)process.stderr.write(result.stderr);
  return result.stdout||"";
@@ -50,10 +68,12 @@ function buildWorker(){
  if(result.status!==0)throw new Error("FLASH Worker obfuscation build failed: "+(result.stderr||result.stdout||"unknown build error"));
 }
 async function putSecret(name,value){
- const result=spawnSync(WRANGLER,["wrangler","secret","put",name,"--config",CONFIG_PATH],{cwd:ROOT,encoding:"utf8",shell:process.platform==="win32",input:value+"\n"});
- if(result.error||result.status!==0)throw new Error("Could not store Worker secret "+name+":\n"+(result.stderr||result.stdout||result.error));
- if(result.stdout)process.stdout.write(result.stdout);
+ run(["secret","put",name,"--config",CONFIG_PATH],value);
 }
+const DB_NAME=validateResourceName(process.env.D1_DATABASE_NAME||"flash-live-telemetry","D1 database name");
+const WORKER_NAME=validateResourceName(process.env.WORKER_NAME||"flash-live-telemetry","Worker name");
+const GITHUB_USERNAME=process.env.GITHUB_USERNAME||"flashhez777";
+if(!/^[A-Za-z0-9-]{1,39}$/.test(GITHUB_USERNAME))throw new Error("GITHUB_USERNAME is not a valid GitHub login.");
 async function main(){
  console.log("\nFLASH / LIVE TELEMETRY CLOUD BOOTSTRAP\n1. Checking Cloudflare authentication…");
  run(["whoami"]);
@@ -70,17 +90,17 @@ async function main(){
   "$schema":"node_modules/wrangler/config-schema.json",name:WORKER_NAME,main:"dist/worker.js",
   compatibility_date:"2026-11-29",workers_dev:true,observability:{enabled:true},
   vars:{
-   GITHUB_USERNAME:process.env.GITHUB_USERNAME||"flashhez777",
+   GITHUB_USERNAME,
    GITHUB_API_URL:process.env.GITHUB_API_URL||"https://api.github.com",
    GITHUB_WEB_URL:process.env.GITHUB_WEB_URL||"https://github.com",
-   GITHUB_ALLOWED_OWNERS:process.env.GITHUB_ALLOWED_OWNERS||process.env.GITHUB_USERNAME||"flashhez777",
-   GITHUB_TRACKER_REPOSITORY:process.env.GITHUB_TRACKER_REPOSITORY||"flashhez777/flashhez777",
+   GITHUB_ALLOWED_OWNERS:process.env.GITHUB_ALLOWED_OWNERS||GITHUB_USERNAME,
+   GITHUB_TRACKER_REPOSITORY:process.env.GITHUB_TRACKER_REPOSITORY||GITHUB_USERNAME+"/"+GITHUB_USERNAME,
    SYNC_NODE_ID:process.env.SYNC_NODE_ID||"flashhez777-primary",
    SYNC_PEERS:process.env.SYNC_PEERS||"[]"
   },triggers:{crons:["* * * * *"]},
   d1_databases:[{binding:"DB",database_name:DB_NAME,database_id:databaseId,migrations_dir:"migrations"}]
  };
- await writeFile(CONFIG_PATH,JSON.stringify(config,null,2)+"\n","utf8");
+ await writeFile(CONFIG_PATH,JSON.stringify(config,null,2)+"\n",{encoding:"utf8",mode:0o600});\n await chmod(CONFIG_PATH,0o600);
  console.log("\n3. Applying the D1 schema…");
  run(["d1","migrations","apply",DB_NAME,"--remote","--config",CONFIG_PATH]);
  console.log("\n4. Setting the read-only GitHub token…");
@@ -96,7 +116,7 @@ async function main(){
  if(syncApiToken.length<32)throw new Error("FLASH_SYNC_API_TOKEN must contain at least 32 characters.");
  await putSecret("FLASH_SYNC_API_TOKEN",syncApiToken);
  await writeFile(SECRET_PATH,"GITHUB_WEBHOOK_SECRET="+webhookSecret+"\nFLASH_SYNC_API_TOKEN="+syncApiToken+"\nWORKER_NAME="+WORKER_NAME+"\nD1_DATABASE_NAME="+DB_NAME+"\n",{encoding:"utf8",mode:0o600});
- try{await chmod(SECRET_PATH,0o600);}catch{}
+ await chmod(SECRET_PATH,0o600);
  if(process.env.SYNC_PEERS&&process.env.SYNC_PEERS.trim()!=="[]"&&!process.env.SYNC_SHARED_SECRET)throw new Error("SYNC_SHARED_SECRET is required when SYNC_PEERS is configured.");
  if(process.env.SYNC_SHARED_SECRET&&process.env.SYNC_SHARED_SECRET.trim()){
   console.log("\n7. Storing the federated sync secret…");
