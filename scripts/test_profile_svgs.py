@@ -123,7 +123,7 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertIn('class="galaxy-spin"', source)
         self.assertIn('class="comet"', source)
         self.assertIn('class="nebula-a"', source)
-        self.assertIn("data:image/", source) is False
+        self.assertNotIn("data:image/", source)
 
     def test_space_scene_has_animated_stars_planet_nebula_and_reduced_motion(self):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
