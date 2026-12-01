@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="1050" viewBox="0 0 780 1050" role="img" aria-labelledby="title desc" style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;">
 <title id="title">Profile cards · mobile</title>
-<desc id="desc">Three stacked circular profiles: Shadow with an animated Discord collectible and muted garnet orbit rings, wept with an animated silver orbit ring and butterfly collectible, and rockykln with an animated Discord collectible and muted plum-silver orbit rings.</desc>
+<desc id="desc">Static vector preview of the Shadow, wept, and rockykln profile credit cards, with embedded portraits, circular masks, and their matching orbit styling. The original moving Discord collectible layers are shown in the paired animated APNG assets.</desc>
+<style>/* FLASH_SVG_REDUCED_MOTION_V1 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  animate, animateTransform { display: none !important; }
+}
+</style>
+
 <defs><filter id="rockyAsh" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>
   <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090a0d"/><stop offset=".52" stop-color="#1b1b22"/><stop offset="1" stop-color="#08090c"/></linearGradient>
   <linearGradient id="rgb" x1="0%" y1="0%" x2="100%" y2="0%">

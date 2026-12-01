@@ -9,6 +9,13 @@
 </style>
 <title id="title">FLASH — Silver Skill Insignia</title>
 <desc id="desc">An animated gothic silver crest with symmetrical feathered wings, rotating concentric rings, a metallic FLASH monogram, and three skill medallions for Node.js, Python, and C++.</desc>
+<style>/* FLASH_SVG_REDUCED_MOTION_V1 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  animate, animateTransform { display: none !important; }
+}
+</style>
+
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
     <stop offset="0" stop-color="#070707"/>

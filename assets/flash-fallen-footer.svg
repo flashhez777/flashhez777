@@ -9,6 +9,13 @@
 </style>
 <title id="title">FLASH — Obsidian silver signature</title>
 <desc id="desc">A calm gothic signature with a rotating silver halo, delicate wing lines, drifting particles, and a passing light.</desc>
+<style>/* FLASH_SVG_REDUCED_MOTION_V1 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  animate, animateTransform { display: none !important; }
+}
+</style>
+
 <defs>
   <linearGradient id="background" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#181817"/><stop offset=".48" stop-color="#0C0C0B"/><stop offset="1" stop-color="#050505"/></linearGradient>
   <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".42" stop-color="#D8D6D0"/><stop offset="1" stop-color="#85827B"/></linearGradient>

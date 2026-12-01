@@ -9,6 +9,13 @@
 </style>
 <title id="title">Flash — Silver edition 3D badges</title>
 <desc id="desc">Five smoothly floating obsidian and silver 3D badges for Node.js, Python, C++, BadgeMaxxer, and GitHub, with subtle light sweeps.</desc>
+<style>/* FLASH_SVG_REDUCED_MOTION_V1 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  animate, animateTransform { display: none !important; }
+}
+</style>
+
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B0A"/><stop offset=".52" stop-color="#1A1A19"/><stop offset="1" stop-color="#070707"/></linearGradient>
   <linearGradient id="face" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#575650"/><stop offset=".12" stop-color="#2D2C29"/><stop offset=".58" stop-color="#151513"/><stop offset="1" stop-color="#0B0B0A"/></linearGradient>

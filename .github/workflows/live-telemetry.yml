@@ -35,12 +35,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test telemetry renderer and security boundaries
+        run: |
+          python -m py_compile scripts/profile_telemetry.py
+          python -m unittest discover -s scripts -p "test_profile_telemetry.py" -v
+
       - name: Build live telemetry dashboard
         env:
           PROFILE_GITHUB_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN || secrets.TELEMETRY_GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: flashhez777
-        run: python scripts/profile_telemetry.py
+        run: |
+          python scripts/profile_telemetry.py
+          python -c "import xml.etree.ElementTree as ET; ET.parse('assets/flash-live-telemetry.svg')"
 
       - name: Commit refreshed dashboard and JSON snapshot
         run: |

@@ -2,17 +2,17 @@
 <title id="title">FLASH — Fallen Angel, white to ash-silver</title>
 <desc id="desc">A cinematic fallen-angel silhouette with enormous feathered wings, fractured halo, moonlit cathedral ruins and drifting feathers; the scene slowly shifts from luminous white to ash grey and back.</desc>
 <style>
-@keyframes flashAshCycle{0%,100%{opacity:.04}50%{opacity:.78}}
+@keyframes flashAshCycle{0%,100%{opacity:.26}50%{opacity:.58}}
 @keyframes flashHaloTurn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes flashFeatherDriftA{0%,100%{transform:translate(0,0) rotate(-8deg);opacity:.2}50%{transform:translate(18px,-42px) rotate(8deg);opacity:.78}}
-@keyframes flashFeatherDriftB{0%,100%{transform:translate(0,0) rotate(12deg);opacity:.28}50%{transform:translate(-23px,-36px) rotate(-8deg);opacity:.72}}
+@keyframes flashFeatherDriftA{0%,100%{transform:translate(0,0) rotate(-8deg);opacity:.34}50%{transform:translate(18px,-42px) rotate(8deg);opacity:.78}}
+@keyframes flashFeatherDriftB{0%,100%{transform:translate(0,0) rotate(12deg);opacity:.40}50%{transform:translate(-23px,-36px) rotate(-8deg);opacity:.72}}
 @keyframes flashGlow{0%,100%{opacity:.16}50%{opacity:.48}}
-.ash-layer{animation:flashAshCycle 34s ease-in-out infinite}
+.ash-layer{opacity:.26;animation:flashAshCycle 34s ease-in-out infinite}
 .halo-motion{transform-origin:700px 158px;animation:flashHaloTurn 82s linear infinite}
 .feather-a{animation:flashFeatherDriftA 17s ease-in-out infinite}
 .feather-b{animation:flashFeatherDriftB 22s ease-in-out infinite}
 .glow{animation:flashGlow 8s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.ash-layer,.halo-motion,.feather-a,.feather-b,.glow{animation:none!important}.ash-layer{opacity:.38!important}}
+@media(prefers-reduced-motion:reduce){.ash-layer,.halo-motion,.feather-a,.feather-b,.glow{animation:none!important}.ash-layer{opacity:.36!important}animate,animateTransform{display:none!important}}
 </style>
 <defs>
 <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050409" stop-opacity=".08"/><stop offset=".62" stop-color="#07060b" stop-opacity=".12"/><stop offset="1" stop-color="#07060b" stop-opacity=".60"/></linearGradient>

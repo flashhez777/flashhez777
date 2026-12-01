@@ -349,6 +349,12 @@ def render_svg(data: dict) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="380" viewBox="0 0 1400 380" role="img" aria-labelledby="title desc">
 <title id="title">FLASH — Live GitHub Telemetry</title>
 <desc id="desc">Automatically refreshed public GitHub profile metrics, public repository totals, seven-day push activity, and the latest public event. {esc(follower_description)} Last synchronized {esc(generated_label)}.</desc>
+<style>
+@media (prefers-reduced-motion: reduce) {{
+  *, *::before, *::after {{ animation: none !important; transition: none !important; }}
+  animate, animateTransform {{ display: none !important; }}
+}}
+</style>
 <defs>
   <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient>
   <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".48" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient>

@@ -21,6 +21,8 @@
 
 <div align="center">
   <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile.svg" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/flash-badgemaxxer-credits.svg" />
     <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile-animated.png" />
     <img src="./assets/flash-badgemaxxer-credits-animated.png" width="100%" alt="Animated Discord profile decorations for Shadow, wept and rockykln, including Shadow's digital frame and Wept's butterfly collectible" />
   </picture>

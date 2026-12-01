@@ -16,6 +16,8 @@ on:
       - "scripts/test_profile_3d_svg.py"
       - "scripts/test_fetch_profile_calendar.py"
       - "scripts/test_profile_svg_engine.py"
+      - "scripts/test_profile_svgs.py"
+      - "assets/*.svg"
       - ".github/workflows/profile-3d.yml"
   schedule:
     - cron: "17 2 * * *"
@@ -52,6 +54,7 @@ jobs:
           python3 -m unittest discover -s scripts -p "test_fetch_profile_calendar.py" -v
           python3 -m unittest discover -s scripts -p "test_profile_svg_engine.py" -v
           python3 -m unittest discover -s scripts -p "test_profile_3d_generator_patch.py" -v
+          python3 -m unittest discover -s scripts -p "test_profile_svgs.py" -v
 
       - name: Expand language chart to 16 individually colored languages
         run: |

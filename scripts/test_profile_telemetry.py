@@ -133,5 +133,76 @@ class FollowerMetricTests(unittest.TestCase):
         self.assertIn(">1,234</text>", svg)
         self.assertIn("VERIFIED OWNER PROFILE", svg)
 
+
+    def test_public_follower_count_is_rendered_without_owner_token(self):
+        data = {
+            "generated_at": "2026-12-01T12:00:00Z",
+            "profile": {
+                "followers": 1,
+                "following": 3,
+                "public_repositories": 2,
+                "followers_status": "public_api",
+            },
+            "owned_public_repository_totals": {
+                "stars": 3,
+                "forks": 0,
+                "pagination_capped": False,
+            },
+            "public_activity": {
+                "event_timeline_capped_at_300": False,
+                "events_observed_30d": 1,
+                "events_observed_7d": 1,
+                "pushes_observed_7d": 0,
+                "latest": {
+                    "label": "STARRED A REPOSITORY",
+                    "repository": "flashhez777/flashhez777",
+                    "relative": "1h AGO",
+                },
+                "pushes_by_day_7d": [
+                    {"day": day, "pushes": 0}
+                    for day in ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+                ],
+            },
+        }
+        svg = profile_telemetry.render_svg(data)
+        self.assertIn(">1</text>", svg)
+        self.assertIn("PUBLIC PROFILE", svg)
+        self.assertNotIn(">HIDDEN</text>", svg)
+
+    def test_generated_telemetry_svg_disables_css_and_smil_motion_for_reduced_motion(self):
+        data = {
+            "generated_at": "2026-12-01T12:00:00Z",
+            "profile": {
+                "followers": 1,
+                "following": 3,
+                "public_repositories": 2,
+                "followers_status": "public_api",
+            },
+            "owned_public_repository_totals": {
+                "stars": 3,
+                "forks": 0,
+                "pagination_capped": False,
+            },
+            "public_activity": {
+                "event_timeline_capped_at_300": False,
+                "events_observed_30d": 0,
+                "events_observed_7d": 0,
+                "pushes_observed_7d": 0,
+                "latest": {
+                    "label": "NO RECENT PUBLIC EVENT",
+                    "repository": "No public activity yet",
+                    "relative": "NO RECENT PUBLIC EVENT",
+                },
+                "pushes_by_day_7d": [
+                    {"day": day, "pushes": 0}
+                    for day in ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+                ],
+            },
+        }
+        svg = profile_telemetry.render_svg(data)
+        self.assertIn("prefers-reduced-motion: reduce", svg)
+        self.assertIn("animate, animateTransform", svg)
+        self.assertIn("display: none !important", svg)
+
 if __name__ == "__main__":
     unittest.main()
