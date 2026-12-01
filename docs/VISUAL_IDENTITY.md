@@ -20,6 +20,32 @@ technical and cinematic—not neon cyberpunk and not generic purple gaming UI.
 | Dried rose | `#8D718C` | Secondary accent and ornamental gradients |
 | Tarnished metal | `#796D80` | Muted detail and inactive states |
 
+
+## Onyx-Dark website system
+
+The standalone repository website uses a quieter onyx-dark expression of the same identity:
+deep neutral surfaces, ash-silver type, muted mauve atmosphere and restrained garnet accents.
+It is intentionally more editorial and less ornament-heavy than the profile artwork.
+
+| Website token | Hex | Use |
+|---|---|---|
+| Onyx | `#08090C` | Main canvas |
+| Deep onyx | `#050609` | Contrast / deepest surface |
+| Surface | `#0E1015` | Cards and navigation |
+| Raised surface | `#13161D` | Interactive panels |
+| Ash silver | `#E5E2E9` | Primary text |
+| Muted silver | `#92919D` | Secondary text |
+| Mauve | `#94849B` | Quiet visual accent |
+| Garnet | `#8C3E59` | Primary accent / focus detail |
+
+The website uses semantic HTML, local CSS and JavaScript, system-font fallbacks
+with `gg sans` first, responsive layouts, keyboard navigation and a
+`prefers-reduced-motion` fallback. Its telemetry panel reads the committed
+public-data JSON snapshot; it does not pretend to be a private or streaming API.
+
+The static GitHub Pages site is separate from the Cloudflare Worker. The Worker
+remains a local development runtime and no hosted Worker endpoint is implied.
+
 ## Discord-default typography
 
 Use Discord's custom **gg sans** family first wherever the viewing

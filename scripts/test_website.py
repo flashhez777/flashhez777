@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Dependency-free checks for the FLASH Onyx-Dark static website."""
+from __future__ import annotations
+
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SiteParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: list[str] = []
+        self.references: list[str] = []
+        self.inline_handlers: list[str] = []
+        self.scripts: list[str] = []
+        self.stylesheets: list[str] = []
+        self.meta: dict[str, str] = {}
+        self.title_text = ""
+        self._in_title = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {key.lower(): (value or "") for key, value in attrs}
+        if values.get("id"):
+            self.ids.append(values["id"])
+        for key, value in attrs:
+            lowered = key.lower()
+            if lowered.startswith("on"):
+                self.inline_handlers.append(lowered)
+            if lowered in {"src", "href"} and value:
+                self.references.append(value)
+        if tag.lower() == "meta":
+            key = values.get("name") or values.get("property")
+            if key:
+                self.meta[key.lower()] = values.get("content", "")
+        if tag.lower() == "script" and values.get("src"):
+            self.scripts.append(values["src"])
+        if tag.lower() == "link" and values.get("rel") == "stylesheet":
+            self.stylesheets.append(values.get("href", ""))
+        if tag.lower() == "title":
+            self._in_title = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "title":
+            self._in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self.title_text += data
+
+
+class WebsiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index_path = ROOT / "index.html"
+        cls.html = cls.index_path.read_text(encoding="utf-8")
+        cls.parser = SiteParser()
+        cls.parser.feed(cls.html)
+
+    def test_required_website_files_exist(self) -> None:
+        required = (
+            "index.html", "styles.css", "script.js", "favicon.svg",
+            "site.webmanifest", "robots.txt", "404.html",
+            "docs/WEBSITE.md", "data/live-telemetry.json",
+            "assets/flash-fallen-hero.svg",
+            "assets/flash-live-telemetry.svg",
+            "profile-3d-contrib/profile-fallen-silver.svg",
+        )
+        for relative in required:
+            with self.subTest(path=relative):
+                self.assertTrue((ROOT / relative).is_file(), f"Missing site file: {relative}")
+
+    def test_html_has_valid_title_viewport_and_accessible_primary_landmarks(self) -> None:
+        self.assertTrue(self.parser.title_text.strip())
+        self.assertIn("viewport", self.parser.meta)
+        self.assertIn("description", self.parser.meta)
+        self.assertRegex(self.html, r"<main\b")
+        self.assertRegex(self.html, r"<header\b")
+        self.assertRegex(self.html, r"<footer\b")
+        self.assertIn('href="#main"', self.html)
+        self.assertIn('aria-label="Primary navigation"', self.html)
+
+    def test_document_ids_are_unique_and_local_references_exist(self) -> None:
+        ids = self.parser.ids
+        self.assertEqual(len(ids), len(set(ids)), "HTML IDs must be unique.")
+        known = set(ids)
+        for reference in self.parser.references:
+            if reference.startswith("#"):
+                self.assertIn(reference[1:], known, f"Missing in-page anchor: {reference}")
+                continue
+            if reference.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            parsed = urlsplit(reference)
+            if parsed.path.startswith(("./", "../")):
+                relative = parsed.path
+                target = (ROOT / relative).resolve()
+                self.assertTrue(target.is_relative_to(ROOT.resolve()), f"Path escapes site root: {reference}")
+                self.assertTrue(target.is_file(), f"Missing local reference: {reference}")
+
+    def test_site_loads_only_local_styles_and_scripts(self) -> None:
+        self.assertEqual(self.parser.stylesheets, ["./styles.css"])
+        self.assertEqual(self.parser.scripts, ["./script.js"])
+        self.assertNotRegex(self.html, r"<script\b(?![^>]*\bsrc=)")
+        self.assertNotRegex(self.html, r"<style\b")
+        self.assertFalse(self.parser.inline_handlers, "Do not use inline event handlers.")
+
+    def test_no_javascript_urls_or_unsafe_inline_dom_injection(self) -> None:
+        self.assertNotRegex(self.html.lower(), r"(?:href|src)\s*=\s*['\"]\s*javascript:")
+        script = (ROOT / "script.js").read_text(encoding="utf-8")
+        self.assertNotIn(".innerHTML", script)
+        self.assertIn("textContent", script)
+        self.assertIn("https://github.com/", script)
+
+    def test_site_css_is_responsive_and_respects_reduced_motion(self) -> None:
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("@media (max-width: 980px)", css)
+        self.assertIn("@media (max-width: 720px)", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertIn("--onyx: #08090C", css)
+        self.assertIn("--garnet:", css)
+
+    def test_telemetry_snapshot_is_loaded_from_checked_in_public_json(self) -> None:
+        script = (ROOT / "script.js").read_text(encoding="utf-8")
+        self.assertIn('fetch("./data/live-telemetry.json"', script)
+        self.assertIn("pushes_by_day_7d", (ROOT / "data/live-telemetry.json").read_text(encoding="utf-8"))
+        self.assertIn("SNAPSHOT DATA", self.html)
+
+    def test_pages_workflow_stages_only_the_static_website(self) -> None:
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn("actions/configure-pages@v5", workflow)
+        self.assertIn("actions/upload-pages-artifact@v4", workflow)
+        self.assertIn("actions/deploy-pages@v4", workflow)
+        self.assertIn("path: _site", workflow)
+        self.assertIn("worker/.wrangler", (ROOT / "docs/WEBSITE.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
