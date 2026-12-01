@@ -20,7 +20,7 @@ For the first deployment, open the repository's **Settings → Pages** and selec
 
 Expected project-site address: `https://flashhez777.github.io/flashhez777/`.
 
-The site is independent of the Cloudflare Worker. It does not expose Worker APIs, local environment files, credentials, or the `worker/.wrangler` state. The Worker remains a local development runtime.
+The site uses a same-origin Content Security Policy, local CSS/JavaScript and local visual assets. The telemetry panel fetches only the committed same-origin JSON snapshot. The site is independent of the Cloudflare Worker. It does not expose Worker APIs, local environment files, credentials, or the `worker/.wrangler` state. The Worker remains a local development runtime.
 
 ## Data flow
 

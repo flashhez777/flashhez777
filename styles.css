@@ -117,7 +117,7 @@ img { max-width: 100%; }
 .fact-index { color: var(--garnet-bright); font-size: 9px; }
 .hero-visual { position: relative; border: 1px solid var(--line-strong); border-radius: 18px; padding: 12px; background: linear-gradient(145deg, rgba(28,26,34,.84), rgba(7,8,12,.95)); box-shadow: 0 34px 90px rgba(0,0,0,.38), inset 0 0 55px rgba(153,123,163,.035); overflow: hidden; }
 .hero-visual::after { content: ""; pointer-events: none; position: absolute; inset: 44px 12px 42px; border: 1px solid rgba(220,211,228,.09); border-radius: 9px; }
-.hero-visual img { width: 100%; display: block; border-radius: 9px; aspect-ratio: 2 / 1; object-fit: cover; }
+.hero-visual img { width: 100%; height: auto; max-height: 420px; display: block; border-radius: 9px; aspect-ratio: 2 / 1; object-fit: contain; }
 .hero-visual-label, .hero-visual-foot { color: var(--muted-dim); display: flex; justify-content: space-between; font-size: 8px; padding: 2px 3px 11px; }
 .hero-visual-foot { padding: 11px 3px 1px; }
 .hero-bottomline { position: absolute; bottom: 23px; left: 0; right: 0; display: flex; justify-content: space-between; color: var(--muted-dim); font: 9px var(--mono); letter-spacing: .13em; }

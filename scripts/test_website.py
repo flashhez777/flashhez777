@@ -83,6 +83,8 @@ class WebsiteTests(unittest.TestCase):
         self.assertRegex(self.html, r"<footer\b")
         self.assertIn('href="#main"', self.html)
         self.assertIn('aria-label="Primary navigation"', self.html)
+        self.assertIn("default-src 'self'", self.html)
+        self.assertIn("object-src 'none'", self.html)
 
     def test_document_ids_are_unique_and_local_references_exist(self) -> None:
         ids = self.parser.ids
@@ -128,6 +130,8 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('fetch("./data/live-telemetry.json"', script)
         self.assertIn("pushes_by_day_7d", (ROOT / "data/live-telemetry.json").read_text(encoding="utf-8"))
         self.assertIn("SNAPSHOT DATA", self.html)
+        self.assertIn('data-metric="pushes">—</span> <small>push events</small>', self.html)
+        self.assertIn('data-metric="events7">—</span> public events', self.html)
 
     def test_pages_workflow_stages_only_the_static_website(self) -> None:
         workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
