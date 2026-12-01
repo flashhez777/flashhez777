@@ -17,7 +17,7 @@
   },
   "public_activity": {
     "events_observed_30d": 133,
-    "events_observed_7d": 127,
+    "events_observed_7d": 124,
     "pushes_observed_7d": 119,
     "event_timeline_capped_at_300": false,
     "latest": {

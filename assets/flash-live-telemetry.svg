@@ -69,7 +69,7 @@
       <text x="1010" y="185" fill="#77756F" font-size="9" letter-spacing="1.2" font-weight="600" font-style="normal">OWNED PUBLIC REPOSITORIES</text>
     </g>
   <text x="62" y="238" fill="#E7E4DC" font-size="10" letter-spacing="2.2" font-weight="600" font-style="normal">7-DAY PUSH ACTIVITY</text>
-  <text x="62" y="258" fill="#77756F" font-size="9" letter-spacing="1.3" font-weight="600" font-style="normal">119 PUSH EVENTS · 127 PUBLIC EVENTS OBSERVED</text>
+  <text x="62" y="258" fill="#77756F" font-size="9" letter-spacing="1.3" font-weight="600" font-style="normal">119 PUSH EVENTS · 124 PUBLIC EVENTS OBSERVED</text>
   <path d="M92 321 H660" stroke="#77756F" stroke-opacity=".42"/>
   <rect x="113" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.0s" repeatCount="indefinite"/></rect><text x="126" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">WED</text>
 <rect x="191" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.37s" repeatCount="indefinite"/></rect><text x="204" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">THU</text>
