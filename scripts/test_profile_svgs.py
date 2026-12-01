@@ -114,19 +114,29 @@ class RepositorySvgTests(unittest.TestCase):
                         "SMIL animations must be disabled for reduced-motion users.",
                     )
 
-    def test_fallen_hero_background_is_embedded_and_self_contained(self):
+    def test_fallen_hero_uses_one_embedded_background_and_no_external_images(self):
         _path, root, _ = self.load("assets/flash-fallen-hero.svg")
-        hrefs = [
-            node.get("href") or node.get("{http://www.w3.org/1999/xlink}href")
-            for node in root.iter()
-        ]
-        backgrounds = [
-            href for href in hrefs
-            if isinstance(href, str) and href.startswith("data:image/webp;base64,")
-        ]
-        self.assertEqual(len(backgrounds), 2)
-        self.assertEqual(backgrounds[0], backgrounds[1])
-        self.assertGreater(len(backgrounds[0]), 8000)
+        images = [node for node in root.iter(Q("image"))]
+        self.assertEqual(len(images), 1)
+        href = images[0].get("href")
+        self.assertIsNotNone(href)
+        self.assertTrue(href.startswith("data:image/webp;base64,"))
+        self.assertGreater(len(href), 8000)
+        self.assertFalse(href.startswith("./"))
+        self.assertFalse(href.startswith("https://"))
+
+    def test_fallen_hero_does_not_draw_a_duplicate_halo_over_the_source_art(self):
+        _path, root, source = self.load("assets/flash-fallen-hero.svg")
+        self.assertNotIn('class="halo-motion"', source)
+        self.assertNotIn('id="floatingFeather"', source)
+        self.assertEqual(len(root.findall(f".//{Q('image')}")), 1)
+
+    def test_fallen_hero_animation_preserves_source_art_and_reduced_motion(self):
+        _path, root, source = self.load("assets/flash-fallen-hero.svg")
+        self.assertIn("flashHeroGrade", source)
+        self.assertIn("prefers-reduced-motion: reduce", source)
+        self.assertIn("animation: none !important", source)
+        self.assertIn("hero-art", source)
 
     def test_fallen_silver_cube_animation_does_not_override_source_positions(self):
         _path, root, source = self.load("profile-3d-contrib/profile-fallen-silver.svg")
