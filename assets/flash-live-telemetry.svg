@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="380" viewBox="0 0 1400 380" role="img" aria-labelledby="title desc" style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;">
 <title id="title">FLASH — Live GitHub Telemetry</title>
-<desc id="desc">Automatically refreshed public GitHub profile metrics, public repository totals, seven-day push activity, and the latest public event. Follower count is shown only when public or owner-authenticated data is verifiable; ambiguous private-profile zeroes are marked HIDDEN. Last synchronized 2026-11-29 08:39:27 UTC.</desc>
+<desc id="desc">Automatically refreshed public GitHub profile metrics, owned public repository totals, seven-day push activity, and the latest public event. Followers and following are sourced from the public GitHub profile. Last synchronized 2026-12-01 15:29:28 UTC.</desc>
 <style>/* FLASH_SVG_REDUCED_MOTION_V1 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -44,21 +44,21 @@
       <rect x="54" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
       <path d="M68 92 H326" stroke="#F7F5F0" stroke-opacity=".22"/>
       <text x="74" y="119" fill="#A19F96" font-size="10" letter-spacing="2.4" font-weight="600" font-style="normal">FOLLOWERS</text>
-      <text x="74" y="164" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="34" font-weight="600" font-style="normal">HIDDEN</text>
-      <text x="74" y="185" fill="#77756F" font-size="9" letter-spacing="1.2" font-weight="600" font-style="normal">PROFILE_GITHUB_TOKEN REQUIRED</text>
+      <text x="74" y="164" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="34" font-weight="600" font-style="normal">1</text>
+      <text x="74" y="185" fill="#77756F" font-size="9" letter-spacing="1.2" font-weight="600" font-style="normal">PUBLIC PROFILE</text>
     </g>
     <g>
       <rect x="366" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
       <path d="M380 92 H638" stroke="#F7F5F0" stroke-opacity=".22"/>
       <text x="386" y="119" fill="#A19F96" font-size="10" letter-spacing="2.4" font-weight="600" font-style="normal">PUBLIC REPOSITORIES</text>
-      <text x="386" y="164" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="38" font-weight="600" font-style="normal">3</text>
+      <text x="386" y="164" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="38" font-weight="600" font-style="normal">2</text>
       <text x="386" y="185" fill="#77756F" font-size="9" letter-spacing="1.2" font-weight="600" font-style="normal">PROFILE COUNT</text>
     </g>
     <g>
       <rect x="678" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
       <path d="M692 92 H950" stroke="#F7F5F0" stroke-opacity=".22"/>
       <text x="698" y="119" fill="#A19F96" font-size="10" letter-spacing="2.4" font-weight="600" font-style="normal">REPOSITORY STARS</text>
-      <text x="698" y="164" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="38" font-weight="600" font-style="normal">3</text>
+      <text x="698" y="164" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="38" font-weight="600" font-style="normal">2</text>
       <text x="698" y="185" fill="#77756F" font-size="9" letter-spacing="1.2" font-weight="600" font-style="normal">OWNED PUBLIC REPOSITORIES</text>
     </g>
     <g>
@@ -69,21 +69,21 @@
       <text x="1010" y="185" fill="#77756F" font-size="9" letter-spacing="1.2" font-weight="600" font-style="normal">OWNED PUBLIC REPOSITORIES</text>
     </g>
   <text x="62" y="238" fill="#E7E4DC" font-size="10" letter-spacing="2.2" font-weight="600" font-style="normal">7-DAY PUSH ACTIVITY</text>
-  <text x="62" y="258" fill="#77756F" font-size="9" letter-spacing="1.3" font-weight="600" font-style="normal">32 PUSH EVENTS · 48 PUBLIC EVENTS OBSERVED</text>
+  <text x="62" y="258" fill="#77756F" font-size="9" letter-spacing="1.3" font-weight="600" font-style="normal">119 PUSH EVENTS · 127 PUBLIC EVENTS OBSERVED</text>
   <path d="M92 321 H660" stroke="#77756F" stroke-opacity=".42"/>
-  <rect x="113" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.0s" repeatCount="indefinite"/></rect><text x="126" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">MON</text>
-<rect x="191" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.37s" repeatCount="indefinite"/></rect><text x="204" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">TUE</text>
-<rect x="269" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.74s" repeatCount="indefinite"/></rect><text x="282" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">WED</text>
-<rect x="347" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.1099999999999999s" repeatCount="indefinite"/></rect><text x="360" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">THU</text>
-<rect x="425" y="311" width="27" height="10" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.48s" repeatCount="indefinite"/></rect><text x="438" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">FRI</text>
-<rect x="503" y="268" width="27" height="53" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.85s" repeatCount="indefinite"/></rect><text x="516" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">SAT</text>
-<rect x="581" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-2.2199999999999998s" repeatCount="indefinite"/></rect><text x="594" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">SUN</text>
+  <rect x="113" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.0s" repeatCount="indefinite"/></rect><text x="126" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">WED</text>
+<rect x="191" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.37s" repeatCount="indefinite"/></rect><text x="204" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">THU</text>
+<rect x="269" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.74s" repeatCount="indefinite"/></rect><text x="282" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">FRI</text>
+<rect x="347" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.1099999999999999s" repeatCount="indefinite"/></rect><text x="360" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">SAT</text>
+<rect x="425" y="268" width="27" height="53" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.48s" repeatCount="indefinite"/></rect><text x="438" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">SUN</text>
+<rect x="503" y="305" width="27" height="16" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.85s" repeatCount="indefinite"/></rect><text x="516" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">MON</text>
+<rect x="581" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-2.2199999999999998s" repeatCount="indefinite"/></rect><text x="594" y="340" text-anchor="middle" fill="#A19F96" font-size="8" letter-spacing=".8" font-weight="600" font-style="normal">TUE</text>
   <path d="M728 228 V341" stroke="#77756F" stroke-opacity=".32"/>
   <text x="770" y="239" fill="#A19F96" font-size="9" letter-spacing="2.1" font-weight="600" font-style="normal">LATEST PUBLIC ACTIVITY</text>
-  <text x="770" y="273" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="600" font-style="normal">STARRED A REPOSITORY</text>
-  <text x="770" y="297" fill="#D0CDC5" font-size="12" font-weight="600" font-style="normal">flashhez777/flashhez777</text>
-  <text x="770" y="321" fill="#85827B" font-size="9" letter-spacing="1.4" font-weight="600" font-style="normal">2h AGO · 48 EVENTS IN OBSERVED 30D WINDOW</text>
-  <text x="62" y="369" fill="#77756F" font-size="8" letter-spacing="1.5" font-weight="600" font-style="normal">LAST SYNC: 2026-11-29 08:39:27 UTC · SOURCE: GITHUB REST API · PUBLIC PROFILE / REPOSITORIES / EVENTS</text>
+  <text x="770" y="273" fill="url(#silver)" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="600" font-style="normal">PUSHED COMMITS</text>
+  <text x="770" y="297" fill="#D0CDC5" font-size="12" font-weight="600" font-style="normal">flashhez777/comfy-flash-model</text>
+  <text x="770" y="321" fill="#85827B" font-size="9" letter-spacing="1.4" font-weight="600" font-style="normal">17h AGO · 133 EVENTS IN OBSERVED 30D WINDOW</text>
+  <text x="62" y="369" fill="#77756F" font-size="8" letter-spacing="1.5" font-weight="600" font-style="normal">LAST SYNC: 2026-12-01 15:29:28 UTC · SOURCE: GITHUB REST API · PUBLIC PROFILE / REPOSITORIES / EVENTS</text>
   <text x="1340" y="369" text-anchor="end" fill="#77756F" font-size="8" letter-spacing="1.5" font-weight="600" font-style="normal">FLASH / OBSIDIAN TELEMETRY</text>
 </g>
 </svg>

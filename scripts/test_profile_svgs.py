@@ -114,14 +114,19 @@ class RepositorySvgTests(unittest.TestCase):
                         "SMIL animations must be disabled for reduced-motion users.",
                     )
 
-    def test_fallen_hero_background_reference_is_packaged_with_the_asset(self):
-        path, root, _ = self.load("assets/flash-fallen-hero.svg")
+    def test_fallen_hero_background_is_embedded_and_self_contained(self):
+        _path, root, _ = self.load("assets/flash-fallen-hero.svg")
         hrefs = [
             node.get("href") or node.get("{http://www.w3.org/1999/xlink}href")
             for node in root.iter()
         ]
-        self.assertIn("./flash-fallen-angel-background.webp", hrefs)
-        self.assertTrue((path.parent / "flash-fallen-angel-background.webp").is_file())
+        backgrounds = [
+            href for href in hrefs
+            if isinstance(href, str) and href.startswith("data:image/webp;base64,")
+        ]
+        self.assertEqual(len(backgrounds), 2)
+        self.assertEqual(backgrounds[0], backgrounds[1])
+        self.assertGreater(len(backgrounds[0]), 8000)
 
     def test_fallen_silver_cube_animation_does_not_override_source_positions(self):
         _path, root, source = self.load("profile-3d-contrib/profile-fallen-silver.svg")
