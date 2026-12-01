@@ -116,6 +116,8 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn(".innerHTML", script)
         self.assertIn("textContent", script)
         self.assertIn("https://github.com/", script)
+        self.assertNotIn(".style.setProperty", script)
+        self.assertIn("classList.add(\"chart-bar-level-\" + heightLevel)", script)
 
     def test_site_css_is_responsive_and_respects_reduced_motion(self) -> None:
         css = (ROOT / "styles.css").read_text(encoding="utf-8")

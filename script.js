@@ -109,7 +109,8 @@
 
       const bar = document.createElement("div");
       bar.className = "chart-bar";
-      bar.style.setProperty("--bar-height", percent + "%");
+      const heightLevel = Math.min(10, Math.max(0, Math.round(percent / 10)));
+      bar.classList.add("chart-bar-level-" + heightLevel);
       bar.setAttribute("aria-hidden", "true");
       barSpace.appendChild(bar);
 
