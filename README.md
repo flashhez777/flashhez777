@@ -21,10 +21,10 @@
 
 <div align="center">
   <picture>
-    <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile.svg" />
-    <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Responsive animated gothic profile credits for Shadow, wept and rockykln in ash-silver and garnet styling" />
+    <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile-animated.png" />
+    <img src="./assets/flash-badgemaxxer-credits-animated.png" width="100%" alt="Animated Discord profile decorations for Shadow, wept and rockykln, including Shadow's digital frame and Wept's butterfly collectible" />
   </picture>
-  <sub>Responsive animated SVG credit cards · <a href="./assets/flash-badgemaxxer-credits.svg">Desktop vector</a> · <a href="./assets/flash-badgemaxxer-credits-mobile.svg">Mobile vector</a></sub>
+  <sub>Responsive animated Discord decoration cards · <a href="./assets/flash-badgemaxxer-credits-animated.png">Desktop APNG</a> · <a href="./assets/flash-badgemaxxer-credits-mobile-animated.png">Mobile APNG</a> · <a href="./assets/flash-badgemaxxer-credits.svg">Desktop SVG</a> · <a href="./assets/flash-badgemaxxer-credits-mobile.svg">Mobile SVG</a></sub>
 </div>
 
 <p align="center">
