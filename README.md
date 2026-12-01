@@ -1,5 +1,5 @@
 <div align="center" style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
-  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — animated fallen angel with vast wings shifting from luminous white to ash silver, a fractured halo and moonlit gothic cathedral" />
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — animated obsidian deep-space scene with a luminous spiral galaxy, silver ringed planet, drifting nebula clouds, twinkling stars and a passing comet" />
 
   <h1 aria-label="FLASH · THE FALLEN ANGEL"><strong><em>✦ FLASH · THE FALLEN ANGEL ✦</em></strong></h1>
   <p><strong><em>OBSIDIAN SYSTEMS · GOTHIC ENGINEERING · DARKCORE VISUALS</em></strong></p>

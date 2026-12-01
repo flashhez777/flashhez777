@@ -114,29 +114,37 @@ class RepositorySvgTests(unittest.TestCase):
                         "SMIL animations must be disabled for reduced-motion users.",
                     )
 
-    def test_fallen_hero_uses_one_embedded_background_and_no_external_images(self):
+    def test_fallen_hero_is_a_self_contained_animated_space_scene(self):
+        _path, root, source = self.load("assets/flash-fallen-hero.svg")
+        self.assertEqual(len(root.findall(f".//{Q('image')}")), 0)
+        self.assertEqual(root.get("data-flash-scene"), "animated-space")
+        self.assertIn("Obsidian Space", source)
+        self.assertIn('id="planetSurface"', source)
+        self.assertIn('class="galaxy-spin"', source)
+        self.assertIn('class="comet"', source)
+        self.assertIn('class="nebula-a"', source)
+        self.assertIn("data:image/", source) is False
+
+    def test_space_scene_has_animated_stars_planet_nebula_and_reduced_motion(self):
+        _path, root, source = self.load("assets/flash-fallen-hero.svg")
+        for marker in (
+            "starTwinkle", "planetShimmer", "nebulaDriftA",
+            "galaxyTurn", "cometFlight", "prefers-reduced-motion: reduce",
+            "animation: none !important",
+        ):
+            self.assertIn(marker, source)
+        self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 45)
+
+    def test_space_scene_uses_only_valid_internal_references(self):
         _path, root, _ = self.load("assets/flash-fallen-hero.svg")
-        images = [node for node in root.iter(Q("image"))]
-        self.assertEqual(len(images), 1)
-        href = images[0].get("href")
-        self.assertIsNotNone(href)
-        self.assertTrue(href.startswith("data:image/webp;base64,"))
-        self.assertGreater(len(href), 8000)
-        self.assertFalse(href.startswith("./"))
-        self.assertFalse(href.startswith("https://"))
-
-    def test_fallen_hero_does_not_draw_a_duplicate_halo_over_the_source_art(self):
-        _path, root, source = self.load("assets/flash-fallen-hero.svg")
-        self.assertNotIn('class="halo-motion"', source)
-        self.assertNotIn('id="floatingFeather"', source)
-        self.assertEqual(len(root.findall(f".//{Q('image')}")), 1)
-
-    def test_fallen_hero_animation_preserves_source_art_and_reduced_motion(self):
-        _path, root, source = self.load("assets/flash-fallen-hero.svg")
-        self.assertIn("flashHeroGrade", source)
-        self.assertIn("prefers-reduced-motion: reduce", source)
-        self.assertIn("animation: none !important", source)
-        self.assertIn("hero-art", source)
+        ids = {node.get("id") for node in root.iter() if node.get("id")}
+        for node in root.iter():
+            for value in node.attrib.values():
+                for ref in URL_REF_RE.findall(value):
+                    self.assertIn(ref, ids)
+            href = node.get("href")
+            if href and href.startswith("#"):
+                self.assertIn(href[1:], ids)
 
     def test_fallen_silver_cube_animation_does_not_override_source_positions(self):
         _path, root, source = self.load("profile-3d-contrib/profile-fallen-silver.svg")

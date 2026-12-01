@@ -2,86 +2,268 @@
      width="1400" height="700" viewBox="0 0 1400 700"
      preserveAspectRatio="xMidYMid meet"
      role="img" aria-labelledby="title desc"
-     style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;">
-<title id="title">FLASH — Fallen Angel, ash-silver edition</title>
-<desc id="desc">The original monochrome fallen-angel artwork with expansive wings, moonlit halo, and dark cathedral atmosphere. A restrained grayscale-to-silver grade, drifting light and subtle particles add motion without obscuring the source artwork.</desc>
+     style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;"
+     data-flash-scene="animated-space">
+<title id="title">FLASH — Obsidian Space, animated edition</title>
+<desc id="desc">A cinematic animated deep-space scene in obsidian, violet and ash silver, with a luminous spiral galaxy, a ringed planet, drifting nebula clouds, orbiting moons, twinkling stars and a passing comet.</desc>
 <style>
-@keyframes flashHeroGrade {
-  0%, 100% { filter: grayscale(.06) brightness(1.10) contrast(1.04); }
-  50% { filter: grayscale(.78) brightness(1.04) contrast(1.10); }
+@keyframes nebulaDriftA {
+  0%,100% { transform: translate(-12px, 5px) scale(1); opacity: .70; }
+  50% { transform: translate(22px, -15px) scale(1.055); opacity: .94; }
 }
-@keyframes flashHeroGlow {
-  0%, 100% { opacity: .14; transform: scale(1); }
-  50% { opacity: .27; transform: scale(1.045); }
+@keyframes nebulaDriftB {
+  0%,100% { transform: translate(10px, -7px) scale(1.02); opacity: .44; }
+  50% { transform: translate(-18px, 14px) scale(.97); opacity: .72; }
 }
-@keyframes flashHeroParticleA {
-  0%, 100% { opacity: .16; transform: translate(0,0); }
-  50% { opacity: .72; transform: translate(8px,-15px); }
+@keyframes galaxyTurn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
-@keyframes flashHeroParticleB {
-  0%, 100% { opacity: .12; transform: translate(0,0); }
-  50% { opacity: .56; transform: translate(-7px,-12px); }
+@keyframes galaxyPulse {
+  0%,100% { opacity: .68; }
+  50% { opacity: 1; }
 }
-.hero-art {
-  animation: flashHeroGrade 38s ease-in-out infinite;
-  transform-origin: 50% 50%;
+@keyframes starTwinkle {
+  0%,100% { opacity: .18; }
+  48% { opacity: .95; }
 }
-.hero-glow {
-  animation: flashHeroGlow 16s ease-in-out infinite;
-  transform-origin: 700px 188px;
+@keyframes planetShimmer {
+  0%,100% { opacity: .34; }
+  50% { opacity: .72; }
 }
-.particle-a { animation: flashHeroParticleA 13s ease-in-out infinite; }
-.particle-b { animation: flashHeroParticleB 17s ease-in-out infinite; }
+@keyframes cometFlight {
+  0% { transform: translate(-260px, 120px); opacity: 0; }
+  9% { opacity: .95; }
+  72% { opacity: .82; }
+  100% { transform: translate(460px, -170px); opacity: 0; }
+}
+@keyframes dustFloatA {
+  0%,100% { transform: translate(0,0); opacity: .22; }
+  50% { transform: translate(9px,-18px); opacity: .68; }
+}
+@keyframes dustFloatB {
+  0%,100% { transform: translate(0,0); opacity: .16; }
+  50% { transform: translate(-12px,-12px); opacity: .55; }
+}
+.nebula-a { animation: nebulaDriftA 48s ease-in-out infinite; transform-origin: 590px 350px; }
+.nebula-b { animation: nebulaDriftB 62s ease-in-out infinite; transform-origin: 760px 345px; }
+.galaxy-spin { animation: galaxyTurn 180s linear infinite; transform-origin: 475px 346px; }
+.galaxy-core { animation: galaxyPulse 9s ease-in-out infinite; }
+.star-a { animation: starTwinkle 4.8s ease-in-out infinite; }
+.star-b { animation: starTwinkle 6.4s ease-in-out infinite; }
+.star-c { animation: starTwinkle 8.2s ease-in-out infinite; }
+.planet-light { animation: planetShimmer 13s ease-in-out infinite; }
+.comet { animation: cometFlight 24s ease-in-out infinite; }
+.dust-a { animation: dustFloatA 19s ease-in-out infinite; }
+.dust-b { animation: dustFloatB 23s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-art, .hero-glow, .particle-a, .particle-b {
+  .nebula-a,.nebula-b,.galaxy-spin,.galaxy-core,
+  .star-a,.star-b,.star-c,.planet-light,.comet,.dust-a,.dust-b {
     animation: none !important;
   }
-  .hero-art { filter: grayscale(.38) brightness(1.08) contrast(1.06); }
-  .hero-glow { opacity: .19 !important; }
-  .particle-a, .particle-b { opacity: .28 !important; }
+  .nebula-a { opacity: .78; }
+  .nebula-b { opacity: .56; }
+  .galaxy-core { opacity: .82; }
+  .planet-light { opacity: .48; }
+  .comet { opacity: .55; }
   animate, animateTransform { display: none !important; }
 }
 </style>
 <defs>
-  <linearGradient id="heroVeil" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#07060b" stop-opacity=".04"/>
-    <stop offset=".62" stop-color="#07060b" stop-opacity=".03"/>
-    <stop offset="1" stop-color="#07060b" stop-opacity=".26"/>
+  <linearGradient id="spaceBackground" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#05040A"/>
+    <stop offset=".48" stop-color="#100B18"/>
+    <stop offset="1" stop-color="#05050B"/>
   </linearGradient>
-  <radialGradient id="moonWash" cx="50%" cy="27%" r="48%">
-    <stop offset="0" stop-color="#EEE8F0" stop-opacity=".15"/>
-    <stop offset=".55" stop-color="#D8D1DA" stop-opacity=".055"/>
-    <stop offset="1" stop-color="#D8D1DA" stop-opacity="0"/>
+  <radialGradient id="nebulaSilver">
+    <stop offset="0" stop-color="#D8D1DA" stop-opacity=".58"/>
+    <stop offset=".32" stop-color="#9B879F" stop-opacity=".34"/>
+    <stop offset=".72" stop-color="#5D3F63" stop-opacity=".13"/>
+    <stop offset="1" stop-color="#5D3F63" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="edgeShade">
-    <stop offset=".56" stop-color="#07060b" stop-opacity="0"/>
-    <stop offset="1" stop-color="#07060b" stop-opacity=".42"/>
+  <radialGradient id="nebulaGarnet">
+    <stop offset="0" stop-color="#A65B78" stop-opacity=".40"/>
+    <stop offset=".42" stop-color="#762D45" stop-opacity=".24"/>
+    <stop offset="1" stop-color="#762D45" stop-opacity="0"/>
   </radialGradient>
-  <filter id="softSilverGlow" x="-35%" y="-35%" width="170%" height="170%">
-    <feGaussianBlur stdDeviation="30"/>
+  <radialGradient id="nebulaBlue">
+    <stop offset="0" stop-color="#777A9C" stop-opacity=".32"/>
+    <stop offset=".55" stop-color="#45445F" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#45445F" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="galaxyCore">
+    <stop offset="0" stop-color="#FFF8F1" stop-opacity="1"/>
+    <stop offset=".11" stop-color="#E8DCEB" stop-opacity=".95"/>
+    <stop offset=".34" stop-color="#AFA0BD" stop-opacity=".56"/>
+    <stop offset="1" stop-color="#82758E" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="galaxyArm" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#EEE8F0" stop-opacity="0"/>
+    <stop offset=".44" stop-color="#D8C9E0" stop-opacity=".62"/>
+    <stop offset=".72" stop-color="#9B819F" stop-opacity=".26"/>
+    <stop offset="1" stop-color="#762D45" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="planetSurface" cx="30%" cy="24%" r="76%">
+    <stop offset="0" stop-color="#F0EAF1"/>
+    <stop offset=".18" stop-color="#AAA0B4"/>
+    <stop offset=".46" stop-color="#61596F"/>
+    <stop offset=".76" stop-color="#292432"/>
+    <stop offset="1" stop-color="#0C0A11"/>
+  </radialGradient>
+  <linearGradient id="planetRing" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#A69BAF" stop-opacity="0"/>
+    <stop offset=".22" stop-color="#CFC5D4" stop-opacity=".42"/>
+    <stop offset=".48" stop-color="#F3EAF4" stop-opacity=".88"/>
+    <stop offset=".7" stop-color="#A98C9D" stop-opacity=".56"/>
+    <stop offset="1" stop-color="#762D45" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="cometTail" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E9E1EC" stop-opacity="0"/>
+    <stop offset=".78" stop-color="#D8D1DA" stop-opacity=".38"/>
+    <stop offset="1" stop-color="#FFF" stop-opacity=".96"/>
+  </linearGradient>
+  <filter id="nebulaBlur" x="-35%" y="-35%" width="170%" height="170%">
+    <feGaussianBlur stdDeviation="42"/>
   </filter>
+  <filter id="softGlow" x="-120%" y="-120%" width="340%" height="340%">
+    <feGaussianBlur stdDeviation="10"/>
+  </filter>
+  <filter id="wideGlow" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="24"/>
+  </filter>
+  <clipPath id="planetClip">
+    <circle cx="1090" cy="346" r="151"/>
+  </clipPath>
 </defs>
-<rect width="1400" height="700" fill="#07060b"/>
-<image id="heroArtwork"
-       class="hero-art"
-       href="data:image/webp;base64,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"
-       x="0" y="0" width="1400" height="700"
-       preserveAspectRatio="xMidYMid slice"/>
-<ellipse class="hero-glow" cx="700" cy="188" rx="395" ry="250"
-         fill="#E8E2EC" opacity=".14" filter="url(#softSilverGlow)"/>
-<rect width="1400" height="700" fill="url(#moonWash)"/>
-<rect width="1400" height="700" fill="url(#heroVeil)"/>
-<rect width="1400" height="700" fill="url(#edgeShade)"/>
-<g fill="#F3EFF6">
-  <circle class="particle-a" cx="194" cy="137" r="1.7" opacity=".4"/>
-  <circle class="particle-b" cx="1194" cy="176" r="1.5" opacity=".34"/>
-  <circle class="particle-a" cx="1018" cy="91" r="1.3" opacity=".30"/>
-  <circle class="particle-b" cx="382" cy="276" r="1.2" opacity=".28"/>
-  <circle class="particle-a" cx="275" cy="560" r="1.3" opacity=".22"/>
-  <circle class="particle-b" cx="1110" cy="526" r="1.4" opacity=".24"/>
+
+<!-- Deep-space base and distant color fields -->
+<rect width="1400" height="700" fill="url(#spaceBackground)"/>
+<ellipse cx="670" cy="345" rx="760" ry="390" fill="url(#nebulaBlue)" opacity=".55" filter="url(#nebulaBlur)"/>
+<g class="nebula-a" filter="url(#nebulaBlur)">
+  <ellipse cx="490" cy="320" rx="365" ry="190" fill="url(#nebulaSilver)"/>
+  <ellipse cx="760" cy="420" rx="340" ry="190" fill="url(#nebulaGarnet)"/>
+  <ellipse cx="825" cy="210" rx="250" ry="145" fill="url(#nebulaBlue)"/>
 </g>
+<g class="nebula-b" filter="url(#nebulaBlur)">
+  <ellipse cx="670" cy="385" rx="390" ry="115" fill="url(#nebulaGarnet)"/>
+  <ellipse cx="360" cy="500" rx="260" ry="130" fill="url(#nebulaBlue)"/>
+  <ellipse cx="930" cy="510" rx="270" ry="120" fill="url(#nebulaSilver)" opacity=".48"/>
+</g>
+
+<!-- Tiny stars: separate motion classes give a natural, non-synchronous field -->
+<g fill="#F2ECF4">
+  <circle class="star-a" cx="72" cy="84" r="1.5" style="animation-delay:-1.2s"/>
+  <circle class="star-b" cx="148" cy="188" r="1.1" style="animation-delay:-3.1s"/>
+  <circle class="star-c" cx="236" cy="72" r="1.8" style="animation-delay:-4.7s"/>
+  <circle class="star-a" cx="318" cy="148" r="1.2" style="animation-delay:-2.2s"/>
+  <circle class="star-b" cx="410" cy="58" r="1.1" style="animation-delay:-.8s"/>
+  <circle class="star-c" cx="512" cy="118" r="1.6" style="animation-delay:-6.2s"/>
+  <circle class="star-a" cx="624" cy="64" r="1.1" style="animation-delay:-2.9s"/>
+  <circle class="star-b" cx="730" cy="100" r="1.7" style="animation-delay:-4.1s"/>
+  <circle class="star-c" cx="845" cy="58" r="1.1" style="animation-delay:-1.7s"/>
+  <circle class="star-a" cx="948" cy="112" r="1.5" style="animation-delay:-5.5s"/>
+  <circle class="star-b" cx="1050" cy="70" r="1.2" style="animation-delay:-2.7s"/>
+  <circle class="star-c" cx="1176" cy="105" r="1.6" style="animation-delay:-7.1s"/>
+  <circle class="star-a" cx="1290" cy="76" r="1.1" style="animation-delay:-3.6s"/>
+  <circle class="star-b" cx="1350" cy="180" r="1.5" style="animation-delay:-5.1s"/>
+  <circle class="star-c" cx="84" cy="314" r="1.1" style="animation-delay:-2.5s"/>
+  <circle class="star-a" cx="190" cy="420" r="1.6" style="animation-delay:-6.4s"/>
+  <circle class="star-b" cx="282" cy="270" r="1.2" style="animation-delay:-1.1s"/>
+  <circle class="star-c" cx="365" cy="590" r="1.5" style="animation-delay:-4.4s"/>
+  <circle class="star-a" cx="470" cy="500" r="1.1" style="animation-delay:-7.7s"/>
+  <circle class="star-b" cx="582" cy="620" r="1.6" style="animation-delay:-3.3s"/>
+  <circle class="star-c" cx="684" cy="560" r="1.1" style="animation-delay:-5.8s"/>
+  <circle class="star-a" cx="788" cy="630" r="1.4" style="animation-delay:-1.9s"/>
+  <circle class="star-b" cx="900" cy="590" r="1.1" style="animation-delay:-6.8s"/>
+  <circle class="star-c" cx="1000" cy="624" r="1.8" style="animation-delay:-2.4s"/>
+  <circle class="star-a" cx="1134" cy="580" r="1.1" style="animation-delay:-4.9s"/>
+  <circle class="star-b" cx="1256" cy="624" r="1.5" style="animation-delay:-7.5s"/>
+  <circle class="star-c" cx="1350" cy="470" r="1.1" style="animation-delay:-3.8s"/>
+  <circle class="star-a" cx="135" cy="548" r="1.2" style="animation-delay:-5.2s"/>
+  <circle class="star-b" cx="314" cy="365" r="1.4" style="animation-delay:-2.8s"/>
+  <circle class="star-c" cx="790" cy="260" r="1.3" style="animation-delay:-6.1s"/>
+  <circle class="star-a" cx="920" cy="360" r="1.1" style="animation-delay:-1.6s"/>
+  <circle class="star-b" cx="1250" cy="300" r="1.5" style="animation-delay:-4.3s"/>
+</g>
+
+<!-- Distant cross-shaped stars -->
+<g stroke="#EEE8F0" stroke-linecap="round" fill="none" opacity=".58">
+  <path d="M236 58V86 M222 72H250" stroke-width="1"/>
+  <path d="M730 86V114 M716 100H744" stroke-width=".8"/>
+  <path d="M1176 91V119 M1162 105H1190" stroke-width=".8"/>
+  <path d="M1000 612V636 M988 624H1012" stroke-width=".9"/>
+</g>
+
+<!-- Spiral galaxy, with layered arms rotating slowly around a bright core -->
+<g class="galaxy-spin">
+  <g fill="none" stroke="url(#galaxyArm)" stroke-linecap="round">
+    <path d="M475 346 C420 260 296 260 280 354 C268 438 382 485 469 420 C545 364 505 263 425 236 C344 210 267 262 245 327" stroke-width="40" opacity=".33"/>
+    <path d="M475 346 C536 414 644 428 679 350 C714 265 617 208 526 254 C443 297 445 401 520 445 C597 489 682 447 701 380" stroke-width="30" opacity=".34"/>
+    <path d="M475 346 C433 294 372 298 350 344 C332 391 390 433 442 399 C490 368 469 319 431 306" stroke-width="12" opacity=".56"/>
+  </g>
+  <g fill="none" stroke="#E8DDEB" stroke-linecap="round">
+    <path d="M475 346 C402 268 300 299 295 365 C290 428 386 458 451 411" stroke-width="2.2" opacity=".30"/>
+    <path d="M475 346 C556 421 650 389 652 328 C654 269 569 229 512 272" stroke-width="1.8" opacity=".27"/>
+    <path d="M475 346 C451 316 408 320 397 350 C386 378 416 397 443 382" stroke-width="1.2" opacity=".44"/>
+  </g>
+</g>
+<circle cx="475" cy="346" r="128" fill="url(#galaxyCore)" filter="url(#wideGlow)" class="galaxy-core"/>
+<circle cx="475" cy="346" r="20" fill="url(#galaxyCore)" filter="url(#softGlow)" class="galaxy-core"/>
+<circle cx="475" cy="346" r="3.2" fill="#FFF9FF" class="galaxy-core"/>
+<path d="M432 346H518 M475 303V389" stroke="#F2EAF4" stroke-opacity=".20" stroke-width="1"/>
+
+<!-- Ringed planet: rear ring, shaded sphere, then front ring segment -->
+<ellipse cx="1090" cy="346" rx="236" ry="71" transform="rotate(-17 1090 346)"
+         fill="none" stroke="#A99CAE" stroke-opacity=".22" stroke-width="16"/>
+<ellipse cx="1090" cy="346" rx="224" ry="63" transform="rotate(-17 1090 346)"
+         fill="none" stroke="url(#planetRing)" stroke-width="4.5"/>
+<circle cx="1090" cy="346" r="151" fill="url(#planetSurface)"/>
+<g clip-path="url(#planetClip)" opacity=".42">
+  <path d="M922 255 C1020 230 1120 270 1260 230" fill="none" stroke="#F5EDF6" stroke-width="20" opacity=".20"/>
+  <path d="M912 318 C1010 282 1150 355 1284 292" fill="none" stroke="#D3C5D8" stroke-width="13" opacity=".18"/>
+  <path d="M925 397 C1030 365 1160 432 1265 382" fill="none" stroke="#F4EAF4" stroke-width="9" opacity=".16"/>
+  <path d="M940 458 C1050 420 1150 490 1250 447" fill="none" stroke="#130F1A" stroke-width="24" opacity=".36"/>
+  <circle cx="1034" cy="286" r="27" fill="none" stroke="#F5EEF7" stroke-width="1.4" opacity=".24"/>
+  <circle cx="1150" cy="404" r="38" fill="none" stroke="#0A0810" stroke-width="1.6" opacity=".25"/>
+  <circle cx="1130" cy="276" r="8" fill="#EEE8F0" opacity=".20"/>
+</g>
+<circle cx="1090" cy="346" r="151" fill="none" stroke="#E8DFEA" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M951 275 C988 206 1095 173 1172 223" fill="none" stroke="#F5EEF7" stroke-opacity=".22" stroke-width="3" class="planet-light"/>
+<path d="M884 394 C956 470 1195 492 1285 375" fill="none" stroke="url(#planetRing)" stroke-width="10" opacity=".78"/>
+<ellipse cx="1090" cy="346" rx="235" ry="70" transform="rotate(-17 1090 346)"
+         fill="none" stroke="url(#planetRing)" stroke-width="2.3" opacity=".82"/>
+
+<!-- Small moon and its orbit -->
+<ellipse cx="1090" cy="346" rx="292" ry="212" transform="rotate(18 1090 346)"
+         fill="none" stroke="#A99CAE" stroke-opacity=".12" stroke-width="1.1" stroke-dasharray="3 12"/>
+<circle cx="824" cy="214" r="22" fill="#292332" stroke="#D8D1DA" stroke-opacity=".56" stroke-width="1.2"/>
+<path d="M810 207 C817 193 836 190 847 202 C834 196 823 204 820 218 C818 226 820 231 824 235 C808 231 802 220 810 207Z"
+      fill="#BFB3C7" opacity=".62"/>
+<circle cx="818" cy="207" r="2.4" fill="#EEE8F0" opacity=".36"/>
+<circle cx="834" cy="222" r="3.2" fill="#09070E" opacity=".34"/>
+
+<!-- Fine dust filaments in front of the nebula -->
+<g fill="#D8D1DA">
+  <circle class="dust-a" cx="650" cy="202" r="2.1"/>
+  <circle class="dust-b" cx="712" cy="468" r="1.8"/>
+  <circle class="dust-a" cx="760" cy="298" r="1.5"/>
+  <circle class="dust-b" cx="330" cy="460" r="1.7"/>
+  <circle class="dust-a" cx="580" cy="540" r="1.3"/>
+  <circle class="dust-b" cx="920" cy="540" r="1.8"/>
+</g>
+
+<!-- A single slow comet crosses the upper field -->
+<g class="comet">
+  <path d="M0 0 L-170 42" stroke="url(#cometTail)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M0 0 L-95 24" stroke="#F7F1FA" stroke-opacity=".42" stroke-width="1"/>
+  <circle cx="0" cy="0" r="4.2" fill="#FFF" filter="url(#softGlow)"/>
+  <circle cx="0" cy="0" r="1.8" fill="#FFF"/>
+</g>
+
+<!-- Obsidian vignette and restrained frame -->
+<rect width="1400" height="700" fill="none" stroke="#05040A" stroke-width="56" opacity=".24"/>
 <rect x="1" y="1" width="1398" height="698" rx="22"
-      fill="none" stroke="#D8D1DA" stroke-opacity=".27" stroke-width="1.2"/>
-<path d="M34 84 V34 H84 M1316 34 H1366 V84 M34 616 V666 H84 M1316 666 H1366 V616"
-      fill="none" stroke="#D8D1DA" stroke-opacity=".18" stroke-width="1"/>
+      fill="none" stroke="#D8D1DA" stroke-opacity=".22" stroke-width="1.2"/>
+<path d="M32 88V32H88 M1312 32H1368V88 M32 612V668H88 M1312 668H1368V612"
+      fill="none" stroke="#D8D1DA" stroke-opacity=".22" stroke-width="1.1"/>
 </svg>
