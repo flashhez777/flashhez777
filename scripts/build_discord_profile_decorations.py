@@ -335,9 +335,6 @@ def validate_embedded_profile_avatar(
             f"{svg_path.name}: expected exactly one embedded {clip_id} WebP portrait."
         )
     match = matches[0]
-        raise RuntimeError(
-            f"{svg_path.name}: missing embedded {clip_id} WebP portrait."
-        )
     try:
         embedded = base64.b64decode(match.group(1), validate=True)
     except ValueError as exc:
