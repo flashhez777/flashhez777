@@ -117,7 +117,7 @@ class ProfileDecorationTests(unittest.TestCase):
                 self.assertIn("shadowPortraitOverlay", ids)
                 source = svg_path.read_text(encoding="utf-8")
                 self.assertIn('fill="url(#shadowPortraitOverlay)"', source)
-                self.assertIn('fill="url(#shadowFont)"', source)
+                self.assertEqual(source.count('fill="url(#shadowFont)"'), 3)
                 self.assertIn("#E53B56", source)
                 self.assertIn("github.com/ItzMeShadow999", source)
 

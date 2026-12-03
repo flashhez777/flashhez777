@@ -103,7 +103,7 @@
   <circle cx="142" cy="181" r="75" fill="none" stroke="url(#shadowAccent)" stroke-width="1.1" stroke-dasharray="2 13" opacity=".48"><animateTransform attributeName="transform" type="rotate" from="360 142 181" to="0 142 181" dur="27s" repeatCount="indefinite"/></circle>
   <rect x="443" y="119" width="82" height="23" rx="11.5" fill="#641226" fill-opacity=".24" stroke="url(#shadowAccent)" stroke-opacity=".84" stroke-width="1"/>
   <text x="484" y="137" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" letter-spacing="2.3" fill="url(#shadowFont)" font-weight="600" font-style="normal">OWNER</text>
-  <text x="484" y="204" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="52" letter-spacing="1" fill="#641226" font-weight="600" font-style="normal">Shadow</text>
+  <text x="484" y="204" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="52" letter-spacing="1" fill="url(#shadowFont)" font-weight="600" font-style="normal">Shadow</text>
   <text x="484" y="239" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" letter-spacing="1.1" fill="url(#shadowFont)" font-weight="600" font-style="normal">github.com/ItzMeShadow999</text>
   <path d="M258 276H710" stroke="#F6A2B0" stroke-opacity=".24"/>
   </g>
