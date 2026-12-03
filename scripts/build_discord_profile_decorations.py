@@ -281,24 +281,73 @@ def validate_rocky_avatar_asset(avatar_path: Path) -> None:
             )
 
 
-def validate_embedded_rocky_avatar(svg_path: Path, avatar_path: Path) -> None:
-    """Require the SVG to embed the exact verified local avatar asset."""
+def validate_profile_avatar_asset(avatar_path: Path, minimum_dimension: int = 64) -> None:
+    """Validate a local profile portrait before embedding or composing it."""
+    if not avatar_path.is_file():
+        raise FileNotFoundError(f"Profile avatar asset is missing: {avatar_path}")
+    try:
+        with Image.open(avatar_path) as avatar:
+            if avatar.format != "WEBP":
+                raise RuntimeError(
+                    f"{avatar_path.name}: expected WebP, got {avatar.format}"
+                )
+            if avatar.width < minimum_dimension or avatar.height < minimum_dimension:
+                raise RuntimeError(
+                    f"{avatar_path.name}: image is too small: "
+                    f"{avatar.width}x{avatar.height}; expected at least "
+                    f"{minimum_dimension}x{minimum_dimension}"
+                )
+            avatar.load()
+            rgba = avatar.convert("RGBA")
+            if rgba.getchannel("A").getextrema() == (0, 0):
+                raise RuntimeError(f"{avatar_path.name}: image is fully transparent.")
+    except OSError as exc:
+        raise RuntimeError(f"{avatar_path.name}: invalid or unreadable WebP image.") from exc
+
+
+def validate_rocky_avatar_asset(avatar_path: Path) -> None:
+    """Require Rocky's restored full-resolution blue avatar."""
+    validate_profile_avatar_asset(avatar_path, minimum_dimension=256)
+    with Image.open(avatar_path) as avatar:
+        red, _green, blue = ImageStat.Stat(avatar.convert("RGB")).mean
+        if blue <= red:
+            raise RuntimeError(
+                "Rocky avatar no longer appears blue; refusing to publish a "
+                "mistakenly desaturated or replaced portrait."
+            )
+
+
+def validate_embedded_profile_avatar(
+    svg_path: Path,
+    avatar_path: Path,
+    clip_id: str,
+) -> None:
+    """Require an SVG to embed the exact verified local profile portrait."""
     svg_text = svg_path.read_text(encoding="utf-8")
     match = re.search(
-        r'<image href="data:image/webp;base64,([A-Za-z0-9+/=]+)"[^>]*clip-path="url\(#rockyClip\)"',
+        rf'<image href="data:image/webp;base64,([A-Za-z0-9+/=]+)"[^>]*clip-path="url\(#{{re.escape(clip_id)}}\)"',
         svg_text,
     )
     if not match:
-        raise RuntimeError(f"{svg_path.name}: missing embedded Rocky WebP portrait.")
+        raise RuntimeError(
+            f"{svg_path.name}: missing embedded {clip_id} WebP portrait."
+        )
     try:
         embedded = base64.b64decode(match.group(1), validate=True)
     except ValueError as exc:
-        raise RuntimeError(f"{svg_path.name}: invalid Rocky avatar data URI.") from exc
+        raise RuntimeError(
+            f"{svg_path.name}: invalid {clip_id} avatar data URI."
+        ) from exc
     if embedded != avatar_path.read_bytes():
         raise RuntimeError(
-            f"{svg_path.name}: embedded Rocky portrait does not match "
+            f"{svg_path.name}: embedded {clip_id} portrait does not match "
             f"{avatar_path.name}."
         )
+
+
+def validate_embedded_rocky_avatar(svg_path: Path, avatar_path: Path) -> None:
+    """Backward-compatible wrapper for the Rocky portrait validator."""
+    validate_embedded_profile_avatar(svg_path, avatar_path, "rockyClip")
 
 def render_layout(
     layout: dict,
@@ -326,7 +375,16 @@ def render_layout(
         ring_apng = temp_dir / "wept-silver-ring.png"
         import cairosvg
         cairosvg.svg2png(url=str(svg_path), write_to=str(base_png))
-        validate_embedded_rocky_avatar(svg_path, ASSETS / "rockykln-avatar.webp")
+        for avatar_name, clip_id in (
+            ("shadow-avatar.webp", "shadowClip"),
+            ("wept-avatar.webp", "weptClip"),
+            ("rockykln-avatar.webp", "rockyClip"),
+        ):
+            validate_embedded_profile_avatar(
+                svg_path,
+                ASSETS / avatar_name,
+                clip_id,
+            )
         build_silver_ring_apng(ring_apng, temp_dir)
 
         shadow_x, shadow_y, shadow_size = positions["shadow"]
@@ -418,6 +476,8 @@ def main() -> None:
         if not path.is_file():
             raise FileNotFoundError(f"{name} Discord decoration is missing: {path}")
 
+    validate_profile_avatar_asset(ASSETS / "shadow-avatar.webp")
+    validate_profile_avatar_asset(ASSETS / "wept-avatar.webp")
     validate_rocky_avatar_asset(ASSETS / "rockykln-avatar.webp")
     metadata = {name: apng_metadata(path) for name, path in sources.items()}
     for name, (frames, loops, duration, width, height) in metadata.items():

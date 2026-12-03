@@ -10,6 +10,8 @@ on:
       - "assets/flash-badgemaxxer-credits.svg"
       - "assets/flash-badgemaxxer-credits-mobile.svg"
       - "assets/rockykln-avatar.webp"
+      - "assets/wept-avatar.webp"
+      - "assets/shadow-avatar.webp"
       - "scripts/test_discord_profile_decorations.py"
       - "assets/flash-fallen-angel-background.webp"
 

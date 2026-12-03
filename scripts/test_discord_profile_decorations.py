@@ -13,6 +13,11 @@ from PIL import Image, ImageStat
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 AVATAR = ASSETS / "rockykln-avatar.webp"
+PROFILE_AVATARS = {
+    "shadowClip": ASSETS / "shadow-avatar.webp",
+    "weptClip": ASSETS / "wept-avatar.webp",
+    "rockyClip": AVATAR,
+}
 SVG_FILES = (
     ASSETS / "flash-badgemaxxer-credits.svg",
     ASSETS / "flash-badgemaxxer-credits-mobile.svg",
@@ -26,21 +31,30 @@ BUILDER = ROOT / "scripts" / "build_discord_profile_decorations.py"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 
-def embedded_rocky_avatar(svg_path: Path) -> bytes:
+def embedded_profile_avatar(svg_path: Path, clip_id: str) -> bytes:
     root = ET.parse(svg_path).getroot()
     images = [
         element for element in root.iter(SVG_NS + "image")
-        if element.get("clip-path") == "url(#rockyClip)"
+        if element.get("clip-path") == f"url(#{clip_id})"
     ]
     if len(images) != 1:
-        raise AssertionError(f"{svg_path.name}: expected one Rocky portrait, found {len(images)}")
+        raise AssertionError(
+            f"{svg_path.name}: expected one {clip_id} portrait, found {len(images)}"
+        )
     href = images[0].get("href") or images[0].get("{http://www.w3.org/1999/xlink}href")
     if not href or not href.startswith("data:image/webp;base64,"):
-        raise AssertionError(f"{svg_path.name}: Rocky portrait is not an embedded WebP.")
+        raise AssertionError(
+            f"{svg_path.name}: {clip_id} portrait is not an embedded WebP."
+        )
     return base64.b64decode(href.split(",", 1)[1], validate=True)
 
 
-class RockyDecorationTests(unittest.TestCase):
+def embedded_rocky_avatar(svg_path: Path) -> bytes:
+    """Retain the original Rocky test helper name."""
+    return embedded_profile_avatar(svg_path, "rockyClip")
+
+
+class ProfileDecorationTests(unittest.TestCase):
     def test_source_avatar_is_full_resolution_blue_webp(self) -> None:
         self.assertTrue(AVATAR.is_file(), "Rocky source avatar is missing.")
         with Image.open(AVATAR) as avatar:
@@ -73,6 +87,66 @@ class RockyDecorationTests(unittest.TestCase):
                 self.assertNotIn("rockyAsh", text)
                 self.assertIn('stroke="url(#rockyBlue)"', text)
 
+    def test_shadow_and_wept_source_avatars_are_valid_and_match_both_svgs(self) -> None:
+        for clip_id, avatar_path in (
+            ("shadowClip", PROFILE_AVATARS["shadowClip"]),
+            ("weptClip", PROFILE_AVATARS["weptClip"]),
+        ):
+            with self.subTest(profile=clip_id):
+                with Image.open(avatar_path) as avatar:
+                    self.assertEqual(avatar.format, "WEBP")
+                    self.assertGreaterEqual(avatar.width, 64)
+                    self.assertGreaterEqual(avatar.height, 64)
+                    self.assertNotEqual(avatar.convert("RGBA").getchannel("A").getextrema(), (0, 0))
+                source_bytes = avatar_path.read_bytes()
+                for svg_path in SVG_FILES:
+                    with self.subTest(svg=svg_path.name):
+                        self.assertEqual(
+                            embedded_profile_avatar(svg_path, clip_id),
+                            source_bytes,
+                        )
+
+    def test_shadow_has_garnet_portrait_overlay_and_gradient_typography(self) -> None:
+        for svg_path in SVG_FILES:
+            with self.subTest(svg=svg_path.name):
+                root = ET.parse(svg_path).getroot()
+                ids = {node.get("id") for node in root.iter() if node.get("id")}
+                self.assertIn("shadowAccent", ids)
+                self.assertIn("shadowFont", ids)
+                self.assertIn("shadowCardOverlay", ids)
+                self.assertIn("shadowPortraitOverlay", ids)
+                source = svg_path.read_text(encoding="utf-8")
+                self.assertIn('fill="url(#shadowPortraitOverlay)"', source)
+                self.assertIn('fill="url(#shadowFont)"', source)
+                self.assertIn("#E53B56", source)
+                self.assertIn("github.com/ItzMeShadow999", source)
+
+    def test_wept_has_pearl_lavender_portrait_overlay_and_gradient_typography(self) -> None:
+        for svg_path in SVG_FILES:
+            with self.subTest(svg=svg_path.name):
+                root = ET.parse(svg_path).getroot()
+                ids = {node.get("id") for node in root.iter() if node.get("id")}
+                self.assertIn("weptAccent", ids)
+                self.assertIn("weptFont", ids)
+                self.assertIn("weptCardOverlay", ids)
+                self.assertIn("weptPortraitOverlay", ids)
+                source = svg_path.read_text(encoding="utf-8")
+                self.assertIn('fill="url(#weptPortraitOverlay)"', source)
+                self.assertIn('fill="url(#weptFont)"', source)
+                self.assertIn("#D5B8DE", source)
+
+    def test_original_shadow_and_wept_collectible_decorations_are_kept_in_the_build_pipeline(self) -> None:
+        builder_source = BUILDER.read_text(encoding="utf-8")
+        workflow_source = (ROOT / ".github" / "workflows" / "fetch-shadow-discord-decoration.yml").read_text(encoding="utf-8")
+        for profile in ("Shadow", "wept", "rockykln"):
+            self.assertIn(f'"{profile}"', builder_source)
+        self.assertIn("[1:v]", builder_source)
+        self.assertIn("[2:v]", builder_source)
+        self.assertIn("[3:v]", builder_source)
+        self.assertIn("collectibles-shop/1144058844004233369/animated", workflow_source)
+        self.assertIn("collectibles-shop/1538991362601656420/animated", workflow_source)
+        self.assertIn("collectibles-shop/1207047808838799410/animated", workflow_source)
+
     def test_svg_ids_are_unique(self) -> None:
         for svg_path in SVG_FILES:
             with self.subTest(svg=svg_path.name):
@@ -88,6 +162,7 @@ class RockyDecorationTests(unittest.TestCase):
         self.assertNotIn("desaturate_rocky_portrait", source)
         self.assertIn("validate_rocky_avatar_asset", source)
         self.assertIn("validate_embedded_rocky_avatar", source)
+        self.assertIn("validate_embedded_profile_avatar", source)
 
     def test_card_source_retains_rocky_blue_text_and_palette(self) -> None:
         for svg_path in SVG_FILES:
