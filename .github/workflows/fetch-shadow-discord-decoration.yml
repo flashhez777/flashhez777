@@ -66,7 +66,7 @@ jobs:
           file "$RUNNER_TEMP/wept-discord-decoration.png"
           file "$RUNNER_TEMP/rocky-discord-decoration.png"
 
-      - name: Build synchronized 30 fps desktop and mobile APNGs
+      - name: Build 30 fps APNG masters and compact 12 fps animated WebP previews
         shell: bash
         run: |
           set -euo pipefail

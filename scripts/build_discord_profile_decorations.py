@@ -23,6 +23,8 @@ ASSETS = ROOT / "assets"
 FPS = 30
 MAX_OUTPUT_BYTES = 90 * 1024 * 1024
 RING_SOURCE_FRAMES = FPS
+WEBP_FPS = 12
+WEBP_QUALITY = 20
 
 LAYOUTS = (
     {
@@ -114,6 +116,77 @@ def inspect_apng(path: Path, expected_dimensions: tuple[int, int], expected_fram
         raise RuntimeError(f"{path.name}: expected infinite loop (0), got {loops}")
     if len(data) > MAX_OUTPUT_BYTES:
         raise RuntimeError(f"{path.name}: unexpectedly large output ({len(data)} bytes)")
+
+
+
+def inspect_animated_webp(
+    path: Path,
+    expected_dimensions: tuple[int, int],
+    expected_frames: int,
+    expected_duration_ms: int,
+) -> None:
+    """Validate animated WebP dimensions, looping, frame count and total timing."""
+    with Image.open(path) as image:
+        if image.format != "WEBP":
+            raise RuntimeError(f"{path.name}: expected animated WebP, got {image.format}")
+        if image.size != expected_dimensions:
+            raise RuntimeError(
+                f"{path.name}: expected {expected_dimensions}, got {image.size}"
+            )
+        if getattr(image, "n_frames", 1) != expected_frames:
+            raise RuntimeError(
+                f"{path.name}: expected {expected_frames} frames, "
+                f"got {getattr(image, 'n_frames', 1)}"
+            )
+        if int(image.info.get("loop", -1)) != 0:
+            raise RuntimeError(f"{path.name}: expected an infinite WebP loop")
+
+    data = path.read_bytes()
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise RuntimeError(f"{path.name}: invalid WebP RIFF header")
+
+    offset = 12
+    frame_durations: list[int] = []
+    animation_loop = None
+    saw_end = False
+    while offset + 8 <= len(data):
+        chunk_type = data[offset : offset + 4]
+        chunk_length = int.from_bytes(data[offset + 4 : offset + 8], "little")
+        payload_start = offset + 8
+        payload_end = payload_start + chunk_length
+        if payload_end > len(data):
+            raise RuntimeError(f"{path.name}: truncated {chunk_type!r} chunk")
+        payload = data[payload_start:payload_end]
+        if chunk_type == b"ANIM":
+            if len(payload) < 6:
+                raise RuntimeError(f"{path.name}: invalid ANIM control chunk")
+            animation_loop = int.from_bytes(payload[4:6], "little")
+        elif chunk_type == b"ANMF":
+            if len(payload) < 16:
+                raise RuntimeError(f"{path.name}: invalid ANMF frame chunk")
+            frame_durations.append(int.from_bytes(payload[12:15], "little"))
+        elif chunk_type == b"XEND":
+            saw_end = True
+            break
+        offset = payload_end + (chunk_length & 1)
+
+    if animation_loop != 0:
+        raise RuntimeError(f"{path.name}: missing infinite-loop ANIM control chunk")
+    if len(frame_durations) != expected_frames:
+        raise RuntimeError(
+            f"{path.name}: expected {expected_frames} ANMF chunks, "
+            f"got {len(frame_durations)}"
+        )
+    actual_duration_ms = sum(frame_durations)
+    if abs(actual_duration_ms - expected_duration_ms) > 50:
+        raise RuntimeError(
+            f"{path.name}: expected about {expected_duration_ms} ms, "
+            f"got {actual_duration_ms} ms"
+        )
+    if path.stat().st_size > 2 * 1024 * 1024:
+        raise RuntimeError(
+            f"{path.name}: animated WebP exceeds the 2 MiB profile-asset budget"
+        )
 
 
 def draw_silver_ring_frame(index: int, total: int, size: int = 288) -> Image.Image:
@@ -291,10 +364,40 @@ def render_layout(
 
     dimensions = svg_dimensions(svg_path)
     inspect_apng(output_path, dimensions, frame_count)
+
+    # GitHub and mobile README previews use a smaller animated WebP derivative.
+    # The lossless 30 fps APNG master remains alongside the 12 fps WebP preview.
+    webp_output_path = output_path.with_suffix(".webp")
+    webp_command = [
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(output_path),
+        "-vf", f"fps={WEBP_FPS}",
+        "-c:v", "libwebp_anim",
+        "-lossless", "0",
+        "-q:v", str(WEBP_QUALITY),
+        "-compression_level", "6",
+        "-loop", "0",
+        "-an",
+        str(webp_output_path),
+    ]
+    subprocess.run(webp_command, check=True)
+    webp_frame_count = round(duration_ms * WEBP_FPS / 1000)
+    inspect_animated_webp(
+        webp_output_path,
+        dimensions,
+        webp_frame_count,
+        duration_ms,
+    )
+
     print(
         f"{output_path.relative_to(ROOT)}: {output_path.stat().st_size:,} bytes, "
-        f"{dimensions[0]}x{dimensions[1]}, {frame_count} frames, "
-        f"{duration_ms / 1000:g}s seamless loop"
+        f"{dimensions[0]}x{dimensions[1]}, {frame_count} frames at {FPS} fps"
+    )
+    print(
+        f"{webp_output_path.relative_to(ROOT)}: "
+        f"{webp_output_path.stat().st_size:,} bytes, "
+        f"{dimensions[0]}x{dimensions[1]}, {webp_frame_count} frames "
+        f"at {WEBP_FPS} fps, {duration_ms / 1000:g}s seamless loop"
     )
 
 

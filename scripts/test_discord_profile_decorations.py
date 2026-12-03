@@ -17,6 +17,11 @@ SVG_FILES = (
     ASSETS / "flash-badgemaxxer-credits.svg",
     ASSETS / "flash-badgemaxxer-credits-mobile.svg",
 )
+WEBP_FILES = (
+    (ASSETS / "flash-badgemaxxer-credits-animated.webp", (1400, 340)),
+    (ASSETS / "flash-badgemaxxer-credits-mobile-animated.webp", (780, 1050)),
+)
+README = ROOT / "README.md"
 BUILDER = ROOT / "scripts" / "build_discord_profile_decorations.py"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
@@ -92,6 +97,31 @@ class RockyDecorationTests(unittest.TestCase):
                 self.assertEqual(source.count('fill="url(#rockyBlueFont)"'), 3)
                 self.assertIn("#55B9FF", source)
                 self.assertIn("github.com/Rockykln", source)
+
+
+    def test_desktop_and_mobile_animated_webp_assets_are_valid(self) -> None:
+        for path, expected_size in WEBP_FILES:
+            with self.subTest(asset=path.name):
+                self.assertTrue(path.is_file(), f"Animated WebP is missing: {path.name}")
+                self.assertLess(path.stat().st_size, 2 * 1024 * 1024)
+                with Image.open(path) as image:
+                    self.assertEqual(image.format, "WEBP")
+                    self.assertEqual(image.size, expected_size)
+                    self.assertEqual(image.n_frames, 180)
+                    self.assertEqual(image.info.get("loop"), 0)
+
+        builder_source = BUILDER.read_text(encoding="utf-8")
+        self.assertIn("WEBP_FPS = 12", builder_source)
+        self.assertIn("WEBP_QUALITY = 20", builder_source)
+        self.assertIn("libwebp_anim", builder_source)
+        self.assertIn("inspect_animated_webp", builder_source)
+
+    def test_readme_uses_corrected_animated_webp_assets(self) -> None:
+        source = README.read_text(encoding="utf-8")
+        self.assertIn('src="./assets/flash-badgemaxxer-credits-animated.webp"', source)
+        self.assertIn('srcset="./assets/flash-badgemaxxer-credits-mobile-animated.webp"', source)
+        self.assertNotIn('src="./assets/flash-badgemaxxer-credits-animated.png"', source)
+
 
 
 if __name__ == "__main__":
