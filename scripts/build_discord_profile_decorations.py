@@ -324,10 +324,11 @@ def validate_embedded_profile_avatar(
 ) -> None:
     """Require an SVG to embed the exact verified local profile portrait."""
     svg_text = svg_path.read_text(encoding="utf-8")
+    pattern = (
         r'<image href="data:image/webp;base64,([A-Za-z0-9+/=]+)"'
-        r'[^>]*clip-path="url\\(#' + re.escape(clip_id) + r'\\)"',
-        svg_text,
+        r'[^>]*clip-path="url\\(#' + re.escape(clip_id) + r'\\)"'
     )
+    match = re.search(pattern, svg_text)
     if not match:
         raise RuntimeError(
             f"{svg_path.name}: missing embedded {clip_id} WebP portrait."
