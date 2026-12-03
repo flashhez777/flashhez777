@@ -150,7 +150,7 @@
   </circle>
   <path d="M670 111 H882" stroke="#f4f1f7" stroke-opacity=".13"/>
   <rect x="752" y="80" width="48" height="23" rx="11.5" fill="#665476" fill-opacity=".32" stroke="url(#weptAccent)" stroke-opacity=".90" stroke-width="1"/>
-  <text x="776" y="95.5" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8" font-weight="600" letter-spacing="2" fill="#665476" font-style="normal">DEV</text>
+  <text x="776" y="95.5" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8" font-weight="600" letter-spacing="2" fill="url(#weptFont)" font-style="normal">DEV</text>
   <text x="776" y="164" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="45" letter-spacing="1.1" fill="url(#weptFont)" font-weight="600" font-style="normal">wept</text>
   
   </g>

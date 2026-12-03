@@ -132,7 +132,7 @@ class ProfileDecorationTests(unittest.TestCase):
                 self.assertIn("weptPortraitOverlay", ids)
                 source = svg_path.read_text(encoding="utf-8")
                 self.assertIn('fill="url(#weptPortraitOverlay)"', source)
-                self.assertIn('fill="url(#weptFont)"', source)
+                self.assertEqual(source.count('fill="url(#weptFont)"'), 2)
                 self.assertIn("#D5B8DE", source)
 
     def test_original_shadow_and_wept_collectible_decorations_are_kept_in_the_build_pipeline(self) -> None:
