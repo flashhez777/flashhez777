@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="340" viewBox="0 0 1400 340" role="img" aria-labelledby="title desc" style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;">
 <title id="title">Profile cards</title>
-<desc id="desc">Static vector preview of the Shadow, wept, and rockykln profile credit cards. Rocky’s original 460 by 460 full-color blue GitHub avatar is embedded directly, with a restrained blue tint overlay, electric-blue card frame and animated blue orbit accents.</desc>
+<desc id="desc">Static vector preview of the Shadow, wept, and rockykln profile credit cards. Rocky’s original 460 by 460 full-color blue GitHub avatar is embedded directly, with a restrained blue tint overlay, electric-blue card frame, blue-gradient Rocky name, handle and DEV label, and animated blue orbit accents.</desc>
 <style>/* FLASH_SVG_REDUCED_MOTION_V1 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -12,6 +12,12 @@
   <linearGradient id="rockyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#82D5FF"/>
     <stop offset="48%" stop-color="#218BE8"/>
+    <stop offset="100%" stop-color="#0755A7"/>
+  </linearGradient>
+  <linearGradient id="rockyBlueFont" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#B8E8FF"/>
+    <stop offset="38%" stop-color="#55B9FF"/>
+    <stop offset="72%" stop-color="#1685E8"/>
     <stop offset="100%" stop-color="#0755A7"/>
   </linearGradient>
   <linearGradient id="rockyBlueOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -132,8 +138,8 @@
   </circle>
   <path d="M1122 111 H1334" stroke="#52B4FF" stroke-opacity=".28"/>
   <rect x="1204" y="80" width="48" height="23" rx="11.5" fill="#0D5EA8" fill-opacity=".36" stroke="url(#rockyBlue)" stroke-opacity=".96" stroke-width="1"/>
-  <text x="1228" y="95.5" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8" font-weight="600" letter-spacing="2" fill="#D7EEFF" font-style="normal">DEV</text>
-  <text x="1228" y="164" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="43" letter-spacing=".8" fill="#D7EEFF" font-weight="600" font-style="normal">rockykln</text>
-  <text x="1228" y="194" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" letter-spacing="1.05" fill="#8CCBFF" font-weight="600" font-style="normal">github.com/Rockykln</text>
+  <text x="1228" y="95.5" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8" font-weight="600" letter-spacing="2" fill="url(#rockyBlueFont)" font-style="normal">DEV</text>
+  <text x="1228" y="164" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="43" letter-spacing=".8" fill="url(#rockyBlueFont)" font-weight="600" font-style="normal">rockykln</text>
+  <text x="1228" y="194" text-anchor="middle" font-family="'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" letter-spacing="1.05" fill="url(#rockyBlueFont)" font-weight="600" font-style="normal">github.com/Rockykln</text>
   </g>
 </svg>
