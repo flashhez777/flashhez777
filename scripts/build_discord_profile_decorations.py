@@ -2,12 +2,13 @@
 """Build a synchronized, self-contained animated GitHub profile card.
 
 Composites the original Discord APNG decorations for Shadow, wept and rockyln.
-The additional silver orbit around wept is a crisp ring-only animation: no
-crystal, flame, haze or fog layers are added to that profile.
+Rocky’s full-color blue avatar and the blue SVG overlay are retained; this
+build never desaturates or recolors Rocky’s portrait or decoration.
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import math
 import re
 import struct
@@ -15,7 +16,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -183,43 +184,48 @@ def svg_dimensions(svg_path: Path) -> tuple[int, int]:
     return int(match.group(1)), int(match.group(2))
 
 
-def desaturate_rocky_portrait(base_png: Path, layout_name: str) -> None:
-    """Remove blue chroma from Rocky's circular portrait, preserving the card frame."""
-    positions = {
-        "desktop": (978, 108, 116),
-        "mobile": (74, 783, 136),
-    }
+def validate_rocky_avatar_asset(avatar_path: Path) -> None:
+    """Reject the old tiny/broken avatar and ensure the restored blue portrait is usable."""
+    if not avatar_path.is_file():
+        raise FileNotFoundError(f"Rocky avatar asset is missing: {avatar_path}")
+    with Image.open(avatar_path) as avatar:
+        if avatar.format != "WEBP":
+            raise RuntimeError(f"Rocky avatar must be WebP, got {avatar.format}")
+        if avatar.width < 256 or avatar.height < 256:
+            raise RuntimeError(
+                f"Rocky avatar is too small: {avatar.width}x{avatar.height}; "
+                "expected at least 256x256"
+            )
+        avatar.load()
+        rgba = avatar.convert("RGBA")
+        if rgba.getchannel("A").getextrema() == (0, 0):
+            raise RuntimeError("Rocky avatar is fully transparent.")
+        red, _green, blue = ImageStat.Stat(rgba.convert("RGB")).mean
+        if blue <= red:
+            raise RuntimeError(
+                "Rocky avatar no longer appears blue; refusing to publish a "
+                "mistakenly desaturated or replaced portrait."
+            )
+
+
+def validate_embedded_rocky_avatar(svg_path: Path, avatar_path: Path) -> None:
+    """Require the SVG to embed the exact verified local avatar asset."""
+    svg_text = svg_path.read_text(encoding="utf-8")
+    match = re.search(
+        r'<image href="data:image/webp;base64,([A-Za-z0-9+/=]+)"[^>]*clip-path="url\(#rockyClip\)"',
+        svg_text,
+    )
+    if not match:
+        raise RuntimeError(f"{svg_path.name}: missing embedded Rocky WebP portrait.")
     try:
-        x, y, size = positions[layout_name]
-    except KeyError as exc:
-        raise ValueError(f"Unknown profile layout: {layout_name}") from exc
-
-    avatar_asset = ASSETS / "rockykln-avatar.webp"
-    if not avatar_asset.is_file():
-        raise FileNotFoundError(f"Rocky avatar asset is missing: {avatar_asset}")
-    with Image.open(avatar_asset) as avatar_source:
-        avatar_alpha = avatar_source.convert("RGBA").getchannel("A")
-        if avatar_alpha.getextrema() == (0, 0):
-            print(f"{layout_name}: Rocky avatar is fully transparent; keeping its portrait slot clear.")
-            return
-
-    with Image.open(base_png) as source:
-        canvas = source.convert("RGBA")
-
-    if x < 0 or y < 0 or x + size > canvas.width or y + size > canvas.height:
+        embedded = base64.b64decode(match.group(1), validate=True)
+    except ValueError as exc:
+        raise RuntimeError(f"{svg_path.name}: invalid Rocky avatar data URI.") from exc
+    if embedded != avatar_path.read_bytes():
         raise RuntimeError(
-            f"{layout_name}: Rocky portrait bounds {(x, y, size)} exceed "
-            f"the rendered SVG canvas {canvas.size}"
+            f"{svg_path.name}: embedded Rocky portrait does not match "
+            f"{avatar_path.name}."
         )
-
-    bounds = (x, y, x + size, y + size)
-    portrait = canvas.crop(bounds).convert("RGB")
-    neutral = ImageOps.grayscale(portrait).convert("RGB")
-    circular_mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(circular_mask).ellipse((0, 0, size - 1, size - 1), fill=255)
-    canvas.paste(neutral, (x, y), circular_mask)
-    canvas.save(base_png, format="PNG")
-
 
 def render_layout(
     layout: dict,
@@ -247,7 +253,7 @@ def render_layout(
         ring_apng = temp_dir / "wept-silver-ring.png"
         import cairosvg
         cairosvg.svg2png(url=str(svg_path), write_to=str(base_png))
-        desaturate_rocky_portrait(base_png, layout['name'])
+        validate_embedded_rocky_avatar(svg_path, ASSETS / "rockykln-avatar.webp")
         build_silver_ring_apng(ring_apng, temp_dir)
 
         shadow_x, shadow_y, shadow_size = positions["shadow"]
@@ -267,7 +273,7 @@ def render_layout(
             (
                 f"[1:v]setpts=PTS*{playback_factors['Shadow']:.9f},scale={shadow_size}:{shadow_size}:flags=lanczos[shadow];"
                 f"[2:v]setpts=PTS*{playback_factors['wept']:.9f},scale={wept_size}:{wept_size}:flags=lanczos[wept];"
-                f"[3:v]setpts=PTS*{playback_factors['rockykln']:.9f},scale={rocky_size}:{rocky_size}:flags=lanczos,hue=s=0[rocky];"
+                f"[3:v]setpts=PTS*{playback_factors['rockykln']:.9f},scale={rocky_size}:{rocky_size}:flags=lanczos[rocky];"
                 f"[4:v]scale={ring_size}:{ring_size}:flags=lanczos,format=rgba[ring];"
                 f"[0:v][shadow]overlay=x={shadow_x}:y={shadow_y}[a];"
                 f"[a][wept]overlay=x={wept_x}:y={wept_y}[b];"
@@ -309,6 +315,7 @@ def main() -> None:
         if not path.is_file():
             raise FileNotFoundError(f"{name} Discord decoration is missing: {path}")
 
+    validate_rocky_avatar_asset(ASSETS / "rockykln-avatar.webp")
     metadata = {name: apng_metadata(path) for name, path in sources.items()}
     for name, (frames, loops, duration, width, height) in metadata.items():
         print(f"{name} source: {frames} frames / {duration} ms / {width}x{height} / infinite loop")

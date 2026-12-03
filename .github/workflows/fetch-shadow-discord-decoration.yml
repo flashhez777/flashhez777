@@ -9,6 +9,8 @@ on:
       - "scripts/build_discord_profile_decorations.py"
       - "assets/flash-badgemaxxer-credits.svg"
       - "assets/flash-badgemaxxer-credits-mobile.svg"
+      - "assets/rockykln-avatar.webp"
+      - "scripts/test_discord_profile_decorations.py"
       - "assets/flash-fallen-angel-background.webp"
 
 permissions:
@@ -38,6 +40,14 @@ jobs:
           . .venv/bin/activate
           python -m pip install --upgrade pip
           python -m pip install Pillow CairoSVG
+
+      - name: Validate Rocky portrait and profile decoration sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          python -m py_compile scripts/build_discord_profile_decorations.py
+          python scripts/test_discord_profile_decorations.py
 
       - name: Download the original Discord collectible animations
         shell: bash

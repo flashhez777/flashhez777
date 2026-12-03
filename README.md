@@ -27,6 +27,7 @@
     <img src="./assets/flash-badgemaxxer-credits-animated.png" width="100%" alt="Animated Discord profile decorations for Shadow, wept and rockykln, including Shadow's digital frame and Wept's butterfly collectible" />
   </picture>
   <sub>Responsive animated Discord decoration cards · <a href="./assets/flash-badgemaxxer-credits-animated.png">Desktop APNG</a> · <a href="./assets/flash-badgemaxxer-credits-mobile-animated.png">Mobile APNG</a> · <a href="./assets/flash-badgemaxxer-credits.svg">Desktop SVG</a> · <a href="./assets/flash-badgemaxxer-credits-mobile.svg">Mobile SVG</a></sub>
+  <p><sub>Rockykln’s original 460 × 460 full-color blue GitHub avatar is preserved in both layouts, with a subtle blue portrait overlay, electric-blue orbit and matching card accents. The APNG generator validates the source and never desaturates Rocky’s portrait or decoration.</sub></p>
 </div>
 
 <p align="center">
