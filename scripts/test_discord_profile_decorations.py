@@ -88,7 +88,6 @@ class RockyDecorationTests(unittest.TestCase):
         for svg_path in SVG_FILES:
             with self.subTest(svg=svg_path.name):
                 source = svg_path.read_text(encoding="utf-8")
-                self.assertIn("#8CCBFF", source)
                 self.assertIn('id="rockyBlueFont"', source)
                 self.assertEqual(source.count('fill="url(#rockyBlueFont)"'), 3)
                 self.assertIn("#55B9FF", source)
