@@ -324,8 +324,8 @@ def validate_embedded_profile_avatar(
 ) -> None:
     """Require an SVG to embed the exact verified local profile portrait."""
     svg_text = svg_path.read_text(encoding="utf-8")
-    match = re.search(
-        rf'<image href="data:image/webp;base64,([A-Za-z0-9+/=]+)"[^>]*clip-path="url\(#{{re.escape(clip_id)}}\)"',
+        r'<image href="data:image/webp;base64,([A-Za-z0-9+/=]+)"'
+        r'[^>]*clip-path="url\\(#' + re.escape(clip_id) + r'\\)"',
         svg_text,
     )
     if not match:
