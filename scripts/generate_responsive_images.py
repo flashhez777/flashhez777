@@ -3,6 +3,9 @@
 
 The native 4K Orbiter poster is retained as the final fallback. The animated
 Badgemaxxer WebP keeps its original frame count, frame durations and loop.
+
+The responsive-images GitHub Actions workflow runs this generator on source
+asset changes and commits the resulting derivatives to the main branch.
 """
 
 from __future__ import annotations
