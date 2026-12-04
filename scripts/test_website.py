@@ -129,8 +129,12 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("@media (max-width: 980px)", css)
         self.assertIn("@media (max-width: 720px)", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
-        self.assertIn("--onyx: #08090C", css)
-        self.assertIn("--garnet:", css)
+        self.assertIn("--onyx: #040914", css)
+        theme = (ROOT / "assets/origin-system-theme.css").read_text(encoding="utf-8")
+        orbiter = (ROOT / "assets/warframe-orbiter-ui.css").read_text(encoding="utf-8")
+        self.assertIn("--void-black:#040914", theme)
+        self.assertIn("--wf-energy:#42CFEA", orbiter)
+        self.assertIn("--wf-gold:#D5BB7A", orbiter)
 
     def test_origin_system_motion_is_adaptive_accessible_and_local(self) -> None:
         css = (ROOT / "assets/origin-system-motion.css").read_text(encoding="utf-8")
