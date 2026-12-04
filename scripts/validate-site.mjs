@@ -15,7 +15,7 @@ const REQUIRED = [
   "assets/origin-system-motion.js", "package.json",
   "scripts/dev-server.mjs", "scripts/build-site.mjs",
   "scripts/node-site.test.mjs", "scripts/render_orbiter_motion.py", ".github/workflows/orbiter-motion.yml", "data/live-telemetry.json",
-  "assets/origin-orbiter-video.js", "assets/origin-system-vibrance.css"
+  "assets/origin-orbiter-video.js"
 ];
 
 function assert(condition, message) {
@@ -28,12 +28,11 @@ export async function validateSite(root = ROOT) {
     await access(resolve(project, relativePath));
   }
 
-  const [html, svg, heroCss, motionCss, vibranceCss, packageText, manifestText] = await Promise.all([
+  const [html, svg, heroCss, motionCss, packageText, manifestText] = await Promise.all([
     readFile(resolve(project, "index.html"), "utf8"),
     readFile(resolve(project, "assets/flash-fallen-hero.svg"), "utf8"),
     readFile(resolve(project, "assets/flash-fallen-hero.css"), "utf8"),
     readFile(resolve(project, "assets/origin-system-motion.css"), "utf8"),
-    readFile(resolve(project, "assets/origin-system-vibrance.css"), "utf8"),
     readFile(resolve(project, "package.json"), "utf8"),
     readFile(resolve(project, "site.webmanifest"), "utf8")
   ]);
@@ -76,7 +75,6 @@ export async function validateSite(root = ROOT) {
   for (const marker of [
     "./assets/flash-fallen-hero.css",
     "./assets/origin-system-motion.css",
-    "./assets/origin-system-vibrance.css",
     "./script.js",
     "./assets/origin-system-motion.js",
     "default-src 'self'",
@@ -109,7 +107,7 @@ export async function validateSite(root = ROOT) {
   const orbiterController = await readFile(resolve(project, "assets/origin-orbiter-video.js"), "utf8");
   assert(orbiterController.includes("iframe.orbiter-svg-player") && orbiterController.includes("IntersectionObserver"),
     "The Orbiter iframe must use visibility-aware playback.");
-  assert(vibranceCss.includes("--origin-cyan: #22D3EE") && vibranceCss.includes("--origin-violet: #A78BFA"),
+  assert(motionCss.includes("--origin-cyan: #22D3EE") && motionCss.includes("--origin-violet: #A78BFA"),
     "The saturated Origin System palette is missing.");
   assert(heroCss.includes(".orbiter-svg-player"),
     "The Orbiter SVG iframe styling is missing.");
