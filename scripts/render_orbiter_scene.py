@@ -443,50 +443,109 @@ def add_canopy_glass(mat: bpy.types.Material) -> None:
 
 
 def animate_loop() -> None:
-    """Create a seamless 2-second loop of hologram, rings, distant craft and console power."""
+    """Create a six-second seamless loop with slow orbital, hologram and camera motion."""
     scene = bpy.context.scene
     scene.frame_start = 1
-    scene.frame_end = 48
+    scene.frame_end = 144
     scene.render.fps = 24
     scene.render.fps_base = 1.0
 
-    def animate_rotation(object_name: str, axis: int = 2, revolutions: float = 1.0) -> None:
+    def add_cycles(action_owner: bpy.types.ID, data_path: str, indices: tuple[int, ...]) -> None:
+        animation_data = getattr(action_owner, "animation_data", None)
+        action = animation_data.action if animation_data else None
+        if not action:
+            return
+        for fcurve in action.fcurves:
+            if fcurve.data_path == data_path and fcurve.array_index in indices:
+                for key in fcurve.keyframe_points:
+                    key.interpolation = "LINEAR"
+                fcurve.modifiers.new("CYCLES")
+
+    def animate_rotation(object_name: str, axis: int = 2, revolutions: float = 0.15) -> None:
         obj = bpy.data.objects.get(object_name)
         if obj is None:
             return
-        obj.rotation_euler[axis] = 0.0
+        base_angle = obj.rotation_euler[axis]
         obj.keyframe_insert(data_path="rotation_euler", frame=1, index=axis)
-        obj.rotation_euler[axis] = math.tau * revolutions
-        obj.keyframe_insert(data_path="rotation_euler", frame=49, index=axis)
-        if obj.animation_data and obj.animation_data.action:
-            for fc in obj.animation_data.action.fcurves:
-                if fc.data_path == "rotation_euler" and fc.array_index == axis:
-                    for key in fc.keyframe_points:
-                        key.interpolation = "LINEAR"
-                    fc.modifiers.new("CYCLES")
+        obj.rotation_euler[axis] = base_angle + math.tau * revolutions
+        obj.keyframe_insert(data_path="rotation_euler", frame=145, index=axis)
+        add_cycles(obj, "rotation_euler", (axis,))
 
-    animate_rotation("Navigation altar outer rim", 2, 1.0)
-    animate_rotation("Holographic longitude ring", 1, 1.0)
-    animate_rotation("Holographic tilted ring", 2, -1.0)
-    animate_rotation("Floating navigation globe", 2, 0.5)
-    animate_rotation("Vast clouded blue planet beyond the canopy", 2, 0.012)
+    # Measured motion keeps the hologram legible and the deck calm rather than spinning rapidly.
+    animate_rotation("Navigation altar outer rim", 2, 0.12)
+    animate_rotation("Holographic longitude ring", 1, 0.20)
+    animate_rotation("Holographic tilted ring", 2, -0.15)
+    animate_rotation("Floating navigation globe", 2, 0.075)
+    animate_rotation("Vast clouded blue planet beyond the canopy", 2, 0.006)
 
+    # Gentle vertical hologram hover.
+    globe = bpy.data.objects.get("Floating navigation globe")
+    if globe is not None:
+        base_z = globe.location.z
+        for frame, offset in ((1, 0.0), (37, 0.10), (73, 0.0), (109, -0.10), (145, 0.0)):
+            globe.location.z = base_z + offset
+            globe.keyframe_insert(data_path="location", frame=frame, index=2)
+        add_cycles(globe, "location", (2,))
+        if globe.animation_data and globe.animation_data.action:
+            for fcurve in globe.animation_data.action.fcurves:
+                if fcurve.data_path == "location" and fcurve.array_index == 2:
+                    for key in fcurve.keyframe_points:
+                        key.interpolation = "BEZIER"
+                        key.handle_left_type = "AUTO"
+                        key.handle_right_type = "AUTO"
+
+    # Three distant craft drift through a small, loop-safe formation.
     for name in ("Void skiff A formation root", "Void skiff B formation root", "Void skiff C formation root"):
         obj = bpy.data.objects.get(name)
         if obj is None:
             continue
-        base = obj.location.x
-        for frame, offset in ((1, 0.0), (13, 0.18), (25, 0.0), (37, -0.18), (49, 0.0)):
-            obj.location.x = base + offset
+        base_x = obj.location.x
+        for frame, offset in ((1, 0.0), (37, 0.28), (73, 0.0), (109, -0.28), (145, 0.0)):
+            obj.location.x = base_x + offset
             obj.keyframe_insert(data_path="location", frame=frame, index=0)
+        add_cycles(obj, "location", (0,))
         if obj.animation_data and obj.animation_data.action:
-            for fc in obj.animation_data.action.fcurves:
-                if fc.data_path == "location" and fc.array_index == 0:
-                    for key in fc.keyframe_points:
+            for fcurve in obj.animation_data.action.fcurves:
+                if fcurve.data_path == "location" and fcurve.array_index == 0:
+                    for key in fcurve.keyframe_points:
                         key.interpolation = "BEZIER"
                         key.handle_left_type = "AUTO"
                         key.handle_right_type = "AUTO"
-                    fc.modifiers.new("CYCLES")
+
+    # A very small camera float creates parallax without changing the composition.
+    camera = bpy.data.objects.get("Orbiter bridge cinematic camera")
+    if camera is not None:
+        base_location = camera.location.copy()
+        for frame, dx, dz in (
+            (1, 0.0, 0.0), (37, 0.045, 0.025), (73, 0.0, 0.0),
+            (109, -0.045, -0.025), (145, 0.0, 0.0)
+        ):
+            camera.location = base_location + Vector((dx, 0.0, dz))
+            camera.keyframe_insert(data_path="location", frame=frame)
+        add_cycles(camera, "location", (0, 1, 2))
+        if camera.animation_data and camera.animation_data.action:
+            for fcurve in camera.animation_data.action.fcurves:
+                if fcurve.data_path == "location":
+                    for key in fcurve.keyframe_points:
+                        key.interpolation = "BEZIER"
+                        key.handle_left_type = "AUTO"
+                        key.handle_right_type = "AUTO"
+
+    # The starboard cyan bounce breathes subtly with the navigation globe.
+    light = bpy.data.objects.get("Starboard cyan bounce")
+    if light is not None and light.type == "LIGHT":
+        base_energy = light.data.energy
+        for frame, multiplier in ((1, 1.0), (37, 1.12), (73, 1.0), (109, 0.92), (145, 1.0)):
+            light.data.energy = base_energy * multiplier
+            light.data.keyframe_insert(data_path="energy", frame=frame)
+        add_cycles(light.data, "energy", (0,))
+        if light.data.animation_data and light.data.animation_data.action:
+            for fcurve in light.data.animation_data.action.fcurves:
+                if fcurve.data_path == "energy":
+                    for key in fcurve.keyframe_points:
+                        key.interpolation = "BEZIER"
+                        key.handle_left_type = "AUTO"
+                        key.handle_right_type = "AUTO"
 
     scene.frame_set(1)
 
@@ -496,15 +555,17 @@ def configure_scene(output: Path) -> None:
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys() else "BLENDER_EEVEE"
     scene.render.resolution_x = 3840
     scene.render.resolution_y = 2160
+    scene.render.pixel_aspect_x = 1.0
+    scene.render.pixel_aspect_y = 1.0
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.frame_start = 1
-    scene.frame_end = 48
+    scene.frame_end = 144
     scene.render.fps = 24
     scene.render.image_settings.color_mode = "RGB"
     scene.render.image_settings.color_depth = "8"
     scene.render.film_transparent = False
-    scene.render.image_settings.compression = 18
+    scene.render.image_settings.compression = 12
     scene.render.filepath = str(output)
     scene.render.use_file_extension = True
     if hasattr(scene.render, "threads_mode"):
@@ -512,7 +573,7 @@ def configure_scene(output: Path) -> None:
     scene.render.threads = max(1, min(8, os.cpu_count() or 4))
 
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
-        scene.eevee.taa_render_samples = 48
+        scene.eevee.taa_render_samples = 128
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "use_gtao"):
         scene.eevee.use_gtao = True
         scene.eevee.gtao_distance = 3.0
@@ -641,11 +702,12 @@ def configure_scene(output: Path) -> None:
     camera_data = bpy.data.cameras.new("Orbiter bridge cinematic camera")
     camera = bpy.data.objects.new("Orbiter bridge cinematic camera", camera_data)
     bpy.context.collection.objects.link(camera)
-    camera.location = (0.0, -18.2, 5.3)
+    camera.location = (0.0, -21.2, 5.3)
     target = Vector((0.0, 7.5, 4.6))
     camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
-    camera_data.lens = 34.0
+    camera_data.lens = 38.0
     camera_data.sensor_width = 36.0
+    camera_data.sensor_fit = "HORIZONTAL"
     scene.camera = camera
 
     # Filmic highlight roll-off and restrained fog glow.
@@ -694,13 +756,23 @@ def main() -> int:
     scene.render.ffmpeg.codec = "H264"
     ffmpeg_settings = scene.render.ffmpeg
     rate_factors = ffmpeg_settings.bl_rna.properties["constant_rate_factor"].enum_items.keys()
-    if "MEDIUM" in rate_factors:
+    if "HIGH" in rate_factors:
+        ffmpeg_settings.constant_rate_factor = "HIGH"
+    elif "MEDIUM" in rate_factors:
         ffmpeg_settings.constant_rate_factor = "MEDIUM"
     presets = ffmpeg_settings.bl_rna.properties["ffmpeg_preset"].enum_items.keys()
-    if "GOOD" in presets:
+    if "BEST" in presets:
+        ffmpeg_settings.ffmpeg_preset = "BEST"
+    elif "GOOD" in presets:
         ffmpeg_settings.ffmpeg_preset = "GOOD"
+    if hasattr(ffmpeg_settings, "video_bitrate"):
+        ffmpeg_settings.video_bitrate = 32000
+    if hasattr(ffmpeg_settings, "maxrate"):
+        ffmpeg_settings.maxrate = 48000
+    if hasattr(ffmpeg_settings, "buffersize"):
+        ffmpeg_settings.buffersize = 64000
     if hasattr(ffmpeg_settings, "gopsize"):
-        ffmpeg_settings.gopsize = 24
+        ffmpeg_settings.gopsize = 48
     scene.render.filepath = str(args.video.resolve())
     scene.frame_set(1)
     bpy.ops.render.render(animation=True)

@@ -30,7 +30,7 @@ html[data-flash-time-phase="nova"] .hero-visual::after {
   object-fit:cover;
   transform-origin:50% 50%;
 }
-.hero-visual video { background:#040914; }
+.hero-visual video { background:#040914; object-fit:contain; }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual video { animation:none !important; }
 }
@@ -56,7 +56,7 @@ html[data-flash-time-phase="nova"] .hero-visual::after {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
   transition: filter .6s ease;
 }
 .orbiter-render-link:hover img,
@@ -91,3 +91,7 @@ html[data-flash-time-phase="nova"] .hero-visual::after {
   .orbiter-render-link img,
   .orbiter-render-link video { transition: none; }
 }
+
+/* Preserve the true source frame. The renderer is required to deliver square-pixel 16:9 media. */
+.orbiter-render-link img,
+.orbiter-render-link video { object-fit: contain; background: #040914; }

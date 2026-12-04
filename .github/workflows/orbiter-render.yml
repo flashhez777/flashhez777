@@ -8,6 +8,7 @@ on:
       - "scripts/activate_orbiter_hero.py"
       - "scripts/test_orbiter_activation.py"
       - "assets/flash-fallen-orbiter-reference.webp"
+      - "scripts/test_website.py"
       - ".github/workflows/orbiter-render.yml"
   workflow_dispatch:
 
@@ -22,7 +23,7 @@ jobs:
   render:
     name: Build original 4K animated Orbiter bridge with Blender
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -42,7 +43,8 @@ jobs:
 
       - name: Render native 3840x2160 Orbiter poster and seamless animation
         run: |
-          blender --background --factory-startup --threads 8 --python scripts/render_orbiter_scene.py -- --video /tmp/flash-fallen-orbiter-4k.mp4 --poster /tmp/flash-fallen-orbiter-poster.png
+          blender --background --factory-startup --threads 8 --python scripts/render_orbiter_scene.py -- --video /tmp/flash-fallen-orbiter-raw.mp4 --poster /tmp/flash-fallen-orbiter-poster.png
+          ffmpeg -hide_banner -y -i /tmp/flash-fallen-orbiter-raw.mp4 -map 0:v:0 -an -vf "setsar=1" -r 24 -c:v libx264 -preset slow -crf 16 -profile:v high -level:v 5.1 -pix_fmt yuv420p -fps_mode cfr -movflags +faststart /tmp/flash-fallen-orbiter-4k.mp4
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
@@ -64,17 +66,32 @@ jobs:
           print(f"Native 4K poster: {poster_webp.stat().st_size:,} bytes")
           print(f"Animated 4K video: {video.stat().st_size:,} bytes")
           PY
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of json /tmp/flash-fallen-orbiter-4k.mp4 > /tmp/orbiter-video.json
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,sample_aspect_ratio,display_aspect_ratio,nb_read_frames,duration,bit_rate -of json /tmp/flash-fallen-orbiter-4k.mp4 > /tmp/orbiter-video.json
           python3 - <<'PY'
           import json
           from pathlib import Path
+
           stream = json.loads(Path("/tmp/orbiter-video.json").read_text())["streams"][0]
-          if stream.get("codec_name") != "h264" or stream.get("width") != 3840 or stream.get("height") != 2160:
-              raise SystemExit(f"Unexpected video stream: {stream}")
-          if stream.get("r_frame_rate") != "24/1":
-              raise SystemExit(f"Unexpected animation frame rate: {stream.get('r_frame_rate')}")
+          requirements = {
+              "codec_name": "h264",
+              "width": 3840,
+              "height": 2160,
+              "r_frame_rate": "24/1",
+              "pix_fmt": "yuv420p",
+              "sample_aspect_ratio": "1:1",
+              "display_aspect_ratio": "16:9",
+          }
+          for key, expected in requirements.items():
+              if stream.get(key) != expected:
+                  raise SystemExit(f"Invalid 4K Orbiter video: {key}={stream.get(key)!r}; expected {expected!r}.")
+          if int(stream.get("nb_read_frames", 0)) != 144:
+              raise SystemExit(f"Expected 144 animation frames; got {stream.get('nb_read_frames')}.")
+          if float(stream.get("duration", 0)) < 5.9:
+              raise SystemExit(f"Animation is too short: {stream.get('duration')} seconds.")
+          if int(stream.get("bit_rate", 0)) < 2_500_000:
+              raise SystemExit(f"Video bitrate is unexpectedly low: {stream.get('bit_rate')}.")
           Path("assets/flash-fallen-orbiter-4k.mp4").write_bytes(Path("/tmp/flash-fallen-orbiter-4k.mp4").read_bytes())
-          print(f"Verified H.264 4K loop at {stream['r_frame_rate']}.")
+          print("Verified native 3840x2160, square-pixel, 16:9 H.264 animation: 144 frames at 24 FPS, high-quality CRF 16.");
           PY
 
       - name: Activate native 4K Orbiter hero in the website
