@@ -70,6 +70,8 @@ class WebsiteTests(unittest.TestCase):
             "assets/flash-fallen-hero.svg",
             "assets/flash-fallen-orbiter-reference.webp",
             "assets/flash-fallen-orbiter-4k.svg",
+            "assets/flash-fallen-orbiter-4k.mp4",
+            "assets/flash-fallen-orbiter-poster.webp",
             "assets/origin-system-motion.css", "assets/origin-system-motion.js",
             "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "package.json",
             "scripts/dev-server.mjs", "scripts/validate-site.mjs",
@@ -142,6 +144,9 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("<foreignObject", svg)
         self.assertIn("<xhtml:video", svg)
         self.assertIn("./flash-fallen-orbiter-4k.mp4", svg)
+        self.assertIn("./flash-fallen-orbiter-poster.webp", svg)
+        self.assertTrue((ROOT / "assets/flash-fallen-orbiter-4k.mp4").is_file())
+        self.assertTrue((ROOT / "assets/flash-fallen-orbiter-poster.webp").is_file())
         workflow = (ROOT / ".github/workflows/orbiter-motion.yml").read_text(encoding="utf-8")
         renderer = (ROOT / "scripts/render_orbiter_motion.py").read_text(encoding="utf-8")
         self.assertIn("render_orbiter_motion.py", workflow)

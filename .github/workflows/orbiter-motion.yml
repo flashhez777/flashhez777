@@ -44,6 +44,7 @@ jobs:
             --source assets/flash-fallen-orbiter-reference.webp \
             --video assets/flash-fallen-orbiter-4k.mp4 \
             --poster assets/flash-fallen-orbiter-poster.webp \
+            --svg assets/flash-fallen-orbiter-4k.svg \
             --work /tmp/flash-orbiter-render
 
       - name: Point the website and README at the 4K poster
@@ -79,6 +80,10 @@ jobs:
         run: |
           test -s assets/flash-fallen-orbiter-4k.mp4
           test -s assets/flash-fallen-orbiter-poster.webp
+          test -s assets/flash-fallen-orbiter-4k.svg
+          grep -q 'href="./flash-fallen-orbiter-poster.webp"' assets/flash-fallen-orbiter-4k.svg
+          grep -q 'src="./flash-fallen-orbiter-4k.mp4"' assets/flash-fallen-orbiter-4k.svg
+          grep -q 'width="3840" height="2160"' assets/flash-fallen-orbiter-4k.svg
           ffprobe -v error -select_streams v:0 -count_frames \
             -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,sample_aspect_ratio,display_aspect_ratio,nb_read_frames,duration \
             -of json assets/flash-fallen-orbiter-4k.mp4
@@ -90,7 +95,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/flash-fallen-orbiter-4k.mp4 assets/flash-fallen-orbiter-poster.webp index.html README.md
+          git add assets/flash-fallen-orbiter-4k.mp4 assets/flash-fallen-orbiter-poster.webp assets/flash-fallen-orbiter-4k.svg index.html README.md
           if git diff --cached --quiet; then
             echo "The 4K Orbiter hero is already current."
           else

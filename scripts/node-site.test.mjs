@@ -38,7 +38,10 @@ test("local preview serves the static site and same-origin assets", async (t) =>
   assert.match(orbiterSvg.headers.get("content-security-policy") || "", /frame-ancestors 'self'/);
   assert.match(orbiterSvg.headers.get("content-security-policy") || "", /media-src 'self' data:/);
   assert.match(orbiterSvg.headers.get("content-security-policy") || "", /style-src 'self' 'unsafe-inline'/);
-  assert.match(await orbiterSvg.text(), /<foreignObject[\s\S]*<xhtml:video/);
+  const orbiterSvgText = await orbiterSvg.text();
+  assert.match(orbiterSvgText, /<foreignObject[\s\S]*<xhtml:video/);
+  assert.match(orbiterSvgText, /\.\/flash-fallen-orbiter-4k\.mp4/);
+  assert.match(orbiterSvgText, /\.\/flash-fallen-orbiter-poster\.webp/);
 
   const languages = await fetch(base + "/profile-3d-contrib/profile-languages.svg");
   assert.equal(languages.status, 200);
@@ -46,11 +49,12 @@ test("local preview serves the static site and same-origin assets", async (t) =>
   assert.match(await languages.text(), /LANGUAGE PROFILE|Repository Language Profile/i);
 
   const orbiterVideo = await fetch(base + "/assets/flash-fallen-orbiter-4k.mp4");
-  if (orbiterVideo.status === 200) {
-    assert.match(orbiterVideo.headers.get("content-type") || "", /video\/mp4/);
-  } else {
-    assert.equal(orbiterVideo.status, 404);
-  }
+  assert.equal(orbiterVideo.status, 200);
+  assert.match(orbiterVideo.headers.get("content-type") || "", /video\/mp4/);
+
+  const orbiterPoster = await fetch(base + "/assets/flash-fallen-orbiter-poster.webp");
+  assert.equal(orbiterPoster.status, 200);
+  assert.match(orbiterPoster.headers.get("content-type") || "", /image\/webp/);
 
   const telemetry = await fetch(base + "/data/live-telemetry.json");
   assert.equal(telemetry.status, 200);

@@ -9,6 +9,8 @@ const REQUIRED = [
   "site.webmanifest", "assets/flash-fallen-hero.svg",
   "assets/flash-fallen-orbiter-reference.webp",
   "assets/flash-fallen-orbiter-4k.svg",
+  "assets/flash-fallen-orbiter-4k.mp4",
+  "assets/flash-fallen-orbiter-poster.webp",
   "assets/flash-fallen-hero.css", "assets/origin-system-motion.css",
   "assets/origin-system-motion.js", "package.json",
   "scripts/dev-server.mjs", "scripts/build-site.mjs",
@@ -94,6 +96,8 @@ export async function validateSite(root = ROOT) {
     "The Orbiter SVG must expose its HTML5 video player.");
   assert(orbiterSvg.includes("./flash-fallen-orbiter-4k.mp4"),
     "The Orbiter SVG must reference the same-origin MP4 asset.");
+  assert(orbiterSvg.includes("./flash-fallen-orbiter-poster.webp"),
+    "The Orbiter SVG must reference the 4K WebP poster.");
   assert(heroCss.includes(".orbiter-svg-player"),
     "The Orbiter SVG iframe styling is missing.");
   for (const marker of [

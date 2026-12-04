@@ -111,7 +111,46 @@ def make_overlay_frame(frame: int, output: Path, stars: list[tuple[float, float,
     Image.alpha_composite(glow, base).save(output, "PNG", compress_level=1)
 
 
-def render(source: Path, video: Path, poster: Path, work: Path) -> dict[str, object]:
+def make_svg_player(poster: Path, svg_path: Path) -> None:
+    """Create the SVG wrapper for the separate, byte-identical MP4 and 4K poster."""
+    if not poster.is_file():
+        raise RuntimeError(f"Missing Orbiter poster: {poster}")
+    document = """<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xhtml="http://www.w3.org/1999/xhtml"
+     width="3840" height="2160" viewBox="0 0 3840 2160"
+     preserveAspectRatio="xMidYMid meet"
+     role="img" aria-labelledby="orbiter-title orbiter-description">
+  <title id="orbiter-title">FLASH — 4K Animated Orbiter Bridge</title>
+  <desc id="orbiter-description">A 4K SVG video player. It plays the original H.264 video at native 3840 by 2160 dimensions without re-encoding. Its 4K WebP poster remains visible when reduced motion is requested.</desc>
+  <metadata>4K UHD; 16:9; H.264; 24 FPS; 144 frames; six-second seamless loop. The MP4 and poster are separate same-origin assets to avoid duplicate media storage.</metadata>
+  <style>
+    @media (prefers-reduced-motion: reduce) { foreignObject { display: none; } }
+  </style>
+  <rect x="0" y="0" width="3840" height="2160" fill="#030916"/>
+  <image x="0" y="0" width="3840" height="2160"
+         preserveAspectRatio="xMidYMid meet"
+         href="./flash-fallen-orbiter-poster.webp"/>
+  <foreignObject x="0" y="0" width="3840" height="2160">
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
+               style="width:100%;height:100%;margin:0;padding:0;background:#030916;overflow:hidden">
+      <xhtml:video aria-label="4K animated Orbiter bridge"
+          width="3840" height="2160"
+          autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline"
+          controls="controls" preload="auto"
+          poster="./flash-fallen-orbiter-poster.webp"
+          style="display:block;width:100%;height:100%;object-fit:contain;background:#030916">
+        <xhtml:source src="./flash-fallen-orbiter-4k.mp4" type="video/mp4"/>
+      </xhtml:video>
+    </xhtml:div>
+  </foreignObject>
+</svg>
+"""
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    svg_path.write_text(document, encoding="utf-8", newline="\n")
+
+
+def render(source: Path, video: Path, poster: Path, work: Path, svg_path: Path) -> dict[str, object]:
     ffmpeg = shutil.which("ffmpeg")
     ffprobe = shutil.which("ffprobe")
     if not ffmpeg or not ffprobe:
@@ -174,9 +213,11 @@ def render(source: Path, video: Path, poster: Path, work: Path) -> dict[str, obj
         raise RuntimeError(f"Video duration unexpectedly short: {stream.get('duration')}")
     if video.stat().st_size < 100_000:
         raise RuntimeError("MP4 output unexpectedly small.")
+    make_svg_player(poster, svg_path)
     return {
-        "video": str(video), "poster": str(poster), "video_bytes": video.stat().st_size,
-        "poster_bytes": poster.stat().st_size, "stream": stream,
+        "video": str(video), "poster": str(poster), "svg": str(svg_path),
+        "video_bytes": video.stat().st_size, "poster_bytes": poster.stat().st_size,
+        "svg_bytes": svg_path.stat().st_size, "stream": stream,
         "source_size": Image.open(source).size,
         "method": "Lanczos 4K upscale + deterministic seamless motion overlays; not a native 3D render",
     }
@@ -187,10 +228,11 @@ def main() -> int:
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--poster", type=Path, required=True)
+    parser.add_argument("--svg", type=Path, required=True)
     parser.add_argument("--work", type=Path, default=Path(tempfile.gettempdir()) / "flash-orbiter-render")
     args = parser.parse_args()
     try:
-        result = render(args.source, args.video, args.poster, args.work)
+        result = render(args.source, args.video, args.poster, args.work, args.svg)
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError, KeyError) as exc:
         print(f"Orbiter render failed: {exc}", file=sys.stderr)
         return 1
