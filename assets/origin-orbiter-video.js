@@ -49,6 +49,24 @@
         const documentInsideFrame = frame.contentDocument;
         if (!documentInsideFrame) return;
 
+        const pictures = documentInsideFrame.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "picture");
+        const picture = pictures && pictures.length ? pictures[0] : null;
+        if (picture && picture.dataset.responsiveFallback !== "bound") {
+          picture.dataset.responsiveFallback = "bound";
+          const images = picture.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "img");
+          const image = images && images.length ? images[0] : null;
+          if (image) {
+            image.addEventListener("error", () => {
+              // If a responsive derivative is missing, remove candidate sources
+              // and restore the original 4K WebP rather than leaving a blank hero.
+              picture.querySelectorAll("source").forEach(source => source.remove());
+              image.removeAttribute("srcset");
+              image.removeAttribute("sizes");
+              image.src = "./flash-fallen-orbiter-poster.webp";
+            }, { once: true });
+          }
+        }
+
         const videos = documentInsideFrame.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "video");
         const video = videos && videos.length ? videos[0] : null;
         if (!video) return;
