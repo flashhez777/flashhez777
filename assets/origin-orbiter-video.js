@@ -56,14 +56,18 @@
           const images = picture.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "img");
           const image = images && images.length ? images[0] : null;
           if (image) {
-            image.addEventListener("error", () => {
+            const restoreOriginalPoster = () => {
               // If a responsive derivative is missing, remove candidate sources
               // and restore the original 4K WebP rather than leaving a blank hero.
               picture.querySelectorAll("source").forEach(source => source.remove());
               image.removeAttribute("srcset");
               image.removeAttribute("sizes");
               image.src = "./flash-fallen-orbiter-poster.webp";
-            }, { once: true });
+            };
+            image.addEventListener("error", restoreOriginalPoster, { once: true });
+            if (image.complete && image.naturalWidth === 0) {
+              restoreOriginalPoster();
+            }
           }
         }
 
