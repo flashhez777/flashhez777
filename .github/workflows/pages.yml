@@ -10,6 +10,7 @@ on:
     types:
       - profile-assets-updated
       - orbiter-assets-updated
+      - responsive-images-updated
 
 permissions:
   contents: read
