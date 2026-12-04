@@ -50,22 +50,22 @@
 }
 
 @keyframes flashCosmicWash {
-  0%, 10% { fill: #6B7CFF; }
-  33.333%, 43.333% { fill: #45D5E8; }
-  66.666%, 76.666% { fill: #D8BC76; }
-  100% { fill: #6B7CFF; }
+  0%, 10% { fill: #7A8FFF; }
+  33.333%, 43.333% { fill: #42D5E9; }
+  66.666%, 76.666% { fill: #D5BB7A; }
+  100% { fill: #7A8FFF; }
 }
 @keyframes flashCosmicStroke {
-  0%, 10% { stroke: #6B7CFF; }
-  33.333%, 43.333% { stroke: #45D5E8; }
-  66.666%, 76.666% { stroke: #D8BC76; }
-  100% { stroke: #6B7CFF; }
+  0%, 10% { stroke: #7A8FFF; }
+  33.333%, 43.333% { stroke: #42D5E9; }
+  66.666%, 76.666% { stroke: #D5BB7A; }
+  100% { stroke: #7A8FFF; }
 }
 @keyframes flashCosmicFill {
-  0%, 10% { fill: #6B7CFF; }
-  33.333%, 43.333% { fill: #45D5E8; }
-  66.666%, 76.666% { fill: #D8BC76; }
-  100% { fill: #6B7CFF; }
+  0%, 10% { fill: #7A8FFF; }
+  33.333%, 43.333% { fill: #42D5E9; }
+  66.666%, 76.666% { fill: #D5BB7A; }
+  100% { fill: #7A8FFF; }
 }
   33.333%, 43.333% { fill: #13AFD3; }
   66.666%, 76.666% { fill: #31CFFF; }
@@ -87,27 +87,27 @@
 
 
 
-html[data-flash-time-phase="void"] { --flash-phase-color: #6B7CFF; }
-html[data-flash-time-phase="aurora"] { --flash-phase-color: #45D5E8; }
-html[data-flash-time-phase="nova"] { --flash-phase-color: #D8BC76; }
+html[data-flash-time-phase="void"] { --flash-phase-color: #7A8FFF; }
+html[data-flash-time-phase="aurora"] { --flash-phase-color: #42D5E9; }
+html[data-flash-time-phase="nova"] { --flash-phase-color: #D5BB7A; }
 .hero-inline-art .energy-pulse {
-  stroke: var(--flash-phase-color, #6B7CFF);
+  stroke: var(--flash-phase-color, #7A8FFF);
   animation-name: energyPulse !important;
   transition: stroke .72s ease, filter .72s ease;
-  filter: drop-shadow(0 0 18px var(--flash-phase-color, #6B7CFF));
+  filter: drop-shadow(0 0 18px var(--flash-phase-color, #7A8FFF));
 }
 .hero-inline-art #phase-wash {
-  fill: var(--flash-phase-color, #6B7CFF);
+  fill: var(--flash-phase-color, #7A8FFF);
   animation: none !important;
   transition: fill .72s ease;
 }
 .hero-inline-art .phase-accent {
-  stroke: var(--flash-phase-color, #6B7CFF);
+  stroke: var(--flash-phase-color, #7A8FFF);
   animation: none !important;
   transition: stroke .72s ease;
 }
 .hero-inline-art #voidship circle[filter="url(#softGlow)"] {
-  fill: var(--flash-phase-color, #6B7CFF);
+  fill: var(--flash-phase-color, #7A8FFF);
   animation: none !important;
   transition: fill .72s ease;
 }
@@ -152,7 +152,7 @@ html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
   animation-iteration-count: infinite !important;
 }
 html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
-  stroke: var(--flash-phase-color, #6B7CFF) !important;
+  stroke: var(--flash-phase-color, #7A8FFF) !important;
   stroke-width: 7 !important;
 }
 html[data-flash-motion-mode="reduced"] .hero-inline-art #phase-wash,
