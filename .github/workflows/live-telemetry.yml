@@ -43,8 +43,8 @@ jobs:
 
       - name: Build live telemetry dashboard
         env:
-          PROFILE_GITHUB_TOKEN: \${{ secrets.PROFILE_GITHUB_TOKEN }}
-          GITHUB_TOKEN: \${{ secrets.PROFILE_GITHUB_TOKEN || secrets.TELEMETRY_GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_GITHUB_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN || secrets.TELEMETRY_GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: flashhez777
         run: |
           python scripts/profile_telemetry.py
