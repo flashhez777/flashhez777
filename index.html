@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/flash-fallen-hero.css">
   <link rel="stylesheet" href="./assets/stalker-red-theme.css">
+  <link rel="stylesheet" href="./assets/warframe-stalker-ui.css">
   <script src="./script.js" defer></script>
   <title>FLASH — Stalker Protocol / Red Veil</title>
 </head>
@@ -28,12 +29,17 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="page-shell">
+    <div class="orbiter-statusline" role="status" aria-label="Orbiter system status">
+      <span><i class="orbiter-status-pip" aria-hidden="true"></i> ORBITER LINK / ESTABLISHED</span>
+      <span><b class="signal-code">STALKER SIGNAL</b> // CLASSIFIED CHANNEL</span>
+      <span>LOCAL CHRONO <time id="flash-local-clock">--:--:--</time></span>
+    </div>
     <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label="FLASH home">
         <span class="brand-mark" aria-hidden="true">F</span>
         <span class="brand-copy">
           <strong>FLASH</strong>
-          <small>STALKER PROTOCOL</small>
+          <small>ORBITER // STALKER PROTOCOL</small>
         </span>
       </a>
 
@@ -42,23 +48,23 @@
       </button>
 
       <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
-        <a href="#systems">Systems</a>
-        <a href="#telemetry">Telemetry</a>
-        <a href="#work">Selected work</a>
-        <a href="#visuals">Visuals</a>
-        <a href="#lab">Development</a>
+        <a href="#systems" data-screen="operator">01 / Operator</a>
+        <a href="#telemetry" data-screen="tactical">02 / Tactical</a>
+        <a href="#work" data-screen="arsenal">03 / Arsenal</a>
+        <a href="#visuals" data-screen="codex">04 / Codex</a>
+        <a href="#lab" data-screen="foundry">05 / Foundry</a>
       </nav>
 
       <a class="header-link" href="https://github.com/flashhez777/flashhez777" rel="noopener">
-        <span>Source repository</span>
+        <span>Source archive</span>
         <span aria-hidden="true">↗</span>
       </a>
     </header>
 
     <main id="main">
-      <section class="hero-section" aria-labelledby="hero-title">
+      <section class="hero-section" data-ui-screen="navigation" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-pip"></span> INDEPENDENT SYSTEMS ENGINEERING</p>
+          <p class="eyebrow"><span class="status-pip"></span> ORBITER LINK ESTABLISHED / OPERATIVE FLASH</p>
           <h1 id="hero-title">Beyond the<br><span>visible layer.</span></h1>
           <p class="hero-lede">
             Building across operating systems, GPU and display stacks, observability,
@@ -66,8 +72,8 @@
             and an obsession with how things work underneath.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore the work <span aria-hidden="true">↘</span></a>
-            <a class="button button-quiet" href="https://github.com/flashhez777/flashhez777" rel="noopener">View source <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="#work">Open arsenal <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="https://github.com/flashhez777/flashhez777" rel="noopener">Open codex <span aria-hidden="true">↗</span></a>
           </div>
 
           <div class="hero-facts" aria-label="Engineering focus">
@@ -78,18 +84,37 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-visual-label"><span>DEEP FIELD / 001</span><span id="flash-phase-readout" class="hero-phase-readout" aria-live="off">VEIL / BLOOD</span></div>
-          <img src="./assets/flash-fallen-hero.svg" width="3840" height="2160" alt="FLASH — native 4K biomechanical space-opera scene with a gilded orbital cathedral, vast rim-lit planet, blue energy conduits, nebulae, asteroid belts and distant spacecraft">
-          <div class="hero-visual-foot"><span>OBSIDIAN · BLOOD RED · SCARLET</span><span>FIG. 01</span></div>
+          <div class="hero-visual-label"><span>MISSION NODE / VOID-01</span><span id="flash-phase-readout" class="hero-phase-readout" aria-live="off">VEIL / BLOOD</span></div>
+          <img src="./assets/flash-fallen-hero.svg" width="3840" height="2160" alt="FLASH — original 4K Stalker-inspired biomechanical void scene with an obsidian orbital cathedral, eclipsed blood-red planet, crimson energy conduits and scarlet nebulae">
+          <div class="hero-visual-foot"><span>STALKER SIGNAL / ACTIVE</span><span>VOID SECTOR · 001</span></div>
         </div>
 
         <div class="hero-bottomline">
-          <span>ENGINEERING / RESEARCH / VISUAL SYSTEMS</span>
-          <a href="#systems">Scroll to explore <span aria-hidden="true">↓</span></a>
+          <span>OPERATOR PROFILE / ENGINEERING SYSTEMS</span>
+          <a href="#systems">Access operator systems <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
-      <section class="intro-strip" id="systems" aria-labelledby="systems-title">
+ 
+      <nav class="orbiter-quicknav" aria-label="Orbiter quick navigation">
+        <a href="#telemetry">
+          <span class="quicknav-index">01</span>
+          <span class="quicknav-copy"><strong>Tactical readout</strong><small>Public telemetry / system status</small></span>
+          <span class="quicknav-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#work">
+          <span class="quicknav-index">02</span>
+          <span class="quicknav-copy"><strong>Arsenal selection</strong><small>Engineering projects / active builds</small></span>
+          <span class="quicknav-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="#visuals">
+          <span class="quicknav-index">03</span>
+          <span class="quicknav-copy"><strong>Codex archive</strong><small>Visual systems / vector assets</small></span>
+          <span class="quicknav-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <section class="intro-strip" id="systems" data-ui-screen="operator" aria-labelledby="systems-title">
         <div class="section-kicker">01 / OPERATING PRINCIPLES</div>
         <div class="intro-content">
           <div>
@@ -130,7 +155,7 @@
         </div>
       </section>
 
-      <section class="telemetry-section" id="telemetry" aria-labelledby="telemetry-title">
+      <section class="telemetry-section" id="telemetry" data-ui-screen="tactical" aria-labelledby="telemetry-title">
         <div class="section-heading">
           <div>
             <div class="section-kicker">02 / PUBLIC SIGNAL</div>
@@ -198,7 +223,7 @@
         <p class="section-footnote">This panel displays the latest committed public-data snapshot. It is not a real-time stream and does not expose private account activity.</p>
       </section>
 
-      <section class="work-section" id="work" aria-labelledby="work-title">
+      <section class="work-section" id="work" data-ui-screen="arsenal" aria-labelledby="work-title">
         <div class="section-heading">
           <div>
             <div class="section-kicker">03 / SELECTED WORK</div>
@@ -246,7 +271,7 @@
         </div>
       </section>
 
-      <section class="visual-section" id="visuals" aria-labelledby="visuals-title">
+      <section class="visual-section" id="visuals" data-ui-screen="codex" aria-labelledby="visuals-title">
         <div class="section-heading">
           <div>
             <div class="section-kicker">04 / VISUAL SYSTEMS</div>
@@ -279,7 +304,7 @@
         </div>
       </section>
 
-      <section class="lab-section" id="lab" aria-labelledby="lab-title">
+      <section class="lab-section" id="lab" data-ui-screen="foundry" aria-labelledby="lab-title">
         <div class="lab-copy">
           <div class="section-kicker">05 / DEVELOPMENT ENVIRONMENT</div>
           <h2 class="section-title" id="lab-title">Local by design.<br><em>Tested in the open.</em></h2>
@@ -311,7 +336,7 @@
         </div>
       </section>
 
-      <section class="principles-section" aria-labelledby="principles-title">
+      <section class="principles-section" data-ui-screen="protocol" aria-labelledby="principles-title">
         <div class="section-kicker">06 / ENGINEERING STANDARD</div>
         <div class="principles-head">
           <h2 class="section-title" id="principles-title">Evidence before<br><em>assumptions.</em></h2>
@@ -326,7 +351,7 @@
         </div>
       </section>
 
-      <section class="connect-section" aria-labelledby="connect-title">
+      <section class="connect-section" data-ui-screen="transmission" aria-labelledby="connect-title">
         <div class="connect-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="section-kicker">07 / CONNECTION</div>
         <h2 id="connect-title">Build something<br><em>that holds up.</em></h2>
@@ -338,10 +363,10 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-ui-screen="system-footer">
       <a class="brand footer-brand" href="#top">
         <span class="brand-mark" aria-hidden="true">F</span>
-        <span class="brand-copy"><strong>FLASH</strong><small>ONYX SYSTEMS</small></span>
+        <span class="brand-copy"><strong>FLASH</strong><small>ORBITER // STALKER PROTOCOL</small></span>
       </a>
       <p>Systems / visual engineering / independent research.</p>
       <div class="footer-links">
@@ -349,7 +374,7 @@
         <a href="https://github.com/flashhez777/flashhez777/blob/main/LICENSING.md" rel="noopener">Licensing</a>
         <a href="https://github.com/flashhez777/flashhez777/blob/main/POLICY.md" rel="noopener">Policy</a>
       </div>
-      <span class="footer-copy">© <span id="current-year">2026</span> FLASH · ONYX DARK</span>
+      <span class="footer-copy">© <span id="current-year">2026</span> FLASH · STALKER PROTOCOL</span>
     </footer>
   </div>
 </body>

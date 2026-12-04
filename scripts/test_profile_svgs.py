@@ -164,7 +164,7 @@ class RepositorySvgTests(unittest.TestCase):
     def test_void_hero_is_native_4k_vector_art_with_biomechanical_layers(self):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
         self.assertEqual((root.get("width"), root.get("height")), ("3840", "2160"))
-        for marker in ("gilded", "orbital cathedral", "energy conduits",
+        for marker in ("obsidian-armored", "orbital cathedral", "energy conduits",
                        'id="bloodMetal"', 'id="energyRed"'):
             self.assertIn(marker, source)
         self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 100)
@@ -177,13 +177,13 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertIn("animation: none !important", reduced)
         self.assertIn("#phase-wash", reduced)
 
-    def test_hero_palette_cycles_gold_blue_red_every_three_seconds(self):
+    def test_hero_palette_uses_three_stalker_red_phases(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
-        self.assertIn("@keyframes flashPaletteStroke", source)
-        self.assertIn("animation-duration: 8s, 3s", source)
-        self.assertIn("#E8B968", source)
-        self.assertIn("#58B9FF", source)
-        self.assertIn("#FF526F", source)
+        stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
+        self.assertIn("@keyframes flashPaletteStroke", stylesheet)
+        self.assertIn("flashPaletteStroke 3s linear infinite", stylesheet)
+        for color in ("#790B28", "#D3133F", "#FF3157"):
+            self.assertIn(color, stylesheet)
 
     def test_runtime_controller_syncs_wall_clock_and_adapts_performance(self):
         script = (ROOT / "script.js").read_text(encoding="utf-8")
@@ -245,6 +245,34 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertIn('"background_color": "#050204"', manifest)
         self.assertIn('"theme_color": "#050204"', manifest)
         self.assertIn("Stalker Protocol / Red Veil", manifest)
+
+    def test_orbiter_hud_design_is_applied_across_the_whole_website(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        ui = (ROOT / "assets" / "warframe-stalker-ui.css").read_text(encoding="utf-8")
+        script = (ROOT / "script.js").read_text(encoding="utf-8")
+        for marker in (
+            "orbiter-statusline", "flash-local-clock", "orbiter-quicknav",
+            'data-ui-screen="tactical"', 'data-ui-screen="arsenal"',
+            'data-ui-screen="codex"', 'data-ui-screen="foundry"',
+            "STALKER SIGNAL", "ARSENAL", "CODEX", "FOUNDRY",
+        ):
+            self.assertIn(marker, page + ui)
+        for marker in (
+            ".primary-navigation a[aria-current=\"location\"]",
+            ".orbiter-quicknav", ".telemetry-panel", ".project-card",
+            ".visual-card", ".terminal-card", ".connect-section",
+            "clip-path:", "--wf-red-hot",
+        ):
+            self.assertIn(marker, ui)
+        self.assertIn("flash-local-clock", script)
+        self.assertIn("IntersectionObserver", script)
+
+    def test_orbiter_ui_has_mobile_navigation_and_reduced_motion_support(self):
+        ui = (ROOT / "assets" / "warframe-stalker-ui.css").read_text(encoding="utf-8")
+        self.assertIn("@media (max-width:720px)", ui)
+        self.assertIn(".primary-navigation.is-open", ui)
+        self.assertIn("@media (prefers-reduced-motion:reduce)", ui)
+        self.assertIn("transition-duration:.72s !important", ui)
 
 
 if __name__ == "__main__":

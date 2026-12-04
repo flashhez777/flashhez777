@@ -20,6 +20,7 @@ on:
       - "script.js"
       - "assets/flash-fallen-hero.css"
       - "assets/stalker-red-theme.css"
+      - "assets/warframe-stalker-ui.css"
       - "favicon.svg"
       - "site.webmanifest"
       - "index.html"

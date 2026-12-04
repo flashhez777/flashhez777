@@ -197,6 +197,60 @@
 
   initAdaptiveHeroMotion();
 
+  // Orbiter HUD clock: aligned to local wall-clock second boundaries.
+  const initOrbiterHUD = () => {
+    const clock = one("#flash-local-clock");
+    const formatTime = new Intl.DateTimeFormat(undefined, {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    });
+    let clockTimer = 0;
+    const updateClock = () => {
+      if (clock) {
+        const now = new Date();
+        clock.dateTime = now.toISOString();
+        clock.textContent = formatTime.format(now);
+      }
+      window.clearTimeout(clockTimer);
+      if (!document.hidden) {
+        clockTimer = window.setTimeout(updateClock, 1000 - (Date.now() % 1000) + 5);
+      }
+    };
+    updateClock();
+    document.addEventListener("visibilitychange", () => {
+      window.clearTimeout(clockTimer);
+      if (!document.hidden) updateClock();
+    });
+
+    const navLinks = all(".primary-navigation a[href^='#']");
+    const targets = navLinks
+      .map((link) => one(link.getAttribute("href")))
+      .filter(Boolean);
+    const setActiveScreen = (id) => {
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === "#" + id) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+      document.documentElement.dataset.orbiterScreen = id;
+    };
+    if (navLinks.length && targets.length) {
+      setActiveScreen(targets[0].id);
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]) setActiveScreen(visible[0].target.id);
+        }, { rootMargin: "-25% 0px -62% 0px", threshold: [0, .15, .35, .6] });
+        targets.forEach((target) => observer.observe(target));
+      }
+    }
+  };
+
+  initOrbiterHUD();
+
   const year = one("#current-year");
   if (year) year.textContent = String(new Date().getFullYear());
 
