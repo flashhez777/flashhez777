@@ -10,7 +10,18 @@ Run from the repository root:
 npm run dev
 ~~~
 
-Open http://127.0.0.1:8000. The Node.js preview server binds to loopback by default, serves only the public website allowlist, blocks repository internals and traversal paths, disables directory listings, and sets defensive response headers. Change the port with PORT=8081 npm run dev.
+Open http://127.0.0.1:8000. The Node.js preview server binds to loopback by default, serves only the public website allowlist, blocks repository internals and traversal paths, disables directory listings, and sets defensive response headers.
+
+To change the port, use the command for your shell:
+
+~~~powershell
+$env:PORT = "8081"
+npm run dev
+~~~
+
+~~~bash
+PORT=8081 npm run dev
+~~~
 
 The site loads checked-in assets and data/live-telemetry.json through relative same-origin paths, so the static build also works under the GitHub Pages project-site path.
 
