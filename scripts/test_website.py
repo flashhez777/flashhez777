@@ -65,7 +65,7 @@ class WebsiteTests(unittest.TestCase):
         required = (
             "index.html", "styles.css", "script.js", "favicon.svg",
             "site.webmanifest", "robots.txt", "404.html",
-            ".github/workflows/orbiter-render.yml", ".github/workflows/orbiter-motion.yml", ".github/workflows/profile-3d.yml",
+            ".github/workflows/orbiter-render.yml", ".github/workflows/orbiter-motion.yml",
             "docs/WEBSITE.md", "data/live-telemetry.json",
             "assets/flash-fallen-hero.svg",
             "assets/flash-fallen-orbiter-reference.webp",
@@ -73,15 +73,13 @@ class WebsiteTests(unittest.TestCase):
             "assets/flash-fallen-orbiter-4k.mp4",
             "assets/flash-fallen-orbiter-poster.webp",
             "assets/origin-system-motion.css", "assets/origin-system-motion.js",
-            "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "package.json",
+            "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "assets/origin-system-vibrance.css", "package.json",
             "scripts/dev-server.mjs", "scripts/validate-site.mjs",
             "scripts/build-site.mjs", "scripts/node-site.test.mjs",
             "scripts/fetch_profile_languages.py", "scripts/render_profile_languages.py",
             "scripts/render_orbiter_scene.py", "scripts/render_orbiter_motion.py", "scripts/activate_orbiter_hero.py",
             "scripts/test_profile_languages.py", "scripts/test_orbiter_activation.py",
             "assets/flash-live-telemetry.svg",
-            "profile-3d-contrib/profile-fallen-silver.svg",
-            "profile-3d-contrib/profile-languages.svg",
         )
         for relative in required:
             with self.subTest(path=relative):
@@ -124,7 +122,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(self.parser.stylesheets, [
             "./styles.css", "./assets/flash-fallen-hero.css",
             "./assets/origin-system-theme.css", "./assets/warframe-orbiter-ui.css",
-            "./assets/origin-system-motion.css",
+            "./assets/origin-system-motion.css", "./assets/origin-system-vibrance.css",
         ])
         self.assertEqual(self.parser.scripts, [
             "./script.js", "./assets/origin-system-motion.js", "./assets/origin-orbiter-video.js"
@@ -155,25 +153,27 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("FRAMES = 144", renderer)
         self.assertIn("libx264", renderer)
 
-    def test_live_language_profile_and_15_minute_refresh_pipeline_are_present(self) -> None:
-        workflow = (ROOT / ".github/workflows/profile-3d.yml").read_text(encoding="utf-8")
-        self.assertIn('cron: "*/15 * * * *"', workflow)
-        self.assertIn("fetch_profile_languages.py", workflow)
-        self.assertIn("render_profile_languages.py", workflow)
-        self.assertIn("--languages-json data/profile-language-stats.json", workflow)
-        renderer = (ROOT / "scripts/render_profile_languages.py").read_text(encoding="utf-8")
-        collector = (ROOT / "scripts/fetch_profile_languages.py").read_text(encoding="utf-8")
-        self.assertIn("3840", renderer)
-        self.assertIn("GitHub REST Languages API", collector)
-        self.assertIn("public-owned-non-fork", collector)
-        self.assertIn("profile-languages.svg", (ROOT / "scripts/build-site.mjs").read_text(encoding="utf-8"))
-        self.assertIn("./profile-3d-contrib/profile-languages.svg", self.html)
+    def test_retired_contribution_svgs_are_absent_and_lazy_images_are_prioritized(self) -> None:
+        for relative in (
+            "profile-3d-contrib/profile-fallen-silver.svg",
+            "profile-3d-contrib/profile-languages.svg",
+        ):
+            self.assertFalse((ROOT / relative).exists(), f"Retired profile asset still exists: {relative}")
+        for page in ("index.html", "README.md"):
+            source = (ROOT / page).read_text(encoding="utf-8")
+            self.assertNotRegex(source, r"profile-(?:fallen-silver|languages)\\.svg|profile-3d-contrib")
+        self.assertIn('rel="preload" as="image" href="./assets/flash-fallen-orbiter-poster.webp"', self.html)
+        self.assertRegex(self.html, r'loading="lazy" decoding="async" fetchpriority="low"')
+        build = (ROOT / "scripts/build-site.mjs").read_text(encoding="utf-8")
+        self.assertNotIn("profile-3d-contrib", build)
 
     def test_4k_orbiter_video_is_reduced_motion_aware_and_built_with_blender(self) -> None:
         script = (ROOT / "assets/origin-orbiter-video.js").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion: reduce", script)
         self.assertIn("visibilitychange", script)
         self.assertIn("IntersectionObserver", script)
+        self.assertIn("iframe.orbiter-svg-player", script)
+        self.assertIn('preload = "none"', script)
         self.assertIn("video.pause()", script)
         scene = (ROOT / "scripts/render_orbiter_scene.py").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/orbiter-render.yml").read_text(encoding="utf-8")
