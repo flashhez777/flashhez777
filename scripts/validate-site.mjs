@@ -108,7 +108,7 @@ export async function validateSite(root = ROOT) {
   assert(orbiterSvg.includes('type="image/avif"') && orbiterSvg.includes('type="image/webp"'),
     "The Orbiter poster must offer AVIF and WebP responsive sources.");
   assert(orbiterSvg.includes('sizes="100vw"')
-      && orbiterSvg.includes("flash-fallen-orbiter-poster-2400.avif 2400w"),
+      && orbiterSvg.includes("flash-fallen-orbiter-poster-3840.avif 3840w"),
     "The Orbiter poster must select image width for the visible viewport.");
   const responsiveGenerator = await readFile(resolve(project, "scripts/generate_responsive_images.py"), "utf8");
   assert(responsiveGenerator.includes("quality=62") && responsiveGenerator.includes("quality=84")
