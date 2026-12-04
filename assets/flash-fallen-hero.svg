@@ -30,8 +30,10 @@
 .dust-b{animation:dustFloatB 29s ease-in-out infinite}
 .ship-glide{animation:shipGlide 46s ease-in-out infinite}
 .light-sweep{animation:lightSweep 13s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){
-.nebula-a,.nebula-b,.galaxy-spin,.galaxy-core,.star-a,.star-b,.star-c,.planet-light,.energy-pulse,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide,.light-sweep{animation:none!important}
+@media (prefers-reduced-motion: reduce) {
+.nebula-a,.nebula-b,.galaxy-spin,.galaxy-core,.star-a,.star-b,.star-c,.planet-light,.energy-pulse,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide,.light-sweep {
+  animation: none !important;
+}
 .nebula-a{opacity:.66}.nebula-b{opacity:.46}.galaxy-core{opacity:.82}
 .planet-light,.energy-pulse,.light-sweep{opacity:.62}
 animate,animateTransform{display:none!important}
