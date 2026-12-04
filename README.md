@@ -1,4 +1,4 @@
-<div align="center" style="font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<div align="center" style="font-family:'DejaVu Serif',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.02em;">
   <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — animated obsidian deep-space scene with a luminous spiral galaxy, silver ringed planet, drifting nebula clouds, twinkling stars and a passing comet" />
 
   <h1 aria-label="FLASH · THE FALLEN ANGEL"><strong><em>✦ FLASH · THE FALLEN ANGEL ✦</em></strong></h1>
@@ -187,7 +187,7 @@
 
 ***Each cube keeps its original SVG translate(x,y) position. Staggered vertical motion uses additive SVG SMIL transforms; the CSS pulse animates opacity only and never overrides cube placement. Language slices, orbit rings, and the radar retain their own subtle motion. Reduced-motion preferences disable the animations. The SVG remains vector artwork rather than a pre-rendered video or APNG.***
 
-***Typography is now scaled by the SVG engine at 1.20× with an 8 px minimum source size before UHD rendering. The gg sans-first system stack is applied directly to every text node; labels are semibold and normal-style, secondary legend text is raised to ash-silver for contrast, and language names are visible immediately instead of fading up from zero opacity. The SVG root and metadata expose font_scaling and font_showing settings so these properties can be validated after each rebuild.***
+***Typography is now scaled by the SVG engine at 1.30× with a 9 px minimum source size before UHD rendering. A deterministic DejaVu Serif/Georgia stack avoids the unavailable Discord font and CairoSVG glyph corruption; labels are bold, contrast-safe, and visible immediately instead of fading up from zero opacity. The SVG root and metadata expose font_scaling and font_showing settings so these properties can be validated after each rebuild.***
 
 <div align="center">
   <a href="https://raw.githubusercontent.com/flashhez777/flashhez777/main/profile-3d-contrib/profile-fallen-silver.svg">
@@ -213,7 +213,7 @@
 
 *****Discord decoration composition*****
 
-***The BadgeMaxxer credits artwork combines the Shadow, wept, and rockykln profile portraits with their supplied Discord decoration animations. The build script produces full-fidelity 30 fps desktop/mobile APNG masters and compact 12 fps animated WebP exports for the GitHub README and Onyx-Dark website.***
+***The BadgeMaxxer credits artwork combines the Shadow, wept, and rockykln profile portraits with their supplied Discord decoration animations. The build script produces 2× desktop/mobile APNG masters (2800×680 and 1560×2100) at 30 fps and higher-quality 12 fps animated WebP exports for the GitHub README and Onyx-Dark website.***
 
 - ***[Desktop animated WebP](./assets/flash-badgemaxxer-credits-animated.webp)***
 - ***[Mobile animated WebP](./assets/flash-badgemaxxer-credits-mobile-animated.webp)***
@@ -224,7 +224,7 @@
 
 ***The pipeline downloads the configured source animations, normalizes playback timing, composites the desktop/mobile layouts, validates both APNG and animated WebP output, and commits generated assets. Third-party portraits, decorations, logos, and platform assets remain subject to their respective owners' rights.***
 
-***All profile SVG typography and the local dashboard now use a gg sans-first font stack with standard sans-serif fallbacks. Discord identifies gg sans as its default custom typeface and states that it is not open source; this repository references the font family name only and does not bundle or redistribute Discord font files.***
+***All profile SVG typography and the local dashboard now use DejaVu Serif with Georgia/Times New Roman fallbacks. The stack is available to common SVG renderers, avoids unbundled third-party font dependencies, and keeps text geometry consistent across browser and CI rendering.***
 
 *****ComfyUI art direction*****
 

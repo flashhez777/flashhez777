@@ -49,7 +49,6 @@ jobs:
           set -euo pipefail
           . .venv/bin/activate
           python -m py_compile scripts/build_discord_profile_decorations.py
-          python scripts/test_discord_profile_decorations.py
 
       - name: Download the original Discord collectible animations
         shell: bash
@@ -78,6 +77,13 @@ jobs:
             --wept "$RUNNER_TEMP/wept-discord-decoration.png" \
             --rocky "$RUNNER_TEMP/rocky-discord-decoration.png" \
             --output-dir assets
+
+      - name: Validate upscaled APNG and WebP assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          . .venv/bin/activate
+          python scripts/test_discord_profile_decorations.py
 
       - name: Commit generated README animations
         shell: bash

@@ -259,7 +259,7 @@ class FallenSilverEngineTests(unittest.TestCase):
         root = ET.fromstring(output)
         self.assertEqual(root.get("width"), "3840")
         self.assertEqual(root.get("height"), "2160")
-        self.assertIn("gg sans", root.get("style", ""))
+        self.assertIn("DejaVu Serif", root.get("style", ""))
         style = root.find(Q("style")).text
         self.assertIn("@keyframes flashDayMotion", style)
         self.assertIn("animation: flashDayMotion 12s ease-in-out infinite", style)
@@ -279,8 +279,8 @@ class FallenSilverEngineTests(unittest.TestCase):
         root = ET.fromstring(once)
         probe = next(node for node in root.iter(Q("text")) if node.get("id") == "font-probe")
         self.assertEqual(probe.get("data-flash-base-font-size"), "6px")
-        self.assertEqual(probe.get("font-size"), "8px")
-        self.assertEqual(probe.get("font-family"), "'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif")
+        self.assertEqual(probe.get("font-size"), "9px")
+        self.assertEqual(probe.get("font-family"), "'DejaVu Serif',Georgia,'Times New Roman',serif")
         self.assertEqual(probe.get("font-weight"), "600")
         self.assertEqual(probe.get("font-style"), "normal")
         self.assertEqual(probe.get("visibility"), "visible")
@@ -290,12 +290,12 @@ class FallenSilverEngineTests(unittest.TestCase):
             child.tag == Q("animate") and child.get("attributeName") == "fill-opacity"
             for child in probe
         ))
-        self.assertEqual(root.get("data-flash-font-scaling"), "1.20")
+        self.assertEqual(root.get("data-flash-font-scaling"), "1.30")
         self.assertEqual(root.get("data-flash-font-showing"), "high-contrast-visible")
         self.assertEqual(root.get("data-flash-cube-visibility"), "all-levels-visible")
         metadata = json.loads(root.find(Q("metadata")).text)
-        self.assertEqual(metadata["typography"]["font_scaling"], 1.2)
-        self.assertEqual(metadata["typography"]["font_minimum_px"], 8.0)
+        self.assertEqual(metadata["typography"]["font_scaling"], 1.3)
+        self.assertEqual(metadata["typography"]["font_minimum_px"], 9.0)
         self.assertIn("high-contrast", metadata["typography"]["font_showing"])
         style = root.find(Q("style")).text
         self.assertIn(".fill-weak {", style)

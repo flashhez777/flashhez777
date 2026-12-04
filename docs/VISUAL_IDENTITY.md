@@ -38,36 +38,32 @@ It is intentionally more editorial and less ornament-heavy than the profile artw
 | Mauve | `#94849B` | Quiet visual accent |
 | Garnet | `#8C3E59` | Primary accent / focus detail |
 
-The website uses semantic HTML, local CSS and JavaScript, system-font fallbacks
-with `gg sans` first, responsive layouts, keyboard navigation and a
+The website uses semantic HTML, local CSS and JavaScript, a Georgia/DejaVu
+Serif type system, responsive layouts, keyboard navigation and a
 `prefers-reduced-motion` fallback. Its telemetry panel reads the committed
 public-data JSON snapshot; it does not pretend to be a private or streaming API.
 
 The static GitHub Pages site is separate from the Cloudflare Worker. The Worker
 remains a local development runtime and no hosted Worker endpoint is implied.
 
-## Discord-default typography
+## Refined gothic-serif typography
 
-Use Discord's custom **gg sans** family first wherever the viewing
-environment already provides it. The common fallback stack is
-`"gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif`. Keep UI copy,
-labels, names, headings and profile SVG text in this clean sans-serif family.
-Use normal font style; semibold weights are appropriate for labels and
-display headings, while body copy remains readable at regular weight.
+Use `Georgia, "DejaVu Serif", "Times New Roman", serif` for website copy
+and `"DejaVu Serif", Georgia, "Times New Roman", serif` for SVG artwork.
+The high-contrast serif treatment follows the supplied reference while
+keeping counters open, letter spacing controlled and small labels legible.
 
-Discord states that gg sans is not an open-source font. Do not download,
-bundle, embed, subset, convert or redistribute its font files in this
-repository. Only reference the family name. A viewer without gg sans uses
-the system fallbacks. Technical values, source snippets and telemetry
-readouts may retain an explicit monospace stack where appropriate.
+Use bold display weights and measured tracking for headings, names and
+profile labels. Reserve italics for deliberate emphasis rather than
+slanting every UI element. Avoid synthetic outlines, excessively negative
+tracking and unsupported `text-rendering: geometricPrecision` hints, which
+can corrupt glyphs in SVG rasterizers.
 
-The GitHub README is rendered by GitHub's own Markdown interface and cannot
-reliably install a custom typeface. Use plain Unicode/ASCII text rather than
-decorative Fraktur letterforms so the interface's default sans-serif remains
-in control.
-
-Official font reference:
-https://support.discord.com/hc/en-us/articles/9507780972951-gg-sans-Font-Update-FAQ
+Keep monospace for code and telemetry values. Do not load remote font files:
+the standalone site retains its restrictive content-security policy and
+works offline with installed system fonts. GitHub renders README Markdown
+inside its own interface, so apply the typography to embedded SVG artwork
+rather than assuming the Markdown page can install a font.
 
 ## Animated fallen-angel background
 
@@ -109,9 +105,8 @@ text, data or attribution.
   Those assets remain the property of their respective creators/rightsholders.
 - Use the Obsidian / Ash Silver / Fallen Garnet tokens in README assets,
   telemetry art and the local Fallen Angel desktop.
-- Use the Discord-default gg sans-first system font stack consistently;
-  do not apply blackletter fonts or artificial global italics to interface
-  copy.
+- Use the gothic-serif stack consistently for headings, labels and names;
+  keep dense copy clean and avoid excessive tracking or decorative effects.
 - Keep GitHub Actions badges dark and low-contrast. Do not include cloud
   deployment or hosted-service status badges.
 

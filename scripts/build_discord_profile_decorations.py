@@ -21,10 +21,12 @@ from PIL import Image, ImageDraw, ImageStat
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 FPS = 30
-MAX_OUTPUT_BYTES = 90 * 1024 * 1024
+MAX_OUTPUT_BYTES = 160 * 1024 * 1024
 RING_SOURCE_FRAMES = FPS
 WEBP_FPS = 12
-WEBP_QUALITY = 20
+WEBP_QUALITY = 72
+RENDER_SCALE = 2
+MAX_WEBP_BYTES = 8 * 1024 * 1024
 
 LAYOUTS = (
     {
@@ -183,7 +185,7 @@ def inspect_animated_webp(
             f"{path.name}: expected about {expected_duration_ms} ms, "
             f"got {actual_duration_ms} ms"
         )
-    if path.stat().st_size > 2 * 1024 * 1024:
+    if path.stat().st_size > MAX_WEBP_BYTES:
         raise RuntimeError(
             f"{path.name}: animated WebP exceeds the 2 MiB profile-asset budget"
         )
@@ -230,12 +232,12 @@ def draw_silver_ring_frame(index: int, total: int, size: int = 288) -> Image.Ima
     return frame
 
 
-def build_silver_ring_apng(output: Path, temp_dir: Path) -> None:
+def build_silver_ring_apng(output: Path, temp_dir: Path, size: int = 288) -> None:
     """Build a one-second 30 fps transparent orbit APNG for ffmpeg to loop."""
     frame_dir = temp_dir / "silver-ring-frames"
     frame_dir.mkdir(parents=True, exist_ok=True)
     for index in range(RING_SOURCE_FRAMES):
-        draw_silver_ring_frame(index, RING_SOURCE_FRAMES).save(
+        draw_silver_ring_frame(index, RING_SOURCE_FRAMES, size=size).save(
             frame_dir / f"ring-{index:03d}.png",
             optimize=True,
         )
@@ -367,8 +369,14 @@ def render_layout(
         raise FileNotFoundError(svg_path)
     output_path = output_dir.resolve() / layout["output"]
     placements = layout["placements"]
+    base_width, base_height = svg_dimensions(svg_path)
+    dimensions = (base_width * RENDER_SCALE, base_height * RENDER_SCALE)
     positions = {
-        key: (round(cx - size / 2), round(cy - size / 2), size)
+        key: (
+            round((cx - size / 2) * RENDER_SCALE),
+            round((cy - size / 2) * RENDER_SCALE),
+            size * RENDER_SCALE,
+        )
         for key, (cx, cy, size) in placements.items()
     }
 
@@ -377,7 +385,12 @@ def render_layout(
         base_png = temp_dir / f"{layout['name']}-base.png"
         ring_apng = temp_dir / "wept-silver-ring.png"
         import cairosvg
-        cairosvg.svg2png(url=str(svg_path), write_to=str(base_png))
+        cairosvg.svg2png(
+            url=str(svg_path),
+            write_to=str(base_png),
+            output_width=dimensions[0],
+            output_height=dimensions[1],
+        )
         for avatar_name, clip_id in (
             ("shadow-avatar.webp", "shadowClip"),
             ("wept-avatar.webp", "weptClip"),
@@ -388,7 +401,7 @@ def render_layout(
                 ASSETS / avatar_name,
                 clip_id,
             )
-        build_silver_ring_apng(ring_apng, temp_dir)
+        build_silver_ring_apng(ring_apng, temp_dir, size=288 * RENDER_SCALE)
 
         shadow_x, shadow_y, shadow_size = positions["shadow"]
         wept_x, wept_y, wept_size = positions["wept"]
@@ -423,7 +436,6 @@ def render_layout(
         ]
         subprocess.run(command, check=True)
 
-    dimensions = svg_dimensions(svg_path)
     inspect_apng(output_path, dimensions, frame_count)
 
     # GitHub and mobile README previews use a smaller animated WebP derivative.

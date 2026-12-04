@@ -39,14 +39,13 @@ RGB_COLOR_RE = re.compile(
 CSS = r"""
 /* FLASH language-aware motion layer — engine v8 */
 :root {
-  --flash-font-scaling: 1.20;
-  --flash-font-minimum: 8px;
+  --flash-font-scaling: 1.30;
+  --flash-font-minimum: 9px;
 }
 text, tspan {
-  font-family: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-family: "DejaVu Serif", Georgia, "Times New Roman", serif !important;
   font-style: normal !important;
-  font-weight: 600 !important;
-  text-rendering: geometricPrecision;
+  font-weight: 700 !important;
 }
 .flash-readable-text {
   visibility: visible !important;
@@ -113,7 +112,7 @@ text, tspan {
 .language-center-title {
   fill: #EEE8F0 !important;
   text-anchor: middle;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 650 !important;
   letter-spacing: 1px;
   opacity: 1;
@@ -121,7 +120,7 @@ text, tspan {
 .language-center-subtitle {
   fill: #B0A3B5 !important;
   text-anchor: middle;
-  font-size: 8px !important;
+  font-size: 9px !important;
   font-weight: 600 !important;
   letter-spacing: .7px;
   opacity: 1;
@@ -260,8 +259,9 @@ def _style_map(value: str) -> dict[str, str]:
             declarations[key.strip()] = current.strip()
     return declarations
 
-FONT_SCALING = 1.20
-FONT_MINIMUM_PX = 8.0
+FONT_SCALING = 1.30
+FONT_MINIMUM_PX = 9.0
+FONT_MAXIMUM_PX = 54.0
 FONT_SIZE_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)(px)?\s*$", re.IGNORECASE)
 
 
@@ -270,7 +270,7 @@ def _scaled_font_size(raw: str) -> str | None:
     if not match:
         return None
     original = float(match.group(1))
-    scaled = max(FONT_MINIMUM_PX, min(48.0, original * FONT_SCALING))
+    scaled = max(FONT_MINIMUM_PX, min(FONT_MAXIMUM_PX, original * FONT_SCALING))
     return f"{scaled:.2f}".rstrip("0").rstrip(".") + "px"
 
 
@@ -300,7 +300,7 @@ def _scale_svg_typography(root: ET.Element) -> None:
                     node.set("font-size", scaled_size)
 
         _set_class(node, "flash-readable-text")
-        node.set("font-family", "'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif")
+        node.set("font-family", "'DejaVu Serif',Georgia,'Times New Roman',serif")
         node.set("font-weight", "600")
         node.set("font-style", "normal")
         node.set("visibility", "visible")
@@ -1235,7 +1235,7 @@ def enhance_svg(
             "timezone": "UTC",
             "timePrecision": "date-only",
             "typography": {
-                "font_family": "gg sans, Helvetica Neue, Helvetica, Arial, sans-serif",
+                "font_family": "DejaVu Serif, Georgia, Times New Roman, serif",
                 "font_scaling": FONT_SCALING,
                 "font_minimum_px": FONT_MINIMUM_PX,
                 "font_showing": "high-contrast; visible-by-default",
@@ -1276,7 +1276,7 @@ def enhance_svg(
     root.set("data-flash-cube-visibility", "all-levels-visible")
     root.set("data-flash-layout-profile", "fallen-silver-widescreen-dashboard-v8")
     root.set("data-flash-animation-transform-safe", "true")
-    root.set("style", "font-family:'gg sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-style:normal;")
+    root.set("style", "font-family:'DejaVu Serif',Georgia,'Times New Roman',serif;font-style:normal;")
     root_title = root.find(Q("title"))
     root_desc = root.find(Q("desc"))
     if root_title is not None:

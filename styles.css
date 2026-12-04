@@ -15,7 +15,8 @@
   --garnet-bright: #B3657F;
   --plum: #342238;
   --mauve: #94849B;
-  --font: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: Georgia, "DejaVu Serif", "Times New Roman", serif;
+  --font-display: "DejaVu Serif", Georgia, "Times New Roman", serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius: 18px;
   --page-width: 1240px;
@@ -362,4 +363,107 @@ img { max-width: 100%; }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+
+/* FLASH serif identity — crisp editorial lettering and readable UI. */
+html { font-size: 16px; }
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.brand-copy strong,
+.hero-copy h1,
+.section-title,
+.principle-card h3,
+.project-card h3,
+.connect-section h2,
+.latest-activity > strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-wrap: balance;
+}
+.hero-copy h1 {
+  letter-spacing: .018em;
+  line-height: 1.06;
+  text-shadow: 0 0 26px rgba(205, 190, 216, .055);
+}
+.hero-copy h1 span,
+.section-title em,
+.connect-section h2 em {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+}
+.section-title,
+.connect-section h2 {
+  letter-spacing: .012em;
+  line-height: 1.1;
+}
+.project-card h3 {
+  letter-spacing: .012em;
+  line-height: 1.16;
+}
+.brand-copy strong { letter-spacing: .14em; }
+.primary-navigation a,
+.header-link,
+.button,
+.text-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.hero-lede { font-size: 17px; line-height: 1.78; }
+.intro-copy { font-size: 16px; line-height: 1.82; }
+.muted-copy { font-size: 13px; }
+.principle-card h3 { font-size: 16px; }
+.principle-card p,
+.project-card p { font-size: 13px; line-height: 1.78; }
+.metric-label,
+.telemetry-topline,
+.telemetry-bottomline,
+.card-index,
+.project-type,
+.visual-card-heading,
+.terminal-top,
+.terminal-status,
+.hero-visual-label,
+.hero-visual-foot,
+.fact-index,
+.section-kicker,
+.brand-copy small,
+.footer-copy { font-size: 9px; }
+.metric-note,
+.latest-footnote,
+.section-footnote,
+.site-footer > p,
+.footer-links { font-size: 11px; }
+.tag-row span { font-size: 9px; }
+.terminal-body { font-size: 12px; }
+.chart-label { font-size: 9px; }
+.chart-value { font-size: 10px; }
+.telemetry-bottomline { font-size: 8px; }
+.visual-card-foot { font-size: 11px; }
+.latest-activity > strong { font-size: 18px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero-copy h1 { font-size: clamp(52px, 13vw, 78px); letter-spacing: .01em; }
+  .section-title { font-size: clamp(40px, 10.5vw, 56px); }
+  .hero-lede { font-size: 15px; }
+  .intro-copy { font-size: 14px; }
+  .principle-card p,
+  .project-card p { font-size: 12px; }
+  .visual-card-heading,
+  .hero-visual-label,
+  .hero-visual-foot { font-size: 8px; }
+  .telemetry-bottomline,
+  .footer-copy { font-size: 8px; }
 }

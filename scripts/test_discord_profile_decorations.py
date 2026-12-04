@@ -23,8 +23,8 @@ SVG_FILES = (
     ASSETS / "flash-badgemaxxer-credits-mobile.svg",
 )
 WEBP_FILES = (
-    (ASSETS / "flash-badgemaxxer-credits-animated.webp", (1400, 340)),
-    (ASSETS / "flash-badgemaxxer-credits-mobile-animated.webp", (780, 1050)),
+    (ASSETS / "flash-badgemaxxer-credits-animated.webp", (2800, 680)),
+    (ASSETS / "flash-badgemaxxer-credits-mobile-animated.webp", (1560, 2100)),
 )
 README = ROOT / "README.md"
 BUILDER = ROOT / "scripts" / "build_discord_profile_decorations.py"
@@ -179,18 +179,18 @@ class ProfileDecorationTests(unittest.TestCase):
     def test_text_geometry_uses_readable_font_metrics(self) -> None:
         expected = {
             "flash-badgemaxxer-credits.svg": {
-                "Shadow": (48.0, 0.25),
-                "wept": (48.0, 0.30),
-                "rockykln": (46.0, 0.20),
-                "github.com/ItzMeShadow999": (14.5, 0.15),
-                "github.com/Rockykln": (14.5, 0.10),
+                "Shadow": (52.8, 0.25),
+                "wept": (52.8, 0.30),
+                "rockykln": (50.6, 0.20),
+                "github.com/ItzMeShadow999": (16.0, 0.15),
+                "github.com/Rockykln": (16.0, 0.10),
             },
             "flash-badgemaxxer-credits-mobile.svg": {
-                "Shadow": (56.0, 0.25),
-                "wept": (56.0, 0.30),
-                "rockykln": (54.0, 0.20),
-                "github.com/ItzMeShadow999": (16.0, 0.20),
-                "github.com/Rockykln": (16.0, 0.20),
+                "Shadow": (61.6, 0.25),
+                "wept": (61.6, 0.30),
+                "rockykln": (59.4, 0.20),
+                "github.com/ItzMeShadow999": (17.6, 0.20),
+                "github.com/Rockykln": (17.6, 0.20),
             },
         }
         for svg_path in SVG_FILES:
@@ -216,7 +216,7 @@ class ProfileDecorationTests(unittest.TestCase):
         for path, expected_size in WEBP_FILES:
             with self.subTest(asset=path.name):
                 self.assertTrue(path.is_file(), f"Animated WebP is missing: {path.name}")
-                self.assertLess(path.stat().st_size, 2 * 1024 * 1024)
+                self.assertLess(path.stat().st_size, 8 * 1024 * 1024)
                 with Image.open(path) as image:
                     self.assertEqual(image.format, "WEBP")
                     self.assertEqual(image.size, expected_size)
@@ -225,7 +225,8 @@ class ProfileDecorationTests(unittest.TestCase):
 
         builder_source = BUILDER.read_text(encoding="utf-8")
         self.assertIn("WEBP_FPS = 12", builder_source)
-        self.assertIn("WEBP_QUALITY = 20", builder_source)
+        self.assertIn("WEBP_QUALITY = 72", builder_source)
+        self.assertIn("RENDER_SCALE = 2", builder_source)
         self.assertIn("libwebp_anim", builder_source)
         self.assertIn("inspect_animated_webp", builder_source)
 
