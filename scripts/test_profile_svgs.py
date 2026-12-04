@@ -192,7 +192,7 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertIn('data-flash-time-phase="aurora"', stylesheet)
         self.assertIn('data-flash-time-phase="nova"', stylesheet)
         self.assertNotIn("#790B28", stylesheet)
-        for color in ("#6B7CFF", "#45D5E8", "#D8BC76"):
+        for color in ("#7A8FFF", "#42D5E9", "#D5BB7A"):
             self.assertIn(color, stylesheet)
 
     def test_runtime_controller_syncs_wall_clock_and_adapts_performance(self):
@@ -234,6 +234,8 @@ class RepositorySvgTests(unittest.TestCase):
             self.assertIn(marker, theme)
         self.assertIn("origin-system-theme.css", page)
         self.assertIn("FLASH — Origin System / Void", page)
+        self.assertIn("VOID / DEEP SPACE", page)
+        self.assertNotIn("VEIL / BLOOD", page)
         self.assertIn('content="#040914"', page)
         self.assertNotIn("#FF3157", theme)
 
