@@ -167,7 +167,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('quality=62', generator)
         self.assertIn('quality=84', generator)
         self.assertIn("ANIMATED_SIZES = (480, 768, 1200)", generator)
-        self.assertIn("durations=durations", generator)
+        self.assertIn("\"duration\": durations", generator)
         self.assertIn("flash-badgemaxxer-credits-animated-1200.webp 1200w", self.html)
         self.assertIn('Pillow==12.3.0', workflow)
         self.assertIn('assets/flash-badgemaxxer-credits-animated.webp', workflow)
