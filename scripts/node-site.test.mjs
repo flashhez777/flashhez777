@@ -43,10 +43,10 @@ test("local preview serves the static site and same-origin assets", async (t) =>
   assert.match(orbiterSvgText, /\.\/flash-fallen-orbiter-4k\.mp4/);
   assert.match(orbiterSvgText, /\.\/flash-fallen-orbiter-poster\.webp/);
 
-  const languages = await fetch(base + "/profile-3d-contrib/profile-languages.svg");
-  assert.equal(languages.status, 200);
-  assert.match(languages.headers.get("content-type") || "", /image\/svg\+xml/);
-  assert.match(await languages.text(), /LANGUAGE PROFILE|Repository Language Profile/i);
+  const retiredContribution = await fetch(base + "/profile-3d-contrib/profile-fallen-silver.svg");
+  const retiredLanguages = await fetch(base + "/profile-3d-contrib/profile-languages.svg");
+  assert.equal(retiredContribution.status, 404);
+  assert.equal(retiredLanguages.status, 404);
 
   const orbiterVideo = await fetch(base + "/assets/flash-fallen-orbiter-4k.mp4");
   assert.equal(orbiterVideo.status, 200);
