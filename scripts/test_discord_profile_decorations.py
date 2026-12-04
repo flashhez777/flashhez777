@@ -174,6 +174,42 @@ class ProfileDecorationTests(unittest.TestCase):
                 self.assertIn("github.com/Rockykln", source)
 
 
+    def test_text_geometry_uses_readable_font_metrics(self) -> None:
+        expected = {
+            "flash-badgemaxxer-credits.svg": {
+                "Shadow": (48.0, 0.25),
+                "wept": (48.0, 0.30),
+                "rockykln": (46.0, 0.20),
+                "github.com/ItzMeShadow999": (14.5, 0.15),
+                "github.com/Rockykln": (14.5, 0.10),
+            },
+            "flash-badgemaxxer-credits-mobile.svg": {
+                "Shadow": (56.0, 0.25),
+                "wept": (56.0, 0.30),
+                "rockykln": (54.0, 0.20),
+                "github.com/ItzMeShadow999": (16.0, 0.20),
+                "github.com/Rockykln": (16.0, 0.20),
+            },
+        }
+        for svg_path in SVG_FILES:
+            with self.subTest(svg=svg_path.name):
+                root = ET.parse(svg_path).getroot()
+                nodes = {
+                    "".join(node.itertext()).strip(): node
+                    for node in root.iter(SVG_NS + "text")
+                    if "".join(node.itertext()).strip() != "DEV"
+                }
+                for label, (size, spacing) in expected[svg_path.name].items():
+                    node = nodes[label]
+                    self.assertAlmostEqual(float(node.get("font-size")), size)
+                    self.assertAlmostEqual(float(node.get("letter-spacing")), spacing)
+                    self.assertEqual(node.get("font-weight"), "700")
+                    self.assertEqual(node.get("text-rendering"), "geometricPrecision")
+                    self.assertIn("Arial", node.get("font-family", ""))
+                for label in ("github.com/ItzMeShadow999", "github.com/Rockykln"):
+                    self.assertNotIn("url(#", nodes[label].get("fill", ""))
+
+
     def test_desktop_and_mobile_animated_webp_assets_are_valid(self) -> None:
         for path, expected_size in WEBP_FILES:
             with self.subTest(asset=path.name):
