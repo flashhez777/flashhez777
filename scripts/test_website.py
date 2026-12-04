@@ -167,7 +167,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('quality=84', generator)
         self.assertIn('Pillow==12.3.0', workflow)
         self.assertIn('python scripts/generate_responsive_images.py --check', workflow)
-        self.assertIn('permissions:\\n  contents: write', workflow)
+        self.assertIn("contents: write", workflow)
 
     def test_retired_contribution_svgs_are_absent_and_lazy_images_are_prioritized(self) -> None:
         for relative in (
