@@ -242,8 +242,8 @@ button { font-family:var(--wf-font); }
 }
 .hero-actions { gap:10px; }
 .button {
-  min-height:44px; padding:0 18px; border:1px solid rgba(188,200,203,.22);
-  border-radius:0; color:#DDE3E5; background:linear-gradient(180deg,#171E20,#09080C);
+  min-height:44px; padding:0 18px; border:1px solid rgba(83,218,250,.34);
+  border-radius:0; color:#EAF4FF; background:linear-gradient(180deg,#142A49,#071020);
   font:700 9px var(--wf-font); letter-spacing:.12em; text-transform:uppercase;
   clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%);
   transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
@@ -259,7 +259,7 @@ button { font-family:var(--wf-font); }
   background:linear-gradient(110deg,#2FA1C0,#175A6D);
   box-shadow:0 0 26px rgba(41,162,195,.23);
 }
-.button-quiet { background:rgba(9,8,12,.84); }
+.button-quiet { background:linear-gradient(180deg,rgba(14,34,60,.94),rgba(4,9,20,.98)); }
 .button-quiet:hover { color:#FFFFFF; border-color:rgba(95,205,235,.65); background:rgba(17,66,79,.44); }
 .hero-facts { gap:20px; margin-top:42px; }
 .hero-facts div { gap:9px; color:#9EA8B5; font:600 9px var(--wf-mono); letter-spacing:.06em; text-transform:uppercase; }
@@ -332,7 +332,7 @@ button { font-family:var(--wf-font); }
 }
 .principle-card {
   min-height:215px; padding:23px 22px;
-  border:1px solid rgba(177,185,195,.16);
+  border:1px solid rgba(83,218,250,.20);
   background:linear-gradient(145deg,rgba(10,25,43,.96),rgba(2,6,17,.99));
   box-shadow:inset 0 1px rgba(255,255,255,.025);
   transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
@@ -343,7 +343,7 @@ button { font-family:var(--wf-font); }
 }
 .principle-card:hover {
   transform:translateY(-4px); border-color:rgba(72,198,232,.55);
-  background:linear-gradient(145deg,rgba(18,43,49,.94),rgba(6,5,9,.99));
+  background:linear-gradient(145deg,rgba(20,48,80,.94),rgba(3,8,18,.99));
   box-shadow:0 16px 36px rgba(0,0,0,.28),0 0 25px rgba(23,112,137,.12);
 }
 .card-index { color:#73939C; font:700 8px var(--wf-mono); letter-spacing:.16em; }
@@ -354,7 +354,7 @@ button { font-family:var(--wf-font); }
 /* Tactical telemetry screen: metrics become readouts, graph becomes a scanner strip. */
 .telemetry-section { padding-top:86px; }
 .telemetry-panel {
-  position:relative; padding:20px; border:1px solid rgba(174,182,193,.21); border-radius:0;
+  position:relative; padding:20px; border:1px solid rgba(83,218,250,.25); border-radius:0;
   background:linear-gradient(145deg,rgba(9,23,40,.97),rgba(2,6,17,.99));
   box-shadow:0 28px 80px rgba(0,0,0,.36),inset 0 0 50px rgba(19,86,104,.06);
   clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
@@ -373,8 +373,8 @@ button { font-family:var(--wf-font); }
 .metric-grid { gap:10px; margin:15px 0 20px; }
 .metric-card {
   min-height:120px; padding:17px 18px;
-  border:1px solid rgba(169,177,188,.15);
-  background:linear-gradient(150deg,rgba(26,32,34,.78),rgba(8,7,10,.97));
+  border:1px solid rgba(83,218,250,.20);
+  background:linear-gradient(150deg,rgba(15,35,60,.90),rgba(3,8,18,.98));
 }
 .metric-card::after {
   content:""; position:absolute; right:12px; top:12px; width:5px; height:5px;
@@ -402,13 +402,13 @@ button { font-family:var(--wf-font); }
 .project-grid { gap:12px; }
 .project-card {
   min-height:345px; padding:24px;
-  border:1px solid rgba(177,185,195,.17);
-  background:linear-gradient(145deg,rgba(19,24,25,.96),rgba(6,5,7,.99));
+  border:1px solid rgba(83,218,250,.20);
+  background:linear-gradient(145deg,rgba(13,31,53,.96),rgba(3,8,18,.99));
   transition:transform .23s ease,border-color .23s ease,background .23s ease,box-shadow .23s ease;
 }
 .project-card:hover {
   transform:translateY(-4px); border-color:rgba(72,198,232,.56);
-  background:linear-gradient(145deg,rgba(17,42,48,.92),rgba(6,5,8,.99));
+  background:linear-gradient(145deg,rgba(20,49,82,.94),rgba(3,8,18,.99));
   box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 22px rgba(28,130,159,.12);
 }
 .project-top { color:#8994A4; }
@@ -420,7 +420,7 @@ button { font-family:var(--wf-font); }
 .tag-row { gap:6px; }
 .tag-row span {
   border:1px solid rgba(58,155,182,.22); border-radius:0;
-  color:#A7B0BC; background:rgba(14,66,80,.15);
+  color:#C6D9EB; background:rgba(14,66,100,.18);
   font:700 7px var(--wf-mono); letter-spacing:.08em; text-transform:uppercase;
 }
 .text-link { color:#65C4DF; font:700 9px var(--wf-font); letter-spacing:.1em; text-transform:uppercase; }
@@ -429,13 +429,13 @@ button { font-family:var(--wf-font); }
 /* Codex / gallery item cards. Keep collaborator avatar colors intact. */
 .visual-grid { gap:12px; }
 .visual-card {
-  padding:12px; border:1px solid rgba(177,185,195,.18);
-  background:linear-gradient(145deg,rgba(19,24,25,.96),rgba(6,5,7,.99));
+  padding:12px; border:1px solid rgba(83,218,250,.20);
+  background:linear-gradient(145deg,rgba(13,31,53,.96),rgba(3,8,18,.99));
   transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
 }
 .visual-card:hover { transform:translateY(-3px); border-color:rgba(72,198,232,.56); box-shadow:0 18px 38px rgba(0,0,0,.32); }
 .visual-card-heading { color:#8D98A8; font:700 8px var(--wf-mono); letter-spacing:.14em; }
-.visual-card img { border:1px solid rgba(49,152,181,.16); background:#060407; }
+.visual-card img { border:1px solid rgba(49,152,181,.16); background:#020611; }
 .visual-card img { filter:none; }
 .visual-card-foot { color:#C7D0D2; font:700 8px var(--wf-mono); letter-spacing:.1em; text-transform:uppercase; }
 
@@ -637,3 +637,15 @@ border-color:rgba(83,218,250,.22);box-shadow:inset 0 0 30px rgba(22,99,145,.08),
 .connect-section{background:radial-gradient(ellipse at 50% 80%,rgba(23,114,140,.24),transparent 52%),linear-gradient(140deg,#0B1C32,#020611 72%)}
 .site-footer{border-top-color:rgba(79,202,240,.20)}
 @media(prefers-reduced-motion:reduce){.visual-card img{filter:none!important}}
+
+
+/* Blue-gunmetal plates — no neutral-charcoal or green-grey card gradients remain. */
+.button:not(.button-primary){background:linear-gradient(180deg,#142A49,#071020);border-color:rgba(83,218,250,.34)}
+.button-quiet{background:linear-gradient(180deg,rgba(14,34,60,.94),rgba(4,9,20,.98))}
+.principle-card:hover{background:linear-gradient(145deg,rgba(20,48,80,.94),rgba(3,8,18,.99))}
+.metric-card{background:linear-gradient(150deg,rgba(15,35,60,.90),rgba(3,8,18,.98))}
+.project-card,.visual-card{background:linear-gradient(145deg,rgba(13,31,53,.96),rgba(3,8,18,.99))}
+.project-card:hover{background:linear-gradient(145deg,rgba(20,49,82,.94),rgba(3,8,18,.99))}
+.tag-row span{color:#C6D9EB;background:rgba(14,66,100,.18);border-color:rgba(66,207,234,.25)}
+.telemetry-panel{border-color:rgba(83,218,250,.25)}
+.project-card,.visual-card,.metric-card,.principle-card{border-color:rgba(83,218,250,.20)}

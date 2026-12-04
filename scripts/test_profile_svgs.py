@@ -319,7 +319,8 @@ class RepositorySvgTests(unittest.TestCase):
         source = "\\n".join((ROOT / path).read_text(encoding="utf-8") for path in paths)
         for obsolete in ("#5D2037", "#78505D", "#673149", "#8D718C",
                          "hue-rotate(320deg)", "hue-rotate(325deg)", "sepia(1)",
-                         "Stalker red family", "--garnet-bright"):
+                         "Stalker red family", "--garnet-bright",
+                         "rgba(26,32,34,.78)", "rgba(19,24,25,.96)"):
             self.assertNotIn(obsolete, source)
 
     def test_visual_only_readme_keeps_the_requested_dashboard_windows(self):
