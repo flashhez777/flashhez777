@@ -286,8 +286,11 @@ class RepositorySvgTests(unittest.TestCase):
         for marker in ("--wf-energy:#42CFEA", "--wf-energy-hot:#7CE8FF",
                        "--wf-violet:#9285FF", "--wf-gold:#D5BB7A"):
             self.assertIn(marker, ui)
-        for obsolete in ("--wf-red", "#FF3157", "#C4163D", "#E51A45", "#F32650"):
+        for obsolete in ("--wf-red", "#FF3157", "#C4163D", "#E51A45", "#F32650", "hue-rotate(320deg)", "hue-rotate(325deg)", "sepia(1)"):
             self.assertNotIn(obsolete, ui + theme)
+        base = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("--ion: #42CFEA", base)
+        self.assertNotIn("--garnet-bright", base)
 
     def test_orbiter_ui_has_mobile_navigation_and_reduced_motion_support(self):
         ui = (ROOT / "assets" / "warframe-orbiter-ui.css").read_text(encoding="utf-8")
@@ -301,6 +304,40 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertEqual(script.count("new IntersectionObserver"), 1)
         self.assertIn('setAttribute("aria-current", "location")', script)
         self.assertIn('getAttribute("href")', script)
+
+
+    def test_site_art_palette_has_no_garnet_or_red_tint_leftovers(self):
+        paths = (
+            "styles.css",
+            "assets/origin-system-theme.css",
+            "assets/warframe-orbiter-ui.css",
+            "assets/flash-3d-badges.svg",
+            "assets/flash-skill-insignia.svg",
+            "assets/flash-live-telemetry.svg",
+            "assets/flash-silver-divider.svg",
+        )
+        source = "\\n".join((ROOT / path).read_text(encoding="utf-8") for path in paths)
+        for obsolete in ("#5D2037", "#78505D", "#673149", "#8D718C",
+                         "hue-rotate(320deg)", "hue-rotate(325deg)", "sepia(1)",
+                         "Stalker red family", "--garnet-bright"):
+            self.assertNotIn(obsolete, source)
+
+    def test_visual_only_readme_keeps_the_requested_dashboard_windows(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for marker in (
+            "./assets/flash-fallen-hero.svg",
+            "./assets/flash-live-telemetry.svg",
+            "./profile-3d-contrib/profile-fallen-silver.svg",
+            "./assets/flash-badgemaxxer-credits-animated.webp",
+            "./assets/flash-3d-badges.svg",
+            "./assets/flash-skill-insignia.svg",
+            "./assets/flash-fallen-footer.svg",
+        ):
+            self.assertIn(marker, readme)
+        for obsolete in ("OPERATOR BRIEFING", "SECURITY // DATA BOUNDARIES",
+                         "RIGHTS // OWNERSHIP PROTOCOL", "The repository is public.",
+                         "The Fallen Silver profile is composed"):
+            self.assertNotIn(obsolete, readme)
 
 
 if __name__ == "__main__":

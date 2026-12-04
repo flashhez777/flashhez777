@@ -122,7 +122,7 @@ class ProfileDecorationTests(unittest.TestCase):
                 self.assertIn("#E53B56", source)
                 self.assertIn("github.com/ItzMeShadow999", source)
 
-    def test_wept_has_pearl_lavender_portrait_overlay_and_gradient_typography(self) -> None:
+    def test_wept_has_white_portrait_frame_and_white_typography(self) -> None:
         for svg_path in SVG_FILES:
             with self.subTest(svg=svg_path.name):
                 root = ET.parse(svg_path).getroot()
@@ -134,7 +134,11 @@ class ProfileDecorationTests(unittest.TestCase):
                 source = svg_path.read_text(encoding="utf-8")
                 self.assertIn('fill="url(#weptPortraitOverlay)"', source)
                 self.assertEqual(source.count('fill="url(#weptFont)"'), 1)
-                self.assertIn("#D5B8DE", source)
+                self.assertIn("#FFFFFF", source)
+                self.assertIn("#EAF4FF", source)
+                self.assertNotIn("#D5B8DE", source)
+                self.assertNotIn("#B892C9", source)
+                self.assertNotIn("#806C98", source)
 
     def test_original_shadow_and_wept_collectible_decorations_are_kept_in_the_build_pipeline(self) -> None:
         builder_source = BUILDER.read_text(encoding="utf-8")
