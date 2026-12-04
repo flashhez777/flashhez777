@@ -334,6 +334,25 @@
     if (latest) latest.textContent = "Snapshot unavailable";
   };
 
+  // Responsive gallery images always have an original-source fallback.
+  // Capture is required because image error events do not bubble.
+  const restoreResponsiveGalleryFallback = (event) => {
+    const image = event.target;
+    if (!image || image.tagName !== "IMG") return;
+    const picture = image.closest("picture.responsive-visual-picture");
+    if (!picture || picture.dataset.fallbackApplied === "true") return;
+
+    const fallbackSource = image.getAttribute("src");
+    if (!fallbackSource) return;
+
+    picture.dataset.fallbackApplied = "true";
+    picture.querySelectorAll("source").forEach((source) => source.remove());
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+    image.src = fallbackSource;
+  };
+  document.addEventListener("error", restoreResponsiveGalleryFallback, true);
+
   const loadTelemetry = async () => {
     try {
       const response = await fetch("./data/live-telemetry.json", {
