@@ -2,7 +2,7 @@ name: Live GitHub Profile Telemetry
 
 on:
   schedule:
-    # Offset from the top of the hour to reduce queue contention.
+    # Offset from the hour to reduce queue contention; this is a snapshot, not per-event streaming.
     - cron: "13,43 * * * *"
   workflow_dispatch:
   push:
@@ -15,8 +15,9 @@ on:
 permissions:
   contents: write
 
+# Do not let the 3D contribution renderer starve this independent live snapshot.
 concurrency:
-  group: flash-profile-automation
+  group: flash-live-telemetry-refresh
   cancel-in-progress: false
 
 jobs:
@@ -42,11 +43,27 @@ jobs:
 
       - name: Build live telemetry dashboard
         env:
-          PROFILE_GITHUB_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.PROFILE_GITHUB_TOKEN || secrets.TELEMETRY_GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_GITHUB_TOKEN: \${{ secrets.PROFILE_GITHUB_TOKEN }}
+          GITHUB_TOKEN: \${{ secrets.PROFILE_GITHUB_TOKEN || secrets.TELEMETRY_GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: flashhez777
         run: |
           python scripts/profile_telemetry.py
+          python - <<'PY'
+          import datetime as dt
+          import json
+          from pathlib import Path
+
+          snapshot = json.loads(Path("data/live-telemetry.json").read_text(encoding="utf-8"))
+          if snapshot.get("username") != "flashhez777":
+              raise SystemExit("Telemetry snapshot belongs to an unexpected GitHub account.")
+          if snapshot.get("visibility") != "public_only":
+              raise SystemExit("Telemetry snapshot must contain public-only data.")
+          stamp = dt.datetime.fromisoformat(snapshot["generated_at"].replace("Z", "+00:00"))
+          age = dt.datetime.now(dt.timezone.utc) - stamp.astimezone(dt.timezone.utc)
+          if age.total_seconds() < -60 or age.total_seconds() > 7200:
+              raise SystemExit(f"Telemetry snapshot timestamp is invalid or stale: {snapshot['generated_at']}.")
+          print(f"Verified public GitHub telemetry snapshot generated {int(age.total_seconds())} seconds ago.")
+          PY
           python -c "import xml.etree.ElementTree as ET; ET.parse('assets/flash-live-telemetry.svg')"
 
       - name: Commit refreshed dashboard and JSON snapshot
