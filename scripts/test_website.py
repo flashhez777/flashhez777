@@ -174,6 +174,9 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('git add assets/flash-badgemaxxer-credits-animated-[0-9]*.webp', workflow)
         self.assertIn('python scripts/generate_responsive_images.py --check', workflow)
         self.assertIn("contents: write", workflow)
+        pages_workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn("responsive-images-updated", pages_workflow)
+        self.assertIn('event_type":"responsive-images-updated', workflow)
 
     def test_retired_contribution_svgs_are_absent_and_lazy_images_are_prioritized(self) -> None:
         for relative in (
