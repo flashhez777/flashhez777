@@ -1,126 +1,267 @@
 
-@keyframes nebulaDriftA{0%,100%{transform:translate(-22px,12px) scale(1);opacity:.58}50%{transform:translate(28px,-24px) scale(1.065);opacity:.86}}
-@keyframes nebulaDriftB{0%,100%{transform:translate(15px,-10px) scale(1.02);opacity:.34}50%{transform:translate(-24px,18px) scale(.96);opacity:.64}}
-@keyframes galaxyTurn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes galaxyPulse{0%,100%{opacity:.62}50%{opacity:1}}
-@keyframes starTwinkle{0%,100%{opacity:.22}46%{opacity:1}}
-@keyframes planetShimmer{0%,100%{opacity:.34}50%{opacity:.78}}
-@keyframes energyPulse{0%,100%{opacity:.4;stroke-width:5}50%{opacity:1;stroke-width:10}}
-@keyframes orbitTurn{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-@keyframes cometFlight{0%{transform:translate(-480px,250px);opacity:0}8%{opacity:.95}74%{opacity:.82}100%{transform:translate(820px,-330px);opacity:0}}
-@keyframes dustFloatA{0%,100%{transform:translate(0,0);opacity:.18}50%{transform:translate(18px,-25px);opacity:.75}}
-@keyframes dustFloatB{0%,100%{transform:translate(0,0);opacity:.13}50%{transform:translate(-20px,-16px);opacity:.56}}
-@keyframes shipGlide{0%,100%{transform:translate(0,0)}50%{transform:translate(54px,-19px)}}
-@keyframes lightSweep{0%,100%{opacity:.08}50%{opacity:.45}}
-.nebula-a{animation:nebulaDriftA 68s ease-in-out infinite;transform-origin:1200px 900px}
-.nebula-b{animation:nebulaDriftB 84s ease-in-out infinite;transform-origin:1900px 1250px}
-.galaxy-spin{animation:galaxyTurn 220s linear infinite;transform-origin:1150px 1040px}
-.galaxy-core{animation:galaxyPulse 11s ease-in-out infinite}
+@keyframes nebulaDriftA {0%,100%{transform:translate(-28px,18px) scale(1);opacity:.54}50%{transform:translate(34px,-28px) scale(1.08);opacity:.82}}
+@keyframes nebulaDriftB {0%,100%{transform:translate(20px,-12px) scale(1.02);opacity:.30}50%{transform:translate(-26px,20px) scale(.94);opacity:.62}}
+@keyframes galaxyTurn {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes starTwinkle {0%,100%{opacity:.24}46%{opacity:1}}
+@keyframes planetShimmer {0%,100%{opacity:.32}50%{opacity:.78}}
+@keyframes energyPulse {0%,100%{opacity:.35;stroke-width:4}50%{opacity:1;stroke-width:9}}
+@keyframes orbitTurn {0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes cometFlight {0%{transform:translate(-380px,210px);opacity:0}10%{opacity:.95}78%{opacity:.82}100%{transform:translate(720px,-260px);opacity:0}}
+@keyframes shipGlide {0%,100%{transform:translate(0,0)}50%{transform:translate(46px,-17px)}}
+@keyframes dustFloatA {0%,100%{transform:translate(0,0);opacity:.16}50%{transform:translate(16px,-22px);opacity:.72}}
+@keyframes dustFloatB {0%,100%{transform:translate(0,0);opacity:.12}50%{transform:translate(-18px,-14px);opacity:.52}}
+@keyframes cockpitPulse {0%,100%{opacity:.38}50%{opacity:.94}}
+@keyframes hudSweep {0%{transform:translateX(-1180px);opacity:0}12%{opacity:.5}88%{opacity:.28}100%{transform:translateX(1180px);opacity:0}}
+@keyframes nodePulse {0%,100%{opacity:.56;filter:drop-shadow(0 0 2px #8CC84B)}50%{opacity:1;filter:drop-shadow(0 0 13px #8CC84B)}}
+@keyframes flashCosmicWash {0%,10%{fill:#7A8FFF}33.333%,43.333%{fill:#42D5E9}66.666%,76.666%{fill:#D5BB7A}100%{fill:#7A8FFF}}
+@keyframes flashCosmicStroke {0%,10%{stroke:#7A8FFF}33.333%,43.333%{stroke:#42D5E9}66.666%,76.666%{stroke:#D5BB7A}100%{stroke:#7A8FFF}}
+@keyframes flashCosmicFill {0%,10%{fill:#7A8FFF}33.333%,43.333%{fill:#42D5E9}66.666%,76.666%{fill:#D5BB7A}100%{fill:#7A8FFF}}
+@keyframes flashReducedGlow {0%,100%{opacity:.48}50%{opacity:.92}}
+.nebula-a{animation:nebulaDriftA 76s ease-in-out infinite;transform-origin:1050px 770px}
+.nebula-b{animation:nebulaDriftB 92s ease-in-out infinite;transform-origin:2770px 860px}
+.galaxy-spin{animation:galaxyTurn 260s linear infinite;transform-origin:1980px 900px}
 .star-a{animation:starTwinkle 4.8s ease-in-out infinite}
 .star-b{animation:starTwinkle 6.4s ease-in-out infinite}
 .star-c{animation:starTwinkle 8.2s ease-in-out infinite}
 .planet-light{animation:planetShimmer 15s ease-in-out infinite}
 .energy-pulse{animation:energyPulse 8s ease-in-out infinite}
-.orbit-ring{animation:orbitTurn 36s ease-in-out infinite alternate;transform-origin:2700px 1150px}
-.comet{animation:cometFlight 31s ease-in-out infinite}
+.orbit-ring{animation:orbitTurn 46s ease-in-out infinite;transform-origin:1980px 900px}
+.comet{animation:cometFlight 34s ease-in-out infinite}
 .dust-a{animation:dustFloatA 22s ease-in-out infinite}
 .dust-b{animation:dustFloatB 29s ease-in-out infinite}
-.ship-glide{animation:shipGlide 46s ease-in-out infinite}
-.light-sweep{animation:lightSweep 13s ease-in-out infinite}
+.ship-glide{animation:shipGlide 42s ease-in-out infinite}
+.cockpit-light{animation:cockpitPulse 7s ease-in-out infinite}
+.hud-sweep{animation:hudSweep 18s ease-in-out infinite}
+.node-pulse{animation:nodePulse 4.8s ease-in-out infinite}
+#phase-wash{animation:flashCosmicWash 3s linear infinite;mix-blend-mode:soft-light}
+.phase-accent{animation:flashCosmicStroke 3s linear infinite}
+.energy-pulse{animation-name:energyPulse,flashCosmicStroke;animation-duration:8s,3s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite}
+#voidship circle[filter="url(#softGlow)"]{animation:flashCosmicFill 3s linear infinite}
 @media (prefers-reduced-motion: reduce) {
-  /* No spatial translation, orbital rotation, ship travel or comet flight. */
-  .nebula-a,.nebula-b,.galaxy-spin,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide {
-    animation: none !important;
-  }
-  /* Ambient luminance and palette changes remain active without spatial movement. */
-  .galaxy-core,.star-a,.star-b,.star-c,.planet-light,.light-sweep {
-    animation: flashReducedGlow 11s ease-in-out infinite !important;
-  }
-  .energy-pulse {
-    animation: flashReducedGlow 12s ease-in-out infinite, flashCosmicStroke 3s linear infinite !important;
-    stroke-width: 7;
-  }
-  #phase-wash { animation: flashCosmicWash 3s linear infinite !important; opacity: .10; }
-  #voidship circle[filter="url(#softGlow)"] { animation: flashCosmicFill 3s linear infinite !important; }
-  .phase-accent { animation: flashCosmicStroke 3s linear infinite !important; }
-  .nebula-a { opacity: .66; }
-  .nebula-b { opacity: .46; }
-  .galaxy-core { opacity: .82; }
-  animate,animateTransform { display:none !important; }
+ .nebula-a,.nebula-b,.galaxy-spin,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide,.hud-sweep { animation: none !important; }
+ .star-a,.star-b,.star-c {
+   animation-name: starTwinkle !important;
+   animation-duration: 11s !important;
+   animation-iteration-count: infinite !important;
+   animation-timing-function: ease-in-out !important;
+ }
+ .galaxy-core,.planet-light,.cockpit-light {animation:flashReducedGlow 11s ease-in-out infinite}
+ .energy-pulse {animation:flashReducedGlow 12s ease-in-out infinite,flashCosmicStroke 3s linear infinite !important;stroke-width:7}
+ #phase-wash {animation:flashCosmicWash 3s linear infinite !important;opacity:.10}
+ #voidship circle[filter="url(#softGlow)"] {animation:flashCosmicFill 3s linear infinite !important}
+ .phase-accent {animation:flashCosmicStroke 3s linear infinite !important}
+ animate,animateTransform {display:none !important}
 }
 
-@keyframes flashCosmicWash {
-  0%, 10% { fill: #7A8FFF; }
-  33.333%, 43.333% { fill: #42D5E9; }
-  66.666%, 76.666% { fill: #D5BB7A; }
-  100% { fill: #7A8FFF; }
-}
-@keyframes flashCosmicStroke {
-  0%, 10% { stroke: #7A8FFF; }
-  33.333%, 43.333% { stroke: #42D5E9; }
-  66.666%, 76.666% { stroke: #D5BB7A; }
-  100% { stroke: #7A8FFF; }
-}
-@keyframes flashCosmicFill {
-  0%, 10% { fill: #7A8FFF; }
-  33.333%, 43.333% { fill: #42D5E9; }
-  66.666%, 76.666% { fill: #D5BB7A; }
-  100% { fill: #7A8FFF; }
-}
-@keyframes flashReducedGlow {
-  0%,100% { opacity: .48; }
-  50% { opacity: .92; }
-}
-#phase-wash { animation: flashCosmicWash 3s linear infinite; }
-.energy-pulse {
-  animation-name: energyPulse, flashCosmicStroke;
-  animation-duration: 8s, 3s;
-  animation-timing-function: ease-in-out, linear;
-  animation-iteration-count: infinite, infinite;
-}
-#voidship circle[filter="url(#softGlow)"] { animation: flashCosmicFill 3s linear infinite; }
-.phase-accent { animation: flashCosmicStroke 3s linear infinite; }
-
-
-
+.hero-inline-art .star-delay-001 { animation-delay: -0.78s !important; }
+.hero-inline-art .star-delay-002 { animation-delay: -1.51s !important; }
+.hero-inline-art .star-delay-003 { animation-delay: -2.24s !important; }
+.hero-inline-art .star-delay-004 { animation-delay: -2.97s !important; }
+.hero-inline-art .star-delay-005 { animation-delay: -3.70s !important; }
+.hero-inline-art .star-delay-006 { animation-delay: -4.43s !important; }
+.hero-inline-art .star-delay-007 { animation-delay: -5.16s !important; }
+.hero-inline-art .star-delay-008 { animation-delay: -5.89s !important; }
+.hero-inline-art .star-delay-009 { animation-delay: -6.62s !important; }
+.hero-inline-art .star-delay-010 { animation-delay: -7.35s !important; }
+.hero-inline-art .star-delay-011 { animation-delay: -8.08s !important; }
+.hero-inline-art .star-delay-012 { animation-delay: -8.81s !important; }
+.hero-inline-art .star-delay-013 { animation-delay: -0.59s !important; }
+.hero-inline-art .star-delay-014 { animation-delay: -1.32s !important; }
+.hero-inline-art .star-delay-015 { animation-delay: -2.05s !important; }
+.hero-inline-art .star-delay-016 { animation-delay: -2.78s !important; }
+.hero-inline-art .star-delay-017 { animation-delay: -3.51s !important; }
+.hero-inline-art .star-delay-018 { animation-delay: -4.24s !important; }
+.hero-inline-art .star-delay-019 { animation-delay: -4.97s !important; }
+.hero-inline-art .star-delay-020 { animation-delay: -5.70s !important; }
+.hero-inline-art .star-delay-021 { animation-delay: -6.43s !important; }
+.hero-inline-art .star-delay-022 { animation-delay: -7.16s !important; }
+.hero-inline-art .star-delay-023 { animation-delay: -7.89s !important; }
+.hero-inline-art .star-delay-024 { animation-delay: -8.62s !important; }
+.hero-inline-art .star-delay-025 { animation-delay: -0.40s !important; }
+.hero-inline-art .star-delay-026 { animation-delay: -1.13s !important; }
+.hero-inline-art .star-delay-027 { animation-delay: -1.86s !important; }
+.hero-inline-art .star-delay-028 { animation-delay: -2.59s !important; }
+.hero-inline-art .star-delay-029 { animation-delay: -3.32s !important; }
+.hero-inline-art .star-delay-030 { animation-delay: -4.05s !important; }
+.hero-inline-art .star-delay-031 { animation-delay: -4.78s !important; }
+.hero-inline-art .star-delay-032 { animation-delay: -5.51s !important; }
+.hero-inline-art .star-delay-033 { animation-delay: -6.24s !important; }
+.hero-inline-art .star-delay-034 { animation-delay: -6.97s !important; }
+.hero-inline-art .star-delay-035 { animation-delay: -7.70s !important; }
+.hero-inline-art .star-delay-036 { animation-delay: -8.43s !important; }
+.hero-inline-art .star-delay-037 { animation-delay: -0.21s !important; }
+.hero-inline-art .star-delay-038 { animation-delay: -0.94s !important; }
+.hero-inline-art .star-delay-039 { animation-delay: -1.67s !important; }
+.hero-inline-art .star-delay-040 { animation-delay: -2.40s !important; }
+.hero-inline-art .star-delay-041 { animation-delay: -3.13s !important; }
+.hero-inline-art .star-delay-042 { animation-delay: -3.86s !important; }
+.hero-inline-art .star-delay-043 { animation-delay: -4.59s !important; }
+.hero-inline-art .star-delay-044 { animation-delay: -5.32s !important; }
+.hero-inline-art .star-delay-045 { animation-delay: -6.05s !important; }
+.hero-inline-art .star-delay-046 { animation-delay: -6.78s !important; }
+.hero-inline-art .star-delay-047 { animation-delay: -7.51s !important; }
+.hero-inline-art .star-delay-048 { animation-delay: -8.24s !important; }
+.hero-inline-art .star-delay-049 { animation-delay: -8.97s !important; }
+.hero-inline-art .star-delay-050 { animation-delay: -0.75s !important; }
+.hero-inline-art .star-delay-051 { animation-delay: -1.48s !important; }
+.hero-inline-art .star-delay-052 { animation-delay: -2.21s !important; }
+.hero-inline-art .star-delay-053 { animation-delay: -2.94s !important; }
+.hero-inline-art .star-delay-054 { animation-delay: -3.67s !important; }
+.hero-inline-art .star-delay-055 { animation-delay: -4.40s !important; }
+.hero-inline-art .star-delay-056 { animation-delay: -5.13s !important; }
+.hero-inline-art .star-delay-057 { animation-delay: -5.86s !important; }
+.hero-inline-art .star-delay-058 { animation-delay: -6.59s !important; }
+.hero-inline-art .star-delay-059 { animation-delay: -7.32s !important; }
+.hero-inline-art .star-delay-060 { animation-delay: -8.05s !important; }
+.hero-inline-art .star-delay-061 { animation-delay: -8.78s !important; }
+.hero-inline-art .star-delay-062 { animation-delay: -0.56s !important; }
+.hero-inline-art .star-delay-063 { animation-delay: -1.29s !important; }
+.hero-inline-art .star-delay-064 { animation-delay: -2.02s !important; }
+.hero-inline-art .star-delay-065 { animation-delay: -2.75s !important; }
+.hero-inline-art .star-delay-066 { animation-delay: -3.48s !important; }
+.hero-inline-art .star-delay-067 { animation-delay: -4.21s !important; }
+.hero-inline-art .star-delay-068 { animation-delay: -4.94s !important; }
+.hero-inline-art .star-delay-069 { animation-delay: -5.67s !important; }
+.hero-inline-art .star-delay-070 { animation-delay: -6.40s !important; }
+.hero-inline-art .star-delay-071 { animation-delay: -7.13s !important; }
+.hero-inline-art .star-delay-072 { animation-delay: -7.86s !important; }
+.hero-inline-art .star-delay-073 { animation-delay: -8.59s !important; }
+.hero-inline-art .star-delay-074 { animation-delay: -0.37s !important; }
+.hero-inline-art .star-delay-075 { animation-delay: -1.10s !important; }
+.hero-inline-art .star-delay-076 { animation-delay: -1.83s !important; }
+.hero-inline-art .star-delay-077 { animation-delay: -2.56s !important; }
+.hero-inline-art .star-delay-078 { animation-delay: -3.29s !important; }
+.hero-inline-art .star-delay-079 { animation-delay: -4.02s !important; }
+.hero-inline-art .star-delay-080 { animation-delay: -4.75s !important; }
+.hero-inline-art .star-delay-081 { animation-delay: -5.48s !important; }
+.hero-inline-art .star-delay-082 { animation-delay: -6.21s !important; }
+.hero-inline-art .star-delay-083 { animation-delay: -6.94s !important; }
+.hero-inline-art .star-delay-084 { animation-delay: -7.67s !important; }
+.hero-inline-art .star-delay-085 { animation-delay: -8.40s !important; }
+.hero-inline-art .star-delay-086 { animation-delay: -0.18s !important; }
+.hero-inline-art .star-delay-087 { animation-delay: -0.91s !important; }
+.hero-inline-art .star-delay-088 { animation-delay: -1.64s !important; }
+.hero-inline-art .star-delay-089 { animation-delay: -2.37s !important; }
+.hero-inline-art .star-delay-090 { animation-delay: -3.10s !important; }
+.hero-inline-art .star-delay-091 { animation-delay: -3.83s !important; }
+.hero-inline-art .star-delay-092 { animation-delay: -4.56s !important; }
+.hero-inline-art .star-delay-093 { animation-delay: -5.29s !important; }
+.hero-inline-art .star-delay-094 { animation-delay: -6.02s !important; }
+.hero-inline-art .star-delay-095 { animation-delay: -6.75s !important; }
+.hero-inline-art .star-delay-096 { animation-delay: -7.48s !important; }
+.hero-inline-art .star-delay-097 { animation-delay: -8.21s !important; }
+.hero-inline-art .star-delay-098 { animation-delay: -8.94s !important; }
+.hero-inline-art .star-delay-099 { animation-delay: -0.72s !important; }
+.hero-inline-art .star-delay-100 { animation-delay: -1.45s !important; }
+.hero-inline-art .star-delay-101 { animation-delay: -2.18s !important; }
+.hero-inline-art .star-delay-102 { animation-delay: -2.91s !important; }
+.hero-inline-art .star-delay-103 { animation-delay: -3.64s !important; }
+.hero-inline-art .star-delay-104 { animation-delay: -4.37s !important; }
+.hero-inline-art .star-delay-105 { animation-delay: -5.10s !important; }
+.hero-inline-art .star-delay-106 { animation-delay: -5.83s !important; }
+.hero-inline-art .star-delay-107 { animation-delay: -6.56s !important; }
+.hero-inline-art .star-delay-108 { animation-delay: -7.29s !important; }
+.hero-inline-art .star-delay-109 { animation-delay: -8.02s !important; }
+.hero-inline-art .star-delay-110 { animation-delay: -8.75s !important; }
+.hero-inline-art .star-delay-111 { animation-delay: -0.53s !important; }
+.hero-inline-art .star-delay-112 { animation-delay: -1.26s !important; }
+.hero-inline-art .star-delay-113 { animation-delay: -1.99s !important; }
+.hero-inline-art .star-delay-114 { animation-delay: -2.72s !important; }
+.hero-inline-art .star-delay-115 { animation-delay: -3.45s !important; }
+.hero-inline-art .star-delay-116 { animation-delay: -4.18s !important; }
+.hero-inline-art .star-delay-117 { animation-delay: -4.91s !important; }
+.hero-inline-art .star-delay-118 { animation-delay: -5.64s !important; }
+.hero-inline-art .star-delay-119 { animation-delay: -6.37s !important; }
+.hero-inline-art .star-delay-120 { animation-delay: -7.10s !important; }
+.hero-inline-art .star-delay-121 { animation-delay: -7.83s !important; }
+.hero-inline-art .star-delay-122 { animation-delay: -8.56s !important; }
+.hero-inline-art .star-delay-123 { animation-delay: -0.34s !important; }
+.hero-inline-art .star-delay-124 { animation-delay: -1.07s !important; }
+.hero-inline-art .star-delay-125 { animation-delay: -1.80s !important; }
+.hero-inline-art .star-delay-126 { animation-delay: -2.53s !important; }
+.hero-inline-art .star-delay-127 { animation-delay: -3.26s !important; }
+.hero-inline-art .star-delay-128 { animation-delay: -3.99s !important; }
+.hero-inline-art .star-delay-129 { animation-delay: -4.72s !important; }
+.hero-inline-art .star-delay-130 { animation-delay: -5.45s !important; }
+.hero-inline-art .star-delay-131 { animation-delay: -6.18s !important; }
+.hero-inline-art .star-delay-132 { animation-delay: -6.91s !important; }
+.hero-inline-art .star-delay-133 { animation-delay: -7.64s !important; }
+.hero-inline-art .star-delay-134 { animation-delay: -8.37s !important; }
+.hero-inline-art .star-delay-135 { animation-delay: -0.15s !important; }
+.hero-inline-art .star-delay-136 { animation-delay: -0.88s !important; }
+.hero-inline-art .star-delay-137 { animation-delay: -1.61s !important; }
+.hero-inline-art .star-delay-138 { animation-delay: -2.34s !important; }
+.hero-inline-art .star-delay-139 { animation-delay: -3.07s !important; }
+.hero-inline-art .star-delay-140 { animation-delay: -3.80s !important; }
+.hero-inline-art .star-delay-141 { animation-delay: -4.53s !important; }
+.hero-inline-art .star-delay-142 { animation-delay: -5.26s !important; }
+.hero-inline-art .star-delay-143 { animation-delay: -5.99s !important; }
+.hero-inline-art .star-delay-144 { animation-delay: -6.72s !important; }
+.hero-inline-art .star-delay-145 { animation-delay: -7.45s !important; }
+.hero-inline-art .star-delay-146 { animation-delay: -8.18s !important; }
+.hero-inline-art .star-delay-147 { animation-delay: -8.91s !important; }
+.hero-inline-art .star-delay-148 { animation-delay: -0.69s !important; }
+.hero-inline-art .star-delay-149 { animation-delay: -1.42s !important; }
+.hero-inline-art .star-delay-150 { animation-delay: -2.15s !important; }
+.hero-inline-art .star-delay-151 { animation-delay: -2.88s !important; }
+.hero-inline-art .star-delay-152 { animation-delay: -3.61s !important; }
+.hero-inline-art .star-delay-153 { animation-delay: -4.34s !important; }
+.hero-inline-art .star-delay-154 { animation-delay: -5.07s !important; }
+.hero-inline-art .star-delay-155 { animation-delay: -5.80s !important; }
+.hero-inline-art .star-delay-156 { animation-delay: -6.53s !important; }
+.hero-inline-art .star-delay-157 { animation-delay: -7.26s !important; }
+.hero-inline-art .star-delay-158 { animation-delay: -7.99s !important; }
+.hero-inline-art .star-delay-159 { animation-delay: -8.72s !important; }
+.hero-inline-art .star-delay-160 { animation-delay: -0.50s !important; }
+.hero-inline-art .star-delay-161 { animation-delay: -1.23s !important; }
+.hero-inline-art .star-delay-162 { animation-delay: -1.96s !important; }
+.hero-inline-art .star-delay-163 { animation-delay: -2.69s !important; }
+.hero-inline-art .star-delay-164 { animation-delay: -3.42s !important; }
+.hero-inline-art .star-delay-165 { animation-delay: -4.15s !important; }
+.hero-inline-art .star-delay-166 { animation-delay: -4.88s !important; }
+.hero-inline-art .star-delay-167 { animation-delay: -5.61s !important; }
+.hero-inline-art .star-delay-168 { animation-delay: -6.34s !important; }
+.hero-inline-art .star-delay-169 { animation-delay: -7.07s !important; }
+.hero-inline-art .star-delay-170 { animation-delay: -7.80s !important; }
+.hero-inline-art .star-delay-171 { animation-delay: -8.53s !important; }
+.hero-inline-art .star-delay-172 { animation-delay: -0.31s !important; }
+.hero-inline-art .star-delay-173 { animation-delay: -1.04s !important; }
+.hero-inline-art .star-delay-174 { animation-delay: -1.77s !important; }
+.hero-inline-art .star-delay-175 { animation-delay: -2.50s !important; }
+.hero-inline-art .star-delay-176 { animation-delay: -3.23s !important; }
+.hero-inline-art .star-delay-177 { animation-delay: -3.96s !important; }
+.hero-inline-art .star-delay-178 { animation-delay: -4.69s !important; }
+.hero-inline-art .star-delay-179 { animation-delay: -5.42s !important; }
+.hero-inline-art .star-delay-180 { animation-delay: -6.15s !important; }
+.hero-inline-art .star-delay-181 { animation-delay: -6.88s !important; }
+.hero-inline-art .star-delay-182 { animation-delay: -7.61s !important; }
+.hero-inline-art .star-delay-183 { animation-delay: -8.34s !important; }
+.hero-inline-art .star-delay-184 { animation-delay: -0.12s !important; }
+.hero-inline-art .star-delay-185 { animation-delay: -0.85s !important; }
+.hero-inline-art .star-delay-186 { animation-delay: -1.58s !important; }
+.hero-inline-art .star-delay-187 { animation-delay: -2.31s !important; }
+.hero-inline-art .star-delay-188 { animation-delay: -3.04s !important; }
+.hero-inline-art .star-delay-189 { animation-delay: -3.77s !important; }
+.hero-inline-art .star-delay-190 { animation-delay: -0.92s !important; }
+.hero-inline-art { font-family: "Bahnschrift", "Segoe UI", Arial, sans-serif; font-style: normal; }
+.hero-inline-art #phase-wash { mix-blend-mode: soft-light; pointer-events: none; }
 html[data-flash-time-phase="void"] { --flash-phase-color: #7A8FFF; }
 html[data-flash-time-phase="aurora"] { --flash-phase-color: #42D5E9; }
 html[data-flash-time-phase="nova"] { --flash-phase-color: #D5BB7A; }
-.hero-inline-art .energy-pulse {
-  stroke: var(--flash-phase-color, #7A8FFF);
-  animation-name: energyPulse !important;
-  transition: stroke .72s ease, filter .72s ease;
-  filter: drop-shadow(0 0 18px var(--flash-phase-color, #7A8FFF));
-}
-.hero-inline-art #phase-wash {
-  fill: var(--flash-phase-color, #7A8FFF);
-  animation: none !important;
-  transition: fill .72s ease;
-}
-.hero-inline-art .phase-accent {
-  stroke: var(--flash-phase-color, #7A8FFF);
-  animation: none !important;
-  transition: stroke .72s ease;
-}
-.hero-inline-art #voidship circle[filter="url(#softGlow)"] {
-  fill: var(--flash-phase-color, #7A8FFF);
-  animation: none !important;
-  transition: fill .72s ease;
-}
-html[data-flash-motion-mode="balanced"] .hero-inline-art .nebula-a { animation-duration: 96s !important; }
-html[data-flash-motion-mode="balanced"] .hero-inline-art .nebula-b { animation-duration: 120s !important; }
-html[data-flash-motion-mode="balanced"] .hero-inline-art .galaxy-spin { animation-duration: 320s !important; }
-html[data-flash-motion-mode="balanced"] .hero-inline-art .orbit-ring { animation-duration: 54s !important; }
-html[data-flash-motion-mode="balanced"] .hero-inline-art .comet { animation-duration: 48s !important; }
+.hero-inline-art .energy-pulse { stroke:var(--flash-phase-color,#7A8FFF); animation-name:energyPulse !important; transition:stroke .72s ease,filter .72s ease; filter:drop-shadow(0 0 18px var(--flash-phase-color,#7A8FFF)); }
+.hero-inline-art #phase-wash { fill:var(--flash-phase-color,#7A8FFF); animation:none !important; transition:fill .72s ease; }
+.hero-inline-art .phase-accent { stroke:var(--flash-phase-color,#7A8FFF); animation:none !important; transition:stroke .72s ease; }
+.hero-inline-art #voidship circle[filter="url(#softGlow)"] { fill:var(--flash-phase-color,#7A8FFF); animation:none !important; transition:fill .72s ease; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .nebula-a { animation-duration:96s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .nebula-b { animation-duration:120s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .galaxy-spin { animation-duration:360s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .orbit-ring { animation-duration:64s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .comet { animation-duration:48s !important; }
 html[data-flash-motion-mode="balanced"] .hero-inline-art .dust-a,
 html[data-flash-motion-mode="balanced"] .hero-inline-art .dust-b,
-html[data-flash-motion-mode="balanced"] .hero-inline-art .ship-glide {
-  animation-play-state: paused !important;
-}
-@keyframes flashRuntimeReducedGlow {
-  0%,100% { opacity: .50; }
-  50% { opacity: .88; }
-}
+html[data-flash-motion-mode="balanced"] .hero-inline-art .ship-glide,
+html[data-flash-motion-mode="balanced"] .hero-inline-art .hud-sweep { animation-play-state:paused !important; }
+@keyframes flashRuntimeReducedGlow { 0%,100%{opacity:.50} 50%{opacity:.88} }
 html[data-flash-motion-mode="reduced"] .hero-inline-art .nebula-a,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .nebula-b,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .galaxy-spin,
@@ -128,246 +269,20 @@ html[data-flash-motion-mode="reduced"] .hero-inline-art .orbit-ring,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .comet,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .dust-a,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .dust-b,
-html[data-flash-motion-mode="reduced"] .hero-inline-art .ship-glide {
-  animation: none !important;
-}
+html[data-flash-motion-mode="reduced"] .hero-inline-art .ship-glide,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .hud-sweep { animation:none !important; }
 html[data-flash-motion-mode="reduced"] .hero-inline-art .star-a,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .star-b,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .star-c {
-  animation-name: starTwinkle !important;
-  animation-duration: 11s !important;
-  animation-iteration-count: infinite !important;
-  animation-timing-function: ease-in-out !important;
+ animation-name:starTwinkle !important; animation-duration:11s !important;
+ animation-iteration-count:infinite !important; animation-timing-function:ease-in-out !important;
 }
 html[data-flash-motion-mode="reduced"] .hero-inline-art .galaxy-core,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .planet-light,
-html[data-flash-motion-mode="reduced"] .hero-inline-art .light-sweep,
-html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
-  animation: flashRuntimeReducedGlow 11s ease-in-out infinite !important;
-  animation-duration: 11s !important;
-  animation-iteration-count: infinite !important;
-}
-html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
-  stroke: var(--flash-phase-color, #7A8FFF) !important;
-  stroke-width: 7 !important;
-}
+html[data-flash-motion-mode="reduced"] .hero-inline-art .cockpit-light,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse { animation:flashRuntimeReducedGlow 11s ease-in-out infinite !important; }
 html[data-flash-motion-mode="reduced"] .hero-inline-art #phase-wash,
-html[data-flash-motion-mode="reduced"] .hero-inline-art .phase-accent,
-html[data-flash-motion-mode="reduced"] .hero-inline-art #voidship circle[filter="url(#softGlow)"] {
-  animation: none !important;
-}
+html[data-flash-motion-mode="reduced"] .hero-inline-art .phase-accent { animation:none !important; }
 html[data-flash-motion-mode="paused"] .hero-inline-art *,
 html[data-flash-motion-mode="paused"] .hero-inline-art *::before,
-html[data-flash-motion-mode="paused"] .hero-inline-art *::after {
-  animation-play-state: paused !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-visual::before {
-    animation: none !important;
-    transition: background-color .72s ease, opacity .72s ease !important;
-    opacity: .07;
-  }
-  .hero-visual { transition: border-color .72s ease !important; }
-  .hero-phase-readout { transition: color .72s ease !important; }
-}
-
-/* CSP-safe star staggering and SVG presentation. */
-.hero-inline-art .star-delay-001 { animation-delay: -7.28s !important; }
-.hero-inline-art .star-delay-002 { animation-delay: -6.25s !important; }
-.hero-inline-art .star-delay-003 { animation-delay: -7.30s !important; }
-.hero-inline-art .star-delay-004 { animation-delay: -8.43s !important; }
-.hero-inline-art .star-delay-005 { animation-delay: -7.88s !important; }
-.hero-inline-art .star-delay-006 { animation-delay: -3.37s !important; }
-.hero-inline-art .star-delay-007 { animation-delay: -2.40s !important; }
-.hero-inline-art .star-delay-008 { animation-delay: -7.14s !important; }
-.hero-inline-art .star-delay-009 { animation-delay: -2.67s !important; }
-.hero-inline-art .star-delay-010 { animation-delay: -6.83s !important; }
-.hero-inline-art .star-delay-011 { animation-delay: -7.78s !important; }
-.hero-inline-art .star-delay-012 { animation-delay: -5.07s !important; }
-.hero-inline-art .star-delay-013 { animation-delay: -2.83s !important; }
-.hero-inline-art .star-delay-014 { animation-delay: -4.37s !important; }
-.hero-inline-art .star-delay-015 { animation-delay: -5.37s !important; }
-.hero-inline-art .star-delay-016 { animation-delay: -3.28s !important; }
-.hero-inline-art .star-delay-017 { animation-delay: -6.78s !important; }
-.hero-inline-art .star-delay-018 { animation-delay: -4.34s !important; }
-.hero-inline-art .star-delay-019 { animation-delay: -6.29s !important; }
-.hero-inline-art .star-delay-020 { animation-delay: -6.84s !important; }
-.hero-inline-art .star-delay-021 { animation-delay: -3.01s !important; }
-.hero-inline-art .star-delay-022 { animation-delay: -2.46s !important; }
-.hero-inline-art .star-delay-023 { animation-delay: -8.61s !important; }
-.hero-inline-art .star-delay-024 { animation-delay: -0.60s !important; }
-.hero-inline-art .star-delay-025 { animation-delay: -8.89s !important; }
-.hero-inline-art .star-delay-026 { animation-delay: -2.64s !important; }
-.hero-inline-art .star-delay-027 { animation-delay: -0.17s !important; }
-.hero-inline-art .star-delay-028 { animation-delay: -5.99s !important; }
-.hero-inline-art .star-delay-029 { animation-delay: -1.45s !important; }
-.hero-inline-art .star-delay-030 { animation-delay: -1.84s !important; }
-.hero-inline-art .star-delay-031 { animation-delay: -6.41s !important; }
-.hero-inline-art .star-delay-032 { animation-delay: -2.89s !important; }
-.hero-inline-art .star-delay-033 { animation-delay: -1.23s !important; }
-.hero-inline-art .star-delay-034 { animation-delay: -1.80s !important; }
-.hero-inline-art .star-delay-035 { animation-delay: -3.19s !important; }
-.hero-inline-art .star-delay-036 { animation-delay: -4.41s !important; }
-.hero-inline-art .star-delay-037 { animation-delay: -3.10s !important; }
-.hero-inline-art .star-delay-038 { animation-delay: -2.92s !important; }
-.hero-inline-art .star-delay-039 { animation-delay: -0.56s !important; }
-.hero-inline-art .star-delay-040 { animation-delay: -5.70s !important; }
-.hero-inline-art .star-delay-041 { animation-delay: -6.01s !important; }
-.hero-inline-art .star-delay-042 { animation-delay: -7.06s !important; }
-.hero-inline-art .star-delay-043 { animation-delay: -0.60s !important; }
-.hero-inline-art .star-delay-044 { animation-delay: -4.75s !important; }
-.hero-inline-art .star-delay-045 { animation-delay: -6.87s !important; }
-.hero-inline-art .star-delay-046 { animation-delay: -2.32s !important; }
-.hero-inline-art .star-delay-047 { animation-delay: -0.25s !important; }
-.hero-inline-art .star-delay-048 { animation-delay: -5.24s !important; }
-.hero-inline-art .star-delay-049 { animation-delay: -3.35s !important; }
-.hero-inline-art .star-delay-050 { animation-delay: -1.89s !important; }
-.hero-inline-art .star-delay-051 { animation-delay: -3.09s !important; }
-.hero-inline-art .star-delay-052 { animation-delay: -1.32s !important; }
-.hero-inline-art .star-delay-053 { animation-delay: -5.65s !important; }
-.hero-inline-art .star-delay-054 { animation-delay: -1.85s !important; }
-.hero-inline-art .star-delay-055 { animation-delay: -4.17s !important; }
-.hero-inline-art .star-delay-056 { animation-delay: -7.45s !important; }
-.hero-inline-art .star-delay-057 { animation-delay: -3.36s !important; }
-.hero-inline-art .star-delay-058 { animation-delay: -1.97s !important; }
-.hero-inline-art .star-delay-059 { animation-delay: -1.81s !important; }
-.hero-inline-art .star-delay-060 { animation-delay: -7.16s !important; }
-.hero-inline-art .star-delay-061 { animation-delay: -4.24s !important; }
-.hero-inline-art .star-delay-062 { animation-delay: -8.53s !important; }
-.hero-inline-art .star-delay-063 { animation-delay: -0.44s !important; }
-.hero-inline-art .star-delay-064 { animation-delay: -0.95s !important; }
-.hero-inline-art .star-delay-065 { animation-delay: -1.08s !important; }
-.hero-inline-art .star-delay-066 { animation-delay: -1.15s !important; }
-.hero-inline-art .star-delay-067 { animation-delay: -4.36s !important; }
-.hero-inline-art .star-delay-068 { animation-delay: -0.01s !important; }
-.hero-inline-art .star-delay-069 { animation-delay: -1.43s !important; }
-.hero-inline-art .star-delay-070 { animation-delay: -7.58s !important; }
-.hero-inline-art .star-delay-071 { animation-delay: -2.62s !important; }
-.hero-inline-art .star-delay-072 { animation-delay: -2.08s !important; }
-.hero-inline-art .star-delay-073 { animation-delay: -3.51s !important; }
-.hero-inline-art .star-delay-074 { animation-delay: -7.53s !important; }
-.hero-inline-art .star-delay-075 { animation-delay: -7.78s !important; }
-.hero-inline-art .star-delay-076 { animation-delay: -3.29s !important; }
-.hero-inline-art .star-delay-077 { animation-delay: -7.94s !important; }
-.hero-inline-art .star-delay-078 { animation-delay: -7.44s !important; }
-.hero-inline-art .star-delay-079 { animation-delay: -4.76s !important; }
-.hero-inline-art .star-delay-080 { animation-delay: -0.89s !important; }
-.hero-inline-art .star-delay-081 { animation-delay: -2.61s !important; }
-.hero-inline-art .star-delay-082 { animation-delay: -7.36s !important; }
-.hero-inline-art .star-delay-083 { animation-delay: -7.60s !important; }
-.hero-inline-art .star-delay-084 { animation-delay: -5.15s !important; }
-.hero-inline-art .star-delay-085 { animation-delay: -1.46s !important; }
-.hero-inline-art .star-delay-086 { animation-delay: -3.72s !important; }
-.hero-inline-art .star-delay-087 { animation-delay: -8.32s !important; }
-.hero-inline-art .star-delay-088 { animation-delay: -6.11s !important; }
-.hero-inline-art .star-delay-089 { animation-delay: -2.29s !important; }
-.hero-inline-art .star-delay-090 { animation-delay: -1.14s !important; }
-.hero-inline-art .star-delay-091 { animation-delay: -6.75s !important; }
-.hero-inline-art .star-delay-092 { animation-delay: -3.43s !important; }
-.hero-inline-art .star-delay-093 { animation-delay: -7.61s !important; }
-.hero-inline-art .star-delay-094 { animation-delay: -6.26s !important; }
-.hero-inline-art .star-delay-095 { animation-delay: -4.26s !important; }
-.hero-inline-art .star-delay-096 { animation-delay: -0.19s !important; }
-.hero-inline-art .star-delay-097 { animation-delay: -0.40s !important; }
-.hero-inline-art .star-delay-098 { animation-delay: -3.54s !important; }
-.hero-inline-art .star-delay-099 { animation-delay: -6.66s !important; }
-.hero-inline-art .star-delay-100 { animation-delay: -5.68s !important; }
-.hero-inline-art .star-delay-101 { animation-delay: -0.98s !important; }
-.hero-inline-art .star-delay-102 { animation-delay: -3.09s !important; }
-.hero-inline-art .star-delay-103 { animation-delay: -8.95s !important; }
-.hero-inline-art .star-delay-104 { animation-delay: -2.27s !important; }
-.hero-inline-art .star-delay-105 { animation-delay: -6.77s !important; }
-.hero-inline-art .star-delay-106 { animation-delay: -7.46s !important; }
-.hero-inline-art .star-delay-107 { animation-delay: -7.19s !important; }
-.hero-inline-art .star-delay-108 { animation-delay: -2.15s !important; }
-.hero-inline-art .star-delay-109 { animation-delay: -4.13s !important; }
-.hero-inline-art .star-delay-110 { animation-delay: -5.46s !important; }
-.hero-inline-art .star-delay-111 { animation-delay: -1.24s !important; }
-.hero-inline-art .star-delay-112 { animation-delay: -5.21s !important; }
-.hero-inline-art .star-delay-113 { animation-delay: -7.16s !important; }
-.hero-inline-art .star-delay-114 { animation-delay: -1.98s !important; }
-.hero-inline-art .star-delay-115 { animation-delay: -6.65s !important; }
-.hero-inline-art .star-delay-116 { animation-delay: -1.80s !important; }
-.hero-inline-art .star-delay-117 { animation-delay: -6.53s !important; }
-.hero-inline-art .star-delay-118 { animation-delay: -2.79s !important; }
-.hero-inline-art .star-delay-119 { animation-delay: -3.42s !important; }
-.hero-inline-art .star-delay-120 { animation-delay: -2.56s !important; }
-.hero-inline-art .star-delay-121 { animation-delay: -8.29s !important; }
-.hero-inline-art .star-delay-122 { animation-delay: -8.39s !important; }
-.hero-inline-art .star-delay-123 { animation-delay: -1.83s !important; }
-.hero-inline-art .star-delay-124 { animation-delay: -5.27s !important; }
-.hero-inline-art .star-delay-125 { animation-delay: -0.64s !important; }
-.hero-inline-art .star-delay-126 { animation-delay: -7.75s !important; }
-.hero-inline-art .star-delay-127 { animation-delay: -0.24s !important; }
-.hero-inline-art .star-delay-128 { animation-delay: -6.59s !important; }
-.hero-inline-art .star-delay-129 { animation-delay: -1.82s !important; }
-.hero-inline-art .star-delay-130 { animation-delay: -8.19s !important; }
-.hero-inline-art .star-delay-131 { animation-delay: -5.93s !important; }
-.hero-inline-art .star-delay-132 { animation-delay: -4.92s !important; }
-.hero-inline-art .star-delay-133 { animation-delay: -8.86s !important; }
-.hero-inline-art .star-delay-134 { animation-delay: -2.17s !important; }
-.hero-inline-art .star-delay-135 { animation-delay: -1.90s !important; }
-.hero-inline-art .star-delay-136 { animation-delay: -3.24s !important; }
-.hero-inline-art .star-delay-137 { animation-delay: -0.40s !important; }
-.hero-inline-art .star-delay-138 { animation-delay: -6.08s !important; }
-.hero-inline-art .star-delay-139 { animation-delay: -3.65s !important; }
-.hero-inline-art .star-delay-140 { animation-delay: -2.83s !important; }
-.hero-inline-art .star-delay-141 { animation-delay: -2.54s !important; }
-.hero-inline-art .star-delay-142 { animation-delay: -0.10s !important; }
-.hero-inline-art .star-delay-143 { animation-delay: -8.05s !important; }
-.hero-inline-art .star-delay-144 { animation-delay: -6.18s !important; }
-.hero-inline-art .star-delay-145 { animation-delay: -1.60s !important; }
-.hero-inline-art .star-delay-146 { animation-delay: -2.97s !important; }
-.hero-inline-art .star-delay-147 { animation-delay: -5.11s !important; }
-.hero-inline-art .star-delay-148 { animation-delay: -1.75s !important; }
-.hero-inline-art .star-delay-149 { animation-delay: -0.98s !important; }
-.hero-inline-art .star-delay-150 { animation-delay: -2.80s !important; }
-.hero-inline-art .star-delay-151 { animation-delay: -7.81s !important; }
-.hero-inline-art .star-delay-152 { animation-delay: -2.78s !important; }
-.hero-inline-art .star-delay-153 { animation-delay: -5.95s !important; }
-.hero-inline-art .star-delay-154 { animation-delay: -4.94s !important; }
-.hero-inline-art .star-delay-155 { animation-delay: -0.90s !important; }
-.hero-inline-art .star-delay-156 { animation-delay: -5.15s !important; }
-.hero-inline-art .star-delay-157 { animation-delay: -8.45s !important; }
-.hero-inline-art .star-delay-158 { animation-delay: -7.73s !important; }
-.hero-inline-art .star-delay-159 { animation-delay: -6.72s !important; }
-.hero-inline-art .star-delay-160 { animation-delay: -8.12s !important; }
-.hero-inline-art .star-delay-161 { animation-delay: -7.94s !important; }
-.hero-inline-art .star-delay-162 { animation-delay: -5.33s !important; }
-.hero-inline-art .star-delay-163 { animation-delay: -7.04s !important; }
-.hero-inline-art .star-delay-164 { animation-delay: -8.20s !important; }
-.hero-inline-art .star-delay-165 { animation-delay: -5.16s !important; }
-.hero-inline-art .star-delay-166 { animation-delay: -8.54s !important; }
-.hero-inline-art .star-delay-167 { animation-delay: -8.82s !important; }
-.hero-inline-art .star-delay-168 { animation-delay: -1.96s !important; }
-.hero-inline-art .star-delay-169 { animation-delay: -5.00s !important; }
-.hero-inline-art .star-delay-170 { animation-delay: -2.62s !important; }
-.hero-inline-art .star-delay-171 { animation-delay: -2.04s !important; }
-.hero-inline-art .star-delay-172 { animation-delay: -6.79s !important; }
-.hero-inline-art .star-delay-173 { animation-delay: -1.27s !important; }
-.hero-inline-art .star-delay-174 { animation-delay: -4.10s !important; }
-.hero-inline-art .star-delay-175 { animation-delay: -7.55s !important; }
-.hero-inline-art .star-delay-176 { animation-delay: -0.77s !important; }
-.hero-inline-art .star-delay-177 { animation-delay: -6.53s !important; }
-.hero-inline-art .star-delay-178 { animation-delay: -0.55s !important; }
-.hero-inline-art .star-delay-179 { animation-delay: -7.83s !important; }
-.hero-inline-art .star-delay-180 { animation-delay: -6.48s !important; }
-.hero-inline-art .star-delay-181 { animation-delay: -0.91s !important; }
-.hero-inline-art .star-delay-182 { animation-delay: -7.47s !important; }
-.hero-inline-art .star-delay-183 { animation-delay: -3.84s !important; }
-.hero-inline-art .star-delay-184 { animation-delay: -3.75s !important; }
-.hero-inline-art .star-delay-185 { animation-delay: -6.88s !important; }
-.hero-inline-art .star-delay-186 { animation-delay: -8.03s !important; }
-.hero-inline-art .star-delay-187 { animation-delay: -8.81s !important; }
-.hero-inline-art .star-delay-188 { animation-delay: -4.55s !important; }
-.hero-inline-art .star-delay-189 { animation-delay: -2.14s !important; }
-.hero-inline-art .star-delay-190 { animation-delay: -0.92s !important; }
-
-.hero-inline-art {
-  font-family: 'DejaVu Serif', Georgia, 'Times New Roman', serif;
-  font-style: normal;
-}
-.hero-inline-art #phase-wash {
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-}
+html[data-flash-motion-mode="paused"] .hero-inline-art *::after { animation-play-state:paused !important; }
