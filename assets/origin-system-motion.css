@@ -613,3 +613,9 @@ html[data-flash-time-phase="nova"] { --flash-phase-color: #FBBF24; }
     transition: none !important;
   }
 }
+
+/* Picture wrappers keep responsive gallery media block-sized and CLS-stable. */
+.responsive-visual-picture {
+  display: block;
+  width: 100%;
+}
