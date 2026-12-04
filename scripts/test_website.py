@@ -65,14 +65,19 @@ class WebsiteTests(unittest.TestCase):
         required = (
             "index.html", "styles.css", "script.js", "favicon.svg",
             "site.webmanifest", "robots.txt", "404.html",
+            ".github/workflows/orbiter-render.yml", ".github/workflows/profile-3d.yml",
             "docs/WEBSITE.md", "data/live-telemetry.json",
             "assets/flash-fallen-hero.svg",
             "assets/origin-system-motion.css", "assets/origin-system-motion.js",
-            "assets/flash-fallen-hero.css", "package.json",
+            "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "package.json",
             "scripts/dev-server.mjs", "scripts/validate-site.mjs",
             "scripts/build-site.mjs", "scripts/node-site.test.mjs",
+            "scripts/fetch_profile_languages.py", "scripts/render_profile_languages.py",
+            "scripts/render_orbiter_scene.py", "scripts/activate_orbiter_hero.py",
+            "scripts/test_profile_languages.py", "scripts/test_orbiter_activation.py",
             "assets/flash-live-telemetry.svg",
             "profile-3d-contrib/profile-fallen-silver.svg",
+            "profile-3d-contrib/profile-languages.svg",
         )
         for relative in required:
             with self.subTest(path=relative):
@@ -113,10 +118,41 @@ class WebsiteTests(unittest.TestCase):
             "./assets/origin-system-theme.css", "./assets/warframe-orbiter-ui.css",
             "./assets/origin-system-motion.css",
         ])
-        self.assertEqual(self.parser.scripts, ["./script.js", "./assets/origin-system-motion.js"])
+        self.assertEqual(self.parser.scripts, [
+            "./script.js", "./assets/origin-system-motion.js", "./assets/origin-orbiter-video.js"
+        ])
         self.assertNotRegex(self.html, r"<script\b(?![^>]*\bsrc=)")
         self.assertNotRegex(self.html, r"<style\b")
         self.assertFalse(self.parser.inline_handlers, "Do not use inline event handlers.")
+
+
+    def test_live_language_profile_and_15_minute_refresh_pipeline_are_present(self) -> None:
+        workflow = (ROOT / ".github/workflows/profile-3d.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "*/15 * * * *"', workflow)
+        self.assertIn("fetch_profile_languages.py", workflow)
+        self.assertIn("render_profile_languages.py", workflow)
+        self.assertIn("--languages-json data/profile-language-stats.json", workflow)
+        renderer = (ROOT / "scripts/render_profile_languages.py").read_text(encoding="utf-8")
+        collector = (ROOT / "scripts/fetch_profile_languages.py").read_text(encoding="utf-8")
+        self.assertIn("3840", renderer)
+        self.assertIn("GitHub REST Languages API", collector)
+        self.assertIn("public-owned-non-fork", collector)
+        self.assertIn("profile-languages.svg", (ROOT / "scripts/build-site.mjs").read_text(encoding="utf-8"))
+        self.assertIn("./profile-3d-contrib/profile-languages.svg", self.html)
+
+    def test_4k_orbiter_video_is_reduced_motion_aware_and_built_with_blender(self) -> None:
+        script = (ROOT / "assets/origin-orbiter-video.js").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion: reduce", script)
+        self.assertIn("visibilitychange", script)
+        self.assertIn("IntersectionObserver", script)
+        self.assertIn("video.pause()", script)
+        scene = (ROOT / "scripts/render_orbiter_scene.py").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/orbiter-render.yml").read_text(encoding="utf-8")
+        self.assertIn("3840", scene)
+        self.assertIn("FFMPEG", scene)
+        self.assertIn("blender --background", workflow)
+        self.assertIn("flash-fallen-orbiter-4k.mp4", workflow)
+        self.assertIn("flash-fallen-orbiter-poster.webp", workflow)
 
     def test_no_javascript_urls_or_unsafe_inline_dom_injection(self) -> None:
         self.assertNotRegex(self.html.lower(), r"(?:href|src)\s*=\s*['\"]\s*javascript:")

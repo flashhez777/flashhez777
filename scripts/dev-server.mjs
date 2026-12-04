@@ -11,7 +11,8 @@ const ROOT_FILES = new Set([
 ]);
 const EXACT_PUBLIC_FILES = new Set([
   "data/live-telemetry.json",
-  "profile-3d-contrib/profile-fallen-silver.svg"
+  "profile-3d-contrib/profile-fallen-silver.svg",
+  "profile-3d-contrib/profile-languages.svg"
 ]);
 const MIME_TYPES = new Map([
   [".css", "text/css; charset=utf-8"],
@@ -21,6 +22,7 @@ const MIME_TYPES = new Map([
   [".svg", "image/svg+xml"],
   [".webmanifest", "application/manifest+json; charset=utf-8"],
   [".webp", "image/webp"],
+  [".mp4", "video/mp4"],
   [".png", "image/png"],
   [".jpg", "image/jpeg"],
   [".jpeg", "image/jpeg"],

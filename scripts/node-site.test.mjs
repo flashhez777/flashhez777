@@ -32,6 +32,18 @@ test("local preview serves the static site and same-origin assets", async (t) =>
   assert.match(hero.headers.get("content-type") || "", /image\/svg\+xml/);
   assert.match(await hero.text(), /NODE\.JS/);
 
+  const languages = await fetch(base + "/profile-3d-contrib/profile-languages.svg");
+  assert.equal(languages.status, 200);
+  assert.match(languages.headers.get("content-type") || "", /image\/svg\+xml/);
+  assert.match(await languages.text(), /LANGUAGE PROFILE|Repository Language Profile/i);
+
+  const orbiterVideo = await fetch(base + "/assets/flash-fallen-orbiter-4k.mp4");
+  if (orbiterVideo.status === 200) {
+    assert.match(orbiterVideo.headers.get("content-type") || "", /video\/mp4/);
+  } else {
+    assert.equal(orbiterVideo.status, 404);
+  }
+
   const telemetry = await fetch(base + "/data/live-telemetry.json");
   assert.equal(telemetry.status, 200);
   assert.match(telemetry.headers.get("content-type") || "", /application\/json/);

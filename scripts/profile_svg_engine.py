@@ -22,7 +22,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 Q = lambda name: f"{{{SVG_NS}}}{name}"
 ET.register_namespace("", SVG_NS)
 
-ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V8"
+ENGINE_MARKER = "FLASH_FALLEN_SILVER_ENGINE_V9"
 PERIOD_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*/\s*(\d{4}-\d{2}-\d{2})")
 TRANSFORM_RE = re.compile(
     r"translate\(\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+))\s*[, ]+\s*"
@@ -37,7 +37,7 @@ RGB_COLOR_RE = re.compile(
 )
 
 CSS = r"""
-/* FLASH language-aware motion layer — engine v8 */
+/* FLASH language-aware motion layer — engine v9 */
 :root {
   --flash-font-scaling: 1.30;
   --flash-font-minimum: 9px;
@@ -724,6 +724,173 @@ def _enhance_languages(root: ET.Element, palette: dict[str, str]) -> int:
 
 
 
+
+
+def _validate_language_data(data: dict[str, object], username: str) -> list[dict[str, object]]:
+    if data.get("schemaVersion") != 1 or data.get("username") != username:
+        raise ValueError("Language statistics schema or owner does not match the requested profile.")
+    records = data.get("languages")
+    total = data.get("totalBytes")
+    if not isinstance(records, list) or type(total) is not int or total <= 0:
+        raise ValueError("Language statistics contain an invalid language list or total.")
+    clean: list[dict[str, object]] = []
+    seen: set[str] = set()
+    summed = 0
+    for item in records:
+        if not isinstance(item, dict):
+            raise ValueError("Language statistics contain a malformed language entry.")
+        name, byte_count = item.get("name"), item.get("bytes")
+        if not isinstance(name, str) or not name.strip() or name.casefold() in seen:
+            raise ValueError("Language statistics contain an empty or duplicate language name.")
+        if type(byte_count) is not int or byte_count <= 0:
+            raise ValueError(f"Invalid source byte count for language {name}.")
+        seen.add(name.casefold())
+        summed += byte_count
+        clean.append({"name": name, "bytes": byte_count})
+    if summed != total:
+        raise ValueError("Language statistics byte counts do not sum to totalBytes.")
+    if data.get("languageCount") != len(clean):
+        raise ValueError("Language statistics languageCount does not match the list.")
+    return clean
+
+
+def _language_sector_path(cx: float, cy: float, outer: float, inner: float,
+                          start: float, end: float) -> str:
+    def polar(radius: float, angle: float) -> tuple[float, float]:
+        return cx + radius * math.cos(angle), cy + radius * math.sin(angle)
+    if end - start >= 2.0 * math.pi - 1e-5:
+        middle = start + math.pi
+        a = polar(outer, start)
+        b = polar(outer, middle)
+        c = polar(inner, middle)
+        d = polar(inner, start)
+        return (
+            f"M {a[0]:.3f} {a[1]:.3f} A {outer} {outer} 0 1 1 {b[0]:.3f} {b[1]:.3f} "
+            f"A {outer} {outer} 0 1 1 {a[0]:.3f} {a[1]:.3f} "
+            f"L {d[0]:.3f} {d[1]:.3f} A {inner} {inner} 0 1 0 {c[0]:.3f} {c[1]:.3f} "
+            f"A {inner} {inner} 0 1 0 {d[0]:.3f} {d[1]:.3f} Z"
+        )
+    large = 1 if end - start > math.pi else 0
+    a, b = polar(outer, start), polar(outer, end)
+    c, d = polar(inner, end), polar(inner, start)
+    return (
+        f"M {a[0]:.3f} {a[1]:.3f} A {outer} {outer} 0 {large} 1 {b[0]:.3f} {b[1]:.3f} "
+        f"L {c[0]:.3f} {c[1]:.3f} A {inner} {inner} 0 {large} 0 {d[0]:.3f} {d[1]:.3f} Z"
+    )
+
+
+def _language_color(name: str, palette: dict[str, str], index: int) -> str:
+    known = palette.get(name.casefold())
+    if known and _valid_color(known):
+        return known
+    accents = ("#42CFEA", "#9285FF", "#D5BB7A", "#7A8FFF", "#8CC84B", "#58B5D9", "#A7C6D9", "#9A83C7")
+    return accents[sum(ord(char) for char in name.casefold()) % len(accents)]
+
+
+def _pretty_language_bytes(value: int) -> str:
+    number = float(value)
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if number < 1024.0 or unit == "TB":
+            return f"{int(number)} B" if unit == "B" else f"{number:.1f} {unit}"
+        number /= 1024.0
+    return f"{value} B"
+
+
+def _apply_live_language_panel(
+    root: ET.Element,
+    language_data: dict[str, object],
+    palette: dict[str, str],
+    username: str,
+) -> int:
+    records = _validate_language_data(language_data, username)
+    total_bytes = int(language_data["totalBytes"])
+    parents = {child: parent for parent in root.iter() for child in list(parent)}
+    for group in list(root.iter(Q("g"))):
+        has_markers = any(
+            node.tag == Q("rect") and "language-marker" in _classes(node)
+            for node in group.iter()
+        )
+        has_slices = any(
+            node.tag == Q("path") and "language-slice" in _classes(node)
+            for node in group.iter()
+        )
+        if has_markers and has_slices:
+            parent = parents.get(group)
+            if parent is not None:
+                parent.remove(group)
+
+    shown = records[:7]
+    if len(records) > 7:
+        remainder = records[7:]
+        shown.append({
+            "name": "Other languages",
+            "bytes": sum(int(item["bytes"]) for item in remainder),
+        })
+
+    panel = ET.Element(Q("g"), {
+        "id": "flash-live-language-panel-v1",
+        "data-flash-language-generated": "true",
+        "pointer-events": "none",
+    })
+    cx, cy = 944.0, 664.0
+    outer, inner = 103.0, 66.0
+    angle = -math.pi / 2.0
+    for index, item in enumerate(shown):
+        name = str(item["name"])
+        count = int(item["bytes"])
+        fraction = count / total_bytes
+        next_angle = angle + math.tau * fraction
+        color = _language_color(name, palette, index)
+        path = ET.SubElement(panel, Q("path"), {
+            "d": _language_sector_path(cx, cy, outer, inner, angle, next_angle),
+            "fill": color,
+            "stroke": "#0A101A",
+            "stroke-width": "2",
+            "class": "language-slice",
+            "data-language": name,
+        })
+        ET.SubElement(path, Q("title")).text = (
+            f"{name}: {_pretty_language_bytes(count)} ({fraction * 100:.2f}%)"
+        )
+        angle = next_angle
+
+    _dashboard_text(panel, str(len(records)), cx, cy - 3, 29, "fill-strong", .4)
+    _dashboard_text(panel, "LANGUAGES", cx, cy + 22, 9, "fill-weak", 1.0)
+    _dashboard_text(panel, _pretty_language_bytes(total_bytes), cx, cy + 42, 9, "fill-fg", .3)
+
+    x, y = 1062.0, 553.0
+    for index, item in enumerate(shown):
+        name = str(item["name"])
+        count = int(item["bytes"])
+        share = count / total_bytes * 100.0
+        color = _language_color(name, palette, index)
+        row_y = y + index * 29.0
+        ET.SubElement(panel, Q("rect"), {
+            "x": f"{x:g}", "y": f"{row_y - 10:g}", "width": "9", "height": "20",
+            "rx": "2", "fill": color,
+        })
+        label = name if len(name) <= 19 else name[:17] + "…"
+        label_node = _dashboard_text(panel, label, x + 20, row_y + 5, 12, "fill-fg", .1)
+        label_node.set("data-language", name)
+        _dashboard_text(panel, f"{share:.1f}%", 1390, row_y + 5, 11, "fill-weak", .1)
+        _dashboard_text(panel, _pretty_language_bytes(count), 1450, row_y + 5, 10, "fill-weak", .0)
+
+    root.append(panel)
+    return len(records)
+
+
+def load_language_data(path: Path | None, username: str) -> dict[str, object] | None:
+    if path is None:
+        return None
+    if not path.is_file():
+        raise FileNotFoundError(f"Language statistics JSON not found: {path}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError("Language statistics JSON must be an object.")
+    _validate_language_data(raw, username)
+    return raw
+
+
 def _set_layout_attribute(node: ET.Element, attribute: str, value: str) -> None:
     marker = f"data-flash-original-{attribute}"
     if marker not in node.attrib:
@@ -1008,7 +1175,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
         root.set("viewBox", original_viewbox)
 
     for child in list(root):
-        if child.get("data-flash-dashboard-generated") == "true":
+        if child.get("data-flash-dashboard-generated") == "true" or child.get("id") == "flash-live-language-panel-v1":
             root.remove(child)
 
     # Restore every attribute changed by the dashboard layout before validating
@@ -1124,6 +1291,7 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             "/* FLASH language-aware motion layer — engine v6 */",
             "/* FLASH language-aware motion layer — engine v7 */",
             "/* FLASH language-aware motion layer — engine v8 */",
+            "/* FLASH language-aware motion layer — engine v9 */",
         ):
             if marker in style_text:
                 style_text = style_text.split(marker, 1)[0]
@@ -1140,6 +1308,8 @@ def _strip_previous_engine_layer(root: ET.Element) -> None:
             marker in (child.text or "")
             for marker in (
                 ENGINE_MARKER,
+                "FLASH_FALLEN_SILVER_ENGINE_V8",
+                "FLASH_FALLEN_SILVER_ENGINE_V7",
                 "FLASH_FALLEN_SILVER_ENGINE_V6",
                 "FLASH_FALLEN_SILVER_ENGINE_V5",
                 "FLASH_FALLEN_SILVER_ENGINE_V4",
@@ -1158,6 +1328,7 @@ def enhance_svg(
     palette: dict[str, str] | None = None,
     username: str = "flashhez777",
     calendar_data: dict[str, object] | None = None,
+    language_data: dict[str, object] | None = None,
 ) -> str:
     if not source.lstrip().startswith("<svg"):
         raise ValueError("Input is not an SVG document.")
@@ -1191,10 +1362,14 @@ def enhance_svg(
         raise ValueError(
             "Exact GraphQL contribution calendar owner does not match the requested SVG owner."
         )
+    if language_data is not None:
+        _validate_language_data(language_data, username)
     daily = _recover_daily_counts(root, start, end, cubes, calendar_data)
     language_count = _enhance_languages(root, palette)
     _decorate_daily_cubes(root, cubes, daily, username)
     _apply_dashboard_layout(root, cubes)
+    if language_data is not None:
+        language_count = _apply_live_language_panel(root, language_data, palette, username)
     _scale_svg_typography(root)
 
     count_description = (
@@ -1202,11 +1377,17 @@ def enhance_svg(
         if calendar_data is not None
         else "the compatibility-mode daily count reconstructed from the original 3D cube geometry"
     )
+    language_description = (
+        f" Language statistics are aggregated from {language_data.get('repositoriesScanned', 0)} "
+        "public non-fork repositories using the GitHub REST Languages API."
+        if language_data is not None else ""
+    )
     description = (
         "Original 3D contribution cube geometry is preserved in a 16:9 dashboard. "
         "Every cube remains individually linked to its matching GitHub UTC date and "
         f"exposes {count_description}, contribution level, month, weekday, and year. "
         "GitHub's contribution calendar is day-granular and does not provide exact event clock times."
+        + language_description
     )
     _ensure_root_text(root, "title", "FLASH Fallen Silver — interactive dated contribution profile")
     _ensure_root_text(root, "desc", description)
@@ -1231,6 +1412,17 @@ def enhance_svg(
             "days": len(daily),
             "totalContributions": sum(int(item["count"]) for item in daily),
             "languageSlices": language_count,
+            "languageProfile": (
+                {
+                    "source": language_data.get("source"),
+                    "updatedAt": language_data.get("updatedAt"),
+                    "repositoriesScanned": language_data.get("repositoriesScanned"),
+                    "repositoriesDiscovered": language_data.get("repositoriesDiscovered"),
+                    "languageCount": language_data.get("languageCount"),
+                    "totalBytes": language_data.get("totalBytes"),
+                }
+                if language_data is not None else None
+            ),
             "countSource": "github-graphql" if calendar_data is not None else "svg-height-compatibility",
             "timezone": "UTC",
             "timePrecision": "date-only",
@@ -1292,6 +1484,7 @@ def validate_svg_output(
     root: ET.Element,
     username: str,
     calendar_data: dict[str, object] | None = None,
+    language_data: dict[str, object] | None = None,
 ) -> dict[str, object]:
     """Verify every rendered day cube has exactly one matching, dated link."""
     start, end = _extract_period(root)
@@ -1407,6 +1600,22 @@ def validate_svg_output(
         or metadata_data.get("timePrecision") != "date-only"
     ):
         raise ValueError("SVG engine metadata does not match the rendered contribution calendar.")
+    if language_data is not None:
+        _validate_language_data(language_data, username)
+        language_metadata = metadata_data.get("languageProfile")
+        if not isinstance(language_metadata, dict):
+            raise ValueError("SVG is missing live language-profile metadata.")
+        if (
+            language_metadata.get("updatedAt") != language_data.get("updatedAt")
+            or language_metadata.get("languageCount") != language_data.get("languageCount")
+            or language_metadata.get("totalBytes") != language_data.get("totalBytes")
+        ):
+            raise ValueError("SVG language metadata does not match the live GitHub language data.")
+        panel = next((node for node in root.iter(Q("g")) if node.get("id") == "flash-live-language-panel-v1"), None)
+        if panel is None:
+            raise ValueError("SVG is missing the generated live language panel.")
+        if len([node for node in panel.iter(Q("path")) if "language-slice" in _classes(node)]) < 1:
+            raise ValueError("SVG live language panel has no language slices.")
 
     return {
         "days": expected_days,
@@ -1442,23 +1651,31 @@ def main() -> int:
         default=None,
         help="Exact per-day counts exported from GitHub GraphQL ContributionCalendar.",
     )
+    parser.add_argument(
+        "--languages-json",
+        type=Path,
+        default=None,
+        help="Aggregated public repository language byte totals from the GitHub Languages API.",
+    )
     args = parser.parse_args()
     if not args.svg.is_file():
         parser.error(f"SVG file not found: {args.svg}")
 
     palette = load_palette(args.colors)
     calendar_data = load_calendar_data(args.calendar_json)
+    language_data = load_language_data(args.languages_json, args.username)
     source = args.svg.read_text(encoding="utf-8")
-    enhanced = enhance_svg(source, palette, args.username, calendar_data)
+    enhanced = enhance_svg(source, palette, args.username, calendar_data, language_data)
     root = ET.fromstring(enhanced)
-    summary = validate_svg_output(root, args.username, calendar_data)
+    summary = validate_svg_output(root, args.username, calendar_data, language_data)
     args.svg.write_text(enhanced, encoding="utf-8")
 
     print(
-        f"FLASH SVG engine v8: {summary['links']} verified clickable daily cubes, "
+        f"FLASH SVG engine v9: {summary['links']} verified clickable daily cubes, "
         f"{summary['totalContributions']} contributions, "
         f"{summary['dateStart']} through {summary['dateEnd']}, "
-        f"{len(palette)} palette colors; date/count/link sync is 1:1."
+        f"{len(palette)} palette colors; date/count/link sync is 1:1; "
+        f"{language_data['languageCount'] if language_data else 0} live languages."
     )
     return 0
 

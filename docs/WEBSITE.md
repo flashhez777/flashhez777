@@ -64,3 +64,10 @@ python3 -m unittest discover -s scripts -p "test_profile_svgs.py" -v
 ~~~
 
 The Node.js validator checks the 4K cockpit SVG structure, internal references, Node.js bridge marker, same-origin page assets and build configuration. The Node.js tests exercise the local preview server, including allowed assets, blocked repository internals and HTTP method handling. The Python suites provide strict XML parsing and wider repository regression coverage. npm run build writes only the static publication allowlist to _site/; Node.js is a build-time and local-development tool, not a browser runtime.
+
+
+## Automatically refreshed profile assets
+
+The Fallen Silver contribution SVG is refreshed on a 15-minute GitHub Actions schedule using the GraphQL contribution calendar. The same run aggregates exact byte counts from each public, non-fork repository owned by the profile account through the GitHub REST Languages API, updates the embedded language panel, and renders `profile-3d-contrib/profile-languages.svg`. GitHub may delay scheduled jobs; this is frequent automated refresh, not an instantaneous event stream. The generated JSON language totals stay in repository data and are not published as a separate website endpoint.
+
+The Orbiter hero is authored and rendered as a native 3840 × 2160 Blender scene. Its render workflow creates a short H.264 loop and a matching WebP poster, validates the outputs, then activates the local video in the website and README. The browser playback controller pauses the loop for reduced-motion preferences, hidden tabs, and off-screen playback; the poster remains as the static presentation. The scene uses original procedural fan-inspired geometry rather than extracted game assets.

@@ -24,6 +24,16 @@
 
 <div align="center">
 
+  <a href="./profile-3d-contrib/profile-languages.svg">
+    <img src="./profile-3d-contrib/profile-languages.svg" width="100%" alt="4K animated language profile using GitHub Languages API byte totals across public non-fork repositories" />
+  </a>
+
+</div>
+
+---
+
+<div align="center">
+
   <a href="./profile-3d-contrib/profile-fallen-silver.svg">
     <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="4K animated contribution activity graph" />
   </a>

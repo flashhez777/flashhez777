@@ -201,6 +201,66 @@ class ProfileSvgEngineTests(unittest.TestCase):
             for node in list(center)
         ))
 
+    def test_live_language_data_replaces_upstream_chart_and_is_source_verified(self):
+        language_data = {
+            "schemaVersion": 1,
+            "source": "GitHub REST Languages API",
+            "username": "flashhez777",
+            "updatedAt": "2026-12-04T10:00:00Z",
+            "repositoryPolicy": "public-owned-non-fork",
+            "repositoriesDiscovered": 2,
+            "repositoriesScanned": 2,
+            "repositoriesMissingDuringScan": 0,
+            "totalBytes": 4000,
+            "languageCount": 2,
+            "languages": [
+                {"name": "Python", "bytes": 3000, "sharePercent": 75.0},
+                {"name": "JavaScript", "bytes": 1000, "sharePercent": 25.0},
+            ],
+        }
+        output = engine.enhance_svg(
+            self.source, self.palette, "flashhez777", self.calendar, language_data
+        )
+        root = ET.fromstring(output)
+        panel = next(
+            node for node in root.iter(Q("g"))
+            if node.get("id") == "flash-live-language-panel-v1"
+        )
+        names = {
+            node.get("data-language")
+            for node in panel.iter()
+            if node.get("data-language")
+        }
+        self.assertIn("Python", names)
+        self.assertIn("JavaScript", names)
+        metadata = json.loads(root.find(Q("metadata")).text)
+        self.assertEqual(metadata["languageSlices"], 2)
+        self.assertEqual(metadata["languageProfile"]["updatedAt"], language_data["updatedAt"])
+        self.assertEqual(metadata["languageProfile"]["totalBytes"], 4000)
+        summary = engine.validate_svg_output(
+            root, "flashhez777", self.calendar, language_data
+        )
+        self.assertEqual(summary["totalContributions"], self.payload["totalContributions"])
+
+    def test_live_language_data_fails_closed_on_percentage_mismatch(self):
+        language_data = {
+            "schemaVersion": 1,
+            "source": "GitHub REST Languages API",
+            "username": "flashhez777",
+            "updatedAt": "2026-12-04T10:00:00Z",
+            "repositoryPolicy": "public-owned-non-fork",
+            "repositoriesDiscovered": 1,
+            "repositoriesScanned": 1,
+            "repositoriesMissingDuringScan": 0,
+            "totalBytes": 100,
+            "languageCount": 1,
+            "languages": [{"name": "Python", "bytes": 100, "sharePercent": 10.0}],
+        }
+        with self.assertRaisesRegex(ValueError, "percentage does not reconcile"):
+            engine.enhance_svg(
+                self.source, self.palette, "flashhez777", self.calendar, language_data
+            )
+
     def test_engine_is_idempotent_and_does_not_create_nested_links(self):
         once = self.render()
         twice = self.render(source=once)

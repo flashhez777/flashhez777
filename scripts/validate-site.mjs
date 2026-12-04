@@ -11,7 +11,9 @@ const REQUIRED = [
   "assets/origin-system-motion.js", "package.json",
   "scripts/dev-server.mjs", "scripts/build-site.mjs",
   "scripts/node-site.test.mjs", "data/live-telemetry.json",
-  "profile-3d-contrib/profile-fallen-silver.svg"
+  "assets/origin-orbiter-video.js",
+  "profile-3d-contrib/profile-fallen-silver.svg",
+  "profile-3d-contrib/profile-languages.svg"
 ];
 
 function assert(condition, message) {
@@ -77,6 +79,19 @@ export async function validateSite(root = ROOT) {
     "object-src 'none'"
   ]) {
     assert(html.includes(marker), "HTML is missing required site/security marker: " + marker);
+  }
+
+  const orbiterVideoActive = html.includes('data-origin-orbiter')
+    && html.includes('./assets/flash-fallen-orbiter-4k.mp4')
+    && html.includes('./assets/flash-fallen-orbiter-poster.webp');
+  const svgHeroFallback = html.includes('./assets/flash-fallen-hero.svg');
+  assert(orbiterVideoActive || svgHeroFallback,
+    "The hero must expose either its SVG fallback or the activated native 4K Orbiter video.");
+  if (orbiterVideoActive) {
+    assert(html.includes('./assets/origin-orbiter-video.js'),
+      "Animated Orbiter playback must include the reduced-motion controller.");
+    assert(heroCss.includes(".hero-visual video"),
+      "Animated Orbiter video styling is missing.");
   }
   for (const marker of [
     'data-flash-time-phase="void"',

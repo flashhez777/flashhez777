@@ -34,6 +34,10 @@ await Promise.all([
   copyFile(
     resolve(ROOT, "profile-3d-contrib/profile-fallen-silver.svg"),
     resolve(OUT, "profile-3d-contrib/profile-fallen-silver.svg")
+  ),
+  copyFile(
+    resolve(ROOT, "profile-3d-contrib/profile-languages.svg"),
+    resolve(OUT, "profile-3d-contrib/profile-languages.svg")
   )
 ]);
 await writeFile(resolve(OUT, ".nojekyll"), "", "utf8");

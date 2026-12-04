@@ -21,3 +21,16 @@ html[data-flash-time-phase="nova"] .hero-visual::after {
  .hero-visual::after { animation:none !important; }
  .hero-visual img { animation:none !important; transform:none !important; }
 }
+
+.hero-visual img,.hero-visual video {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  transform-origin:50% 50%;
+}
+.hero-visual video { background:#040914; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual video { animation:none !important; }
+}
