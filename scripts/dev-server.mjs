@@ -44,7 +44,8 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'"
 ].join("; ");
 const SVG_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY
-  .replace("frame-ancestors 'none'", "frame-ancestors 'self'");
+  .replace("frame-ancestors 'none'", "frame-ancestors 'self'")
+  .replace("style-src 'self'", "style-src 'self' 'unsafe-inline'");
 
 function isPublicSitePath(value) {
   const normalized = value.split(sep).join("/");
