@@ -24,26 +24,6 @@
 
 <div align="center">
 
-  <a href="./profile-3d-contrib/profile-languages.svg">
-    <img src="./profile-3d-contrib/profile-languages.svg" width="100%" alt="4K animated language profile using GitHub Languages API byte totals across public non-fork repositories" />
-  </a>
-
-</div>
-
----
-
-<div align="center">
-
-  <a href="./profile-3d-contrib/profile-fallen-silver.svg">
-    <img src="./profile-3d-contrib/profile-fallen-silver.svg" width="100%" alt="4K animated contribution activity graph" />
-  </a>
-
-</div>
-
----
-
-<div align="center">
-
   <picture>
     <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile.svg" />
     <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Animated SVG collaborator profile cards for Shadow, wept and rockykln; wept uses white and pearl accents" />
