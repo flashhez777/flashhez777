@@ -80,6 +80,7 @@ class WebsiteTests(unittest.TestCase):
             "scripts/render_orbiter_scene.py", "scripts/render_orbiter_motion.py", "scripts/activate_orbiter_hero.py",
             "scripts/test_profile_languages.py", "scripts/test_orbiter_activation.py",
             "assets/flash-live-telemetry.svg",
+            "assets/flash-badgemaxxer-credits-animated.webp",
             "scripts/generate_responsive_images.py", "scripts/test_responsive_images.py",
             ".github/workflows/responsive-images.yml",
         )
@@ -165,7 +166,12 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("SIZES = (480, 768, 1200, 1600, 2400)", generator)
         self.assertIn('quality=62', generator)
         self.assertIn('quality=84', generator)
+        self.assertIn("ANIMATED_SIZES = (480, 768, 1200)", generator)
+        self.assertIn("durations=durations", generator)
+        self.assertIn("flash-badgemaxxer-credits-animated-1200.webp 1200w", self.html)
         self.assertIn('Pillow==12.3.0', workflow)
+        self.assertIn('assets/flash-badgemaxxer-credits-animated.webp', workflow)
+        self.assertIn('git add assets/flash-badgemaxxer-credits-animated-[0-9]*.webp', workflow)
         self.assertIn('python scripts/generate_responsive_images.py --check', workflow)
         self.assertIn("contents: write", workflow)
 
