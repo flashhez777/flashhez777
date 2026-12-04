@@ -111,7 +111,7 @@ export async function validateSite(root = ROOT) {
       && orbiterSvg.includes("flash-fallen-orbiter-poster-3840.avif 3840w"),
     "The Orbiter poster must select image width for the visible viewport.");
   const responsiveGenerator = await readFile(resolve(project, "scripts/generate_responsive_images.py"), "utf8");
-  assert(responsiveGenerator.includes("quality=62") && responsiveGenerator.includes("quality=84")
+  assert(responsiveGenerator.includes("quality=70") && responsiveGenerator.includes("quality=84")
       && responsiveGenerator.includes("\"duration\": durations")
       && responsiveGenerator.includes("ANIMATED_SIZES = (480, 768, 1200)"),
     "The AVIF/WebP generator must preserve responsive animated WebP timing.");
@@ -121,6 +121,10 @@ export async function validateSite(root = ROOT) {
     "The Orbiter SVG must reference the 4K WebP poster.");
   assert(orbiterSvg.includes('preload="none"') && !orbiterSvg.includes('autoplay="autoplay"'),
     "The Orbiter MP4 must wait for viewport-aware playback.");
+  const siteScript = await readFile(resolve(project, "script.js"), "utf8");
+  assert(siteScript.includes("restoreResponsiveGalleryFallback")
+      && siteScript.includes("picture.responsive-visual-picture"),
+    "Responsive gallery images must fall back to their original source on load errors.");
   const orbiterController = await readFile(resolve(project, "assets/origin-orbiter-video.js"), "utf8");
   assert(orbiterController.includes("iframe.orbiter-svg-player") && orbiterController.includes("IntersectionObserver"),
     "The Orbiter iframe must use visibility-aware playback.");
