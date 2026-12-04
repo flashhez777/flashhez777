@@ -112,7 +112,7 @@ export async function validateSite(root = ROOT) {
     "The Orbiter poster must select image width for the visible viewport.");
   const responsiveGenerator = await readFile(resolve(project, "scripts/generate_responsive_images.py"), "utf8");
   assert(responsiveGenerator.includes("quality=62") && responsiveGenerator.includes("quality=84")
-      && responsiveGenerator.includes("durations=durations")
+      && responsiveGenerator.includes("\"duration\": durations")
       && responsiveGenerator.includes("ANIMATED_SIZES = (480, 768, 1200)"),
     "The AVIF/WebP generator must preserve responsive animated WebP timing.");
   assert(orbiterSvg.includes("./flash-fallen-orbiter-4k.mp4"),
