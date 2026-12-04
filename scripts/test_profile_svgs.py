@@ -195,6 +195,14 @@ class RepositorySvgTests(unittest.TestCase):
         ):
             self.assertIn(marker, script)
 
+    def test_inlined_hero_has_no_csp_blocked_style_attributes(self):
+        _path, _root, source = self.load("assets/flash-fallen-hero.svg")
+        self.assertNotRegex(source, r'\\bstyle="')
+        self.assertIn("star-delay-190", source)
+        stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
+        self.assertIn(".hero-inline-art .star-delay-190", stylesheet)
+        self.assertIn("mix-blend-mode: soft-light", stylesheet)
+
 
 if __name__ == "__main__":
     unittest.main()
