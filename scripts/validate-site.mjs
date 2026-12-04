@@ -7,6 +7,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REQUIRED = [
   "index.html", "styles.css", "script.js", "404.html", "favicon.svg",
   "site.webmanifest", "assets/flash-fallen-hero.svg",
+  "assets/flash-fallen-orbiter-reference.webp",
   "assets/flash-fallen-hero.css", "assets/origin-system-motion.css",
   "assets/origin-system-motion.js", "package.json",
   "scripts/dev-server.mjs", "scripts/build-site.mjs",
@@ -84,9 +85,16 @@ export async function validateSite(root = ROOT) {
   const orbiterVideoActive = html.includes('data-origin-orbiter')
     && html.includes('./assets/flash-fallen-orbiter-4k.mp4')
     && html.includes('./assets/flash-fallen-orbiter-poster.webp');
+  const referenceImageActive = html.includes('./assets/flash-fallen-orbiter-reference.webp');
   const svgHeroFallback = html.includes('./assets/flash-fallen-hero.svg');
-  assert(orbiterVideoActive || svgHeroFallback,
-    "The hero must expose either its SVG fallback or the activated native 4K Orbiter video.");
+  assert(orbiterVideoActive || referenceImageActive || svgHeroFallback,
+    "The hero must expose its self-hosted Orbiter reference, SVG fallback, or activated native 4K video.");
+  if (referenceImageActive || orbiterVideoActive) {
+    assert(html.includes('href="https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml"'),
+      "The Orbiter hero must link to the render workflow.");
+    assert(html.includes('class="orbiter-render-cta"'),
+      "The Orbiter render workflow launch overlay is missing.");
+  }
   if (orbiterVideoActive) {
     assert(html.includes('./assets/origin-orbiter-video.js'),
       "Animated Orbiter playback must include the reduced-motion controller.");

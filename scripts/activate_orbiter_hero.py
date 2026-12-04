@@ -8,13 +8,16 @@ from pathlib import Path
 
 VIDEO = Path("assets/flash-fallen-orbiter-4k.mp4")
 POSTER = Path("assets/flash-fallen-orbiter-poster.webp")
-OLD_INDEX_IMAGE = '<img src="./assets/flash-fallen-hero.svg" width="3840" height="2160" alt="Animated first-person Tenno-inspired starship interior with an armored pilot at left, a panoramic atmospheric canopy, circular central helm, illuminated blue systems console and Node.js runtime bridge">'
-NEW_VIDEO = """<video class="orbiter-hero-video" data-origin-orbiter autoplay muted loop playsinline preload="metadata" poster="./assets/flash-fallen-orbiter-poster.webp" aria-label="Native 4K animated three-dimensional Orbiter bridge with a panoramic canopy, armored operator, navigation altar, Orokin detailing and illuminated systems consoles">
-            <source src="./assets/flash-fallen-orbiter-4k.mp4" type="video/mp4">
-            <img src="./assets/flash-fallen-orbiter-poster.webp" width="3840" height="2160" alt="Native 4K rendered three-dimensional Orbiter bridge with a panoramic canopy, armored operator, floating navigation hologram, starboard console and Orokin metalwork">
-          </video>"""
-OLD_README_IMAGE = '<img src="./assets/flash-fallen-hero.svg" width="100%" alt="4K animated first-person orbiter cockpit with pilot, panoramic canopy and flight systems" />'
-NEW_README_IMAGE = '<a href="./assets/flash-fallen-orbiter-4k.mp4"><img src="./assets/flash-fallen-orbiter-poster.webp" width="100%" alt="Native 4K animated three-dimensional Orbiter interior rendered with Blender; open the looping video" /></a>'
+OLD_INDEX_IMAGE = "<a class=\"orbiter-render-link\" href=\"https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Open the Orbiter Render workflow in a new tab\">\n            <img src=\"./assets/flash-fallen-orbiter-reference.webp\" width=\"800\" height=\"450\" alt=\"Photorealistic Warframe-inspired Orbiter bridge: an armored operator at left, glowing blue navigation hologram at center, blue planet and orbital cathedral beyond the panoramic segmented canopy\" fetchpriority=\"high\" decoding=\"async\">\n            <span class=\"orbiter-render-cta\" aria-hidden=\"true\">OPEN ORBITER RENDER ↗</span>\n          </a>"
+NEW_VIDEO = """<a class="orbiter-render-link" href="https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml" target="_blank" rel="noopener noreferrer" aria-label="Open the Orbiter Render workflow in a new tab">
+            <video class="orbiter-hero-video" data-origin-orbiter autoplay muted loop playsinline preload="metadata" poster="./assets/flash-fallen-orbiter-poster.webp" aria-label="Native 4K animated three-dimensional Orbiter bridge with a panoramic canopy, armored operator, navigation altar, Orokin detailing and illuminated systems consoles">
+              <source src="./assets/flash-fallen-orbiter-4k.mp4" type="video/mp4">
+              <img src="./assets/flash-fallen-orbiter-poster.webp" width="3840" height="2160" alt="Native 4K rendered three-dimensional Orbiter bridge with a panoramic canopy, armored operator, floating navigation hologram, starboard console and Orokin metalwork">
+            </video>
+            <span class="orbiter-render-cta" aria-hidden="true">OPEN ORBITER RENDER ↗</span>
+          </a>"""
+OLD_README_IMAGE = "<a href=\"https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"./assets/flash-fallen-orbiter-reference.webp\" width=\"100%\" alt=\"Photorealistic Orbiter bridge with an armored operator, glowing blue navigation hologram, blue planet and Orokin orbital structure; open the 4K render workflow\" /></a>"
+NEW_README_IMAGE = "<a href=\"https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"./assets/flash-fallen-orbiter-poster.webp\" width=\"100%\" alt=\"Native 4K animated three-dimensional Orbiter bridge rendered with Blender; open the Orbiter Render workflow\" /></a>"
 
 
 def activate(root: Path) -> None:
@@ -33,16 +36,23 @@ def activate(root: Path) -> None:
         index = index.replace(OLD_INDEX_IMAGE, NEW_VIDEO, 1)
     elif 'data-origin-orbiter' not in index:
         raise ValueError("The expected original hero image was not found in index.html.")
-    if 'content="./assets/flash-fallen-hero.svg"' in index:
-        index = index.replace(
-            'content="./assets/flash-fallen-hero.svg"',
-            'content="./assets/flash-fallen-orbiter-poster.webp"',
-            1,
-        )
+    for source in ("./assets/flash-fallen-orbiter-reference.webp", "./assets/flash-fallen-hero.svg"):
+        marker = 'content="' + source + '"'
+        if marker in index:
+            index = index.replace(
+                marker,
+                'content="./assets/flash-fallen-orbiter-poster.webp"',
+                1,
+            )
     if OLD_README_IMAGE in readme:
         readme = readme.replace(OLD_README_IMAGE, NEW_README_IMAGE, 1)
     elif "flash-fallen-orbiter-poster.webp" not in readme:
         raise ValueError("The expected original hero image was not found in README.md.")
+
+    if "https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml" not in index:
+        raise ValueError("The Orbiter hero must link to its GitHub render workflow.")
+    if "https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml" not in readme:
+        raise ValueError("The README hero must link to its GitHub render workflow.")
 
     if "./assets/origin-orbiter-video.js" not in index:
         script_tag = '  <script src="./assets/origin-system-motion.js" defer></script>'

@@ -19,7 +19,7 @@ class OrbiterActivationTests(unittest.TestCase):
         (root / "assets/flash-fallen-orbiter-4k.mp4").write_bytes(b"x" * 100_100)
         (root / "assets/flash-fallen-orbiter-poster.webp").write_bytes(b"x" * 100_100)
         (root / "index.html").write_text(
-            '<meta property="og:image" content="./assets/flash-fallen-hero.svg">\n'
+            '<meta property="og:image" content="./assets/flash-fallen-orbiter-reference.webp">\n'
             '<div class="hero-visual">' + OLD_INDEX_IMAGE + '</div>\n'
             '  <script src="./assets/origin-system-motion.js" defer></script>\n',
             encoding="utf-8",
@@ -34,6 +34,8 @@ class OrbiterActivationTests(unittest.TestCase):
             index = (root / "index.html").read_text(encoding="utf-8")
             readme = (root / "README.md").read_text(encoding="utf-8")
             self.assertIn(NEW_VIDEO, index)
+            self.assertIn("href=\"https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml\"", index)
+            self.assertIn("actions/workflows/orbiter-render.yml", readme)
             self.assertIn("./assets/origin-orbiter-video.js", index)
             self.assertIn('content="./assets/flash-fallen-orbiter-poster.webp"', index)
             self.assertIn(NEW_README_IMAGE, readme)

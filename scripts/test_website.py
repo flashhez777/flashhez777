@@ -68,6 +68,7 @@ class WebsiteTests(unittest.TestCase):
             ".github/workflows/orbiter-render.yml", ".github/workflows/profile-3d.yml",
             "docs/WEBSITE.md", "data/live-telemetry.json",
             "assets/flash-fallen-hero.svg",
+            "assets/flash-fallen-orbiter-reference.webp",
             "assets/origin-system-motion.css", "assets/origin-system-motion.js",
             "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "package.json",
             "scripts/dev-server.mjs", "scripts/validate-site.mjs",
@@ -125,6 +126,11 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotRegex(self.html, r"<style\b")
         self.assertFalse(self.parser.inline_handlers, "Do not use inline event handlers.")
 
+
+    def test_uploaded_orbiter_reference_is_the_render_workflow_launch_surface(self) -> None:
+        self.assertIn("./assets/flash-fallen-orbiter-reference.webp", self.html)
+        self.assertIn('href="https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml"', self.html)
+        self.assertIn('class="orbiter-render-cta"', self.html)
 
     def test_live_language_profile_and_15_minute_refresh_pipeline_are_present(self) -> None:
         workflow = (ROOT / ".github/workflows/profile-3d.yml").read_text(encoding="utf-8")

@@ -34,3 +34,60 @@ html[data-flash-time-phase="nova"] .hero-visual::after {
 @media (prefers-reduced-motion: reduce) {
   .hero-visual video { animation:none !important; }
 }
+
+
+/* The supplied Orbiter image is a direct launch surface for the native 4K renderer. */
+.orbiter-render-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9px;
+  color: inherit;
+  isolation: isolate;
+}
+.orbiter-render-link:focus-visible {
+  outline: 2px solid var(--origin-cyan, #42CFEA);
+  outline-offset: 4px;
+}
+.orbiter-render-link img,
+.orbiter-render-link video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: filter .6s ease;
+}
+.orbiter-render-link:hover img,
+.orbiter-render-link:hover video {
+  filter: brightness(1.075) saturate(1.06);
+}
+.orbiter-render-cta {
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 31px;
+  padding: 0 11px;
+  border: 1px solid rgba(93, 214, 246, .52);
+  border-radius: 4px;
+  background: rgba(3, 10, 22, .82);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .35), inset 0 0 14px rgba(66, 207, 234, .10);
+  color: #EAF4FF;
+  font: 8px/1 var(--wf-mono, var(--mono, monospace));
+  letter-spacing: .13em;
+  pointer-events: none;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.orbiter-render-link:hover .orbiter-render-cta {
+  border-color: rgba(111, 226, 255, .9);
+  box-shadow: 0 0 22px rgba(66, 207, 234, .22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbiter-render-link img,
+  .orbiter-render-link video { transition: none; }
+}
