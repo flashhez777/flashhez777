@@ -7,7 +7,9 @@ import unittest
 from PIL import Image
 
 from generate_responsive_images import (
+    check_animated_webp_variants,
     check_responsive_images,
+    generate_animated_webp_variants,
     generate_responsive_images,
 )
 
@@ -47,6 +49,51 @@ class ResponsiveImageTests(unittest.TestCase):
                     self.assertEqual(image.size, dimensions)
 
             self.assertTrue(source.is_file(), "The original source must remain untouched.")
+
+    def test_responsive_animated_webp_preserves_frames_durations_and_loop(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source-animated.webp"
+            output = root / "generated"
+            frames = [
+                Image.new("RGBA", (1920, 1080), (210, 230, 255, 255)),
+                Image.new("RGBA", (1920, 1080), (20, 90, 160, 255)),
+                Image.new("RGBA", (1920, 1080), (110, 75, 200, 255)),
+            ]
+            try:
+                frames[0].save(
+                    source,
+                    "WEBP",
+                    save_all=True,
+                    append_images=frames[1:],
+                    duration=[80, 120, 100],
+                    loop=0,
+                    quality=90,
+                    method=4,
+                )
+            finally:
+                for frame in frames:
+                    frame.close()
+
+            generated = generate_animated_webp_variants(
+                source=source,
+                output_dir=output,
+                widths=(480, 768, 1200),
+            )
+            self.assertEqual(len(generated), 3)
+            checked = check_animated_webp_variants(
+                source=source,
+                output_dir=output,
+                widths=(480, 768, 1200),
+            )
+            self.assertEqual(len(checked), 3)
+
+            for width in (480, 768, 1200):
+                path = output / f"flash-badgemaxxer-credits-animated-{width}.webp"
+                with Image.open(path) as image:
+                    self.assertTrue(image.is_animated)
+                    self.assertEqual(image.n_frames, 3)
+                    self.assertEqual(image.size, (width, round(1080 * width / 1920)))
 
     def test_rejects_non_4k_source_instead_of_silently_upscaling(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
