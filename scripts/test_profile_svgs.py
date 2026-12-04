@@ -21,7 +21,6 @@ SVG_FILES = (
     "assets/flash-live-telemetry.svg",
     "assets/flash-silver-divider.svg",
     "assets/flash-skill-insignia.svg",
-    "profile-3d-contrib/profile-fallen-silver.svg",
 )
 
 URL_REF_RE = re.compile(r"url\(\s*#([^)\s]+)\s*\)")
@@ -51,7 +50,7 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertEqual(root.tag, Q("svg"), f"{relative_path} is not an SVG root.")
         return path, root, path.read_text(encoding="utf-8")
 
-    def test_all_nine_svg_files_parse_with_valid_canvas_and_accessible_names(self):
+    def test_repository_svg_artwork_parses_with_valid_canvas_and_accessible_names(self):
         for relative_path in SVG_FILES:
             with self.subTest(path=relative_path):
                 _path, root, _ = self.load(relative_path)
@@ -149,14 +148,16 @@ class RepositorySvgTests(unittest.TestCase):
             if href and href.startswith("#"):
                 self.assertIn(href[1:], ids)
 
-    def test_fallen_silver_cube_animation_does_not_override_source_positions(self):
-        _path, root, source = self.load("profile-3d-contrib/profile-fallen-silver.svg")
-        style = next(node.text or "" for node in root.iter(Q("style")))
-        cube_css = style.split(".flash-day-cube {", 1)[1].split("}", 1)[0]
-        motion_css = style.split("@keyframes flashDayMotion", 1)[1].split("@keyframes flashRadarBreath", 1)[0]
-        self.assertNotIn("transform", cube_css + motion_css)
-        self.assertEqual(source.count('class="flash-day-link"'), 365)
-        self.assertEqual(len([node for node in root.iter() if node.get("data-date")]), 730)
+    def test_retired_contribution_svg_assets_are_removed_from_current_site(self):
+        for relative in (
+            "profile-3d-contrib/profile-fallen-silver.svg",
+            "profile-3d-contrib/profile-languages.svg",
+        ):
+            self.assertFalse((ROOT / relative).exists())
+        for relative in ("index.html", "README.md", "scripts/build-site.mjs", "scripts/validate-site.mjs"):
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotIn("profile-fallen-silver.svg", source)
+            self.assertNotIn("profile-languages.svg", source)
 
     def test_orbiter_hero_is_native_4k_vector_art_with_tenno_cockpit_layers(self):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
@@ -323,7 +324,6 @@ class RepositorySvgTests(unittest.TestCase):
         for marker in (
             "./assets/flash-fallen-hero.svg",
             "./assets/flash-live-telemetry.svg",
-            "./profile-3d-contrib/profile-fallen-silver.svg",
             "./assets/flash-badgemaxxer-credits.svg",
             "./assets/flash-badgemaxxer-credits-mobile.svg",
             "./assets/flash-3d-badges.svg",
