@@ -22,7 +22,7 @@
         <xhtml:source
             type="image/avif"
             sizes="100vw"
-            srcset="./flash-fallen-orbiter-poster-480.avif 480w, ./flash-fallen-orbiter-poster-768.avif 768w, ./flash-fallen-orbiter-poster-1200.avif 1200w, ./flash-fallen-orbiter-poster-1600.avif 1600w, ./flash-fallen-orbiter-poster-2400.avif 2400w"/>
+            srcset="./flash-fallen-orbiter-poster-480.avif 480w, ./flash-fallen-orbiter-poster-768.avif 768w, ./flash-fallen-orbiter-poster-1200.avif 1200w, ./flash-fallen-orbiter-poster-1600.avif 1600w, ./flash-fallen-orbiter-poster-2400.avif 2400w, ./flash-fallen-orbiter-poster-3840.avif 3840w"/>
         <xhtml:source
             type="image/webp"
             sizes="100vw"
