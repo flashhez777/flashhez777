@@ -18,26 +18,26 @@
 
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1">
-    <stop offset="0" stop-color="#070707"/>
-    <stop offset=".48" stop-color="#1A1A19"/>
+    <stop offset="0" stop-color="#020611"/>
+    <stop offset=".48" stop-color="#0A1423"/>
     <stop offset="1" stop-color="#080808"/>
   </linearGradient>
   <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#FFFFFF"/>
     <stop offset=".22" stop-color="#E7E4DC"/>
-    <stop offset=".5" stop-color="#A19F96"/>
-    <stop offset=".72" stop-color="#F0EEE8"/>
+    <stop offset=".5" stop-color="#91A8BE"/>
+    <stop offset=".72" stop-color="#EAF4FF"/>
     <stop offset="1" stop-color="#62615C"/>
   </linearGradient>
   <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#F7F5F0"/>
-    <stop offset=".2" stop-color="#77756F"/>
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".2" stop-color="#66819B"/>
     <stop offset=".48" stop-color="#282826"/>
-    <stop offset=".75" stop-color="#B8B5AC"/>
+    <stop offset=".75" stop-color="#91A8BE"/>
     <stop offset="1" stop-color="#4B4944"/>
   </linearGradient>
   <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#F7F5F0" stop-opacity=".85"/>
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/>
     <stop offset=".42" stop-color="#B9B6AE" stop-opacity=".58"/>
     <stop offset="1" stop-color="#343432" stop-opacity=".18"/>
   </linearGradient>
@@ -60,7 +60,7 @@
   </filter>
   <filter id="haze"><feGaussianBlur stdDeviation="24"/></filter>
   <g id="featherLong">
-    <path d="M0 0 C-35 -25 -102 -62 -178 -76 C-130 -34 -64 -5 0 0Z" fill="url(#feather)" stroke="#F7F5F0" stroke-opacity=".38" stroke-width="1"/>
+    <path d="M0 0 C-35 -25 -102 -62 -178 -76 C-130 -34 -64 -5 0 0Z" fill="url(#feather)" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="1"/>
     <path d="M-5 -2 C-58 -27 -118 -57 -166 -72" fill="none" stroke="#FFFFFF" stroke-opacity=".32" stroke-width="1"/>
   </g>
   <g id="featherShort">
@@ -69,15 +69,15 @@
   </g>
   <g id="skillPlate">
     <path d="M-112 -28 L-101 -39 H101 L112 -28 V28 L101 39 H-101 L-112 28Z" fill="#090909" stroke="#8E8B83" stroke-opacity=".8" stroke-width="1.2"/>
-    <path d="M-103 -27 L-96 -33 H96 L103 -27 V25 L96 32 H-96 L-103 25Z" fill="none" stroke="#F7F5F0" stroke-opacity=".18"/>
+    <path d="M-103 -27 L-96 -33 H96 L103 -27 V25 L96 32 H-96 L-103 25Z" fill="none" stroke="#FFFFFF" stroke-opacity=".18"/>
     <path d="M-92 -28 H92" stroke="#FFFFFF" stroke-opacity=".22"/>
   </g>
 
   <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#5D2037"/><stop offset="16%" stop-color="#78505D"/>
-    <stop offset="32%" stop-color="#A88F9D"/><stop offset="48%" stop-color="#C2B5C0"/>
-    <stop offset="64%" stop-color="#9D8FA2"/><stop offset="80%" stop-color="#74637D"/>
-    <stop offset="100%" stop-color="#442A40"/>
+    <stop offset="0%" stop-color="#42CFEA"/><stop offset="16%" stop-color="#237FAD"/>
+    <stop offset="32%" stop-color="#7A8FFF"/><stop offset="48%" stop-color="#EAF4FF"/>
+    <stop offset="64%" stop-color="#9285FF"/><stop offset="80%" stop-color="#526A9B"/>
+    <stop offset="100%" stop-color="#D5BB7A"/>
   </linearGradient>
   <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
     <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -85,16 +85,16 @@
 </defs>
 
 <rect width="1400" height="420" rx="26" fill="url(#bg)"/>
-<rect x="1" y="1" width="1398" height="418" rx="25" fill="none" stroke="#B8B5AC" stroke-opacity=".2"/>
-<path d="M42 34 H1358 M42 386 H1358" stroke="#B8B5AC" stroke-opacity=".14"/>
-<path d="M60 48 V372 M1340 48 V372" stroke="#B8B5AC" stroke-opacity=".08"/>
+<rect x="1" y="1" width="1398" height="418" rx="25" fill="none" stroke="#91A8BE" stroke-opacity=".2"/>
+<path d="M42 34 H1358 M42 386 H1358" stroke="#91A8BE" stroke-opacity=".14"/>
+<path d="M60 48 V372 M1340 48 V372" stroke="#91A8BE" stroke-opacity=".08"/>
 <ellipse cx="700" cy="170" rx="490" ry="180" fill="url(#glow)" filter="url(#haze)"/>
 
 <!-- Wing structure -->
 <g filter="url(#shadow)">
   <g id="leftWing">
     <animateTransform attributeName="transform" type="rotate" values="0 560 182;1.1 560 182;0 560 182;-0.8 560 182;0 560 182" dur="15.68s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
-    <path d="M635 183 C540 83 344 43 115 103 C252 112 368 209 486 270 C554 305 610 272 635 220Z" fill="#171716" stroke="#B8B5AC" stroke-opacity=".38"/>
+    <path d="M635 183 C540 83 344 43 115 103 C252 112 368 209 486 270 C554 305 610 272 635 220Z" fill="#171716" stroke="#91A8BE" stroke-opacity=".38"/>
     <use href="#featherLong" transform="translate(593 235) rotate(12) scale(1.05)"/>
     <use href="#featherLong" transform="translate(555 255) rotate(20) scale(.96)"/>
     <use href="#featherLong" transform="translate(515 264) rotate(29) scale(.88)"/>
@@ -105,12 +105,12 @@
     <use href="#featherShort" transform="translate(482 137) rotate(19) scale(.86)"/>
     <use href="#featherShort" transform="translate(436 121) rotate(27) scale(.77)"/>
     <use href="#featherShort" transform="translate(389 110) rotate(34) scale(.68)"/>
-    <path d="M620 207 C480 145 315 91 142 102" fill="none" stroke="#F7F5F0" stroke-opacity=".36" stroke-width="1.4"/>
+    <path d="M620 207 C480 145 315 91 142 102" fill="none" stroke="#FFFFFF" stroke-opacity=".36" stroke-width="1.4"/>
   </g>
   <g transform="translate(1400 0) scale(-1 1)">
     <g>
       <animateTransform attributeName="transform" type="rotate" values="0 560 182;-1.1 560 182;0 560 182;.8 560 182;0 560 182" dur="15.68s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
-      <path d="M635 183 C540 83 344 43 115 103 C252 112 368 209 486 270 C554 305 610 272 635 220Z" fill="#171716" stroke="#B8B5AC" stroke-opacity=".38"/>
+      <path d="M635 183 C540 83 344 43 115 103 C252 112 368 209 486 270 C554 305 610 272 635 220Z" fill="#171716" stroke="#91A8BE" stroke-opacity=".38"/>
       <use href="#featherLong" transform="translate(593 235) rotate(12) scale(1.05)"/>
       <use href="#featherLong" transform="translate(555 255) rotate(20) scale(.96)"/>
       <use href="#featherLong" transform="translate(515 264) rotate(29) scale(.88)"/>
@@ -121,7 +121,7 @@
       <use href="#featherShort" transform="translate(482 137) rotate(19) scale(.86)"/>
       <use href="#featherShort" transform="translate(436 121) rotate(27) scale(.77)"/>
       <use href="#featherShort" transform="translate(389 110) rotate(34) scale(.68)"/>
-      <path d="M620 207 C480 145 315 91 142 102" fill="none" stroke="#F7F5F0" stroke-opacity=".36" stroke-width="1.4"/>
+      <path d="M620 207 C480 145 315 91 142 102" fill="none" stroke="#FFFFFF" stroke-opacity=".36" stroke-width="1.4"/>
     </g>
   </g>
 </g>
@@ -140,7 +140,7 @@
   </ellipse>
   <path d="M700 32 V45 M700 275 V288 M572 160 H585 M815 160 H828" stroke-opacity=".6" stroke-width="1.5"/>
 </g>
-<g fill="#F7F5F0">
+<g fill="#FFFFFF">
   <circle cx="700" cy="42" r="2.2"><animate attributeName="opacity" values=".4;1;.4" dur="5.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
   <circle cx="700" cy="278" r="2.2"><animate attributeName="opacity" values=".3;.9;.3" dur="5.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
   <circle cx="582" cy="160" r="1.8"/>
@@ -149,18 +149,18 @@
 
 <!-- Central dimensional crest -->
 <g filter="url(#shadow)">
-  <path d="M700 76 L773 112 L764 205 Q700 257 636 205 L627 112Z" fill="url(#metal)" stroke="#F7F5F0" stroke-opacity=".78" stroke-width="1.5"/>
+  <path d="M700 76 L773 112 L764 205 Q700 257 636 205 L627 112Z" fill="url(#metal)" stroke="#FFFFFF" stroke-opacity=".78" stroke-width="1.5"/>
   <path d="M700 88 L758 117 L750 196 Q700 237 650 196 L642 117Z" fill="#111110" stroke="#E7E4DC" stroke-opacity=".5"/>
-  <path d="M700 88 L758 117 L700 132 L642 117Z" fill="#F7F5F0" fill-opacity=".08"/>
+  <path d="M700 88 L758 117 L700 132 L642 117Z" fill="#FFFFFF" fill-opacity=".08"/>
   <path d="M700 132 L750 196 L700 225 L650 196Z" fill="url(#metal)" fill-opacity=".22"/>
-  <path d="M700 98 V219" stroke="#F7F5F0" stroke-opacity=".18"/>
+  <path d="M700 98 V219" stroke="#FFFFFF" stroke-opacity=".18"/>
   <text x="700" y="177" text-anchor="middle" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="72.6" letter-spacing="2" fill="url(#silver)" font-weight="600" font-style="normal">F</text>
-  <path d="M675 190 H725" stroke="#F7F5F0" stroke-opacity=".42"/>
+  <path d="M675 190 H725" stroke="#FFFFFF" stroke-opacity=".42"/>
   <text x="700" y="207" text-anchor="middle" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" letter-spacing="3.5" fill="#D6D3CB" font-weight="600" font-style="normal">FLASH</text>
 </g>
 
 <!-- Floating light and particles -->
-<g fill="#F7F5F0">
+<g fill="#FFFFFF">
   <circle cx="170" cy="70" r="1.2"><animate attributeName="opacity" values=".08;.75;.08" dur="6.72s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
   <circle cx="286" cy="316" r="1.4"><animate attributeName="opacity" values=".08;.8;.08" dur="8.29s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
   <circle cx="430" cy="59" r="1"><animate attributeName="opacity" values=".08;.8;.08" dur="6.27s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
@@ -174,17 +174,17 @@
   <g transform="translate(390 330)">
     <use href="#skillPlate"/>
     <text x="0" y="-2" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" fill="url(#silver)" font-weight="600" font-style="normal">Node.js</text>
-    <text x="0" y="17" font-size="7.7" letter-spacing="2.4" fill="#A19F96" font-weight="600" font-style="normal">RUNTIME / APIS</text>
+    <text x="0" y="17" font-size="7.7" letter-spacing="2.4" fill="#91A8BE" font-weight="600" font-style="normal">RUNTIME / APIS</text>
   </g>
   <g transform="translate(700 330)">
     <use href="#skillPlate"/>
     <text x="0" y="-2" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" fill="url(#silver)" font-weight="600" font-style="normal">Python</text>
-    <text x="0" y="17" font-size="7.7" letter-spacing="2.4" fill="#A19F96" font-weight="600" font-style="normal">AI / AUTOMATION</text>
+    <text x="0" y="17" font-size="7.7" letter-spacing="2.4" fill="#91A8BE" font-weight="600" font-style="normal">AI / AUTOMATION</text>
   </g>
   <g transform="translate(1010 330)">
     <use href="#skillPlate"/>
     <text x="0" y="-2" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24.2" fill="url(#silver)" font-weight="600" font-style="normal">C++</text>
-    <text x="0" y="17" font-size="7.7" letter-spacing="2.4" fill="#A19F96" font-weight="600" font-style="normal">SYSTEMS / SPEED</text>
+    <text x="0" y="17" font-size="7.7" letter-spacing="2.4" fill="#91A8BE" font-weight="600" font-style="normal">SYSTEMS / SPEED</text>
   </g>
 </g>
 
@@ -192,21 +192,21 @@
 <rect x="-260" y="0" width="180" height="420" fill="url(#beam)" opacity=".32" transform="skewX(-18)">
   <animate attributeName="x" values="-260;1520" dur="19.04s" repeatCount="indefinite"/>
 </rect>
-<text x="700" y="402" text-anchor="middle" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" letter-spacing="5" fill="#77756F" font-weight="600" font-style="normal">THE CRAFT · PRECISION IN EVERY BUILD</text>
+<text x="700" y="402" text-anchor="middle" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" letter-spacing="5" fill="#66819B" font-weight="600" font-style="normal">THE CRAFT · PRECISION IN EVERY BUILD</text>
 
 <defs>
   <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#A99AA9">
-      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
+    <stop offset="0%" stop-color="#42CFEA">
+      <animate attributeName="stop-color" values="#42CFEA;#7A8FFF;#9285FF;#D5BB7A;#42CFEA" dur="40.32s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="34%" stop-color="#8D718C">
-      <animate attributeName="stop-color" values="#8D718C;#673149;#B9AAB6;#A99AA9;#8D718C" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
+    <stop offset="34%" stop-color="#7A8FFF">
+      <animate attributeName="stop-color" values="#7A8FFF;#9285FF;#D5BB7A;#42CFEA;#7A8FFF" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="68%" stop-color="#673149">
-      <animate attributeName="stop-color" values="#673149;#B9AAB6;#A99AA9;#8D718C;#673149" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
+    <stop offset="68%" stop-color="#9285FF">
+      <animate attributeName="stop-color" values="#9285FF;#D5BB7A;#42CFEA;#7A8FFF;#9285FF" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="100%" stop-color="#A99AA9">
-      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
+    <stop offset="100%" stop-color="#42CFEA">
+      <animate attributeName="stop-color" values="#42CFEA;#7A8FFF;#9285FF;#D5BB7A;#42CFEA" dur="40.32s" repeatCount="indefinite"/>
     </stop>
   </linearGradient>
 </defs>

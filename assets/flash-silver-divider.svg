@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="52" viewBox="0 0 1400 52" role="img" aria-labelledby="title desc">
-<title id="title">FLASH — animated silver and garnet filigree divider</title>
-<desc id="desc">A symmetrical ash-silver ornamental divider with a central diamond, fine side filigree, and a restrained moving garnet-to-silver highlight.</desc>
+<title id="title">FLASH — animated Void silver and ion-cyan filigree divider</title>
+<desc id="desc">A symmetrical cool-silver ornamental divider with a central diamond, fine side filigree, and a restrained moving cyan-to-violet Void highlight.</desc>
 <style>
 @keyframes flashDividerSweep { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
 @keyframes flashDividerPulse { 0%,100% { opacity: .20; } 50% { opacity: .62; } }
@@ -19,12 +19,12 @@
     <stop offset="84%" stop-color="#96939a" stop-opacity=".48"/>
     <stop offset="100%" stop-color="#f4f2ee" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="garnetSilver" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#5D2037"/>
-    <stop offset="26%" stop-color="#8D718C"/>
-    <stop offset="50%" stop-color="#E5DCE5"/>
-    <stop offset="74%" stop-color="#8D718C"/>
-    <stop offset="100%" stop-color="#5D2037"/>
+  <linearGradient id="voidSpectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#42CFEA"/>
+    <stop offset="26%" stop-color="#7A8FFF"/>
+    <stop offset="50%" stop-color="#EAF4FF"/>
+    <stop offset="74%" stop-color="#7A8FFF"/>
+    <stop offset="100%" stop-color="#42CFEA"/>
   </linearGradient>
   <filter id="softGlow" x="-20%" y="-100%" width="140%" height="300%">
     <feGaussianBlur stdDeviation="2.2"/>
@@ -32,16 +32,16 @@
 </defs>
 <path d="M28 26 H570 C622 26 650 12 680 12 L700 26 L720 12 C750 12 778 26 830 26 H1372" fill="none" stroke="url(#silverLine)" stroke-width="1.25"/>
 <path d="M28 26 H570 C622 26 650 40 680 40 L700 26 L720 40 C750 40 778 26 830 26 H1372" fill="none" stroke="url(#silverLine)" stroke-width="1.25"/>
-<path d="M28 26 H1372" fill="none" stroke="url(#garnetSilver)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".12" filter="url(#softGlow)" class="divider-sweep"/>
-<path d="M28 26 H1372" fill="none" stroke="url(#garnetSilver)" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".36" class="divider-sweep"/>
-<path d="M594 26 C625 26 638 17 660 17 M806 26 C775 26 762 17 740 17" fill="none" stroke="#D8D1DA" stroke-width=".9" stroke-opacity=".72"/>
-<path d="M594 26 C625 26 638 35 660 35 M806 26 C775 26 762 35 740 35" fill="none" stroke="#D8D1DA" stroke-width=".9" stroke-opacity=".72"/>
-<path d="M700 4 L722 26 L700 48 L678 26 Z" fill="#100D14" stroke="#D8D1DA" stroke-width="1.05" stroke-opacity=".94" class="divider-center"/>
-<path d="M700 12 L714 26 L700 40 L686 26 Z" fill="url(#garnetSilver)" fill-opacity=".92" class="divider-center"/>
-<path d="M700 18 L708 26 L700 34 L692 26 Z" fill="#EEE8F0" fill-opacity=".86"/>
-<path d="M576 26 L586 16 L596 26 L586 36 Z M824 26 L814 16 L804 26 L814 36 Z" fill="#100D14" stroke="#B9AAB6" stroke-width=".9" stroke-opacity=".8"/>
+<path d="M28 26 H1372" fill="none" stroke="url(#voidSpectrum)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".12" filter="url(#softGlow)" class="divider-sweep"/>
+<path d="M28 26 H1372" fill="none" stroke="url(#voidSpectrum)" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="116 1284" opacity=".36" class="divider-sweep"/>
+<path d="M594 26 C625 26 638 17 660 17 M806 26 C775 26 762 17 740 17" fill="none" stroke="#C6D9EB" stroke-width=".9" stroke-opacity=".72"/>
+<path d="M594 26 C625 26 638 35 660 35 M806 26 C775 26 762 35 740 35" fill="none" stroke="#C6D9EB" stroke-width=".9" stroke-opacity=".72"/>
+<path d="M700 4 L722 26 L700 48 L678 26 Z" fill="#100D14" stroke="#C6D9EB" stroke-width="1.05" stroke-opacity=".94" class="divider-center"/>
+<path d="M700 12 L714 26 L700 40 L686 26 Z" fill="url(#voidSpectrum)" fill-opacity=".92" class="divider-center"/>
+<path d="M700 18 L708 26 L700 34 L692 26 Z" fill="#FFFFFF" fill-opacity=".86"/>
+<path d="M576 26 L586 16 L596 26 L586 36 Z M824 26 L814 16 L804 26 L814 36 Z" fill="#100D14" stroke="#91A8BE" stroke-width=".9" stroke-opacity=".8"/>
 <circle cx="700" cy="26" r="2.2" fill="#FFF" />
-<circle cx="560" cy="26" r="1.5" fill="#B9AAB6" opacity=".78"/>
-<circle cx="840" cy="26" r="1.5" fill="#B9AAB6" opacity=".78"/>
-<path d="M28 26 H1372" fill="none" stroke="#E5DCE5" stroke-width=".55" stroke-opacity=".34"/>
+<circle cx="560" cy="26" r="1.5" fill="#91A8BE" opacity=".78"/>
+<circle cx="840" cy="26" r="1.5" fill="#91A8BE" opacity=".78"/>
+<path d="M28 26 H1372" fill="none" stroke="#EAF4FF" stroke-width=".55" stroke-opacity=".34"/>
 </svg>

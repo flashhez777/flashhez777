@@ -17,43 +17,43 @@
 </style>
 
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B0A"/><stop offset=".52" stop-color="#1A1A19"/><stop offset="1" stop-color="#070707"/></linearGradient>
-  <linearGradient id="face" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#575650"/><stop offset=".12" stop-color="#2D2C29"/><stop offset=".58" stop-color="#151513"/><stop offset="1" stop-color="#0B0B0A"/></linearGradient>
-  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAE7DF"/><stop offset=".08" stop-color="#85827B"/><stop offset=".35" stop-color="#484640"/><stop offset="1" stop-color="#070707"/></linearGradient>
-  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".4" stop-color="#D9D6CE"/><stop offset="1" stop-color="#A29E95"/></linearGradient>
-  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7F5F0" stop-opacity="0"/><stop offset=".48" stop-color="#F7F5F0" stop-opacity=".48"/><stop offset=".52" stop-color="#F7F5F0" stop-opacity=".78"/><stop offset="1" stop-color="#F7F5F0" stop-opacity="0"/></linearGradient>
-  <radialGradient id="mist"><stop offset="0" stop-color="#F0EEE8" stop-opacity=".14"/><stop offset="1" stop-color="#B4B0A7" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040914"/><stop offset=".52" stop-color="#0A1423"/><stop offset="1" stop-color="#020611"/></linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#19304A"/><stop offset=".12" stop-color="#101F32"/><stop offset=".58" stop-color="#0A1423"/><stop offset="1" stop-color="#040914"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF4FF"/><stop offset=".08" stop-color="#66819B"/><stop offset=".35" stop-color="#263E59"/><stop offset="1" stop-color="#020611"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#C6D9EB"/><stop offset="1" stop-color="#91A8BE"/></linearGradient>
+  <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".48" stop-color="#FFFFFF" stop-opacity=".48"/><stop offset=".52" stop-color="#FFFFFF" stop-opacity=".78"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  <radialGradient id="mist"><stop offset="0" stop-color="#EAF4FF" stop-opacity=".14"/><stop offset="1" stop-color="#91A8BE" stop-opacity="0"/></radialGradient>
   <filter id="drop" x="-35%" y="-40%" width="170%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".62"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="haze"><feGaussianBlur stdDeviation="18"/></filter>
   <g id="card">
-    <path d="M12 16 L26 29 H228 L216 143 H26 L12 130Z" fill="url(#edge)" stroke="#B4B0A7" stroke-opacity=".4" stroke-width="1"/>
-    <path d="M12 16 Q12 8 22 8 H218 Q230 8 230 20 V125 Q230 137 218 137 H24 Q12 137 12 125Z" fill="url(#face)" stroke="#bdbdbd" stroke-opacity=".76" stroke-width="1.25"/>
-    <path d="M23 18 H218" stroke="#F7F5F0" stroke-opacity=".38" stroke-width="1.2"/>
+    <path d="M12 16 L26 29 H228 L216 143 H26 L12 130Z" fill="url(#edge)" stroke="#91A8BE" stroke-opacity=".4" stroke-width="1"/>
+    <path d="M12 16 Q12 8 22 8 H218 Q230 8 230 20 V125 Q230 137 218 137 H24 Q12 137 12 125Z" fill="url(#face)" stroke="#8BA3BD" stroke-opacity=".76" stroke-width="1.25"/>
+    <path d="M23 18 H218" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="1.2"/>
     <path d="M23 126 H218" stroke="#000" stroke-opacity=".85"/>
-    <path d="M23 22 H218 V122 H23Z" fill="none" stroke="#F7F5F0" stroke-opacity=".1"/>
-    <path d="M22 18 L31 10 H210" fill="none" stroke="#F7F5F0" stroke-opacity=".2"/>
-    <circle cx="27" cy="33" r="2" fill="#B4B0A7" opacity=".6"/>
-    <circle cx="215" cy="33" r="2" fill="#B4B0A7" opacity=".6"/>
-    <circle cx="27" cy="111" r="2" fill="#B4B0A7" opacity=".6"/>
-    <circle cx="215" cy="111" r="2" fill="#B4B0A7" opacity=".6"/>
+    <path d="M23 22 H218 V122 H23Z" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <path d="M22 18 L31 10 H210" fill="none" stroke="#FFFFFF" stroke-opacity=".2"/>
+    <circle cx="27" cy="33" r="2" fill="#91A8BE" opacity=".6"/>
+    <circle cx="215" cy="33" r="2" fill="#91A8BE" opacity=".6"/>
+    <circle cx="27" cy="111" r="2" fill="#91A8BE" opacity=".6"/>
+    <circle cx="215" cy="111" r="2" fill="#91A8BE" opacity=".6"/>
   </g>
 
   <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#5D2037"/><stop offset="16%" stop-color="#78505D"/>
-    <stop offset="32%" stop-color="#A88F9D"/><stop offset="48%" stop-color="#C2B5C0"/>
-    <stop offset="64%" stop-color="#9D8FA2"/><stop offset="80%" stop-color="#74637D"/>
-    <stop offset="100%" stop-color="#442A40"/>
+    <stop offset="0%" stop-color="#42CFEA"/><stop offset="16%" stop-color="#237FAD"/>
+    <stop offset="32%" stop-color="#7A8FFF"/><stop offset="48%" stop-color="#EAF4FF"/>
+    <stop offset="64%" stop-color="#9285FF"/><stop offset="80%" stop-color="#526A9B"/>
+    <stop offset="100%" stop-color="#D5BB7A"/>
   </linearGradient>
   <filter id="rgbGlow" x="-25%" y="-25%" width="150%" height="150%">
     <feGaussianBlur stdDeviation="3" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
 </defs>
 <rect width="1400" height="787.5" rx="22" fill="url(#bg)"/>
-<g id="flash-uhd-depth" fill="none" stroke="#D8D5CC" stroke-opacity=".16">
+<g id="flash-uhd-depth" fill="none" stroke="#BFD3E8" stroke-opacity=".16">
   <ellipse class="uhd-orbit" cx="700" cy="393.75" rx="640" ry="330" stroke-width="1.4" stroke-dasharray="3 12"><animateTransform attributeName="transform" type="rotate" from="0 700 393.75" to="360 700 393.75" dur="138s" repeatCount="indefinite"/></ellipse>
   <ellipse class="uhd-orbit" cx="700" cy="393.75" rx="520" ry="272" stroke-opacity=".11" stroke-dasharray="1 9"><animateTransform attributeName="transform" type="rotate" from="360 700 393.75" to="0 700 393.75" dur="104s" repeatCount="indefinite"/></ellipse>
 </g>
-<g class="uhd-particle" fill="#F0EEE8">
+<g class="uhd-particle" fill="#EAF4FF">
   <circle cx="92" cy="118" r="1.8"><animate attributeName="opacity" values=".08;.8;.08" dur="7.6s" repeatCount="indefinite"/></circle>
   <circle cx="246" cy="664" r="1.4"><animate attributeName="opacity" values=".08;.72;.08" dur="8.3s" begin="-2.1s" repeatCount="indefinite"/></circle>
   <circle cx="468" cy="93" r="1.5"><animate attributeName="opacity" values=".08;.8;.08" dur="6.8s" begin="-1.4s" repeatCount="indefinite"/></circle>
@@ -63,14 +63,14 @@
 </g>
 <g id="flash-badge-stage" transform="translate(0 250.75)">
 <ellipse cx="700" cy="141" rx="620" ry="125" fill="url(#mist)" filter="url(#haze)"/>
-<path d="M40 26 H1360 M40 259 H1360" stroke="#B4B0A7" stroke-opacity=".12"/>
-<g fill="none" stroke="#bcbcbc" stroke-opacity=".16">
+<path d="M40 26 H1360 M40 259 H1360" stroke="#91A8BE" stroke-opacity=".12"/>
+<g fill="none" stroke="#829AB6" stroke-opacity=".16">
   <ellipse cx="700" cy="139" rx="590" ry="91"/>
   <ellipse cx="700" cy="139" rx="590" ry="91" stroke-dasharray="1 13">
     <animateTransform attributeName="transform" type="rotate" from="0 700 139" to="360 700 139" dur="123.2s" repeatCount="indefinite"/>
   </ellipse>
 </g>
-<g fill="#F0EEE8" opacity=".55">
+<g fill="#EAF4FF" opacity=".55">
   <circle cx="74" cy="76" r="1.1"><animate attributeName="opacity" values=".08;.7;.08" dur="6.27s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
   <circle cx="313" cy="228" r="1.2"><animate attributeName="opacity" values=".08;.7;.08" dur="7.62s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
   <circle cx="701" cy="35" r="1.3"><animate attributeName="opacity" values=".08;.8;.08" dur="6.72s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1"/></circle>
@@ -81,9 +81,9 @@
   <g transform="translate(30 55)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="10.08s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#A29E95" font-weight="600" font-style="normal">RUNTIME</text>
+      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">RUNTIME</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="31.9" letter-spacing="1.3" fill="url(#silver)" font-weight="600" font-style="normal">Node.js</text>
-      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#85827B" font-weight="600" font-style="normal">BACKEND · APIS</text>
+      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#66819B" font-weight="600" font-style="normal">BACKEND · APIS</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="8.96s" repeatCount="indefinite"/>
       </path>
@@ -92,9 +92,9 @@
   <g transform="translate(302 48)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0;0 -4;0 0" dur="11.2s" begin="-2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#A29E95" font-weight="600" font-style="normal">LANGUAGE</text>
+      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">LANGUAGE</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="31.9" letter-spacing="1.3" fill="url(#silver)" font-weight="600" font-style="normal">Python</text>
-      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#85827B" font-weight="600" font-style="normal">AI · AUTOMATION</text>
+      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#66819B" font-weight="600" font-style="normal">AI · AUTOMATION</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="9.63s" begin="-2s" repeatCount="indefinite"/>
       </path>
@@ -103,9 +103,9 @@
   <g transform="translate(574 55)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 5;0 0" dur="10.53s" begin="-4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#A29E95" font-weight="600" font-style="normal">SYSTEMS</text>
+      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">SYSTEMS</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="37.4" letter-spacing="2" fill="url(#silver)" font-weight="600" font-style="normal">C++</text>
-      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#85827B" font-weight="600" font-style="normal">NATIVE · PERFORMANCE</text>
+      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#66819B" font-weight="600" font-style="normal">NATIVE · PERFORMANCE</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="10.08s" begin="-3.6s" repeatCount="indefinite"/>
       </path>
@@ -114,9 +114,9 @@
   <g transform="translate(846 48)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0;0 -4;0 0" dur="10.98s" begin="-1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#A29E95" font-weight="600" font-style="normal">DISCORD COMMUNITY</text>
+      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">DISCORD COMMUNITY</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24.2" letter-spacing=".2" fill="url(#silver)" font-weight="600" font-style="normal">BadgeMaxxer</text>
-      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#85827B" font-weight="600" font-style="normal">SERVER INVITE</text>
+      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#66819B" font-weight="600" font-style="normal">SERVER INVITE</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="9.41s" begin="-1.7s" repeatCount="indefinite"/>
       </path>
@@ -125,30 +125,30 @@
   <g transform="translate(1118 55)">
     <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="11.42s" begin="-3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
-      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#A29E95" font-weight="600" font-style="normal">DEVELOPER</text>
+      <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">DEVELOPER</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="29.7" letter-spacing="1" fill="url(#silver)" font-weight="600" font-style="normal">GitHub</text>
-      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#85827B" font-weight="600" font-style="normal">CODE · OPEN SOURCE</text>
+      <text x="121" y="111" font-size="8.8" letter-spacing="2.4" fill="#66819B" font-weight="600" font-style="normal">CODE · OPEN SOURCE</text>
       <path d="M-25 2 H20 V149 H-25Z" fill="url(#glint)" opacity=".6" transform="skewX(-18)">
         <animateTransform attributeName="transform" type="translate" values="-20 0;270 0" dur="9.86s" begin="-4s" repeatCount="indefinite"/>
       </path>
     </g>
   </g>
 </g>
-<text x="700" y="279" text-anchor="middle" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" letter-spacing="5" fill="#85827B" font-weight="600" font-style="normal">F L A S H  ·  OBSIDIAN / SILVER</text>
+<text x="700" y="279" text-anchor="middle" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" letter-spacing="5" fill="#66819B" font-weight="600" font-style="normal">F L A S H  ·  OBSIDIAN / SILVER</text>
 
 <defs>
   <linearGradient id="flashRGB" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#A99AA9">
-      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
+    <stop offset="0%" stop-color="#42CFEA">
+      <animate attributeName="stop-color" values="#42CFEA;#7A8FFF;#9285FF;#D5BB7A;#42CFEA" dur="40.32s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="34%" stop-color="#8D718C">
-      <animate attributeName="stop-color" values="#8D718C;#673149;#B9AAB6;#A99AA9;#8D718C" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
+    <stop offset="34%" stop-color="#7A8FFF">
+      <animate attributeName="stop-color" values="#7A8FFF;#9285FF;#D5BB7A;#42CFEA;#7A8FFF" dur="40.32s" begin="-12s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="68%" stop-color="#673149">
-      <animate attributeName="stop-color" values="#673149;#B9AAB6;#A99AA9;#8D718C;#673149" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
+    <stop offset="68%" stop-color="#9285FF">
+      <animate attributeName="stop-color" values="#9285FF;#D5BB7A;#42CFEA;#7A8FFF;#9285FF" dur="40.32s" begin="-24s" repeatCount="indefinite"/>
     </stop>
-    <stop offset="100%" stop-color="#A99AA9">
-      <animate attributeName="stop-color" values="#A99AA9;#8D718C;#673149;#B9AAB6;#A99AA9" dur="40.32s" repeatCount="indefinite"/>
+    <stop offset="100%" stop-color="#42CFEA">
+      <animate attributeName="stop-color" values="#42CFEA;#7A8FFF;#9285FF;#D5BB7A;#42CFEA" dur="40.32s" repeatCount="indefinite"/>
     </stop>
   </linearGradient>
 </defs>

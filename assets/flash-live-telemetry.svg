@@ -9,81 +9,81 @@
 </style>
 
 <defs>
-  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080808"/><stop offset=".52" stop-color="#1B1B1A"/><stop offset="1" stop-color="#070707"/></linearGradient>
-  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F5F0"/><stop offset=".48" stop-color="#C9C6BE"/><stop offset="1" stop-color="#77756F"/></linearGradient>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#040914"/><stop offset=".52" stop-color="#0A1423"/><stop offset="1" stop-color="#020611"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".48" stop-color="#C6D9EB"/><stop offset="1" stop-color="#66819B"/></linearGradient>
   <linearGradient id="rgbFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#5D2037"/><stop offset="16%" stop-color="#78505D"/>
-    <stop offset="32%" stop-color="#A88F9D"/><stop offset="48%" stop-color="#C2B5C0"/>
-    <stop offset="64%" stop-color="#9D8FA2"/><stop offset="80%" stop-color="#74637D"/>
-    <stop offset="100%" stop-color="#442A40"/>
+    <stop offset="0%" stop-color="#42CFEA"/><stop offset="16%" stop-color="#237FAD"/>
+    <stop offset="32%" stop-color="#7A8FFF"/><stop offset="48%" stop-color="#EAF4FF"/>
+    <stop offset="64%" stop-color="#9285FF"/><stop offset="80%" stop-color="#526A9B"/>
+    <stop offset="100%" stop-color="#D5BB7A"/>
   </linearGradient>
-  <radialGradient id="aura"><stop offset="0" stop-color="#E7E4DC" stop-opacity=".13"/><stop offset="1" stop-color="#E7E4DC" stop-opacity="0"/></radialGradient>
+  <radialGradient id="aura"><stop offset="0" stop-color="#EAF4FF" stop-opacity=".13"/><stop offset="1" stop-color="#EAF4FF" stop-opacity="0"/></radialGradient>
   <filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
 </defs>
 <rect width="1400" height="380" rx="22" fill="url(#background)"/>
-<rect x="1" y="1" width="1398" height="378" rx="21" fill="none" stroke="#A19F96" stroke-opacity=".27"/>
+<rect x="1" y="1" width="1398" height="378" rx="21" fill="none" stroke="#91A8BE" stroke-opacity=".27"/>
 <rect x="2" y="2" width="1396" height="376" rx="20" fill="none" stroke="url(#rgbFlow)" stroke-width="1" opacity=".11"/>
 <rect x="2" y="2" width="1396" height="376" rx="20" fill="none" stroke="url(#rgbFlow)" stroke-width="2" stroke-dasharray="180 420" opacity=".35">
 <animate attributeName="stroke-dashoffset" values="0;-1600" dur="36s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values=".10;.38;.10" keyTimes="0;.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="20s" repeatCount="indefinite"/>
 </rect>
 <ellipse cx="700" cy="140" rx="580" ry="190" fill="url(#aura)" filter="url(#blur)"/>
-<rect x="-320" y="0" width="190" height="380" fill="#F7F5F0" opacity=".025" transform="skewX(-18)">
+<rect x="-320" y="0" width="190" height="380" fill="#FFFFFF" opacity=".025" transform="skewX(-18)">
   <animate attributeName="x" values="-320;1510" dur="22s" repeatCount="indefinite"/>
 </rect>
-<path d="M34 66 H1366 M34 355 H1366" stroke="#A19F96" stroke-opacity=".15"/>
+<path d="M34 66 H1366 M34 355 H1366" stroke="#91A8BE" stroke-opacity=".15"/>
 <g font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif">
-  <circle cx="64" cy="39" r="5" fill="#E7E4DC">
+  <circle cx="64" cy="39" r="5" fill="#EAF4FF">
     <animate attributeName="opacity" values=".25;1;.25" dur="2.4s" repeatCount="indefinite"/>
     <animate attributeName="r" values="4;6;4" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="82" y="43" fill="#E7E4DC" font-size="13.2" font-weight="600" letter-spacing="3.2" font-style="normal">LIVE SIGNAL / GITHUB TELEMETRY</text>
-  <text x="1342" y="42" text-anchor="end" fill="#A19F96" font-size="9.9" letter-spacing="2" font-weight="600" font-style="normal">PUBLIC DATA ONLY · 30-MINUTE SYNC TARGET</text>
+  <text x="82" y="43" fill="#EAF4FF" font-size="13.2" font-weight="600" letter-spacing="3.2" font-style="normal">LIVE SIGNAL / GITHUB TELEMETRY</text>
+  <text x="1342" y="42" text-anchor="end" fill="#91A8BE" font-size="9.9" letter-spacing="2" font-weight="600" font-style="normal">PUBLIC DATA ONLY · 30-MINUTE SYNC TARGET</text>
   
     <g>
-      <rect x="54" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
-      <path d="M68 92 H326" stroke="#F7F5F0" stroke-opacity=".22"/>
-      <text x="74" y="119" fill="#A19F96" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">FOLLOWERS</text>
+      <rect x="54" y="91" width="286" height="111" rx="13" fill="#0A1423" stroke="#66819B" stroke-opacity=".48"/>
+      <path d="M68 92 H326" stroke="#FFFFFF" stroke-opacity=".22"/>
+      <text x="74" y="119" fill="#91A8BE" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">FOLLOWERS</text>
       <text x="74" y="164" fill="url(#silver)" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="37.4" font-weight="600" font-style="normal">1</text>
-      <text x="74" y="185" fill="#77756F" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">PUBLIC PROFILE</text>
+      <text x="74" y="185" fill="#66819B" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">PUBLIC PROFILE</text>
     </g>
     <g>
-      <rect x="366" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
-      <path d="M380 92 H638" stroke="#F7F5F0" stroke-opacity=".22"/>
-      <text x="386" y="119" fill="#A19F96" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">PUBLIC REPOSITORIES</text>
+      <rect x="366" y="91" width="286" height="111" rx="13" fill="#0A1423" stroke="#66819B" stroke-opacity=".48"/>
+      <path d="M380 92 H638" stroke="#FFFFFF" stroke-opacity=".22"/>
+      <text x="386" y="119" fill="#91A8BE" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">PUBLIC REPOSITORIES</text>
       <text x="386" y="164" fill="url(#silver)" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="41.8" font-weight="600" font-style="normal">2</text>
-      <text x="386" y="185" fill="#77756F" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">PROFILE COUNT</text>
+      <text x="386" y="185" fill="#66819B" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">PROFILE COUNT</text>
     </g>
     <g>
-      <rect x="678" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
-      <path d="M692 92 H950" stroke="#F7F5F0" stroke-opacity=".22"/>
-      <text x="698" y="119" fill="#A19F96" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">REPOSITORY STARS</text>
+      <rect x="678" y="91" width="286" height="111" rx="13" fill="#0A1423" stroke="#66819B" stroke-opacity=".48"/>
+      <path d="M692 92 H950" stroke="#FFFFFF" stroke-opacity=".22"/>
+      <text x="698" y="119" fill="#91A8BE" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">REPOSITORY STARS</text>
       <text x="698" y="164" fill="url(#silver)" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="41.8" font-weight="600" font-style="normal">2</text>
-      <text x="698" y="185" fill="#77756F" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">OWNED PUBLIC REPOSITORIES</text>
+      <text x="698" y="185" fill="#66819B" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">OWNED PUBLIC REPOSITORIES</text>
     </g>
     <g>
-      <rect x="990" y="91" width="286" height="111" rx="13" fill="#111110" stroke="#77756F" stroke-opacity=".48"/>
-      <path d="M1004 92 H1262" stroke="#F7F5F0" stroke-opacity=".22"/>
-      <text x="1010" y="119" fill="#A19F96" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">REPOSITORY FORKS</text>
+      <rect x="990" y="91" width="286" height="111" rx="13" fill="#0A1423" stroke="#66819B" stroke-opacity=".48"/>
+      <path d="M1004 92 H1262" stroke="#FFFFFF" stroke-opacity=".22"/>
+      <text x="1010" y="119" fill="#91A8BE" font-size="11" letter-spacing="2.4" font-weight="600" font-style="normal">REPOSITORY FORKS</text>
       <text x="1010" y="164" fill="url(#silver)" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="41.8" font-weight="600" font-style="normal">0</text>
-      <text x="1010" y="185" fill="#77756F" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">OWNED PUBLIC REPOSITORIES</text>
+      <text x="1010" y="185" fill="#66819B" font-size="9.9" letter-spacing="1.2" font-weight="600" font-style="normal">OWNED PUBLIC REPOSITORIES</text>
     </g>
-  <text x="62" y="238" fill="#E7E4DC" font-size="11" letter-spacing="2.2" font-weight="600" font-style="normal">7-DAY PUSH ACTIVITY</text>
-  <text x="62" y="258" fill="#77756F" font-size="9.9" letter-spacing="1.3" font-weight="600" font-style="normal">119 PUSH EVENTS · 124 PUBLIC EVENTS OBSERVED</text>
-  <path d="M92 321 H660" stroke="#77756F" stroke-opacity=".42"/>
-  <rect x="113" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.0s" repeatCount="indefinite"/></rect><text x="126" y="340" text-anchor="middle" fill="#A19F96" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">WED</text>
-<rect x="191" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.37s" repeatCount="indefinite"/></rect><text x="204" y="340" text-anchor="middle" fill="#A19F96" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">THU</text>
-<rect x="269" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.74s" repeatCount="indefinite"/></rect><text x="282" y="340" text-anchor="middle" fill="#A19F96" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">FRI</text>
-<rect x="347" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.1099999999999999s" repeatCount="indefinite"/></rect><text x="360" y="340" text-anchor="middle" fill="#A19F96" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">SAT</text>
-<rect x="425" y="268" width="27" height="53" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.48s" repeatCount="indefinite"/></rect><text x="438" y="340" text-anchor="middle" fill="#A19F96" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">SUN</text>
-<rect x="503" y="305" width="27" height="16" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.85s" repeatCount="indefinite"/></rect><text x="516" y="340" text-anchor="middle" fill="#A19F96" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">MON</text>
-<rect x="581" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-2.2199999999999998s" repeatCount="indefinite"/></rect><text x="594" y="340" text-anchor="middle" fill="#A19F96" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">TUE</text>
-  <path d="M728 228 V341" stroke="#77756F" stroke-opacity=".32"/>
-  <text x="770" y="239" fill="#A19F96" font-size="9.9" letter-spacing="2.1" font-weight="600" font-style="normal">LATEST PUBLIC ACTIVITY</text>
+  <text x="62" y="238" fill="#EAF4FF" font-size="11" letter-spacing="2.2" font-weight="600" font-style="normal">7-DAY PUSH ACTIVITY</text>
+  <text x="62" y="258" fill="#66819B" font-size="9.9" letter-spacing="1.3" font-weight="600" font-style="normal">119 PUSH EVENTS · 124 PUBLIC EVENTS OBSERVED</text>
+  <path d="M92 321 H660" stroke="#66819B" stroke-opacity=".42"/>
+  <rect x="113" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.0s" repeatCount="indefinite"/></rect><text x="126" y="340" text-anchor="middle" fill="#91A8BE" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">WED</text>
+<rect x="191" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.37s" repeatCount="indefinite"/></rect><text x="204" y="340" text-anchor="middle" fill="#91A8BE" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">THU</text>
+<rect x="269" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-0.74s" repeatCount="indefinite"/></rect><text x="282" y="340" text-anchor="middle" fill="#91A8BE" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">FRI</text>
+<rect x="347" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.1099999999999999s" repeatCount="indefinite"/></rect><text x="360" y="340" text-anchor="middle" fill="#91A8BE" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">SAT</text>
+<rect x="425" y="268" width="27" height="53" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.48s" repeatCount="indefinite"/></rect><text x="438" y="340" text-anchor="middle" fill="#91A8BE" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">SUN</text>
+<rect x="503" y="305" width="27" height="16" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-1.85s" repeatCount="indefinite"/></rect><text x="516" y="340" text-anchor="middle" fill="#91A8BE" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">MON</text>
+<rect x="581" y="317" width="27" height="4" rx="4" fill="url(#silver)" opacity=".86"><animate attributeName="opacity" values=".58;.98;.58" dur="4s" begin="-2.2199999999999998s" repeatCount="indefinite"/></rect><text x="594" y="340" text-anchor="middle" fill="#91A8BE" font-size="8.8" letter-spacing=".8" font-weight="600" font-style="normal">TUE</text>
+  <path d="M728 228 V341" stroke="#66819B" stroke-opacity=".32"/>
+  <text x="770" y="239" fill="#91A8BE" font-size="9.9" letter-spacing="2.1" font-weight="600" font-style="normal">LATEST PUBLIC ACTIVITY</text>
   <text x="770" y="273" fill="url(#silver)" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23.1" font-weight="600" font-style="normal">PUSHED COMMITS</text>
-  <text x="770" y="297" fill="#D0CDC5" font-size="13.2" font-weight="600" font-style="normal">flashhez777/comfy-flash-model</text>
-  <text x="770" y="321" fill="#85827B" font-size="9.9" letter-spacing="1.4" font-weight="600" font-style="normal">17h AGO · 133 EVENTS IN OBSERVED 30D WINDOW</text>
-  <text x="62" y="369" fill="#77756F" font-size="8.8" letter-spacing="1.5" font-weight="600" font-style="normal">LAST SYNC: 2026-12-01 15:29:28 UTC · SOURCE: GITHUB REST API · PUBLIC PROFILE / REPOSITORIES / EVENTS</text>
-  <text x="1340" y="369" text-anchor="end" fill="#77756F" font-size="8.8" letter-spacing="1.5" font-weight="600" font-style="normal">FLASH / OBSIDIAN TELEMETRY</text>
+  <text x="770" y="297" fill="#C6D9EB" font-size="13.2" font-weight="600" font-style="normal">flashhez777/comfy-flash-model</text>
+  <text x="770" y="321" fill="#91A8BE" font-size="9.9" letter-spacing="1.4" font-weight="600" font-style="normal">17h AGO · 133 EVENTS IN OBSERVED 30D WINDOW</text>
+  <text x="62" y="369" fill="#66819B" font-size="8.8" letter-spacing="1.5" font-weight="600" font-style="normal">LAST SYNC: 2026-12-01 15:29:28 UTC · SOURCE: GITHUB REST API · PUBLIC PROFILE / REPOSITORIES / EVENTS</text>
+  <text x="1340" y="369" text-anchor="end" fill="#66819B" font-size="8.8" letter-spacing="1.5" font-weight="600" font-style="normal">FLASH / OBSIDIAN TELEMETRY</text>
 </g>
 </svg>
