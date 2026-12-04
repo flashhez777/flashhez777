@@ -80,6 +80,8 @@ class WebsiteTests(unittest.TestCase):
             "scripts/render_orbiter_scene.py", "scripts/render_orbiter_motion.py", "scripts/activate_orbiter_hero.py",
             "scripts/test_profile_languages.py", "scripts/test_orbiter_activation.py",
             "assets/flash-live-telemetry.svg",
+            "scripts/generate_responsive_images.py", "scripts/test_responsive_images.py",
+            ".github/workflows/responsive-images.yml",
         )
         for relative in required:
             with self.subTest(path=relative):
@@ -143,6 +145,10 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("<xhtml:video", svg)
         self.assertIn("./flash-fallen-orbiter-4k.mp4", svg)
         self.assertIn("./flash-fallen-orbiter-poster.webp", svg)
+        self.assertIn('type="image/avif"', svg)
+        self.assertIn('type="image/webp"', svg)
+        self.assertIn('sizes="(max-width: 980px) 92vw, 48vw"', svg)
+        self.assertIn("flash-fallen-orbiter-poster-2400.avif 2400w", svg)
         self.assertTrue((ROOT / "assets/flash-fallen-orbiter-4k.mp4").is_file())
         self.assertTrue((ROOT / "assets/flash-fallen-orbiter-poster.webp").is_file())
         workflow = (ROOT / ".github/workflows/orbiter-motion.yml").read_text(encoding="utf-8")
@@ -153,6 +159,16 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("FRAMES = 144", renderer)
         self.assertIn("libx264", renderer)
 
+    def test_responsive_image_pipeline_generates_and_checks_avif_webp_sources(self) -> None:
+        generator = (ROOT / "scripts/generate_responsive_images.py").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/responsive-images.yml").read_text(encoding="utf-8")
+        self.assertIn("SIZES = (480, 768, 1200, 1600, 2400)", generator)
+        self.assertIn('quality=62', generator)
+        self.assertIn('quality=84', generator)
+        self.assertIn('Pillow==12.3.0', workflow)
+        self.assertIn('python scripts/generate_responsive_images.py --check', workflow)
+        self.assertIn('permissions:\\n  contents: write', workflow)
+
     def test_retired_contribution_svgs_are_absent_and_lazy_images_are_prioritized(self) -> None:
         for relative in (
             "profile-3d-contrib/profile-fallen-silver.svg",
@@ -162,7 +178,8 @@ class WebsiteTests(unittest.TestCase):
         for page in ("index.html", "README.md"):
             source = (ROOT / page).read_text(encoding="utf-8")
             self.assertNotRegex(source, r"profile-(?:fallen-silver|languages)\.svg|profile-3d-contrib")
-        self.assertIn('rel="preload" as="image" href="./assets/flash-fallen-orbiter-poster.webp"', self.html)
+        self.assertIn('imagesrcset="./assets/flash-fallen-orbiter-poster-480.avif', self.html)
+        self.assertIn('imagesizes="(max-width: 980px) 92vw, 48vw"', self.html)
         self.assertRegex(self.html, r'loading="lazy" decoding="async" fetchpriority="low"')
         build = (ROOT / "scripts/build-site.mjs").read_text(encoding="utf-8")
         self.assertNotIn("profile-3d-contrib", build)
