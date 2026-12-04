@@ -1,12 +1,12 @@
 {
-  "name": "FLASH — Stalker Protocol / Red Veil",
-  "short_name": "FLASH // RED VEIL",
-  "description": "Systems engineering beyond the visible, in the Stalker Protocol red-and-black visual system.",
+  "name": "FLASH — Origin System / Void",
+  "short_name": "FLASH // ORIGIN",
+  "description": "Systems engineering, GPU and display tooling, telemetry and automation in an original Warframe-inspired cosmic interface.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#050204",
-  "theme_color": "#050204",
+  "background_color": "#040914",
+  "theme_color": "#0B1930",
   "icons": [
     {
       "src": "./favicon.svg",
