@@ -222,63 +222,73 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertIn("html[data-flash-motion-mode=\"reduced\"] .hero-inline-art .star-a", stylesheet)
         self.assertIn("animation-delay: -0.92s !important", stylesheet)
 
-    def test_stalker_red_black_theme_is_linked_and_covers_all_site_surfaces(self):
-        theme = (ROOT / "assets" / "stalker-red-theme.css").read_text(encoding="utf-8")
+    def test_origin_system_theme_is_linked_and_covers_all_site_surfaces(self):
+        theme = (ROOT / "assets" / "origin-system-theme.css").read_text(encoding="utf-8")
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         for marker in (
-            "--onyx:#050204", "--garnet-bright:#E51A45",
+            "--void-black:#040914", "--ion:#42CFEA", "--violet:#9285FF",
             ".primary-navigation a[aria-current=\"location\"]",
             ".telemetry-panel", ".project-card", ".visual-card",
             ".terminal-card", ".connect-section", ".site-footer",
         ):
             self.assertIn(marker, theme)
-        self.assertIn("stalker-red-theme.css", page)
-        self.assertIn("Stalker Protocol / Red Veil", page)
-        self.assertIn('content="#050204"', page)
+        self.assertIn("origin-system-theme.css", page)
+        self.assertIn("FLASH — Origin System / Void", page)
+        self.assertIn('content="#040914"', page)
+        self.assertNotIn("#FF3157", theme)
 
-    def test_stalker_hero_uses_only_red_phase_accents(self):
+    def test_origin_system_hero_uses_only_cosmic_phase_accents(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
         stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
         script = (ROOT / "script.js").read_text(encoding="utf-8")
-        for legacy in ("#E8B968", "#58B9FF", "#2877C8", "#6BCBFF", "#A27BD6"):
-            self.assertNotIn(legacy, source + stylesheet)
-        for marker in ('data-flash-time-phase="blood"', 'data-flash-time-phase="crimson"',
-                       'data-flash-time-phase="scarlet"', "VEIL / BLOOD",
-                       "VEIL / CRIMSON", "VEIL / SCARLET"):
+        for obsolete in ("#790B28", "#D3133F", "#FF3157", "STALKER PROTOCOL", "Red Veil"):
+            self.assertNotIn(obsolete, source + stylesheet)
+        for marker in ('data-flash-time-phase="void"', 'data-flash-time-phase="aurora"',
+                       'data-flash-time-phase="nova"', "VOID / DEEP SPACE",
+                       "VOID / AURORA", "VOID / NOVA"):
             self.assertIn(marker, stylesheet + script)
 
-    def test_stalker_favicon_and_pwa_manifest_use_red_black_theme(self):
+    def test_origin_system_favicon_and_pwa_manifest_use_cosmic_theme(self):
         favicon = (ROOT / "favicon.svg").read_text(encoding="utf-8")
         manifest = (ROOT / "site.webmanifest").read_text(encoding="utf-8")
-        self.assertIn("#390713", favicon)
-        self.assertIn("#C51B42", favicon)
-        self.assertIn('"background_color": "#050204"', manifest)
-        self.assertIn('"theme_color": "#050204"', manifest)
-        self.assertIn("Stalker Protocol / Red Veil", manifest)
+        self.assertIn("#142A49", favicon)
+        self.assertIn("#42CFEA", favicon)
+        self.assertIn('"background_color": "#040914"', manifest)
+        self.assertIn('"theme_color": "#0B1930"', manifest)
+        self.assertIn("Origin System / Void", manifest)
 
     def test_orbiter_hud_design_is_applied_across_the_whole_website(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
-        ui = (ROOT / "assets" / "warframe-stalker-ui.css").read_text(encoding="utf-8")
+        ui = (ROOT / "assets" / "warframe-orbiter-ui.css").read_text(encoding="utf-8")
         script = (ROOT / "script.js").read_text(encoding="utf-8")
         for marker in (
             "orbiter-statusline", "flash-local-clock", "orbiter-quicknav",
             'data-ui-screen="tactical"', 'data-ui-screen="arsenal"',
             'data-ui-screen="codex"', 'data-ui-screen="foundry"',
-            "STALKER SIGNAL", "ARSENAL", "CODEX", "FOUNDRY",
+            "VOID SIGNAL", "ARSENAL", "CODEX", "FOUNDRY",
         ):
             self.assertIn(marker, page + ui)
         for marker in (
             ".primary-navigation a[aria-current=\"location\"]",
             ".orbiter-quicknav", ".telemetry-panel", ".project-card",
             ".visual-card", ".terminal-card", ".connect-section",
-            "clip-path:", "--wf-red-hot",
+            "clip-path:", "--wf-energy-hot",
         ):
             self.assertIn(marker, ui)
         self.assertIn("flash-local-clock", script)
         self.assertIn("IntersectionObserver", script)
 
+    def test_origin_system_ui_palette_has_no_red_on_gunmetal_accents(self):
+        ui = (ROOT / "assets" / "warframe-orbiter-ui.css").read_text(encoding="utf-8")
+        theme = (ROOT / "assets" / "origin-system-theme.css").read_text(encoding="utf-8")
+        for marker in ("--wf-energy:#42CFEA", "--wf-energy-hot:#7CE8FF",
+                       "--wf-violet:#9285FF", "--wf-gold:#D5BB7A"):
+            self.assertIn(marker, ui)
+        for obsolete in ("--wf-red", "#FF3157", "#C4163D", "#E51A45", "#F32650"):
+            self.assertNotIn(obsolete, ui + theme)
+
     def test_orbiter_ui_has_mobile_navigation_and_reduced_motion_support(self):
-        ui = (ROOT / "assets" / "warframe-stalker-ui.css").read_text(encoding="utf-8")
+        ui = (ROOT / "assets" / "warframe-orbiter-ui.css").read_text(encoding="utf-8")
         self.assertIn("@media (max-width:720px)", ui)
         self.assertIn(".primary-navigation.is-open", ui)
         self.assertIn("@media (prefers-reduced-motion:reduce)", ui)
