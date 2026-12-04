@@ -101,7 +101,7 @@
     pointerX: 0.5,
     pointerY: 0.5,
     scrollY: 0,
-    mode: "full",
+    mode: "",
     frame: 0,
     lastDraw: 0,
     nextMeteor: 0,

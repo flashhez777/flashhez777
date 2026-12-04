@@ -32,6 +32,11 @@ jobs:
       - name: Validate website sources
         run: python -m unittest discover -s scripts -p "test_website.py" -v
 
+      - name: Validate JavaScript syntax
+        run: |
+          node --check script.js
+          node --check assets/origin-system-motion.js
+
       - name: Stage static website
         run: |
           set -euo pipefail
