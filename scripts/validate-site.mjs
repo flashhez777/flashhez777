@@ -15,7 +15,10 @@ const REQUIRED = [
   "assets/origin-system-motion.js", "package.json",
   "scripts/dev-server.mjs", "scripts/build-site.mjs",
   "scripts/node-site.test.mjs", "scripts/render_orbiter_motion.py", ".github/workflows/orbiter-motion.yml", "data/live-telemetry.json",
-  "assets/origin-orbiter-video.js"
+  "assets/origin-orbiter-video.js",
+  "scripts/generate_responsive_images.py",
+  "scripts/test_responsive_images.py",
+  ".github/workflows/responsive-images.yml"
 ];
 
 function assert(condition, message) {
@@ -87,8 +90,8 @@ export async function validateSite(root = ROOT) {
     "The hero must load the same-origin 4K Orbiter SVG player.");
   assert(html.includes('class="orbiter-render-cta"'),
     "The Orbiter SVG launch link is missing.");
-  assert(html.includes('rel="preload" as="image" href="./assets/flash-fallen-orbiter-poster.webp"'),
-    "The 4K Orbiter poster must be preloaded at high priority.");
+  assert(html.includes('rel="preload" as="image" type="image/avif" imagesrcset="./assets/flash-fallen-orbiter-poster-480.avif'),
+    "The responsive AVIF Orbiter poster must be preloaded at high priority.");
   assert(/loading="lazy" decoding="async" fetchpriority="low"/.test(html),
     "Below-the-fold artwork must use lazy loading, asynchronous decoding, and low fetch priority.");
   assert(!/profile-(?:fallen-silver|languages)\.svg|profile-3d-contrib/.test(html),
@@ -98,6 +101,14 @@ export async function validateSite(root = ROOT) {
     "The animated Orbiter SVG must be 3840×2160.");
   assert(orbiterSvg.includes("<foreignObject") && orbiterSvg.includes("<xhtml:video"),
     "The Orbiter SVG must expose its HTML5 video player.");
+  assert(orbiterSvg.includes('type="image/avif"') && orbiterSvg.includes('type="image/webp"'),
+    "The Orbiter poster must offer AVIF and WebP responsive sources.");
+  assert(orbiterSvg.includes('sizes="(max-width: 980px) 92vw, 48vw"')
+      && orbiterSvg.includes("flash-fallen-orbiter-poster-2400.avif 2400w"),
+    "The Orbiter poster must select image width for the visible viewport.");
+  const responsiveGenerator = await readFile(resolve(project, "scripts/generate_responsive_images.py"), "utf8");
+  assert(responsiveGenerator.includes("quality=62") && responsiveGenerator.includes("quality=84"),
+    "The AVIF/WebP generator must use defined quality settings.");
   assert(orbiterSvg.includes("./flash-fallen-orbiter-4k.mp4"),
     "The Orbiter SVG must reference the same-origin MP4 asset.");
   assert(orbiterSvg.includes("./flash-fallen-orbiter-poster.webp"),
