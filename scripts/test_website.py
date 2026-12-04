@@ -73,7 +73,7 @@ class WebsiteTests(unittest.TestCase):
             "assets/flash-fallen-orbiter-4k.mp4",
             "assets/flash-fallen-orbiter-poster.webp",
             "assets/origin-system-motion.css", "assets/origin-system-motion.js",
-            "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "assets/origin-system-vibrance.css", "package.json",
+            "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "package.json",
             "scripts/dev-server.mjs", "scripts/validate-site.mjs",
             "scripts/build-site.mjs", "scripts/node-site.test.mjs",
             "scripts/fetch_profile_languages.py", "scripts/render_profile_languages.py",
@@ -122,7 +122,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(self.parser.stylesheets, [
             "./styles.css", "./assets/flash-fallen-hero.css",
             "./assets/origin-system-theme.css", "./assets/warframe-orbiter-ui.css",
-            "./assets/origin-system-motion.css", "./assets/origin-system-vibrance.css",
+            "./assets/origin-system-motion.css",
         ])
         self.assertEqual(self.parser.scripts, [
             "./script.js", "./assets/origin-system-motion.js", "./assets/origin-orbiter-video.js"
@@ -214,7 +214,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("--void-black:#040914", theme)
         self.assertIn("--wf-energy:#42CFEA", orbiter)
         self.assertIn("--wf-gold:#D5BB7A", orbiter)
-        vibrant = (ROOT / "assets/origin-system-vibrance.css").read_text(encoding="utf-8")
+        vibrant = (ROOT / "assets/origin-system-motion.css").read_text(encoding="utf-8")
         self.assertIn("--origin-cyan: #22D3EE", vibrant)
         self.assertIn("--origin-violet: #A78BFA", vibrant)
         self.assertIn("--origin-gold: #FBBF24", vibrant)
