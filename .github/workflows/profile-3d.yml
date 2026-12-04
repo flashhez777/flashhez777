@@ -82,25 +82,25 @@ jobs:
       - name: Generate 3D contribution graph
         run: node .cache/profile-3d-contrib/dist/index.js
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          USERNAME: \${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: ./profile-3d-settings.json
 
       - name: Fetch exact daily contribution data for the generated SVG period
         run: python3 scripts/fetch_profile_calendar.py --svg profile-3d-contrib/profile-fallen-silver.svg --output data/profile-contribution-calendar.json
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          USERNAME: \${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
 
       - name: Fetch live language byte totals from public owned repositories
-        run: python3 scripts/fetch_profile_languages.py --username "\${{ github.repository_owner }}" --output data/profile-language-stats.json
+        run: python3 scripts/fetch_profile_languages.py --username "${{ github.repository_owner }}" --output data/profile-language-stats.json
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          USERNAME: \${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
 
       - name: Run FLASH Fallen Silver engine with exact activity and language data
         run: |
-          python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "\${{ github.repository_owner }}" --calendar-json data/profile-contribution-calendar.json --languages-json data/profile-language-stats.json
+          python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "${{ github.repository_owner }}" --calendar-json data/profile-contribution-calendar.json --languages-json data/profile-language-stats.json
 
       - name: Reject stale or reconstructed contribution telemetry
         run: |
@@ -152,7 +152,7 @@ jobs:
 
       - name: Commit generated graph and live language profiles
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
