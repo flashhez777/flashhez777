@@ -11,7 +11,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from PIL import Image, ImageOps, ImageSequence
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE = ROOT / "assets" / "flash-fallen-orbiter-poster.webp"
