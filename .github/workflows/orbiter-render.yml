@@ -9,8 +9,6 @@ on:
       - "scripts/activate_orbiter_hero.py"
       - "scripts/test_orbiter_activation.py"
       - "assets/flash-fallen-orbiter-reference.webp"
-      - "scripts/test_website.py"
-      - ".github/workflows/orbiter-render.yml"
   workflow_dispatch:
 
 permissions:

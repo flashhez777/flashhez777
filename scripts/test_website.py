@@ -65,7 +65,7 @@ class WebsiteTests(unittest.TestCase):
         required = (
             "index.html", "styles.css", "script.js", "favicon.svg",
             "site.webmanifest", "robots.txt", "404.html",
-            ".github/workflows/orbiter-render.yml", ".github/workflows/profile-3d.yml",
+            ".github/workflows/orbiter-render.yml", ".github/workflows/orbiter-motion.yml", ".github/workflows/profile-3d.yml",
             "docs/WEBSITE.md", "data/live-telemetry.json",
             "assets/flash-fallen-hero.svg",
             "assets/flash-fallen-orbiter-reference.webp",
@@ -74,7 +74,7 @@ class WebsiteTests(unittest.TestCase):
             "scripts/dev-server.mjs", "scripts/validate-site.mjs",
             "scripts/build-site.mjs", "scripts/node-site.test.mjs",
             "scripts/fetch_profile_languages.py", "scripts/render_profile_languages.py",
-            "scripts/render_orbiter_scene.py", "scripts/activate_orbiter_hero.py",
+            "scripts/render_orbiter_scene.py", "scripts/render_orbiter_motion.py", "scripts/activate_orbiter_hero.py",
             "scripts/test_profile_languages.py", "scripts/test_orbiter_activation.py",
             "assets/flash-live-telemetry.svg",
             "profile-3d-contrib/profile-fallen-silver.svg",
@@ -111,6 +111,10 @@ class WebsiteTests(unittest.TestCase):
                 relative = parsed.path
                 target = (ROOT / relative).resolve()
                 self.assertTrue(target.is_relative_to(ROOT.resolve()), f"Path escapes site root: {reference}")
+                if parsed.path.endswith("/assets/flash-fallen-orbiter-4k.mp4") and not target.is_file():
+                    motion_workflow = (ROOT / ".github/workflows/orbiter-motion.yml").read_text(encoding="utf-8")
+                    self.assertIn("render_orbiter_motion.py", motion_workflow)
+                    continue
                 self.assertTrue(target.is_file(), f"Missing local reference: {reference}")
 
     def test_site_loads_only_local_styles_and_scripts(self) -> None:
@@ -127,10 +131,18 @@ class WebsiteTests(unittest.TestCase):
         self.assertFalse(self.parser.inline_handlers, "Do not use inline event handlers.")
 
 
-    def test_uploaded_orbiter_reference_is_the_render_workflow_launch_surface(self) -> None:
-        self.assertIn("./assets/flash-fallen-orbiter-reference.webp", self.html)
-        self.assertIn('href="https://github.com/flashhez777/flashhez777/actions/workflows/orbiter-render.yml"', self.html)
+    def test_orbiter_hero_autoplays_the_same_origin_4k_video(self) -> None:
+        self.assertIn('data-origin-orbiter autoplay muted loop playsinline', self.html)
+        self.assertIn('<source src="./assets/flash-fallen-orbiter-4k.mp4" type="video/mp4">', self.html)
+        self.assertIn('poster="./assets/flash-fallen-orbiter-reference.webp"', self.html)
+        self.assertIn('href="./assets/flash-fallen-orbiter-4k.mp4"', self.html)
         self.assertIn('class="orbiter-render-cta"', self.html)
+        workflow = (ROOT / ".github/workflows/orbiter-motion.yml").read_text(encoding="utf-8")
+        renderer = (ROOT / "scripts/render_orbiter_motion.py").read_text(encoding="utf-8")
+        self.assertIn("render_orbiter_motion.py", workflow)
+        self.assertIn("3840", renderer)
+        self.assertIn("FRAMES = 144", renderer)
+        self.assertIn("libx264", renderer)
 
     def test_live_language_profile_and_15_minute_refresh_pipeline_are_present(self) -> None:
         workflow = (ROOT / ".github/workflows/profile-3d.yml").read_text(encoding="utf-8")

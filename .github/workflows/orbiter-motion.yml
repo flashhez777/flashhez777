@@ -1,0 +1,100 @@
+name: Publish 4K Orbiter Motion Hero
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/render_orbiter_motion.py"
+      - "assets/flash-fallen-orbiter-reference.webp"
+      - ".github/workflows/orbiter-motion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flash-orbiter-motion
+  cancel-in-progress: false
+
+jobs:
+  render-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check "Pillow==11.1.0"
+
+      - name: Generate the seamless 4K Orbiter MP4 and poster
+        run: |
+          python scripts/render_orbiter_motion.py \
+            --source assets/flash-fallen-orbiter-reference.webp \
+            --video assets/flash-fallen-orbiter-4k.mp4 \
+            --poster assets/flash-fallen-orbiter-poster.webp \
+            --work /tmp/flash-orbiter-render
+
+      - name: Point the website and README at the 4K poster
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          index = Path("index.html")
+          html = index.read_text(encoding="utf-8")
+          html = html.replace(
+              'poster="./assets/flash-fallen-orbiter-reference.webp"',
+              'poster="./assets/flash-fallen-orbiter-poster.webp"',
+              1,
+          )
+          html = html.replace(
+              '<meta property="og:image" content="./assets/flash-fallen-orbiter-reference.webp">',
+              '<meta property="og:image" content="./assets/flash-fallen-orbiter-poster.webp">',
+              1,
+          )
+          index.write_text(html, encoding="utf-8", newline="\n")
+
+          readme = Path("README.md")
+          text = readme.read_text(encoding="utf-8")
+          text = text.replace(
+              'src="./assets/flash-fallen-orbiter-reference.webp"',
+              'src="./assets/flash-fallen-orbiter-poster.webp"',
+              1,
+          )
+          readme.write_text(text, encoding="utf-8", newline="\n")
+          PY
+
+      - name: Confirm the 4K outputs
+        run: |
+          test -s assets/flash-fallen-orbiter-4k.mp4
+          test -s assets/flash-fallen-orbiter-poster.webp
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,sample_aspect_ratio,display_aspect_ratio,nb_read_frames,duration \
+            -of json assets/flash-fallen-orbiter-4k.mp4
+          python -m unittest discover -s scripts -p "test_website.py" -v
+
+      - name: Publish the MP4, 4K poster and website references
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/flash-fallen-orbiter-4k.mp4 assets/flash-fallen-orbiter-poster.webp index.html README.md
+          if git diff --cached --quiet; then
+            echo "The 4K Orbiter hero is already current."
+          else
+            git commit -m "Publish looping 4K Orbiter motion hero"
+            git push origin HEAD:main
+            gh api --method POST repos/${GITHUB_REPOSITORY}/dispatches \
+              -f event_type=orbiter-assets-updated
+          fi
