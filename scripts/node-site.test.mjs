@@ -40,6 +40,9 @@ test("local preview serves the static site and same-origin assets", async (t) =>
   assert.match(orbiterSvg.headers.get("content-security-policy") || "", /style-src 'self' 'unsafe-inline'/);
   const orbiterSvgText = await orbiterSvg.text();
   assert.match(orbiterSvgText, /<foreignObject[\s\S]*<xhtml:video/);
+  assert.match(orbiterSvgText, /type="image\/avif"/);
+  assert.match(orbiterSvgText, /type="image\/webp"/);
+  assert.match(orbiterSvgText, /flash-fallen-orbiter-poster-2400\.avif 2400w/);
   assert.match(orbiterSvgText, /\.\/flash-fallen-orbiter-4k\.mp4/);
   assert.match(orbiterSvgText, /\.\/flash-fallen-orbiter-poster\.webp/);
 
