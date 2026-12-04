@@ -3,17 +3,43 @@
      width="3840" height="2160" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid meet"
      role="img" aria-labelledby="orbiter-title orbiter-description">
   <title id="orbiter-title">FLASH — 4K Animated Orbiter Bridge</title>
-  <desc id="orbiter-description">A 4K SVG video player. Its same-origin MP4 source plays at native 3840 by 2160 dimensions. The poster remains visible when reduced motion is requested.</desc>
-  <metadata>4K UHD; 16:9; H.264; 24 FPS; 144 frames; six-second loop.</metadata>
-  <style>@media (prefers-reduced-motion: reduce) { foreignObject { display:none; } }</style>
+  <desc id="orbiter-description">A responsive 4K Orbiter player. The still image uses AVIF or WebP variants selected for the viewport and device pixel ratio. The original 4K WebP remains the fallback. The H.264 animation loads only when the player is near the viewport and motion is allowed.</desc>
+  <metadata>4K UHD; 16:9; responsive AVIF and WebP poster; H.264; 24 FPS; 144 frames; six-second seamless loop.</metadata>
+  <style>
+    .orbiter-responsive-picture { display:block; position:absolute; inset:0; width:100%; height:100%; }
+    .orbiter-responsive-picture img { display:block; width:100%; height:100%; object-fit:cover; background:#030916; }
+    .orbiter-motion-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:transparent; }
+    @media (prefers-reduced-motion: reduce) {
+      .orbiter-motion-video { display:none !important; }
+    }
+  </style>
   <rect width="3840" height="2160" fill="#030916"/>
-  <image x="0" y="0" width="3840" height="2160" preserveAspectRatio="xMidYMid meet" href="./flash-fallen-orbiter-poster.webp"/>
   <foreignObject x="0" y="0" width="3840" height="2160">
-    <xhtml:div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;margin:0;padding:0">
-      <xhtml:video aria-label="4K animated Orbiter bridge" width="3840" height="2160"
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
+               style="position:relative;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#030916">
+      <xhtml:picture class="orbiter-responsive-picture">
+        <xhtml:source
+            type="image/avif"
+            sizes="(max-width: 980px) 92vw, 48vw"
+            srcset="./flash-fallen-orbiter-poster-480.avif 480w, ./flash-fallen-orbiter-poster-768.avif 768w, ./flash-fallen-orbiter-poster-1200.avif 1200w, ./flash-fallen-orbiter-poster-1600.avif 1600w, ./flash-fallen-orbiter-poster-2400.avif 2400w"/>
+        <xhtml:source
+            type="image/webp"
+            sizes="(max-width: 980px) 92vw, 48vw"
+            srcset="./flash-fallen-orbiter-poster-480.webp 480w, ./flash-fallen-orbiter-poster-768.webp 768w, ./flash-fallen-orbiter-poster-1200.webp 1200w, ./flash-fallen-orbiter-poster-1600.webp 1600w, ./flash-fallen-orbiter-poster-2400.webp 2400w, ./flash-fallen-orbiter-poster.webp 3840w"/>
+        <xhtml:img
+            class="orbiter-responsive-image"
+            src="./flash-fallen-orbiter-poster.webp"
+            srcset="./flash-fallen-orbiter-poster-480.webp 480w, ./flash-fallen-orbiter-poster-768.webp 768w, ./flash-fallen-orbiter-poster-1200.webp 1200w, ./flash-fallen-orbiter-poster-1600.webp 1600w, ./flash-fallen-orbiter-poster-2400.webp 2400w, ./flash-fallen-orbiter-poster.webp 3840w"
+            sizes="(max-width: 980px) 92vw, 48vw"
+            width="3840" height="2160"
+            decoding="async" fetchpriority="high"
+            alt="FLASH 4K Orbiter bridge still frame"/>
+      </xhtml:picture>
+      <xhtml:video class="orbiter-motion-video" aria-label="4K animated Orbiter bridge"
+          width="3840" height="2160"
           muted="muted" loop="loop" playsinline="playsinline"
-          controls="controls" preload="none" poster="./flash-fallen-orbiter-poster.webp"
-          style="display:block;width:100%;height:100%;object-fit:contain;background:#030916">
+          controls="controls" preload="none"
+          style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:transparent">
         <xhtml:source src="./flash-fallen-orbiter-4k.mp4" type="video/mp4"/>
       </xhtml:video>
     </xhtml:div>
