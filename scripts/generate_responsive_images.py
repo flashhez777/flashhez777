@@ -175,9 +175,11 @@ def generate_animated_webp_variants(
             frames: list[Image.Image] = []
             durations: list[int] = []
 
-            for frame in ImageSequence.Iterator(original):
-                durations.append(int(frame.info.get("duration", original.info.get("duration", 100))))
-                rgba = frame.convert("RGBA")
+            for frame_index in range(frame_count):
+                original.seek(frame_index)
+                original.load()
+                durations.append(int(original.info.get("duration", 100)))
+                rgba = original.convert("RGBA")
                 frames.append(
                     rgba.resize(
                         (width, height),
@@ -246,8 +248,10 @@ def check_animated_webp_variants(
         frame_count = original.n_frames
         loop = original.info.get("loop", 0)
         durations = []
-        for frame in ImageSequence.Iterator(original):
-            durations.append(int(frame.info.get("duration", original.info.get("duration", 100))))
+        for frame_index in range(frame_count):
+            original.seek(frame_index)
+            original.load()
+            durations.append(int(original.info.get("duration", 100)))
 
     checked: list[Path] = []
     for width in sorted(widths):
@@ -266,11 +270,15 @@ def check_animated_webp_variants(
             if image.n_frames != frame_count or image.info.get("loop", 0) != loop:
                 raise RuntimeError(f"{path.name} does not preserve the source animation metadata.")
             actual_durations = []
-            for frame in ImageSequence.Iterator(image):
-                actual_durations.append(int(frame.info.get("duration", image.info.get("duration", 100))))
+            for frame_index in range(image.n_frames):
+                image.seek(frame_index)
+                image.load()
+                actual_durations.append(int(image.info.get("duration", 100)))
             if actual_durations != durations:
                 raise RuntimeError(f"{path.name} changed the animation frame durations.")
-            image.verify()
+
+        with Image.open(path) as verify_image:
+            verify_image.verify()
 
         checked.append(path)
 
