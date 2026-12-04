@@ -161,28 +161,38 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertEqual(source.count('class="flash-day-link"'), 365)
         self.assertEqual(len([node for node in root.iter() if node.get("data-date")]), 730)
 
-    def test_void_hero_is_native_4k_vector_art_with_biomechanical_layers(self):
+    def test_void_hero_is_native_4k_cosmic_vector_art_with_biomechanical_layers(self):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
         self.assertEqual((root.get("width"), root.get("height")), ("3840", "2160"))
-        for marker in ("obsidian-armored", "orbital cathedral", "energy conduits",
-                       'id="bloodMetal"', 'id="energyRed"'):
+        self.assertIn("ORIGIN SYSTEM", source)
+        self.assertIn("Warframe-inspired", source)
+        self.assertIn("violet and cyan nebulae", source)
+        for marker in ("biomechanical science-fiction", "orbital cathedral", "Void Megastructure",
+                       'id="voidMetal"', 'id="energyVoid"', 'id="nebulaViolet"',
+                       'id="nebulaIon"', 'id="nebulaAurora"'):
             self.assertIn(marker, source)
+        for obsolete in ("STALKER PROTOCOL", "Red Veil", "#790B28", "#D3133F", "#FF3157"):
+            self.assertNotIn(obsolete, source)
         self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 100)
 
     def test_hero_reduced_motion_keeps_glow_and_palette_animation(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
         reduced = source.split("@media (prefers-reduced-motion: reduce)", 1)[1]
         self.assertIn("flashReducedGlow", reduced)
-        self.assertIn("flashPaletteStroke", reduced)
+        self.assertIn("flashCosmicStroke", reduced)
         self.assertIn("animation: none !important", reduced)
         self.assertIn("#phase-wash", reduced)
 
-    def test_hero_palette_uses_three_stalker_red_phases(self):
+    def test_hero_palette_uses_three_cosmic_phases(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
         stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
-        self.assertIn("@keyframes flashPaletteStroke", stylesheet)
-        self.assertIn("flashPaletteStroke 3s linear infinite", stylesheet)
-        for color in ("#790B28", "#D3133F", "#FF3157"):
+        self.assertIn("@keyframes flashCosmicStroke", stylesheet)
+        self.assertIn("flashCosmicStroke 3s linear infinite", stylesheet)
+        self.assertIn('data-flash-time-phase="void"', stylesheet)
+        self.assertIn('data-flash-time-phase="aurora"', stylesheet)
+        self.assertIn('data-flash-time-phase="nova"', stylesheet)
+        self.assertNotIn("#790B28", stylesheet)
+        for color in ("#6B7CFF", "#45D5E8", "#D8BC76"):
             self.assertIn(color, stylesheet)
 
     def test_runtime_controller_syncs_wall_clock_and_adapts_performance(self):

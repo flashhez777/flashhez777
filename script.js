@@ -50,9 +50,9 @@
       || Boolean(connection && /^(slow-2g|2g)$/.test(connection.effectiveType || ""));
 
     const phases = [
-      { name: "blood", label: "VEIL / BLOOD" },
-      { name: "crimson", label: "VEIL / CRIMSON" },
-      { name: "scarlet", label: "VEIL / SCARLET" }
+      { name: "void", label: "VOID / DEEP SPACE" },
+      { name: "aurora", label: "VOID / AURORA" },
+      { name: "nova", label: "VOID / NOVA" }
     ];
     let activeMode = "";
     let frameDegraded = false;

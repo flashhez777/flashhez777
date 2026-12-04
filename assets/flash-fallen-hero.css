@@ -37,73 +37,77 @@
     animation: flashReducedGlow 11s ease-in-out infinite !important;
   }
   .energy-pulse {
-    animation: flashReducedGlow 12s ease-in-out infinite, flashPaletteStroke 3s linear infinite !important;
+    animation: flashReducedGlow 12s ease-in-out infinite, flashCosmicStroke 3s linear infinite !important;
     stroke-width: 7;
   }
-  #phase-wash { animation: flashPaletteWash 3s linear infinite !important; opacity: .10; }
-  #voidship circle[filter="url(#softGlow)"] { animation: flashPaletteFill 3s linear infinite !important; }
-  .phase-accent { animation: flashPaletteStroke 3s linear infinite !important; }
+  #phase-wash { animation: flashCosmicWash 3s linear infinite !important; opacity: .10; }
+  #voidship circle[filter="url(#softGlow)"] { animation: flashCosmicFill 3s linear infinite !important; }
+  .phase-accent { animation: flashCosmicStroke 3s linear infinite !important; }
   .nebula-a { opacity: .66; }
   .nebula-b { opacity: .46; }
   .galaxy-core { opacity: .82; }
   animate,animateTransform { display:none !important; }
 }
 
-@keyframes flashPaletteWash {
-  0%, 10% { fill: #790B28; }
-  33.333%, 43.333% { fill: #D3133F; }
-  66.666%, 76.666% { fill: #FF3157; }
-  100% { fill: #790B28; }
+@keyframes flashCosmicWash {
+  0%, 10% { fill: #6B7CFF; }
+  33.333%, 43.333% { fill: #45D5E8; }
+  66.666%, 76.666% { fill: #D8BC76; }
+  100% { fill: #6B7CFF; }
 }
-@keyframes flashPaletteStroke {
-  0%, 10% { stroke: #790B28; }
-  33.333%, 43.333% { stroke: #D3133F; }
-  66.666%, 76.666% { stroke: #FF3157; }
-  100% { stroke: #790B28; }
+@keyframes flashCosmicStroke {
+  0%, 10% { stroke: #6B7CFF; }
+  33.333%, 43.333% { stroke: #45D5E8; }
+  66.666%, 76.666% { stroke: #D8BC76; }
+  100% { stroke: #6B7CFF; }
 }
-@keyframes flashPaletteFill {
-  0%, 10% { fill: #790B28; }
-  33.333%, 43.333% { fill: #D3133F; }
-  66.666%, 76.666% { fill: #FF3157; }
-  100% { fill: #790B28; }
+@keyframes flashCosmicFill {
+  0%, 10% { fill: #6B7CFF; }
+  33.333%, 43.333% { fill: #45D5E8; }
+  66.666%, 76.666% { fill: #D8BC76; }
+  100% { fill: #6B7CFF; }
+}
+  33.333%, 43.333% { fill: #13AFD3; }
+  66.666%, 76.666% { fill: #31CFFF; }
+  100% { fill: #0B6879; }
 }
 @keyframes flashReducedGlow {
   0%,100% { opacity: .48; }
   50% { opacity: .92; }
 }
-#phase-wash { animation: flashPaletteWash 3s linear infinite; }
+#phase-wash { animation: flashCosmicWash 3s linear infinite; }
 .energy-pulse {
-  animation-name: energyPulse, flashPaletteStroke;
+  animation-name: energyPulse, flashCosmicStroke;
   animation-duration: 8s, 3s;
   animation-timing-function: ease-in-out, linear;
   animation-iteration-count: infinite, infinite;
 }
-#voidship circle[filter="url(#softGlow)"] { animation: flashPaletteFill 3s linear infinite; }
-.phase-accent { animation: flashPaletteStroke 3s linear infinite; }
+#voidship circle[filter="url(#softGlow)"] { animation: flashCosmicFill 3s linear infinite; }
+.phase-accent { animation: flashCosmicStroke 3s linear infinite; }
 
 
 
-html[data-flash-time-phase="blood"] { --flash-phase-color: #790B28; }
-html[data-flash-time-phase="crimson"] { --flash-phase-color: #D3133F; }
-html[data-flash-time-phase="scarlet"] { --flash-phase-color: #FF3157; }
+html[data-flash-time-phase="void"] { --flash-phase-color: #6B7CFF; }
+html[data-flash-time-phase="aurora"] { --flash-phase-color: #45D5E8; }
+html[data-flash-time-phase="nova"] { --flash-phase-color: #D8BC76; }
 .hero-inline-art .energy-pulse {
-  stroke: var(--flash-phase-color, #790B28);
+  stroke: var(--flash-phase-color, #6B7CFF);
   animation-name: energyPulse !important;
   transition: stroke .72s ease, filter .72s ease;
-  filter: drop-shadow(0 0 18px var(--flash-phase-color, #790B28));
+  filter: drop-shadow(0 0 18px var(--flash-phase-color, #6B7CFF));
 }
 .hero-inline-art #phase-wash {
-  fill: var(--flash-phase-color, #790B28);
+  fill: var(--flash-phase-color, #6B7CFF);
   animation: none !important;
   transition: fill .72s ease;
 }
 .hero-inline-art .phase-accent {
-  stroke: var(--flash-phase-color, #790B28);
+  stroke: var(--flash-phase-color, #6B7CFF);
   animation: none !important;
   transition: stroke .72s ease;
 }
 .hero-inline-art #voidship circle[filter="url(#softGlow)"] {
-  fill: var(--flash-phase-color, #790B28);
+  fill: var(--flash-phase-color, #6B7CFF);
   animation: none !important;
   transition: fill .72s ease;
 }
@@ -148,7 +152,7 @@ html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
   animation-iteration-count: infinite !important;
 }
 html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
-  stroke: var(--flash-phase-color, #790B28) !important;
+  stroke: var(--flash-phase-color, #6B7CFF) !important;
   stroke-width: 7 !important;
 }
 html[data-flash-motion-mode="reduced"] .hero-inline-art #phase-wash,
