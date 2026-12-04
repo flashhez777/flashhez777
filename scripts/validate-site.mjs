@@ -89,6 +89,8 @@ export async function validateSite(root = ROOT) {
     "The hero must load the same-origin 4K Orbiter SVG player.");
   assert(html.includes('class="orbiter-render-cta"'),
     "The Orbiter SVG launch link is missing.");
+  assert(html.includes('rel="preload" as="image" href="./assets/flash-fallen-orbiter-poster.webp"'),
+    "The 4K Orbiter poster must be preloaded at high priority.");
   assert(/loading="lazy" decoding="async" fetchpriority="low"/.test(html),
     "Below-the-fold artwork must use lazy loading, asynchronous decoding, and low fetch priority.");
   assert(!/profile-(?:fallen-silver|languages)\.svg|profile-3d-contrib/.test(html),
