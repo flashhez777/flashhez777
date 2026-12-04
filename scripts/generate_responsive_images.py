@@ -50,7 +50,7 @@ def _save_and_verify(
 
     if image_format == "AVIF":
         options.update(
-            quality=62,
+            quality=70,
             speed=6,
             subsampling="4:2:0",
             max_threads=4,
