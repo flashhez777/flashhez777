@@ -118,8 +118,14 @@ class RepositorySvgTests(unittest.TestCase):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
         self.assertEqual(len(root.findall(f".//{Q('image')}")), 0)
         self.assertEqual(root.get("data-flash-scene"), "animated-space")
-        self.assertIn("Obsidian Space", source)
+        self.assertEqual(root.get("width"), "3840")
+        self.assertEqual(root.get("height"), "2160")
+        self.assertEqual(root.get("viewBox"), "0 0 3840 2160")
+        self.assertEqual(root.get("data-flash-render-profile"), "4k-uhd-animated-vector")
+        self.assertIn("biomechanical science-fiction", source)
+        self.assertIn("Void Megastructure", source)
         self.assertIn('id="planetSurface"', source)
+        self.assertIn('id="voidship"', source)
         self.assertIn('class="galaxy-spin"', source)
         self.assertIn('class="comet"', source)
         self.assertIn('class="nebula-a"', source)
@@ -129,8 +135,8 @@ class RepositorySvgTests(unittest.TestCase):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
         for marker in (
             "starTwinkle", "planetShimmer", "nebulaDriftA",
-            "galaxyTurn", "cometFlight", "prefers-reduced-motion: reduce",
-            "animation: none !important",
+            "galaxyTurn", "cometFlight", "energyPulse", "orbitTurn",
+            "prefers-reduced-motion: reduce", "animation: none !important",
         ):
             self.assertIn(marker, source)
         self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 45)
@@ -154,6 +160,14 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertNotIn("transform", cube_css + motion_css)
         self.assertEqual(source.count('class="flash-day-link"'), 365)
         self.assertEqual(len([node for node in root.iter() if node.get("data-date")]), 730)
+
+    def test_void_hero_is_native_4k_vector_art_with_biomechanical_layers(self):
+        _path, root, source = self.load("assets/flash-fallen-hero.svg")
+        self.assertEqual((root.get("width"), root.get("height")), ("3840", "2160"))
+        for marker in ("gilded", "orbital cathedral", "energy conduits",
+                       'id="goldMetal"', 'id="energyBlue"'):
+            self.assertIn(marker, source)
+        self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 100)
 
 
 if __name__ == "__main__":

@@ -118,7 +118,7 @@ img { max-width: 100%; }
 .fact-index { color: var(--garnet-bright); font-size: 9px; }
 .hero-visual { position: relative; border: 1px solid var(--line-strong); border-radius: 18px; padding: 12px; background: linear-gradient(145deg, rgba(28,26,34,.84), rgba(7,8,12,.95)); box-shadow: 0 34px 90px rgba(0,0,0,.38), inset 0 0 55px rgba(153,123,163,.035); overflow: hidden; }
 .hero-visual::after { content: ""; pointer-events: none; position: absolute; inset: 44px 12px 42px; border: 1px solid rgba(220,211,228,.09); border-radius: 9px; }
-.hero-visual img { width: 100%; height: auto; max-height: 420px; display: block; border-radius: 9px; aspect-ratio: 2 / 1; object-fit: contain; }
+.hero-visual img { width: 100%; height: auto; max-height: 480px; display: block; border-radius: 9px; aspect-ratio: 16 / 9; object-fit: cover; background: #03050B; }
 .hero-visual-label, .hero-visual-foot { color: var(--muted-dim); display: flex; justify-content: space-between; font-size: 8px; padding: 2px 3px 11px; }
 .hero-visual-foot { padding: 11px 3px 1px; }
 .hero-bottomline { position: absolute; bottom: 23px; left: 0; right: 0; display: flex; justify-content: space-between; color: var(--muted-dim); font: 9px var(--mono); letter-spacing: .13em; }
@@ -466,4 +466,24 @@ body {
   .hero-visual-foot { font-size: 8px; }
   .telemetry-bottomline,
   .footer-copy { font-size: 8px; }
+}
+
+
+/* 4K void-scene presentation: cinematic framing and a restrained spectral sweep. */
+.hero-visual { isolation: isolate; border-color: rgba(195, 164, 112, .28); }
+.hero-visual::before {
+  content: ""; position: absolute; z-index: 1; inset: 12px;
+  pointer-events: none; border-radius: 9px;
+  background: linear-gradient(112deg, transparent 28%, rgba(103,175,239,.10) 48%, rgba(228,190,127,.06) 54%, transparent 72%);
+  mix-blend-mode: screen; animation: flash-void-sweep 32s ease-in-out infinite;
+}
+.hero-visual img { position: relative; z-index: 0; }
+.hero-visual::after { z-index: 2; border-color: rgba(211,190,150,.14); }
+.hero-visual-label, .hero-visual-foot { position: relative; z-index: 3; }
+@keyframes flash-void-sweep {
+  0%,100% { transform: translateX(-8%); opacity: .20; }
+  50% { transform: translateX(8%); opacity: .70; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual::before { animation: none !important; opacity: .24; }
 }
