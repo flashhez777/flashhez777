@@ -164,6 +164,10 @@ def generate_animated_webp_variants(
             raise ValueError("The Badgemaxxer source must be an animated WebP.")
 
         source_width, source_height = original.size
+        if source_width < max(widths):
+            raise ValueError(
+                f"Animated source must be at least {max(widths)}px wide; received {source_width}px."
+            )
         frame_count = original.n_frames
         loop = original.info.get("loop", 0)
         icc_profile = original.info.get("icc_profile")
@@ -245,6 +249,10 @@ def check_animated_webp_variants(
     """Verify the responsive animations retain the source frame count and timing."""
     with Image.open(source) as original:
         source_width, source_height = original.size
+        if source_width < max(widths):
+            raise ValueError(
+                f"Animated source must be at least {max(widths)}px wide; received {source_width}px."
+            )
         frame_count = original.n_frames
         loop = original.info.get("loop", 0)
         durations = []
