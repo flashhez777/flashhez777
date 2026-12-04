@@ -1,26 +1,26 @@
 <div align="center">
 
-  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH Stalker Protocol: original 4K biomechanical void scene with obsidian orbital architecture, eclipsed blood-red planet, crimson energy conduits and scarlet nebulae" />
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH Origin System: original 4K Warframe-inspired cosmic scene with a luminous blue planet, violet and cyan nebulae, orbital cathedral and Void megastructure" />
 
-  <h1>FLASH // STALKER PROTOCOL</h1>
-  <h3>ORBITER COMMAND · RED VEIL OPERATIONS</h3>
+  <h1>FLASH // ORIGIN SYSTEM</h1>
+  <h3>ORBITER COMMAND · VOID OPERATIONS</h3>
   <p><strong>SYSTEMS ENGINEERING · GPU / DISPLAY CONTROL · TELEMETRY · AUTOMATION · VISUAL ENGINEERING</strong></p>
   <p><sub>OPERATOR: FLASH &nbsp; / &nbsp; CHANNEL: PUBLIC PROFILE &nbsp; / &nbsp; ENVIRONMENT: CROSS-PLATFORM</sub></p>
 
-  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/OPERATOR-FLASHHEZ777-51091E?style=for-the-badge&logo=github&logoColor=FFE8ED" alt="GitHub operator profile" /></a>
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/COMMUNITY-BADGEMAXXER-760B26?style=for-the-badge&logo=discord&logoColor=FFE8ED" alt="BadgeMaxxer Discord community" /></a>
-  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=FFE8ED&label=FOLLOWERS&color=270710" alt="GitHub followers" />
-  <img src="https://img.shields.io/github/stars/flashhez777/flashhez777?style=for-the-badge&logo=github&logoColor=FFE8ED&label=ARSENAL%20STARS&color=270710" alt="Repository stars" />
-  <img src="https://img.shields.io/github/last-commit/flashhez777/flashhez777?style=for-the-badge&logo=git&logoColor=FFE8ED&label=LAST%20TRANSMISSION&color=51091E" alt="Last commit" />
+  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/OPERATOR-FLASHHEZ777-10213A?style=for-the-badge&logo=github&logoColor=EAF4FF" alt="GitHub operator profile" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/COMMUNITY-BADGEMAXXER-0F5778?style=for-the-badge&logo=discord&logoColor=EAF4FF" alt="BadgeMaxxer Discord community" /></a>
+  <img src="https://img.shields.io/github/followers/flashhez777?style=for-the-badge&logo=github&logoColor=EAF4FF&label=FOLLOWERS&color=071528" alt="GitHub followers" />
+  <img src="https://img.shields.io/github/stars/flashhez777/flashhez777?style=for-the-badge&logo=github&logoColor=EAF4FF&label=ARSENAL%20STARS&color=071528" alt="Repository stars" />
+  <img src="https://img.shields.io/github/last-commit/flashhez777/flashhez777?style=for-the-badge&logo=git&logoColor=EAF4FF&label=LAST%20TRANSMISSION&color=10213A" alt="Last commit" />
 
 </div>
 
 <div align="center">
 
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=PROFILE%20SNAPSHOT&color=760B26" alt="Profile snapshot workflow" /></a>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=ENGINEERING%20CI&color=760B26" alt="Engineering CI workflow" /></a>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/profile-3d.yml?branch=main&style=for-the-badge&label=4K%20ACTIVITY%20GRAPH&color=760B26" alt="3D contribution workflow" /></a>
-  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/fetch-shadow-discord-decoration.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/fetch-shadow-discord-decoration.yml?branch=main&style=for-the-badge&label=DECORATION%20FOUNDRY&color=760B26" alt="Discord decoration build workflow" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=PROFILE%20SNAPSHOT&color=0F5778" alt="Profile snapshot workflow" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=ENGINEERING%20CI&color=0F5778" alt="Engineering CI workflow" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/profile-3d.yml?branch=main&style=for-the-badge&label=4K%20ACTIVITY%20GRAPH&color=0F5778" alt="3D contribution workflow" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions/workflows/fetch-shadow-discord-decoration.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/fetch-shadow-discord-decoration.yml?branch=main&style=for-the-badge&label=DECORATION%20FOUNDRY&color=0F5778" alt="Discord decoration build workflow" /></a>
 
 </div>
 
@@ -54,7 +54,7 @@
 | 06 · ARCHIVE | [Engineering map](#engineering-archive) | Source layout and development |
 | 07 · PROTOCOL | [Automation](#automation--quality-control) · [Security](#security--data-boundaries) · [Policies](#rights--ownership-protocol) | CI, provenance and rights |
 
-**LIVE DESTINATIONS:** [Open the Stalker / Orbiter website](https://flashhez777.github.io/flashhez777/) · [Repository source](https://github.com/flashhez777/flashhez777) · [GitHub Actions](https://github.com/flashhez777/flashhez777/actions)
+**LIVE DESTINATIONS:** [Open the Origin System / Orbiter website](https://flashhez777.github.io/flashhez777/) · [Repository source](https://github.com/flashhez777/flashhez777) · [GitHub Actions](https://github.com/flashhez777/flashhez777/actions)
 
 ---
 
@@ -62,7 +62,7 @@
 
 This repository is the public GitHub profile and engineering workspace for **FLASH**. It brings together cross-platform systems experiments, GPU and display tooling, telemetry and synchronization services, repository activity analysis, automation, and original visual assets.
 
-The website and this README share an original **Warframe-inspired Orbiter command interface with a Stalker / Red Veil visual identity**. The design language uses obsidian surfaces, gunmetal framing, cut-corner panels, compact system labels, tactical readouts and controlled crimson illumination. The artwork and interface are original repository work; this project does not redistribute Warframe game assets, logos, fonts or proprietary files.
+The website and this README share an original **Warframe-inspired Orbiter command interface with a Origin System cosmic visual identity**. The design language uses obsidian surfaces, gunmetal framing, cut-corner panels, compact system labels, tactical readouts and controlled cyan, violet and Orokin-gold illumination. The artwork and interface are original repository work; this project does not redistribute Warframe game assets, logos, fonts or proprietary files.
 
 ### OPERATOR SYSTEMS
 
@@ -88,7 +88,7 @@ The website is organized as a command interface rather than a conventional proje
 | CODEX | [Visual archive](https://flashhez777.github.io/flashhez777/#visuals) | SVG, profile and creative assets |
 | FOUNDRY | [Development](https://flashhez777.github.io/flashhez777/#lab) | Local tools, terminal and implementation |
 
-The site has a local wall-clock readout, section-aware navigation and a red-only phase system that moves through **blood → crimson → scarlet** on local second boundaries. Its animation controller adapts to reduced-motion preference, device hints, frame pacing and tab visibility. Reduced-motion mode retains gentle lighting and palette changes while suppressing spatial movement.
+The site has a local wall-clock readout, section-aware navigation and a three-state cosmic phase system that moves through **deep space → aurora → nova** on local second boundaries. Its animation controller adapts to reduced-motion preference, device hints, frame pacing and tab visibility. Reduced-motion mode retains gentle lighting and palette changes while suppressing spatial movement.
 
 ---
 
@@ -331,7 +331,7 @@ The pipeline downloads the configured source animations, normalizes playback tim
 
 The repository includes original profile banners, skill insignia, 3D badge compositions, animated telemetry artwork, dividers and footer graphics.
 
-- [4K Stalker / Red Veil hero artwork](./assets/flash-fallen-hero.svg)
+- [4K Origin System cosmic hero artwork](./assets/flash-fallen-hero.svg)
 - [Skill insignia](./assets/flash-skill-insignia.svg)
 - [3D badge composition](./assets/flash-3d-badges.svg)
 - [Live telemetry artwork](./assets/flash-live-telemetry.svg)
@@ -506,14 +506,14 @@ Third-party images, Discord decorations, trademarks, fonts, dependencies and ext
 
 <div align="center">
 
-  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-OPEN%20OPERATOR%20PROFILE-51091E?style=for-the-badge&logo=github&logoColor=FFE8ED" alt="GitHub operator profile" /></a>
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/DISCORD-BADGEMAXXER%20COMMUNITY-760B26?style=for-the-badge&logo=discord&logoColor=FFE8ED" alt="BadgeMaxxer Discord community" /></a>
-  <a href="https://github.com/flashhez777/flashhez777/actions"><img src="https://img.shields.io/badge/AUTOMATION-GITHUB%20ACTIONS-270710?style=for-the-badge&logo=githubactions&logoColor=FFE8ED" alt="Repository automation" /></a>
+  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-OPEN%20OPERATOR%20PROFILE-10213A?style=for-the-badge&logo=github&logoColor=EAF4FF" alt="GitHub operator profile" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/badge/DISCORD-BADGEMAXXER%20COMMUNITY-0F5778?style=for-the-badge&logo=discord&logoColor=EAF4FF" alt="BadgeMaxxer Discord community" /></a>
+  <a href="https://github.com/flashhez777/flashhez777/actions"><img src="https://img.shields.io/badge/AUTOMATION-GITHUB%20ACTIONS-071528?style=for-the-badge&logo=githubactions&logoColor=EAF4FF" alt="Repository automation" /></a>
 
   <p><strong>ORBITER LINK: ESTABLISHED</strong></p>
-  <p><sub>FLASH // STALKER PROTOCOL · RED VEIL VISUAL SYSTEM</sub></p>
+  <p><sub>FLASH // ORIGIN SYSTEM · ORIGIN SYSTEM COSMIC VISUAL SYSTEM</sub></p>
 
-  <img src="./assets/flash-fallen-footer.svg" width="100%" alt="FLASH Fallen Angel darkcore garnet and ash-silver ornamental footer" />
+  <img src="./assets/flash-fallen-footer.svg" width="100%" alt="FLASH Fallen Angel darkcore midnight-blue, ion-cyan and star-silver ornamental footer" />
 
   <sub>© 2026 <a href="https://github.com/flashhez777">flashhez777</a> · Original source and visual identity reserved</sub>
   <br />
