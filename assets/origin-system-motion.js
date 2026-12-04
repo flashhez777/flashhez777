@@ -151,10 +151,10 @@
       const shimmer = staticFrame ? 0.82 : 0.62 + Math.sin(time * star.frequency + star.phase) * 0.25;
       const alpha = Math.max(0.06, Math.min(0.9, star.alpha * shimmer));
       const color = star.tint > 0.91
-        ? "213,187,122"
+        ? "251,191,36"
         : star.tint > 0.67
-          ? "146,133,255"
-          : "151,220,255";
+          ? "167,139,250"
+          : "34,211,238";
       context.beginPath();
       context.fillStyle = "rgba(" + color + "," + alpha.toFixed(3) + ")";
       context.arc(x, y, star.radius, 0, Math.PI * 2);
