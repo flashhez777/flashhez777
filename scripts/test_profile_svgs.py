@@ -114,40 +114,31 @@ class RepositorySvgTests(unittest.TestCase):
                         "SMIL animations must be disabled for reduced-motion users.",
                     )
 
-    def test_fallen_hero_is_a_self_contained_animated_space_scene(self):
+    def test_fallen_hero_is_a_self_contained_animated_orbiter_cockpit(self):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
         self.assertEqual(len(root.findall(f".//{Q('image')}")), 0)
-        self.assertEqual(root.get("data-flash-scene"), "animated-space")
+        self.assertEqual(root.get("data-flash-scene"), "orbiter-cockpit")
         self.assertEqual(root.get("width"), "3840")
         self.assertEqual(root.get("height"), "2160")
         self.assertEqual(root.get("viewBox"), "0 0 3840 2160")
         self.assertEqual(root.get("data-flash-render-profile"), "4k-uhd-animated-vector")
-        self.assertIn("biomechanical science-fiction", source)
-        self.assertIn("Void Megastructure", source)
-        self.assertIn("first-person pilot perspective", source)
-        self.assertIn('id="cockpit-glass"', source)
-        self.assertIn('id="pilot-controls"', source)
-        self.assertIn('id="flight-hud"', source)
-        self.assertIn('id="nodejs-runtime"', source)
-        self.assertIn("NODE.JS", source)
-        self.assertIn('id="planetSurface"', source)
-        self.assertIn('id="voidship"', source)
-        self.assertIn('class="galaxy-spin"', source)
-        self.assertIn('class="comet"', source)
-        self.assertIn('class="nebula-a"', source)
+        for marker in ("first-person Tenno-inspired", "atmospheric horizon", "Node.js runtime bridge",
+                       'id="cockpit-glass"', 'id="pilot-frame"', 'id="pilot-controls"',
+                       'id="flight-hud"', 'id="right-console"', 'id="nodejs-runtime"',
+                       "NODE.JS", "LOCAL RUNTIME"):
+            self.assertIn(marker, source)
         self.assertNotIn("data:image/", source)
 
-    def test_space_scene_has_animated_stars_planet_nebula_and_reduced_motion(self):
+    def test_orbiter_scene_has_layered_animation_and_reduced_motion(self):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
-        for marker in (
-            "starTwinkle", "planetShimmer", "nebulaDriftA",
-            "galaxyTurn", "cometFlight", "energyPulse", "orbitTurn",
-            "prefers-reduced-motion: reduce", "animation: none !important",
-        ):
+        for marker in ("cloudDriftA", "cloudDriftB", "atmosphereBreath", "glassSweep",
+                       "visorPulse", "consolePulse", "nodePulse", "trafficGlide",
+                       "dialTurn", "hudSweep", "prefers-reduced-motion: reduce",
+                       "animation:none!important"):
             self.assertIn(marker, source)
-        self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 45)
+        self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 180)
 
-    def test_space_scene_uses_only_valid_internal_references(self):
+    def test_orbiter_scene_uses_only_valid_internal_references(self):
         _path, root, _ = self.load("assets/flash-fallen-hero.svg")
         ids = {node.get("id") for node in root.iter() if node.get("id")}
         for node in root.iter():
@@ -167,39 +158,36 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertEqual(source.count('class="flash-day-link"'), 365)
         self.assertEqual(len([node for node in root.iter() if node.get("data-date")]), 730)
 
-    def test_void_hero_is_native_4k_cosmic_vector_art_with_biomechanical_layers(self):
+    def test_orbiter_hero_is_native_4k_vector_art_with_tenno_cockpit_layers(self):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
         self.assertEqual((root.get("width"), root.get("height")), ("3840", "2160"))
         self.assertIn("ORIGIN SYSTEM", source)
         self.assertIn("Warframe-inspired", source)
-        self.assertIn("violet and cyan nebulae", source)
-        for marker in ("biomechanical science-fiction", "orbital cathedral", "Void Megastructure",
-                       'id="voidMetal"', 'id="energyVoid"', 'id="nebulaViolet"',
-                       'id="nebulaIon"', 'id="nebulaAurora"'):
+        for marker in ("armored pilot silhouette", "panoramic", "circular central helm",
+                       "blue-lit systems console", "atmospheric horizon", "nodejs-runtime",
+                       'id="cockpit-glass"', 'id="pilot-frame"', 'id="right-console"',
+                       'id="flight-hud"', 'id="canopyClip"', "nodePulse"):
             self.assertIn(marker, source)
         for obsolete in ("STALKER PROTOCOL", "Red Veil", "#790B28", "#D3133F", "#FF3157"):
             self.assertNotIn(obsolete, source)
-        self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 100)
+        self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 180)
 
-    def test_hero_reduced_motion_keeps_glow_and_palette_animation(self):
+    def test_hero_reduced_motion_keeps_subtle_cockpit_glow(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
         reduced = source.split("@media (prefers-reduced-motion: reduce)", 1)[1]
         self.assertIn("flashReducedGlow", reduced)
-        self.assertIn("flashCosmicStroke", reduced)
-        self.assertIn("animation: none !important", reduced)
-        self.assertIn("#phase-wash", reduced)
+        self.assertIn("animation:none!important", reduced)
+        self.assertIn(".visor-light", reduced)
+        self.assertIn(".node-pulse", reduced)
 
-    def test_hero_palette_uses_three_cosmic_phases(self):
+    def test_hero_palette_preserves_three_time_based_phases(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
         stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
-        self.assertIn("@keyframes flashCosmicStroke", stylesheet)
-        self.assertIn("flashCosmicStroke 3s linear infinite", stylesheet)
-        self.assertIn('data-flash-time-phase="void"', stylesheet)
-        self.assertIn('data-flash-time-phase="aurora"', stylesheet)
-        self.assertIn('data-flash-time-phase="nova"', stylesheet)
-        self.assertNotIn("#790B28", stylesheet)
-        for color in ("#7A8FFF", "#42D5E9", "#D5BB7A"):
-            self.assertIn(color, stylesheet)
+        for phase in ("void", "aurora", "nova"):
+            self.assertIn(f'data-flash-time-phase="{phase}"', stylesheet)
+        self.assertIn("@keyframes orbiter-glass-breathe", stylesheet)
+        self.assertIn("prefers-reduced-motion: reduce", stylesheet)
+        self.assertNotIn("#FF3157", source + stylesheet)
 
     def test_runtime_controller_syncs_wall_clock_and_adapts_performance(self):
         script = (ROOT / "script.js").read_text(encoding="utf-8")
@@ -211,22 +199,23 @@ class RepositorySvgTests(unittest.TestCase):
         ):
             self.assertIn(marker, script)
 
-    def test_inlined_hero_has_no_csp_blocked_style_attributes(self):
+    def test_hero_has_no_csp_blocked_style_attributes_or_remote_assets(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
         self.assertNotIn(' style="', source)
+        self.assertNotIn("data:image/", source)
         self.assertIn("star-delay-190", source)
+        self.assertIn("glass-sweep", source)
+        self.assertIn("node-pulse", source)
         stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
-        self.assertIn(".hero-inline-art .star-delay-190", stylesheet)
-        self.assertIn("mix-blend-mode: soft-light", stylesheet)
+        self.assertIn(".hero-visual::after", stylesheet)
+        self.assertIn("mix-blend-mode:screen", stylesheet)
 
-    def test_reduced_motion_preserves_staggered_star_delays(self):
+    def test_reduced_motion_preserves_staggered_atmospheric_particles(self):
         _path, _root, source = self.load("assets/flash-fallen-hero.svg")
         reduced = source.split("@media (prefers-reduced-motion: reduce)", 1)[1]
-        self.assertIn("animation-name: starTwinkle", reduced)
+        self.assertIn(".star-a,.star-b,.star-c", reduced)
         self.assertIn("star-delay-190", source)
-        stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
-        self.assertIn("html[data-flash-motion-mode=\"reduced\"] .hero-inline-art .star-a", stylesheet)
-        self.assertIn("animation-delay: -0.92s !important", stylesheet)
+        self.assertIn("animation:flashReducedGlow 12s ease-in-out infinite!important", reduced)
 
     def test_origin_system_theme_is_linked_and_covers_all_site_surfaces(self):
         theme = (ROOT / "assets" / "origin-system-theme.css").read_text(encoding="utf-8")

@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="4K first-person starship cockpit view over the Origin System" />
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="4K animated first-person orbiter cockpit with pilot, panoramic canopy and flight systems" />
 
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=TELEMETRY&color=0F5778" alt="Telemetry workflow" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=SYSTEMS%20CI&color=10213A" alt="Systems CI workflow" /></a>

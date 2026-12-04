@@ -43,14 +43,15 @@ export async function validateSite(root = ROOT) {
     "Hero viewBox must remain 16:9 4K.");
 
   for (const marker of [
-    'id="voidship"', 'id="planetSurface"', 'id="nodejs-runtime"',
-    'id="flight-hud"', 'id="cockpit-glass"'
+    'data-flash-scene="orbiter-cockpit"', 'id="pilot-frame"',
+    'id="cockpit-glass"', 'id="flight-hud"',
+    'id="right-console"', 'id="pilot-controls"', 'id="nodejs-runtime"'
   ]) {
-    assert(svg.includes(marker), "Hero missing cockpit marker: " + marker);
+    assert(svg.includes(marker), "Hero missing Orbiter cockpit marker: " + marker);
   }
   assert(svg.includes("NODE.JS"), "Node.js flight-deck bridge is missing.");
-  assert((svg.match(/<circle\b/g) || []).length >= 100,
-    "Hero star/planet detail count is too low.");
+  assert((svg.match(/<circle\b/g) || []).length >= 180,
+    "Hero atmospheric particle and cockpit detail count is too low.");
   assert(!/<script\b|<foreignObject\b/i.test(svg),
     "SVG contains executable or foreign content.");
   assert(!/\s(?:href|xlink:href)="https?:\/\//i.test(svg),
@@ -80,12 +81,12 @@ export async function validateSite(root = ROOT) {
   for (const marker of [
     'data-flash-time-phase="void"',
     'data-flash-time-phase="aurora"',
-    'data-flash-time-phase="nova"'
+    'data-flash-time-phase="nova"',
+    ".hero-visual::after",
+    "prefers-reduced-motion: reduce"
   ]) {
-    assert(heroCss.includes(marker), "Hero phase stylesheet is missing: " + marker);
+    assert(heroCss.includes(marker), "Hero atmosphere stylesheet is missing: " + marker);
   }
-  assert(heroCss.includes(".hero-inline-art .star-delay-190"),
-    "Staggered star delays are missing.");
   assert(motionCss.includes("@media (prefers-reduced-motion: reduce)"),
     "Page motion must respect reduced-motion.");
   assert(Number(String(pkg.engines?.node || "").replace(">=", "")) >= 22,

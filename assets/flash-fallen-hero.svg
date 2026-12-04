@@ -1,579 +1,645 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" data-flash-scene="animated-space" data-flash-render-profile="4k-uhd-animated-vector">
-<title id="title">FLASH — ORIGIN SYSTEM / TENNO FLIGHT DECK</title>
-<desc id="desc">An original 4K Warframe-inspired biomechanical science-fiction scene from the first-person pilot perspective inside a Tenno-like starship cockpit. A luminous blue planet and an immense ivory-and-gunmetal orbital cathedral with a Void Megastructure fill the forward canopy, framed by armored flight-deck architecture, layered cockpit glass, tactile pilot controls, a live Node.js systems console, distant craft, violet and cyan nebulae, orbital rings, stars, and drifting energy trails. Original FLASH artwork; not official Warframe art.</desc>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc" data-flash-scene="orbiter-cockpit" data-flash-render-profile="4k-uhd-animated-vector">
+<title id="title">FLASH — ORIGIN SYSTEM / ORBITER FLIGHT DECK</title>
+<desc id="desc">An original animated 4K Warframe-inspired vector cockpit scene showing a first-person Tenno-inspired starship interior: an armored pilot silhouette sits at the left of a warm ivory and gunmetal flight deck, facing a broad multi-pane canopy filled with a luminous atmospheric horizon, drifting clouds and distant craft. A circular central helm, tactile floor controls, a blue-lit systems console on the right, a live Node.js runtime bridge and restrained tactical HUD complete the first-person ship interior. Original fan-inspired artwork, not official Warframe art.</desc>
 <style>
-@keyframes nebulaDriftA {0%,100%{transform:translate(-28px,18px) scale(1);opacity:.54}50%{transform:translate(34px,-28px) scale(1.08);opacity:.82}}
-@keyframes nebulaDriftB {0%,100%{transform:translate(20px,-12px) scale(1.02);opacity:.30}50%{transform:translate(-26px,20px) scale(.94);opacity:.62}}
-@keyframes galaxyTurn {from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes starTwinkle {0%,100%{opacity:.24}46%{opacity:1}}
-@keyframes planetShimmer {0%,100%{opacity:.32}50%{opacity:.78}}
-@keyframes energyPulse {0%,100%{opacity:.35;stroke-width:4}50%{opacity:1;stroke-width:9}}
-@keyframes orbitTurn {0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-@keyframes cometFlight {0%{transform:translate(-380px,210px);opacity:0}10%{opacity:.95}78%{opacity:.82}100%{transform:translate(720px,-260px);opacity:0}}
-@keyframes shipGlide {0%,100%{transform:translate(0,0)}50%{transform:translate(46px,-17px)}}
-@keyframes dustFloatA {0%,100%{transform:translate(0,0);opacity:.16}50%{transform:translate(16px,-22px);opacity:.72}}
-@keyframes dustFloatB {0%,100%{transform:translate(0,0);opacity:.12}50%{transform:translate(-18px,-14px);opacity:.52}}
-@keyframes cockpitPulse {0%,100%{opacity:.38}50%{opacity:.94}}
-@keyframes hudSweep {0%{transform:translateX(-1180px);opacity:0}12%{opacity:.5}88%{opacity:.28}100%{transform:translateX(1180px);opacity:0}}
-@keyframes nodePulse {0%,100%{opacity:.56;filter:drop-shadow(0 0 2px #8CC84B)}50%{opacity:1;filter:drop-shadow(0 0 13px #8CC84B)}}
-@keyframes flashCosmicWash {0%,10%{fill:#7A8FFF}33.333%,43.333%{fill:#42D5E9}66.666%,76.666%{fill:#D5BB7A}100%{fill:#7A8FFF}}
-@keyframes flashCosmicStroke {0%,10%{stroke:#7A8FFF}33.333%,43.333%{stroke:#42D5E9}66.666%,76.666%{stroke:#D5BB7A}100%{stroke:#7A8FFF}}
-@keyframes flashCosmicFill {0%,10%{fill:#7A8FFF}33.333%,43.333%{fill:#42D5E9}66.666%,76.666%{fill:#D5BB7A}100%{fill:#7A8FFF}}
-@keyframes flashReducedGlow {0%,100%{opacity:.48}50%{opacity:.92}}
-.nebula-a{animation:nebulaDriftA 76s ease-in-out infinite;transform-origin:1050px 770px}
-.nebula-b{animation:nebulaDriftB 92s ease-in-out infinite;transform-origin:2770px 860px}
-.galaxy-spin{animation:galaxyTurn 260s linear infinite;transform-origin:1980px 900px}
-.star-a{animation:starTwinkle 4.8s ease-in-out infinite}
-.star-b{animation:starTwinkle 6.4s ease-in-out infinite}
-.star-c{animation:starTwinkle 8.2s ease-in-out infinite}
-.planet-light{animation:planetShimmer 15s ease-in-out infinite}
-.energy-pulse{animation:energyPulse 8s ease-in-out infinite}
-.orbit-ring{animation:orbitTurn 46s ease-in-out infinite;transform-origin:1980px 900px}
-.comet{animation:cometFlight 34s ease-in-out infinite}
-.dust-a{animation:dustFloatA 22s ease-in-out infinite}
-.dust-b{animation:dustFloatB 29s ease-in-out infinite}
-.ship-glide{animation:shipGlide 42s ease-in-out infinite}
-.cockpit-light{animation:cockpitPulse 7s ease-in-out infinite}
-.hud-sweep{animation:hudSweep 18s ease-in-out infinite}
-.node-pulse{animation:nodePulse 4.8s ease-in-out infinite}
-#phase-wash{animation:flashCosmicWash 3s linear infinite;mix-blend-mode:soft-light}
-.phase-accent{animation:flashCosmicStroke 3s linear infinite}
-.energy-pulse{animation-name:energyPulse,flashCosmicStroke;animation-duration:8s,3s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite}
-#voidship circle[filter="url(#softGlow)"]{animation:flashCosmicFill 3s linear infinite}
-@media (prefers-reduced-motion: reduce) {
- .nebula-a,.nebula-b,.galaxy-spin,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide,.hud-sweep { animation: none !important; }
- .star-a,.star-b,.star-c {
-   animation-name: starTwinkle !important;
-   animation-duration: 11s !important;
-   animation-iteration-count: infinite !important;
-   animation-timing-function: ease-in-out !important;
- }
- .galaxy-core,.planet-light,.cockpit-light {animation:flashReducedGlow 11s ease-in-out infinite}
- .energy-pulse {animation:flashReducedGlow 12s ease-in-out infinite,flashCosmicStroke 3s linear infinite !important;stroke-width:7}
- #phase-wash {animation:flashCosmicWash 3s linear infinite !important;opacity:.10}
- #voidship circle[filter="url(#softGlow)"] {animation:flashCosmicFill 3s linear infinite !important}
- .phase-accent {animation:flashCosmicStroke 3s linear infinite !important}
- animate,animateTransform {display:none !important}
+@keyframes cloudDriftA{0%,100%{transform:translateX(-22px)}50%{transform:translateX(38px)}}
+@keyframes cloudDriftB{0%,100%{transform:translate(24px,0)}50%{transform:translate(-32px,-12px)}}
+@keyframes atmosphereBreath{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.78;transform:scale(1.05)}}
+@keyframes starTwinkle{0%,100%{opacity:.10}48%{opacity:.52}}
+@keyframes glassSweep{0%{transform:translateX(-1550px);opacity:0}18%{opacity:.22}78%{opacity:.18}100%{transform:translateX(1900px);opacity:0}}
+@keyframes visorPulse{0%,100%{opacity:.62;filter:drop-shadow(0 0 8px #E5C47B)}50%{opacity:1;filter:drop-shadow(0 0 24px #F5D99A)}}
+@keyframes suitPulse{0%,100%{opacity:.46}50%{opacity:.96}}
+@keyframes consolePulse{0%,100%{opacity:.55;filter:drop-shadow(0 0 5px #55BDEB)}50%{opacity:1;filter:drop-shadow(0 0 19px #55BDEB)}}
+@keyframes nodePulse{0%,100%{opacity:.54;filter:drop-shadow(0 0 3px #8CC84B)}50%{opacity:1;filter:drop-shadow(0 0 14px #8CC84B)}}
+@keyframes trafficGlide{0%,100%{transform:translate(0,0)}50%{transform:translate(150px,-42px)}}
+@keyframes dialTurn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes hudSweep{0%{transform:translateX(-920px);opacity:0}16%{opacity:.48}84%{opacity:.2}100%{transform:translateX(1040px);opacity:0}}
+@keyframes deckGlow{0%,100%{opacity:.34}50%{opacity:.82}}
+@keyframes dustFloat{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(13px,-17px);opacity:.62}}
+@keyframes flashReducedGlow{0%,100%{opacity:.46}50%{opacity:.78}}
+.atmosphere-glow{animation:atmosphereBreath 22s ease-in-out infinite;transform-origin:1900px 720px}
+.cloud-bank-a{animation:cloudDriftA 58s ease-in-out infinite}
+.cloud-bank-b{animation:cloudDriftB 76s ease-in-out infinite}
+.star-a,.star-b,.star-c{animation:starTwinkle 7.2s ease-in-out infinite}
+.glass-sweep{animation:glassSweep 31s ease-in-out infinite}
+.visor-light{animation:visorPulse 5.2s ease-in-out infinite}
+.suit-glow{animation:suitPulse 7s ease-in-out infinite}
+.panel-light{animation:consolePulse 4.8s ease-in-out infinite}
+.node-pulse{animation:nodePulse 3.8s ease-in-out infinite}
+.distant-traffic{animation:trafficGlide 48s ease-in-out infinite}
+.flight-dial{animation:dialTurn 92s linear infinite;transform-origin:1920px 1290px}
+.hud-sweep{animation:hudSweep 20s ease-in-out infinite}
+.deck-light{animation:deckGlow 8s ease-in-out infinite}
+.dust{animation:dustFloat 24s ease-in-out infinite}
+.star-delay-001{animation-delay:-0.73s}
+.star-delay-002{animation-delay:-1.46s}
+.star-delay-003{animation-delay:-2.19s}
+.star-delay-004{animation-delay:-2.92s}
+.star-delay-005{animation-delay:-3.65s}
+.star-delay-006{animation-delay:-4.38s}
+.star-delay-007{animation-delay:-5.11s}
+.star-delay-008{animation-delay:-5.84s}
+.star-delay-009{animation-delay:-6.57s}
+.star-delay-010{animation-delay:-7.30s}
+.star-delay-011{animation-delay:-8.03s}
+.star-delay-012{animation-delay:-8.76s}
+.star-delay-013{animation-delay:-9.49s}
+.star-delay-014{animation-delay:-0.72s}
+.star-delay-015{animation-delay:-1.45s}
+.star-delay-016{animation-delay:-2.18s}
+.star-delay-017{animation-delay:-2.91s}
+.star-delay-018{animation-delay:-3.64s}
+.star-delay-019{animation-delay:-4.37s}
+.star-delay-020{animation-delay:-5.10s}
+.star-delay-021{animation-delay:-5.83s}
+.star-delay-022{animation-delay:-6.56s}
+.star-delay-023{animation-delay:-7.29s}
+.star-delay-024{animation-delay:-8.02s}
+.star-delay-025{animation-delay:-8.75s}
+.star-delay-026{animation-delay:-9.48s}
+.star-delay-027{animation-delay:-0.71s}
+.star-delay-028{animation-delay:-1.44s}
+.star-delay-029{animation-delay:-2.17s}
+.star-delay-030{animation-delay:-2.90s}
+.star-delay-031{animation-delay:-3.63s}
+.star-delay-032{animation-delay:-4.36s}
+.star-delay-033{animation-delay:-5.09s}
+.star-delay-034{animation-delay:-5.82s}
+.star-delay-035{animation-delay:-6.55s}
+.star-delay-036{animation-delay:-7.28s}
+.star-delay-037{animation-delay:-8.01s}
+.star-delay-038{animation-delay:-8.74s}
+.star-delay-039{animation-delay:-9.47s}
+.star-delay-040{animation-delay:-0.70s}
+.star-delay-041{animation-delay:-1.43s}
+.star-delay-042{animation-delay:-2.16s}
+.star-delay-043{animation-delay:-2.89s}
+.star-delay-044{animation-delay:-3.62s}
+.star-delay-045{animation-delay:-4.35s}
+.star-delay-046{animation-delay:-5.08s}
+.star-delay-047{animation-delay:-5.81s}
+.star-delay-048{animation-delay:-6.54s}
+.star-delay-049{animation-delay:-7.27s}
+.star-delay-050{animation-delay:-8.00s}
+.star-delay-051{animation-delay:-8.73s}
+.star-delay-052{animation-delay:-9.46s}
+.star-delay-053{animation-delay:-0.69s}
+.star-delay-054{animation-delay:-1.42s}
+.star-delay-055{animation-delay:-2.15s}
+.star-delay-056{animation-delay:-2.88s}
+.star-delay-057{animation-delay:-3.61s}
+.star-delay-058{animation-delay:-4.34s}
+.star-delay-059{animation-delay:-5.07s}
+.star-delay-060{animation-delay:-5.80s}
+.star-delay-061{animation-delay:-6.53s}
+.star-delay-062{animation-delay:-7.26s}
+.star-delay-063{animation-delay:-7.99s}
+.star-delay-064{animation-delay:-8.72s}
+.star-delay-065{animation-delay:-9.45s}
+.star-delay-066{animation-delay:-0.68s}
+.star-delay-067{animation-delay:-1.41s}
+.star-delay-068{animation-delay:-2.14s}
+.star-delay-069{animation-delay:-2.87s}
+.star-delay-070{animation-delay:-3.60s}
+.star-delay-071{animation-delay:-4.33s}
+.star-delay-072{animation-delay:-5.06s}
+.star-delay-073{animation-delay:-5.79s}
+.star-delay-074{animation-delay:-6.52s}
+.star-delay-075{animation-delay:-7.25s}
+.star-delay-076{animation-delay:-7.98s}
+.star-delay-077{animation-delay:-8.71s}
+.star-delay-078{animation-delay:-9.44s}
+.star-delay-079{animation-delay:-0.67s}
+.star-delay-080{animation-delay:-1.40s}
+.star-delay-081{animation-delay:-2.13s}
+.star-delay-082{animation-delay:-2.86s}
+.star-delay-083{animation-delay:-3.59s}
+.star-delay-084{animation-delay:-4.32s}
+.star-delay-085{animation-delay:-5.05s}
+.star-delay-086{animation-delay:-5.78s}
+.star-delay-087{animation-delay:-6.51s}
+.star-delay-088{animation-delay:-7.24s}
+.star-delay-089{animation-delay:-7.97s}
+.star-delay-090{animation-delay:-8.70s}
+.star-delay-091{animation-delay:-9.43s}
+.star-delay-092{animation-delay:-0.66s}
+.star-delay-093{animation-delay:-1.39s}
+.star-delay-094{animation-delay:-2.12s}
+.star-delay-095{animation-delay:-2.85s}
+.star-delay-096{animation-delay:-3.58s}
+.star-delay-097{animation-delay:-4.31s}
+.star-delay-098{animation-delay:-5.04s}
+.star-delay-099{animation-delay:-5.77s}
+.star-delay-100{animation-delay:-6.50s}
+.star-delay-101{animation-delay:-7.23s}
+.star-delay-102{animation-delay:-7.96s}
+.star-delay-103{animation-delay:-8.69s}
+.star-delay-104{animation-delay:-9.42s}
+.star-delay-105{animation-delay:-0.65s}
+.star-delay-106{animation-delay:-1.38s}
+.star-delay-107{animation-delay:-2.11s}
+.star-delay-108{animation-delay:-2.84s}
+.star-delay-109{animation-delay:-3.57s}
+.star-delay-110{animation-delay:-4.30s}
+.star-delay-111{animation-delay:-5.03s}
+.star-delay-112{animation-delay:-5.76s}
+.star-delay-113{animation-delay:-6.49s}
+.star-delay-114{animation-delay:-7.22s}
+.star-delay-115{animation-delay:-7.95s}
+.star-delay-116{animation-delay:-8.68s}
+.star-delay-117{animation-delay:-9.41s}
+.star-delay-118{animation-delay:-0.64s}
+.star-delay-119{animation-delay:-1.37s}
+.star-delay-120{animation-delay:-2.10s}
+.star-delay-121{animation-delay:-2.83s}
+.star-delay-122{animation-delay:-3.56s}
+.star-delay-123{animation-delay:-4.29s}
+.star-delay-124{animation-delay:-5.02s}
+.star-delay-125{animation-delay:-5.75s}
+.star-delay-126{animation-delay:-6.48s}
+.star-delay-127{animation-delay:-7.21s}
+.star-delay-128{animation-delay:-7.94s}
+.star-delay-129{animation-delay:-8.67s}
+.star-delay-130{animation-delay:-9.40s}
+.star-delay-131{animation-delay:-0.63s}
+.star-delay-132{animation-delay:-1.36s}
+.star-delay-133{animation-delay:-2.09s}
+.star-delay-134{animation-delay:-2.82s}
+.star-delay-135{animation-delay:-3.55s}
+.star-delay-136{animation-delay:-4.28s}
+.star-delay-137{animation-delay:-5.01s}
+.star-delay-138{animation-delay:-5.74s}
+.star-delay-139{animation-delay:-6.47s}
+.star-delay-140{animation-delay:-7.20s}
+.star-delay-141{animation-delay:-7.93s}
+.star-delay-142{animation-delay:-8.66s}
+.star-delay-143{animation-delay:-9.39s}
+.star-delay-144{animation-delay:-0.62s}
+.star-delay-145{animation-delay:-1.35s}
+.star-delay-146{animation-delay:-2.08s}
+.star-delay-147{animation-delay:-2.81s}
+.star-delay-148{animation-delay:-3.54s}
+.star-delay-149{animation-delay:-4.27s}
+.star-delay-150{animation-delay:-5.00s}
+.star-delay-151{animation-delay:-5.73s}
+.star-delay-152{animation-delay:-6.46s}
+.star-delay-153{animation-delay:-7.19s}
+.star-delay-154{animation-delay:-7.92s}
+.star-delay-155{animation-delay:-8.65s}
+.star-delay-156{animation-delay:-9.38s}
+.star-delay-157{animation-delay:-0.61s}
+.star-delay-158{animation-delay:-1.34s}
+.star-delay-159{animation-delay:-2.07s}
+.star-delay-160{animation-delay:-2.80s}
+.star-delay-161{animation-delay:-3.53s}
+.star-delay-162{animation-delay:-4.26s}
+.star-delay-163{animation-delay:-4.99s}
+.star-delay-164{animation-delay:-5.72s}
+.star-delay-165{animation-delay:-6.45s}
+.star-delay-166{animation-delay:-7.18s}
+.star-delay-167{animation-delay:-7.91s}
+.star-delay-168{animation-delay:-8.64s}
+.star-delay-169{animation-delay:-9.37s}
+.star-delay-170{animation-delay:-0.60s}
+.star-delay-171{animation-delay:-1.33s}
+.star-delay-172{animation-delay:-2.06s}
+.star-delay-173{animation-delay:-2.79s}
+.star-delay-174{animation-delay:-3.52s}
+.star-delay-175{animation-delay:-4.25s}
+.star-delay-176{animation-delay:-4.98s}
+.star-delay-177{animation-delay:-5.71s}
+.star-delay-178{animation-delay:-6.44s}
+.star-delay-179{animation-delay:-7.17s}
+.star-delay-180{animation-delay:-7.90s}
+.star-delay-181{animation-delay:-8.63s}
+.star-delay-182{animation-delay:-9.36s}
+.star-delay-183{animation-delay:-0.59s}
+.star-delay-184{animation-delay:-1.32s}
+.star-delay-185{animation-delay:-2.05s}
+.star-delay-186{animation-delay:-2.78s}
+.star-delay-187{animation-delay:-3.51s}
+.star-delay-188{animation-delay:-4.24s}
+.star-delay-189{animation-delay:-4.97s}
+.star-delay-190{animation-delay:-5.70s}
+@media (prefers-reduced-motion: reduce){
+ .cloud-bank-a,.cloud-bank-b,.glass-sweep,.distant-traffic,.flight-dial,.hud-sweep,.dust{animation:none!important}
+ .star-a,.star-b,.star-c{animation:flashReducedGlow 12s ease-in-out infinite!important}
+ .atmosphere-glow,.visor-light,.suit-glow,.panel-light,.node-pulse,.deck-light{animation:flashReducedGlow 12s ease-in-out infinite!important}
 }
-.star-delay-001 { animation-delay: -0.78s; }
-.star-delay-002 { animation-delay: -1.51s; }
-.star-delay-003 { animation-delay: -2.24s; }
-.star-delay-004 { animation-delay: -2.97s; }
-.star-delay-005 { animation-delay: -3.70s; }
-.star-delay-006 { animation-delay: -4.43s; }
-.star-delay-007 { animation-delay: -5.16s; }
-.star-delay-008 { animation-delay: -5.89s; }
-.star-delay-009 { animation-delay: -6.62s; }
-.star-delay-010 { animation-delay: -7.35s; }
-.star-delay-011 { animation-delay: -8.08s; }
-.star-delay-012 { animation-delay: -8.81s; }
-.star-delay-013 { animation-delay: -0.59s; }
-.star-delay-014 { animation-delay: -1.32s; }
-.star-delay-015 { animation-delay: -2.05s; }
-.star-delay-016 { animation-delay: -2.78s; }
-.star-delay-017 { animation-delay: -3.51s; }
-.star-delay-018 { animation-delay: -4.24s; }
-.star-delay-019 { animation-delay: -4.97s; }
-.star-delay-020 { animation-delay: -5.70s; }
-.star-delay-021 { animation-delay: -6.43s; }
-.star-delay-022 { animation-delay: -7.16s; }
-.star-delay-023 { animation-delay: -7.89s; }
-.star-delay-024 { animation-delay: -8.62s; }
-.star-delay-025 { animation-delay: -0.40s; }
-.star-delay-026 { animation-delay: -1.13s; }
-.star-delay-027 { animation-delay: -1.86s; }
-.star-delay-028 { animation-delay: -2.59s; }
-.star-delay-029 { animation-delay: -3.32s; }
-.star-delay-030 { animation-delay: -4.05s; }
-.star-delay-031 { animation-delay: -4.78s; }
-.star-delay-032 { animation-delay: -5.51s; }
-.star-delay-033 { animation-delay: -6.24s; }
-.star-delay-034 { animation-delay: -6.97s; }
-.star-delay-035 { animation-delay: -7.70s; }
-.star-delay-036 { animation-delay: -8.43s; }
-.star-delay-037 { animation-delay: -0.21s; }
-.star-delay-038 { animation-delay: -0.94s; }
-.star-delay-039 { animation-delay: -1.67s; }
-.star-delay-040 { animation-delay: -2.40s; }
-.star-delay-041 { animation-delay: -3.13s; }
-.star-delay-042 { animation-delay: -3.86s; }
-.star-delay-043 { animation-delay: -4.59s; }
-.star-delay-044 { animation-delay: -5.32s; }
-.star-delay-045 { animation-delay: -6.05s; }
-.star-delay-046 { animation-delay: -6.78s; }
-.star-delay-047 { animation-delay: -7.51s; }
-.star-delay-048 { animation-delay: -8.24s; }
-.star-delay-049 { animation-delay: -8.97s; }
-.star-delay-050 { animation-delay: -0.75s; }
-.star-delay-051 { animation-delay: -1.48s; }
-.star-delay-052 { animation-delay: -2.21s; }
-.star-delay-053 { animation-delay: -2.94s; }
-.star-delay-054 { animation-delay: -3.67s; }
-.star-delay-055 { animation-delay: -4.40s; }
-.star-delay-056 { animation-delay: -5.13s; }
-.star-delay-057 { animation-delay: -5.86s; }
-.star-delay-058 { animation-delay: -6.59s; }
-.star-delay-059 { animation-delay: -7.32s; }
-.star-delay-060 { animation-delay: -8.05s; }
-.star-delay-061 { animation-delay: -8.78s; }
-.star-delay-062 { animation-delay: -0.56s; }
-.star-delay-063 { animation-delay: -1.29s; }
-.star-delay-064 { animation-delay: -2.02s; }
-.star-delay-065 { animation-delay: -2.75s; }
-.star-delay-066 { animation-delay: -3.48s; }
-.star-delay-067 { animation-delay: -4.21s; }
-.star-delay-068 { animation-delay: -4.94s; }
-.star-delay-069 { animation-delay: -5.67s; }
-.star-delay-070 { animation-delay: -6.40s; }
-.star-delay-071 { animation-delay: -7.13s; }
-.star-delay-072 { animation-delay: -7.86s; }
-.star-delay-073 { animation-delay: -8.59s; }
-.star-delay-074 { animation-delay: -0.37s; }
-.star-delay-075 { animation-delay: -1.10s; }
-.star-delay-076 { animation-delay: -1.83s; }
-.star-delay-077 { animation-delay: -2.56s; }
-.star-delay-078 { animation-delay: -3.29s; }
-.star-delay-079 { animation-delay: -4.02s; }
-.star-delay-080 { animation-delay: -4.75s; }
-.star-delay-081 { animation-delay: -5.48s; }
-.star-delay-082 { animation-delay: -6.21s; }
-.star-delay-083 { animation-delay: -6.94s; }
-.star-delay-084 { animation-delay: -7.67s; }
-.star-delay-085 { animation-delay: -8.40s; }
-.star-delay-086 { animation-delay: -0.18s; }
-.star-delay-087 { animation-delay: -0.91s; }
-.star-delay-088 { animation-delay: -1.64s; }
-.star-delay-089 { animation-delay: -2.37s; }
-.star-delay-090 { animation-delay: -3.10s; }
-.star-delay-091 { animation-delay: -3.83s; }
-.star-delay-092 { animation-delay: -4.56s; }
-.star-delay-093 { animation-delay: -5.29s; }
-.star-delay-094 { animation-delay: -6.02s; }
-.star-delay-095 { animation-delay: -6.75s; }
-.star-delay-096 { animation-delay: -7.48s; }
-.star-delay-097 { animation-delay: -8.21s; }
-.star-delay-098 { animation-delay: -8.94s; }
-.star-delay-099 { animation-delay: -0.72s; }
-.star-delay-100 { animation-delay: -1.45s; }
-.star-delay-101 { animation-delay: -2.18s; }
-.star-delay-102 { animation-delay: -2.91s; }
-.star-delay-103 { animation-delay: -3.64s; }
-.star-delay-104 { animation-delay: -4.37s; }
-.star-delay-105 { animation-delay: -5.10s; }
-.star-delay-106 { animation-delay: -5.83s; }
-.star-delay-107 { animation-delay: -6.56s; }
-.star-delay-108 { animation-delay: -7.29s; }
-.star-delay-109 { animation-delay: -8.02s; }
-.star-delay-110 { animation-delay: -8.75s; }
-.star-delay-111 { animation-delay: -0.53s; }
-.star-delay-112 { animation-delay: -1.26s; }
-.star-delay-113 { animation-delay: -1.99s; }
-.star-delay-114 { animation-delay: -2.72s; }
-.star-delay-115 { animation-delay: -3.45s; }
-.star-delay-116 { animation-delay: -4.18s; }
-.star-delay-117 { animation-delay: -4.91s; }
-.star-delay-118 { animation-delay: -5.64s; }
-.star-delay-119 { animation-delay: -6.37s; }
-.star-delay-120 { animation-delay: -7.10s; }
-.star-delay-121 { animation-delay: -7.83s; }
-.star-delay-122 { animation-delay: -8.56s; }
-.star-delay-123 { animation-delay: -0.34s; }
-.star-delay-124 { animation-delay: -1.07s; }
-.star-delay-125 { animation-delay: -1.80s; }
-.star-delay-126 { animation-delay: -2.53s; }
-.star-delay-127 { animation-delay: -3.26s; }
-.star-delay-128 { animation-delay: -3.99s; }
-.star-delay-129 { animation-delay: -4.72s; }
-.star-delay-130 { animation-delay: -5.45s; }
-.star-delay-131 { animation-delay: -6.18s; }
-.star-delay-132 { animation-delay: -6.91s; }
-.star-delay-133 { animation-delay: -7.64s; }
-.star-delay-134 { animation-delay: -8.37s; }
-.star-delay-135 { animation-delay: -0.15s; }
-.star-delay-136 { animation-delay: -0.88s; }
-.star-delay-137 { animation-delay: -1.61s; }
-.star-delay-138 { animation-delay: -2.34s; }
-.star-delay-139 { animation-delay: -3.07s; }
-.star-delay-140 { animation-delay: -3.80s; }
-.star-delay-141 { animation-delay: -4.53s; }
-.star-delay-142 { animation-delay: -5.26s; }
-.star-delay-143 { animation-delay: -5.99s; }
-.star-delay-144 { animation-delay: -6.72s; }
-.star-delay-145 { animation-delay: -7.45s; }
-.star-delay-146 { animation-delay: -8.18s; }
-.star-delay-147 { animation-delay: -8.91s; }
-.star-delay-148 { animation-delay: -0.69s; }
-.star-delay-149 { animation-delay: -1.42s; }
-.star-delay-150 { animation-delay: -2.15s; }
-.star-delay-151 { animation-delay: -2.88s; }
-.star-delay-152 { animation-delay: -3.61s; }
-.star-delay-153 { animation-delay: -4.34s; }
-.star-delay-154 { animation-delay: -5.07s; }
-.star-delay-155 { animation-delay: -5.80s; }
-.star-delay-156 { animation-delay: -6.53s; }
-.star-delay-157 { animation-delay: -7.26s; }
-.star-delay-158 { animation-delay: -7.99s; }
-.star-delay-159 { animation-delay: -8.72s; }
-.star-delay-160 { animation-delay: -0.50s; }
-.star-delay-161 { animation-delay: -1.23s; }
-.star-delay-162 { animation-delay: -1.96s; }
-.star-delay-163 { animation-delay: -2.69s; }
-.star-delay-164 { animation-delay: -3.42s; }
-.star-delay-165 { animation-delay: -4.15s; }
-.star-delay-166 { animation-delay: -4.88s; }
-.star-delay-167 { animation-delay: -5.61s; }
-.star-delay-168 { animation-delay: -6.34s; }
-.star-delay-169 { animation-delay: -7.07s; }
-.star-delay-170 { animation-delay: -7.80s; }
-.star-delay-171 { animation-delay: -8.53s; }
-.star-delay-172 { animation-delay: -0.31s; }
-.star-delay-173 { animation-delay: -1.04s; }
-.star-delay-174 { animation-delay: -1.77s; }
-.star-delay-175 { animation-delay: -2.50s; }
-.star-delay-176 { animation-delay: -3.23s; }
-.star-delay-177 { animation-delay: -3.96s; }
-.star-delay-178 { animation-delay: -4.69s; }
-.star-delay-179 { animation-delay: -5.42s; }
-.star-delay-180 { animation-delay: -6.15s; }
-.star-delay-181 { animation-delay: -6.88s; }
-.star-delay-182 { animation-delay: -7.61s; }
-.star-delay-183 { animation-delay: -8.34s; }
-.star-delay-184 { animation-delay: -0.12s; }
-.star-delay-185 { animation-delay: -0.85s; }
-.star-delay-186 { animation-delay: -1.58s; }
-.star-delay-187 { animation-delay: -2.31s; }
-.star-delay-188 { animation-delay: -3.04s; }
-.star-delay-189 { animation-delay: -3.77s; }
-.star-delay-190 { animation-delay: -0.92s; }</style>
+</style>
 <defs>
- <linearGradient id="spaceBackground" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#020611"/><stop offset=".42" stop-color="#07142B"/><stop offset=".72" stop-color="#0B1830"/><stop offset="1" stop-color="#020611"/></linearGradient>
- <radialGradient id="nebulaViolet"><stop stop-color="#9B83FF" stop-opacity=".68"/><stop offset=".34" stop-color="#6046C4" stop-opacity=".37"/><stop offset=".74" stop-color="#28265F" stop-opacity=".12"/><stop offset="1" stop-color="#0B1020" stop-opacity="0"/></radialGradient>
- <radialGradient id="nebulaIon"><stop stop-color="#58D8FF" stop-opacity=".62"/><stop offset=".4" stop-color="#2877C8" stop-opacity=".34"/><stop offset=".78" stop-color="#1B376E" stop-opacity=".12"/><stop offset="1" stop-color="#0A1020" stop-opacity="0"/></radialGradient>
- <radialGradient id="nebulaAurora"><stop stop-color="#74F0D8" stop-opacity=".68"/><stop offset=".28" stop-color="#2999A9" stop-opacity=".35"/><stop offset=".68" stop-color="#214B70" stop-opacity=".13"/><stop offset="1" stop-color="#0B1422" stop-opacity="0"/></radialGradient>
- <radialGradient id="planetGradient" cx="30%" cy="20%" r="86%"><stop stop-color="#DDEBFF"/><stop offset=".13" stop-color="#9BB6E1"/><stop offset=".34" stop-color="#536F9D"/><stop offset=".58" stop-color="#293F68"/><stop offset=".82" stop-color="#111F3C"/><stop offset="1" stop-color="#030713"/></radialGradient>
- <radialGradient id="planetAtmosphere"><stop offset=".70" stop-color="#4F9DFF" stop-opacity="0"/><stop offset=".87" stop-color="#4DBBEE" stop-opacity=".22"/><stop offset=".96" stop-color="#DDF5FF" stop-opacity=".84"/><stop offset="1" stop-color="#8EBAFF" stop-opacity=".08"/></radialGradient>
- <radialGradient id="galaxyCore"><stop stop-color="#FFFFFF"/><stop offset=".14" stop-color="#A9E9FF" stop-opacity=".98"/><stop offset=".38" stop-color="#8E7AFF" stop-opacity=".64"/><stop offset="1" stop-color="#3C347E" stop-opacity="0"/></radialGradient>
- <linearGradient id="galaxyArm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A9C9FF" stop-opacity="0"/><stop offset=".42" stop-color="#8A78F4" stop-opacity=".62"/><stop offset=".68" stop-color="#51C5EE" stop-opacity=".34"/><stop offset="1" stop-color="#3B3E91" stop-opacity="0"/></linearGradient>
- <linearGradient id="voidMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset=".16" stop-color="#71869D"/><stop offset=".31" stop-color="#F4F0E6"/><stop offset=".47" stop-color="#34445C"/><stop offset=".66" stop-color="#D5B66C"/><stop offset=".83" stop-color="#19243A"/><stop offset="1" stop-color="#7489A0"/></linearGradient>
- <linearGradient id="silverMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111D30"/><stop offset=".22" stop-color="#91A9C4"/><stop offset=".43" stop-color="#F3F4EC"/><stop offset=".63" stop-color="#536A88"/><stop offset="1" stop-color="#080F1D"/></linearGradient>
- <linearGradient id="armorBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050B18"/><stop offset=".23" stop-color="#293A58"/><stop offset=".42" stop-color="#0B1830"/><stop offset=".67" stop-color="#1A2B48"/><stop offset=".84" stop-color="#526985"/><stop offset="1" stop-color="#040916"/></linearGradient>
- <linearGradient id="armorFace" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#D6E4F0"/><stop offset=".13" stop-color="#7892AB"/><stop offset=".35" stop-color="#2B3D59"/><stop offset=".7" stop-color="#122038"/><stop offset="1" stop-color="#050B18"/></linearGradient>
- <linearGradient id="armorEdge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1A3048" stop-opacity="0"/><stop offset=".34" stop-color="#63D7F2" stop-opacity=".72"/><stop offset=".58" stop-color="#E9F8FF" stop-opacity=".96"/><stop offset="1" stop-color="#5A75E4" stop-opacity="0"/></linearGradient>
- <linearGradient id="energyVoid" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#263B8A" stop-opacity="0"/><stop offset=".26" stop-color="#4AABFF" stop-opacity=".92"/><stop offset=".54" stop-color="#EAFBFF"/><stop offset=".78" stop-color="#64E5D6" stop-opacity=".88"/><stop offset="1" stop-color="#263B8A" stop-opacity="0"/></linearGradient>
- <linearGradient id="cometTail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#31428F" stop-opacity="0"/><stop offset=".76" stop-color="#9DEBFF" stop-opacity=".54"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".95"/></linearGradient>
- <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B9ECFF" stop-opacity=".11"/><stop offset=".34" stop-color="#55B9DD" stop-opacity=".018"/><stop offset="1" stop-color="#142C5A" stop-opacity=".09"/></linearGradient>
- <linearGradient id="consoleGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#142A49"/><stop offset=".22" stop-color="#09172C"/><stop offset="1" stop-color="#030814"/></linearGradient>
- <linearGradient id="nodeGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C0F28A"/><stop offset=".5" stop-color="#8CC84B"/><stop offset="1" stop-color="#4E8B28"/></linearGradient>
- <filter id="nebulaBlur" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="76"/></filter>
- <filter id="softGlow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="16"/></filter>
- <filter id="wideGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="45"/></filter>
- <filter id="metalShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="24"/><feOffset dy="32"/><feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <clipPath id="planetClip"><circle cx="1980" cy="900" r="725"/></clipPath>
+ <linearGradient id="interiorBase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#161A19"/><stop offset=".48" stop-color="#34362F"/><stop offset="1" stop-color="#0D1113"/></linearGradient>
+ <linearGradient id="canopySky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D2C7B1"/><stop offset=".24" stop-color="#E9DCC6"/><stop offset=".52" stop-color="#A9C6C7"/><stop offset=".76" stop-color="#628D98"/><stop offset="1" stop-color="#29485B"/></linearGradient>
+ <radialGradient id="sunHaze" cx="30%" cy="35%" r="72%"><stop stop-color="#FFF1D5" stop-opacity=".96"/><stop offset=".34" stop-color="#E6D8C1" stop-opacity=".52"/><stop offset="1" stop-color="#AFC9C8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="blueHaze"><stop stop-color="#D6F1F4" stop-opacity=".82"/><stop offset=".5" stop-color="#73B5C5" stop-opacity=".36"/><stop offset="1" stop-color="#477D8D" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cloudLight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F8EBD6" stop-opacity=".66"/><stop offset="1" stop-color="#93B3B7" stop-opacity="0"/></linearGradient>
+ <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4B4C43"/><stop offset=".2" stop-color="#242B2A"/><stop offset=".58" stop-color="#11191B"/><stop offset="1" stop-color="#050B10"/></linearGradient>
+ <linearGradient id="armorEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A6A596"/><stop offset=".25" stop-color="#566267"/><stop offset=".56" stop-color="#17242A"/><stop offset="1" stop-color="#070D12"/></linearGradient>
+ <linearGradient id="helmet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64655B"/><stop offset=".26" stop-color="#252C2B"/><stop offset=".68" stop-color="#0B1318"/><stop offset="1" stop-color="#03080C"/></linearGradient>
+ <linearGradient id="visor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8C6736"/><stop offset=".3" stop-color="#F4DE9E"/><stop offset=".64" stop-color="#FFF4CC"/><stop offset="1" stop-color="#9E753B"/></linearGradient>
+ <linearGradient id="ivoryMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9D0BA"/><stop offset=".32" stop-color="#9C9988"/><stop offset=".7" stop-color="#514F47"/><stop offset="1" stop-color="#262D2B"/></linearGradient>
+ <linearGradient id="consoleMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9EA59D"/><stop offset=".28" stop-color="#444D4D"/><stop offset=".7" stop-color="#1A242A"/><stop offset="1" stop-color="#090F15"/></linearGradient>
+ <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#706047"/><stop offset=".28" stop-color="#E6D4A5"/><stop offset=".56" stop-color="#AE9664"/><stop offset="1" stop-color="#64553D"/></linearGradient>
+ <linearGradient id="blueLight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E4FAFF"/><stop offset=".22" stop-color="#8AE2FF"/><stop offset=".7" stop-color="#3288D0"/><stop offset="1" stop-color="#123F78"/></linearGradient>
+ <linearGradient id="consoleGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102535"/><stop offset=".5" stop-color="#07131F"/><stop offset="1" stop-color="#030A12"/></linearGradient>
+ <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#EAFBFF" stop-opacity="0"/><stop offset=".5" stop-color="#EAFBFF" stop-opacity=".23"/><stop offset="1" stop-color="#EAFBFF" stop-opacity="0"/></linearGradient>
+ <linearGradient id="nodeGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9F49B"/><stop offset=".5" stop-color="#8CC84B"/><stop offset="1" stop-color="#406F28"/></linearGradient>
+ <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="18" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="34"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="24" result="blur"/><feOffset dy="18" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="canopyClip"><path d="M600 455Q1120 296 1908 314Q2704 296 3240 470L3412 1113Q1920 1038 428 1113Z"/></clipPath>
+ <clipPath id="pilotClip"><path d="M160 760Q235 448 420 340Q610 220 788 392Q906 506 842 740Q820 853 698 892L728 1070L1000 1220L1100 2160H0V1260Z"/></clipPath>
 </defs>
-<rect width="3840" height="2160" fill="url(#spaceBackground)"/>
-<ellipse class="nebula-a" cx="990" cy="710" rx="1180" ry="760" fill="url(#nebulaViolet)" filter="url(#nebulaBlur)"/>
-<ellipse class="nebula-b" cx="2910" cy="840" rx="1150" ry="760" fill="url(#nebulaIon)" filter="url(#nebulaBlur)"/>
-<ellipse cx="1980" cy="1380" rx="1380" ry="510" fill="url(#nebulaAurora)" opacity=".34" filter="url(#wideGlow)"/>
-<g id="starfield" opacity=".92"><circle class="star-a star-delay-001" cx="852" cy="1086" r="2.19" fill="#D5BB7A"/>
-<circle class="star-b star-delay-002" cx="3629" cy="224" r="1.52" fill="#BCEBFF"/>
-<circle class="star-c star-delay-003" cx="2475" cy="1580" r="2.10" fill="#BCEBFF"/>
-<circle class="star-a star-delay-004" cx="2746" cy="841" r="1.85" fill="#BCEBFF"/>
-<circle class="star-b star-delay-005" cx="220" cy="517" r="1.56" fill="#BCEBFF"/>
-<circle class="star-c star-delay-006" cx="1608" cy="1436" r="1.02" fill="#BCEBFF"/>
-<circle class="star-a star-delay-007" cx="1849" cy="674" r="1.59" fill="#BCEBFF"/>
-<circle class="star-b star-delay-008" cx="2425" cy="956" r="1.55" fill="#9285FF"/>
-<circle class="star-c star-delay-009" cx="583" cy="985" r="1.61" fill="#BCEBFF"/>
-<circle class="star-a star-delay-010" cx="2741" cy="1094" r="1.09" fill="#BCEBFF"/>
-<circle class="star-b star-delay-011" cx="3412" cy="1081" r="1.61" fill="#BCEBFF"/>
-<circle class="star-c star-delay-012" cx="1116" cy="916" r="2.57" fill="#BCEBFF"/>
-<circle class="star-a star-delay-013" cx="2958" cy="1350" r="1.99" fill="#BCEBFF"/>
-<circle class="star-b star-delay-014" cx="2921" cy="858" r="2.95" fill="#D5BB7A"/>
-<circle class="star-c star-delay-015" cx="1836" cy="741" r="2.29" fill="#9285FF"/>
-<circle class="star-a star-delay-016" cx="353" cy="381" r="2.20" fill="#BCEBFF"/>
-<circle class="star-b star-delay-017" cx="3314" cy="905" r="2.74" fill="#BCEBFF"/>
-<circle class="star-c star-delay-018" cx="3205" cy="788" r="2.44" fill="#BCEBFF"/>
-<circle class="star-a star-delay-019" cx="2591" cy="1491" r="1.49" fill="#BCEBFF"/>
-<circle class="star-b star-delay-020" cx="405" cy="676" r="1.26" fill="#BCEBFF"/>
-<circle class="star-c star-delay-021" cx="2294" cy="1498" r="2.20" fill="#BCEBFF"/>
-<circle class="star-a star-delay-022" cx="133" cy="1503" r="1.23" fill="#9285FF"/>
-<circle class="star-b star-delay-023" cx="3220" cy="1486" r="1.72" fill="#BCEBFF"/>
-<circle class="star-c star-delay-024" cx="932" cy="1537" r="2.40" fill="#BCEBFF"/>
-<circle class="star-a star-delay-025" cx="2360" cy="1392" r="2.26" fill="#BCEBFF"/>
-<circle class="star-b star-delay-026" cx="257" cy="720" r="2.47" fill="#BCEBFF"/>
-<circle class="star-c star-delay-027" cx="3075" cy="460" r="0.89" fill="#D5BB7A"/>
-<circle class="star-a star-delay-028" cx="1985" cy="259" r="1.70" fill="#BCEBFF"/>
-<circle class="star-b star-delay-029" cx="3545" cy="916" r="2.12" fill="#9285FF"/>
-<circle class="star-c star-delay-030" cx="2359" cy="656" r="2.33" fill="#BCEBFF"/>
-<circle class="star-a star-delay-031" cx="2733" cy="1235" r="1.25" fill="#BCEBFF"/>
-<circle class="star-b star-delay-032" cx="1464" cy="1575" r="1.95" fill="#BCEBFF"/>
-<circle class="star-c star-delay-033" cx="2707" cy="1398" r="2.16" fill="#BCEBFF"/>
-<circle class="star-a star-delay-034" cx="3333" cy="1433" r="2.57" fill="#BCEBFF"/>
-<circle class="star-b star-delay-035" cx="2068" cy="912" r="1.05" fill="#BCEBFF"/>
-<circle class="star-c star-delay-036" cx="457" cy="1050" r="1.39" fill="#9285FF"/>
-<circle class="star-a star-delay-037" cx="2093" cy="1417" r="2.25" fill="#BCEBFF"/>
-<circle class="star-b star-delay-038" cx="1785" cy="436" r="1.59" fill="#BCEBFF"/>
-<circle class="star-c star-delay-039" cx="3193" cy="327" r="2.07" fill="#BCEBFF"/>
-<circle class="star-a star-delay-040" cx="3572" cy="1055" r="2.53" fill="#D5BB7A"/>
-<circle class="star-b star-delay-041" cx="1481" cy="353" r="1.82" fill="#BCEBFF"/>
-<circle class="star-c star-delay-042" cx="3129" cy="1264" r="1.13" fill="#BCEBFF"/>
-<circle class="star-a star-delay-043" cx="239" cy="895" r="0.94" fill="#9285FF"/>
-<circle class="star-b star-delay-044" cx="2291" cy="557" r="2.72" fill="#BCEBFF"/>
-<circle class="star-c star-delay-045" cx="3121" cy="1494" r="2.63" fill="#BCEBFF"/>
-<circle class="star-a star-delay-046" cx="2046" cy="1476" r="2.76" fill="#BCEBFF"/>
-<circle class="star-b star-delay-047" cx="3597" cy="1426" r="2.84" fill="#BCEBFF"/>
-<circle class="star-c star-delay-048" cx="2255" cy="426" r="1.27" fill="#BCEBFF"/>
-<circle class="star-a star-delay-049" cx="1948" cy="318" r="2.74" fill="#BCEBFF"/>
-<circle class="star-b star-delay-050" cx="1880" cy="1017" r="1.50" fill="#9285FF"/>
-<circle class="star-c star-delay-051" cx="3181" cy="882" r="2.38" fill="#BCEBFF"/>
-<circle class="star-a star-delay-052" cx="1497" cy="923" r="1.02" fill="#BCEBFF"/>
-<circle class="star-b star-delay-053" cx="2874" cy="955" r="1.36" fill="#D5BB7A"/>
-<circle class="star-c star-delay-054" cx="1822" cy="1205" r="2.40" fill="#BCEBFF"/>
-<circle class="star-a star-delay-055" cx="2941" cy="885" r="2.34" fill="#BCEBFF"/>
-<circle class="star-b star-delay-056" cx="363" cy="416" r="0.93" fill="#BCEBFF"/>
-<circle class="star-c star-delay-057" cx="3443" cy="1285" r="1.98" fill="#9285FF"/>
-<circle class="star-a star-delay-058" cx="2475" cy="722" r="2.60" fill="#BCEBFF"/>
-<circle class="star-b star-delay-059" cx="590" cy="743" r="2.65" fill="#BCEBFF"/>
-<circle class="star-c star-delay-060" cx="2306" cy="492" r="2.54" fill="#BCEBFF"/>
-<circle class="star-a star-delay-061" cx="3448" cy="1472" r="1.57" fill="#BCEBFF"/>
-<circle class="star-b star-delay-062" cx="2053" cy="900" r="0.91" fill="#BCEBFF"/>
-<circle class="star-c star-delay-063" cx="3361" cy="353" r="2.97" fill="#BCEBFF"/>
-<circle class="star-a star-delay-064" cx="1703" cy="767" r="1.55" fill="#9285FF"/>
-<circle class="star-b star-delay-065" cx="3211" cy="727" r="2.74" fill="#BCEBFF"/>
-<circle class="star-c star-delay-066" cx="3185" cy="1001" r="2.82" fill="#D5BB7A"/>
-<circle class="star-a star-delay-067" cx="2370" cy="270" r="0.94" fill="#BCEBFF"/>
-<circle class="star-b star-delay-068" cx="2492" cy="413" r="1.85" fill="#BCEBFF"/>
-<circle class="star-c star-delay-069" cx="3499" cy="267" r="2.54" fill="#BCEBFF"/>
-<circle class="star-a star-delay-070" cx="793" cy="673" r="2.61" fill="#BCEBFF"/>
-<circle class="star-b star-delay-071" cx="1800" cy="1092" r="1.54" fill="#9285FF"/>
-<circle class="star-c star-delay-072" cx="762" cy="1494" r="2.09" fill="#BCEBFF"/>
-<circle class="star-a star-delay-073" cx="2991" cy="1577" r="2.52" fill="#BCEBFF"/>
-<circle class="star-b star-delay-074" cx="1624" cy="697" r="1.81" fill="#BCEBFF"/>
-<circle class="star-c star-delay-075" cx="2067" cy="492" r="1.21" fill="#BCEBFF"/>
-<circle class="star-a star-delay-076" cx="2108" cy="1249" r="2.26" fill="#BCEBFF"/>
-<circle class="star-b star-delay-077" cx="879" cy="573" r="1.41" fill="#BCEBFF"/>
-<circle class="star-c star-delay-078" cx="877" cy="438" r="2.78" fill="#9285FF"/>
-<circle class="star-a star-delay-079" cx="2605" cy="468" r="2.89" fill="#D5BB7A"/>
-<circle class="star-b star-delay-080" cx="1464" cy="1097" r="1.13" fill="#BCEBFF"/>
-<circle class="star-c star-delay-081" cx="2304" cy="834" r="2.89" fill="#BCEBFF"/>
-<circle class="star-a star-delay-082" cx="733" cy="497" r="2.50" fill="#BCEBFF"/>
-<circle class="star-b star-delay-083" cx="819" cy="1596" r="2.38" fill="#BCEBFF"/>
-<circle class="star-c star-delay-084" cx="1651" cy="711" r="2.31" fill="#BCEBFF"/>
-<circle class="star-a star-delay-085" cx="3603" cy="1319" r="1.07" fill="#9285FF"/>
-<circle class="star-b star-delay-086" cx="1616" cy="1325" r="1.31" fill="#BCEBFF"/>
-<circle class="star-c star-delay-087" cx="641" cy="339" r="1.14" fill="#BCEBFF"/>
-<circle class="star-a star-delay-088" cx="141" cy="1474" r="1.01" fill="#BCEBFF"/>
-<circle class="star-b star-delay-089" cx="3689" cy="498" r="1.22" fill="#BCEBFF"/>
-<circle class="star-c star-delay-090" cx="2388" cy="1436" r="2.18" fill="#BCEBFF"/>
-<circle class="star-a star-delay-091" cx="1841" cy="241" r="2.52" fill="#BCEBFF"/>
-<circle class="star-b star-delay-092" cx="456" cy="872" r="1.05" fill="#D5BB7A"/>
-<circle class="star-c star-delay-093" cx="2330" cy="815" r="2.27" fill="#BCEBFF"/>
-<circle class="star-a star-delay-094" cx="3321" cy="574" r="0.95" fill="#BCEBFF"/>
-<circle class="star-b star-delay-095" cx="3335" cy="943" r="1.26" fill="#BCEBFF"/>
-<circle class="star-c star-delay-096" cx="1141" cy="1439" r="2.24" fill="#BCEBFF"/>
-<circle class="star-a star-delay-097" cx="1042" cy="513" r="1.83" fill="#BCEBFF"/>
-<circle class="star-b star-delay-098" cx="3034" cy="1044" r="1.36" fill="#BCEBFF"/>
-<circle class="star-c star-delay-099" cx="628" cy="1559" r="1.50" fill="#9285FF"/>
-<circle class="star-a star-delay-100" cx="2504" cy="1210" r="2.39" fill="#BCEBFF"/>
-<circle class="star-b star-delay-101" cx="1576" cy="510" r="1.91" fill="#BCEBFF"/>
-<circle class="star-c star-delay-102" cx="3048" cy="756" r="1.46" fill="#BCEBFF"/>
-<circle class="star-a star-delay-103" cx="1646" cy="1120" r="1.66" fill="#BCEBFF"/>
-<circle class="star-b star-delay-104" cx="255" cy="1112" r="1.24" fill="#BCEBFF"/>
-<circle class="star-c star-delay-105" cx="1498" cy="1543" r="2.50" fill="#D5BB7A"/>
-<circle class="star-a star-delay-106" cx="2141" cy="1058" r="1.76" fill="#9285FF"/>
-<circle class="star-b star-delay-107" cx="3288" cy="1349" r="2.11" fill="#BCEBFF"/>
-<circle class="star-c star-delay-108" cx="868" cy="1126" r="0.92" fill="#BCEBFF"/>
-<circle class="star-a star-delay-109" cx="1655" cy="513" r="1.84" fill="#BCEBFF"/>
-<circle class="star-b star-delay-110" cx="3166" cy="1375" r="2.55" fill="#BCEBFF"/>
-<circle class="star-c star-delay-111" cx="1555" cy="713" r="1.77" fill="#BCEBFF"/>
-<circle class="star-a star-delay-112" cx="766" cy="479" r="2.66" fill="#BCEBFF"/>
-<circle class="star-b star-delay-113" cx="1625" cy="865" r="2.58" fill="#9285FF"/>
-<circle class="star-c star-delay-114" cx="1893" cy="269" r="2.22" fill="#BCEBFF"/>
-<circle class="star-a star-delay-115" cx="992" cy="1031" r="0.87" fill="#BCEBFF"/>
-<circle class="star-b star-delay-116" cx="1973" cy="811" r="1.85" fill="#BCEBFF"/>
-<circle class="star-c star-delay-117" cx="3334" cy="745" r="1.99" fill="#BCEBFF"/>
-<circle class="star-a star-delay-118" cx="360" cy="617" r="2.63" fill="#D5BB7A"/>
-<circle class="star-b star-delay-119" cx="885" cy="962" r="1.40" fill="#BCEBFF"/>
-<circle class="star-c star-delay-120" cx="928" cy="476" r="2.03" fill="#9285FF"/>
-<circle class="star-a star-delay-121" cx="749" cy="879" r="1.88" fill="#BCEBFF"/>
-<circle class="star-b star-delay-122" cx="1690" cy="323" r="1.35" fill="#BCEBFF"/>
-<circle class="star-c star-delay-123" cx="1362" cy="1137" r="1.54" fill="#BCEBFF"/>
-<circle class="star-a star-delay-124" cx="3291" cy="459" r="2.75" fill="#BCEBFF"/>
-<circle class="star-b star-delay-125" cx="2825" cy="797" r="1.77" fill="#BCEBFF"/>
-<circle class="star-c star-delay-126" cx="1845" cy="322" r="2.12" fill="#BCEBFF"/>
-<circle class="star-a star-delay-127" cx="1443" cy="1518" r="0.88" fill="#9285FF"/>
-<circle class="star-b star-delay-128" cx="3268" cy="1034" r="2.71" fill="#BCEBFF"/>
-<circle class="star-c star-delay-129" cx="1008" cy="1006" r="1.37" fill="#BCEBFF"/>
-<circle class="star-a star-delay-130" cx="1887" cy="831" r="2.56" fill="#BCEBFF"/>
-<circle class="star-b star-delay-131" cx="1571" cy="1145" r="2.92" fill="#D5BB7A"/>
-<circle class="star-c star-delay-132" cx="3651" cy="615" r="2.80" fill="#BCEBFF"/>
-<circle class="star-a star-delay-133" cx="2294" cy="1268" r="1.09" fill="#BCEBFF"/>
-<circle class="star-b star-delay-134" cx="417" cy="273" r="2.45" fill="#9285FF"/>
-<circle class="star-c star-delay-135" cx="2488" cy="1016" r="1.82" fill="#BCEBFF"/>
-<circle class="star-a star-delay-136" cx="2516" cy="248" r="1.02" fill="#BCEBFF"/>
-<circle class="star-b star-delay-137" cx="1320" cy="808" r="1.25" fill="#BCEBFF"/>
-<circle class="star-c star-delay-138" cx="2351" cy="470" r="1.57" fill="#BCEBFF"/>
-<circle class="star-a star-delay-139" cx="375" cy="1488" r="2.72" fill="#BCEBFF"/>
-<circle class="star-b star-delay-140" cx="2982" cy="867" r="2.32" fill="#BCEBFF"/>
-<circle class="star-c star-delay-141" cx="3499" cy="1007" r="1.00" fill="#9285FF"/>
-<circle class="star-a star-delay-142" cx="1921" cy="1252" r="2.98" fill="#BCEBFF"/>
-<circle class="star-b star-delay-143" cx="725" cy="1209" r="1.99" fill="#BCEBFF"/>
-<circle class="star-c star-delay-144" cx="2554" cy="240" r="1.27" fill="#D5BB7A"/>
-<circle class="star-a star-delay-145" cx="3284" cy="409" r="2.98" fill="#BCEBFF"/>
-<circle class="star-b star-delay-146" cx="3043" cy="1306" r="2.69" fill="#BCEBFF"/>
-<circle class="star-c star-delay-147" cx="2269" cy="778" r="2.13" fill="#BCEBFF"/>
-<circle class="star-a star-delay-148" cx="2274" cy="1058" r="1.35" fill="#9285FF"/>
-<circle class="star-b star-delay-149" cx="2551" cy="1404" r="1.66" fill="#BCEBFF"/>
-<circle class="star-c star-delay-150" cx="749" cy="1586" r="2.57" fill="#BCEBFF"/>
-<circle class="star-a star-delay-151" cx="422" cy="764" r="1.89" fill="#BCEBFF"/>
-<circle class="star-b star-delay-152" cx="1193" cy="248" r="1.18" fill="#BCEBFF"/>
-<circle class="star-c star-delay-153" cx="207" cy="998" r="2.15" fill="#BCEBFF"/>
-<circle class="star-a star-delay-154" cx="3028" cy="1035" r="2.23" fill="#BCEBFF"/>
-<circle class="star-b star-delay-155" cx="2967" cy="768" r="2.29" fill="#9285FF"/>
-<circle class="star-c star-delay-156" cx="175" cy="853" r="1.66" fill="#BCEBFF"/>
-<circle class="star-a star-delay-157" cx="202" cy="1035" r="2.18" fill="#D5BB7A"/>
-<circle class="star-b star-delay-158" cx="560" cy="1073" r="1.11" fill="#BCEBFF"/>
-<circle class="star-c star-delay-159" cx="1252" cy="963" r="1.00" fill="#BCEBFF"/>
-<circle class="star-a star-delay-160" cx="378" cy="580" r="2.78" fill="#BCEBFF"/>
-<circle class="star-b star-delay-161" cx="3250" cy="1256" r="2.91" fill="#BCEBFF"/>
-<circle class="star-c star-delay-162" cx="1508" cy="956" r="2.83" fill="#9285FF"/>
-<circle class="star-a star-delay-163" cx="3008" cy="977" r="1.41" fill="#BCEBFF"/>
-<circle class="star-b star-delay-164" cx="598" cy="430" r="1.21" fill="#BCEBFF"/>
-<circle class="star-c star-delay-165" cx="2453" cy="1509" r="2.12" fill="#BCEBFF"/>
-<circle class="star-a star-delay-166" cx="1027" cy="1178" r="1.36" fill="#BCEBFF"/>
-<circle class="star-b star-delay-167" cx="3464" cy="1058" r="1.28" fill="#BCEBFF"/>
-<circle class="star-c star-delay-168" cx="2216" cy="738" r="2.49" fill="#BCEBFF"/>
-<circle class="star-a star-delay-169" cx="304" cy="821" r="1.19" fill="#9285FF"/>
-<circle class="star-b star-delay-170" cx="881" cy="468" r="1.58" fill="#D5BB7A"/>
-<circle class="star-c star-delay-171" cx="2684" cy="1038" r="1.41" fill="#BCEBFF"/>
-<circle class="star-a star-delay-172" cx="2565" cy="908" r="2.96" fill="#BCEBFF"/>
-<circle class="star-b star-delay-173" cx="695" cy="897" r="2.74" fill="#BCEBFF"/>
-<circle class="star-c star-delay-174" cx="1008" cy="1487" r="2.04" fill="#BCEBFF"/>
-<circle class="star-a star-delay-175" cx="1573" cy="1370" r="2.66" fill="#BCEBFF"/>
-<circle class="star-b star-delay-176" cx="1624" cy="1461" r="2.30" fill="#9285FF"/>
-<circle class="star-c star-delay-177" cx="2389" cy="1049" r="2.71" fill="#BCEBFF"/>
-<circle class="star-a star-delay-178" cx="1026" cy="347" r="2.42" fill="#BCEBFF"/>
-<circle class="star-b star-delay-179" cx="3500" cy="1057" r="2.05" fill="#BCEBFF"/>
-<circle class="star-c star-delay-180" cx="1072" cy="353" r="0.89" fill="#BCEBFF"/>
-<circle class="star-a star-delay-181" cx="3371" cy="1147" r="1.09" fill="#BCEBFF"/>
-<circle class="star-b star-delay-182" cx="139" cy="770" r="2.03" fill="#BCEBFF"/>
-<circle class="star-c star-delay-183" cx="2579" cy="1599" r="1.29" fill="#D5BB7A"/>
-<circle class="star-a star-delay-184" cx="810" cy="943" r="2.31" fill="#BCEBFF"/>
-<circle class="star-b star-delay-185" cx="1175" cy="315" r="0.97" fill="#BCEBFF"/>
-<circle class="star-c star-delay-186" cx="2807" cy="903" r="2.29" fill="#BCEBFF"/>
-<circle class="star-a star-delay-187" cx="1751" cy="1361" r="2.29" fill="#BCEBFF"/>
-<circle class="star-b star-delay-188" cx="2577" cy="636" r="2.28" fill="#BCEBFF"/>
-<circle class="star-c star-delay-189" cx="358" cy="295" r="1.38" fill="#BCEBFF"/>
-<circle class="star-a star-delay-190" cx="2461" cy="1259" r="2.61" fill="#9285FF"/></g>
-<g class="galaxy-spin" opacity=".38" fill="none" stroke="url(#galaxyArm)" stroke-linecap="round">
- <path d="M1980 900C1770 610 1440 630 1390 900C1340 1190 1700 1310 1970 1080C2200 880 2090 600 1840 525C1590 450 1400 650 1350 860" stroke-width="92" opacity=".44"/>
- <path d="M1980 900C2250 1160 2560 1110 2630 865C2690 630 2380 450 2120 620C1870 790 1900 1120 2150 1270C2390 1410 2640 1240 2690 1000" stroke-width="66" opacity=".44"/>
-</g>
-<circle class="galaxy-core" cx="1980" cy="900" r="250" fill="url(#galaxyCore)" filter="url(#wideGlow)"/>
-<g class="planet-light"><circle cx="690" cy="690" r="235" fill="url(#nebulaAurora)" filter="url(#wideGlow)"/><circle cx="690" cy="690" r="92" fill="#49BDE8" opacity=".13" filter="url(#wideGlow)"/><circle cx="690" cy="690" r="28" fill="#DBF7FF" filter="url(#softGlow)"/><circle cx="690" cy="690" r="10" fill="#FFFFFF"/></g>
-<g class="planet">
- <ellipse cx="1980" cy="900" rx="1000" ry="305" transform="rotate(-16 1980 900)" fill="none" stroke="#18535F" stroke-opacity=".20" stroke-width="42"/>
- <ellipse class="phase-accent" cx="1980" cy="900" rx="980" ry="292" transform="rotate(-16 1980 900)" fill="none" stroke="#7A8FFF" stroke-opacity=".42" stroke-width="5" stroke-dasharray="14 38"/>
- <circle id="planetSurface" cx="1980" cy="900" r="725" fill="url(#planetGradient)"/><circle cx="1980" cy="900" r="753" fill="url(#planetAtmosphere)" opacity=".82"/>
- <g clip-path="url(#planetClip)" opacity=".62"><g class="planet-turn">
-  <path d="M1210 510C1510 390 1760 600 2020 490S2540 585 2780 430M1150 815C1430 700 1700 900 2010 800S2530 880 2820 720M1210 1110C1510 980 1770 1190 2080 1080S2510 1150 2760 1010" fill="none" stroke="#B6D7EC" stroke-width="24" opacity=".16"/>
-  <path d="M1320 1390C1640 1240 1850 1450 2130 1360S2510 1380 2670 1300" fill="none" stroke="#030713" stroke-width="56" opacity=".30"/>
-  <circle cx="1640" cy="775" r="104" fill="none" stroke="#D3E5F4" stroke-width="4" opacity=".21"/><circle cx="2250" cy="1080" r="126" fill="none" stroke="#030713" stroke-width="6" opacity=".34"/>
- </g></g>
- <circle cx="1980" cy="900" r="725" fill="none" stroke="#DDF1F6" stroke-opacity=".35" stroke-width="5"/>
- <path d="M1280 430C1490 205 1780 115 2050 210" fill="none" stroke="#B6E9FF" stroke-width="8" opacity=".42"/>
-</g>
-<g class="orbit-ring" fill="none">
- <ellipse cx="1980" cy="900" rx="1470" ry="445" transform="rotate(-16 1980 900)" stroke="url(#voidMetal)" stroke-width="20" opacity=".44"/>
- <ellipse cx="1980" cy="900" rx="1390" ry="415" transform="rotate(-16 1980 900)" stroke="#77A9C5" stroke-width="4" stroke-dasharray="4 28" opacity=".42"/>
- <ellipse cx="1980" cy="900" rx="1260" ry="370" transform="rotate(-16 1980 900)" stroke="url(#energyVoid)" stroke-width="8" stroke-dasharray="46 34" opacity=".62" class="energy-pulse"/>
-</g>
-<g id="void-megastructure">
- <path d="M2270 1120L2370 690L2530 540L2690 700L2750 1115L2650 1200L2500 1170L2400 1230Z" fill="url(#armorBase)" stroke="url(#voidMetal)" stroke-width="12"/>
- <path d="M2380 790L2515 325L2660 790L2580 745L2515 565L2450 750Z" fill="url(#silverMetal)" stroke="#BFEFFF" stroke-opacity=".55" stroke-width="6"/>
- <path d="M2460 820L2515 410L2570 820L2515 730Z" fill="url(#voidMetal)"/>
- <path d="M2335 1030L2150 735L2240 760L2420 1050ZM2630 1050L2860 745L2765 765L2565 1080Z" fill="url(#armorFace)"/>
- <path d="M2440 1090L2515 870L2590 1090L2515 1140Z" fill="#071328" stroke="#8ADFFF" stroke-width="5"/><path d="M2515 875V1130" stroke="#C5EFFF" stroke-width="8" opacity=".72"/>
- <path d="M2210 730L2360 610L2445 785M2810 720L2670 600L2585 785" fill="none" stroke="#D5BB7A" stroke-width="6" opacity=".64"/>
- <path d="M2100 1140L2200 1220L2350 1160M2910 1145L2815 1220L2670 1160" fill="none" stroke="#8AC7DB" stroke-width="8" opacity=".48"/>
- <path d="M2515 480V300M2490 510H2540" stroke="#D5BB7A" stroke-width="7" opacity=".85"/><circle cx="2515" cy="870" r="105" fill="none" stroke="#74DAF4" stroke-width="5" opacity=".64"/>
-</g>
-<g id="orbital-cathedral" opacity=".88">
- <path d="M1000 1180L1100 1010L1190 1170L1280 930L1390 1190L1510 995L1610 1190" fill="none" stroke="url(#voidMetal)" stroke-width="20" stroke-linejoin="round"/>
- <path d="M1010 1230H1650M1115 1080H1550" stroke="#8CC8DA" stroke-width="6" opacity=".58"/>
- <path d="M1170 1010V1290M1320 920V1285M1480 990V1280" stroke="#D5BB7A" stroke-width="7" opacity=".44"/>
- <path d="M1160 1300L1320 1180L1480 1300L1630 1180" fill="none" stroke="#1D4264" stroke-width="16"/>
- <g fill="#BDEFFF" filter="url(#softGlow)"><circle cx="1170" cy="1160" r="13"/><circle cx="1320" cy="1050" r="14"/><circle cx="1480" cy="1130" r="12"/></g>
-</g>
-<g class="ship-glide" fill="none" stroke-linejoin="round">
- <path d="M1160 530L1290 480L1430 520L1310 560L1210 555Z" fill="url(#silverMetal)" stroke="#8BD8F0" stroke-width="5"/>
- <path d="M1240 520L1320 503L1375 522L1310 540Z" fill="#07162E" stroke="#A7E9FF" stroke-width="4"/>
- <path d="M1170 548L1050 595L1230 564" stroke="#66D8F4" stroke-width="5" class="energy-pulse"/>
- <path d="M2860 410L2960 375L3080 410L2980 448Z" fill="url(#armorFace)" stroke="#A7DFF1" stroke-width="4"/>
- <path d="M2940 410L2990 394L3030 410L2980 426Z" fill="#081932"/>
-</g>
-<g class="comet" fill="none"><path d="M3060 330L3430 175" stroke="url(#cometTail)" stroke-width="8" stroke-linecap="round"/><circle cx="3430" cy="175" r="9" fill="#FFFFFF" filter="url(#softGlow)"/></g>
-<g class="dust-a" fill="#B5E9FF"><circle cx="520" cy="1270" r="3"/><circle cx="835" cy="450" r="2"/><circle cx="1720" cy="390" r="2"/><circle cx="3140" cy="1060" r="3"/><circle cx="3380" cy="770" r="2"/></g>
-<g class="dust-b" fill="#9285FF"><circle cx="970" cy="770" r="3"/><circle cx="1490" cy="280" r="2"/><circle cx="2790" cy="620" r="3"/><circle cx="3000" cy="1350" r="2"/><circle cx="1770" cy="1400" r="3"/></g>
-<g id="cockpit-glass" opacity=".92">
- <path d="M360 250C790 120 1280 105 1900 110C2560 105 3090 125 3480 260L3630 1520C3050 1640 2700 1690 1920 1700C1100 1690 670 1630 210 1510Z" fill="url(#glass)" opacity=".50" stroke="#A9E9FF" stroke-opacity=".16" stroke-width="5"/>
- <path d="M520 330C1050 205 1500 205 1900 208C2360 200 2870 220 3300 335" fill="none" stroke="#C7F4FF" stroke-opacity=".14" stroke-width="4"/>
- <path class="console-scan" d="M520 460H3310" stroke="#9DEBFF" stroke-width="2" stroke-dasharray="3 24"/>
-</g>
-<g id="flight-hud" fill="none" stroke="#85DDF6" stroke-opacity=".60">
- <circle cx="1980" cy="900" r="225" stroke-width="3" stroke-dasharray="5 17"/><circle cx="1980" cy="900" r="196" stroke-width="2" stroke-dasharray="68 20 9 20"/>
- <path d="M1980 615V700M1980 1100V1185M1695 900H1785M2175 900H2265M1740 655L1810 725M2220 655L2150 725M1740 1145L1810 1075M2220 1145L2150 1075" stroke-width="4"/>
- <path d="M1920 900H2040M1980 840V960" stroke-width="2"/><circle cx="1980" cy="900" r="13" fill="#A8ECFF" stroke="none" filter="url(#softGlow)"/>
-</g>
-<rect id="phase-wash" x="380" y="270" width="3080" height="1320" fill="#7A8FFF" opacity=".025" rx="220"/>
-<path class="hud-sweep" d="M1020 490V1450" stroke="url(#energyVoid)" stroke-width="10" opacity=".28"/>
-<g class="hud-copy" font-family="Consolas,monospace" font-size="25" letter-spacing="4" fill="#C5DDEC" opacity=".83">
- <text x="520" y="395">NAV / ORIGIN SYSTEM</text><text x="520" y="435" font-size="17" fill="#7C9AB3">FLIGHT VECTOR LOCKED</text>
- <text x="2990" y="395">SECTOR / 07</text><text x="2990" y="435" font-size="17" fill="#7C9AB3">VOID FRONTIER</text>
- <text x="1790" y="555" font-size="20" letter-spacing="6" fill="#D5BB7A">ORBITAL CATHEDRAL</text><text x="1815" y="590" font-size="16" letter-spacing="4" fill="#8CC7DC">DISTANCE 04.2 AU</text>
-</g>
-<g id="voidship">
- <path d="M0 0H3840V220C3350 140 3040 165 2730 235L2470 285H1370L1110 235C800 165 470 140 0 220Z" fill="url(#armorBase)" stroke="#51758F" stroke-width="8"/>
- <path d="M0 0H3840V82C3290 55 3040 78 2780 145L2500 198H1340L1060 145C780 78 510 55 0 82Z" fill="url(#voidMetal)" opacity=".66"/>
- <path d="M1100 235L1370 285H2470L2740 235" fill="none" stroke="url(#armorEdge)" stroke-width="12"/>
- <path d="M0 0L400 110L590 420L510 1040L640 1670L0 1860Z" fill="url(#armorBase)" stroke="url(#voidMetal)" stroke-width="14"/><path d="M0 0L260 60L440 390L360 1010L500 1620L0 1750Z" fill="url(#armorFace)" opacity=".62"/>
- <path d="M3840 0L3440 110L3250 420L3330 1040L3200 1670L3840 1860Z" fill="url(#armorBase)" stroke="url(#voidMetal)" stroke-width="14"/><path d="M3840 0L3580 60L3400 390L3480 1010L3340 1620L3840 1750Z" fill="url(#armorFace)" opacity=".62"/>
- <path d="M0 1685C420 1580 740 1625 1080 1750L1450 1925H2390L2760 1750C3110 1620 3430 1580 3840 1685V2160H0Z" fill="url(#armorBase)" stroke="#607D9B" stroke-width="12"/>
- <path d="M0 1760C430 1650 740 1700 1040 1810L1430 1980H2410L2800 1810C3100 1700 3410 1650 3840 1760" fill="none" stroke="url(#armorEdge)" stroke-width="11"/>
- <path d="M1430 1925L1510 1828H2330L2410 1925" fill="#0B1930" stroke="#7094B2" stroke-width="7"/><path d="M1530 1852H2310V1940H1530Z" fill="url(#consoleGlass)" stroke="#3B86A6" stroke-width="4"/>
- <path class="console-scan" d="M1560 1872H2280" stroke="#7CE8FF" stroke-width="3"/>
- <text x="1920" y="1822" fill="#D5BB7A" font-family="Consolas,monospace" font-size="20" text-anchor="middle" letter-spacing="6">TENNO FLIGHT / ORBITAL APPROACH</text>
- <text x="1920" y="1908" fill="#C4E7F5" font-family="Consolas,monospace" font-size="24" text-anchor="middle" letter-spacing="5">VOID DRIVE / STABLE</text>
- <text x="1920" y="1946" fill="#6BA8C2" font-family="Consolas,monospace" font-size="14" text-anchor="middle" letter-spacing="4">NAVIGATION ARRAY ONLINE</text>
- <circle class="cockpit-light" cx="1900" cy="1580" r="18" fill="#7A8FFF" filter="url(#softGlow)"/><circle cx="1900" cy="1580" r="6" fill="#E9FBFF"/>
- <g id="nodejs-runtime">
-  <path d="M390 1870L435 1844L480 1870V1922L435 1948L390 1922Z" fill="#071609" stroke="url(#nodeGreen)" stroke-width="6"/>
-  <path class="node-pulse" d="M435 1860L466 1878V1913L435 1931L404 1913V1878Z" fill="none" stroke="#8CC84B" stroke-width="4"/>
-  <text x="520" y="1880" fill="#A9D979" font-family="Consolas,monospace" font-size="23" letter-spacing="2">NODE.JS</text>
-  <text x="520" y="1920" fill="#8CC84B" font-family="Consolas,monospace" font-size="15" letter-spacing="3">LOCAL SYSTEMS / ONLINE</text>
-  <text x="520" y="1955" fill="#91A8BE" font-family="Consolas,monospace" font-size="12" letter-spacing="2">BUILD · PREVIEW · VALIDATE</text>
+<rect width="3840" height="2160" fill="#060B10"/>
+<rect width="3840" height="2160" fill="url(#interiorBase)"/>
+<!-- Exterior atmosphere viewed through the canopy. -->
+<g id="cockpit-glass">
+ <g clip-path="url(#canopyClip)">
+  <rect x="380" y="270" width="3060" height="930" fill="url(#canopySky)"/>
+  <ellipse class="atmosphere-glow" cx="1310" cy="650" rx="1250" ry="730" fill="url(#sunHaze)"/>
+  <ellipse class="atmosphere-glow" cx="2620" cy="690" rx="1130" ry="700" fill="url(#blueHaze)"/>
+  <path class="cloud-bank-a" d="M330 780C560 690 710 730 880 670C1050 612 1180 698 1350 658C1550 610 1710 745 1885 683C2110 604 2280 702 2470 640C2670 574 2830 700 3030 640C3220 584 3380 670 3540 638V1085H280Z" fill="url(#cloudLight)" opacity=".74"/>
+  <path class="cloud-bank-b" d="M400 885C650 805 830 850 1040 800C1250 750 1470 865 1680 820C1920 770 2120 880 2330 820C2550 755 2790 850 2990 796C3190 744 3350 820 3510 798V1130H350Z" fill="#D6E4D9" opacity=".34"/>
+  <path d="M430 1015Q880 930 1280 1000T2120 978T2980 965T3420 1020V1180H420Z" fill="#496E76" opacity=".34"/>
+  <path d="M510 1085Q920 1028 1350 1082T2200 1050T3070 1056T3400 1090" fill="none" stroke="#E9E0C9" stroke-opacity=".44" stroke-width="15"/>
+  <g id="starfield" opacity=".72"><circle class="star-b star-delay-001" cx="787" cy="443" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-002" cx="924" cy="526" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-003" cx="1061" cy="609" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-004" cx="1198" cy="692" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-005" cx="1335" cy="775" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-006" cx="1472" cy="858" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-007" cx="1609" cy="941" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-008" cx="1746" cy="374" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-009" cx="1883" cy="457" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-010" cx="2020" cy="540" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-011" cx="2157" cy="623" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-012" cx="2294" cy="706" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-013" cx="2431" cy="789" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-014" cx="2568" cy="872" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-015" cx="2705" cy="955" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-016" cx="2842" cy="388" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-017" cx="2979" cy="471" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-018" cx="3116" cy="554" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-019" cx="3253" cy="637" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-020" cx="730" cy="720" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-021" cx="867" cy="803" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-022" cx="1004" cy="886" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-023" cx="1141" cy="969" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-024" cx="1278" cy="402" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-025" cx="1415" cy="485" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-026" cx="1552" cy="568" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-027" cx="1689" cy="651" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-028" cx="1826" cy="734" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-029" cx="1963" cy="817" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-030" cx="2100" cy="900" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-031" cx="2237" cy="983" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-032" cx="2374" cy="416" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-033" cx="2511" cy="499" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-034" cx="2648" cy="582" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-035" cx="2785" cy="665" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-036" cx="2922" cy="748" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-037" cx="3059" cy="831" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-038" cx="3196" cy="914" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-039" cx="673" cy="997" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-040" cx="810" cy="430" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-041" cx="947" cy="513" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-042" cx="1084" cy="596" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-043" cx="1221" cy="679" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-044" cx="1358" cy="762" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-045" cx="1495" cy="845" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-046" cx="1632" cy="928" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-047" cx="1769" cy="361" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-048" cx="1906" cy="444" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-049" cx="2043" cy="527" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-050" cx="2180" cy="610" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-051" cx="2317" cy="693" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-052" cx="2454" cy="776" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-053" cx="2591" cy="859" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-054" cx="2728" cy="942" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-055" cx="2865" cy="375" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-056" cx="3002" cy="458" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-057" cx="3139" cy="541" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-058" cx="3276" cy="624" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-059" cx="753" cy="707" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-060" cx="890" cy="790" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-061" cx="1027" cy="873" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-062" cx="1164" cy="956" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-063" cx="1301" cy="389" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-064" cx="1438" cy="472" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-065" cx="1575" cy="555" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-066" cx="1712" cy="638" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-067" cx="1849" cy="721" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-068" cx="1986" cy="804" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-069" cx="2123" cy="887" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-070" cx="2260" cy="970" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-071" cx="2397" cy="403" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-072" cx="2534" cy="486" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-073" cx="2671" cy="569" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-074" cx="2808" cy="652" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-075" cx="2945" cy="735" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-076" cx="3082" cy="818" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-077" cx="3219" cy="901" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-078" cx="696" cy="984" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-079" cx="833" cy="417" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-080" cx="970" cy="500" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-081" cx="1107" cy="583" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-082" cx="1244" cy="666" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-083" cx="1381" cy="749" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-084" cx="1518" cy="832" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-085" cx="1655" cy="915" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-086" cx="1792" cy="998" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-087" cx="1929" cy="431" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-088" cx="2066" cy="514" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-089" cx="2203" cy="597" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-090" cx="2340" cy="680" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-091" cx="2477" cy="763" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-092" cx="2614" cy="846" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-093" cx="2751" cy="929" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-094" cx="2888" cy="362" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-095" cx="3025" cy="445" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-096" cx="3162" cy="528" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-097" cx="3299" cy="611" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-098" cx="776" cy="694" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-099" cx="913" cy="777" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-100" cx="1050" cy="860" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-101" cx="1187" cy="943" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-102" cx="1324" cy="376" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-103" cx="1461" cy="459" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-104" cx="1598" cy="542" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-105" cx="1735" cy="625" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-106" cx="1872" cy="708" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-107" cx="2009" cy="791" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-108" cx="2146" cy="874" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-109" cx="2283" cy="957" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-110" cx="2420" cy="390" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-111" cx="2557" cy="473" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-112" cx="2694" cy="556" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-113" cx="2831" cy="639" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-114" cx="2968" cy="722" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-115" cx="3105" cy="805" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-116" cx="3242" cy="888" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-117" cx="719" cy="971" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-118" cx="856" cy="404" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-119" cx="993" cy="487" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-120" cx="1130" cy="570" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-121" cx="1267" cy="653" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-122" cx="1404" cy="736" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-123" cx="1541" cy="819" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-124" cx="1678" cy="902" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-125" cx="1815" cy="985" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-126" cx="1952" cy="418" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-127" cx="2089" cy="501" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-128" cx="2226" cy="584" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-129" cx="2363" cy="667" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-130" cx="2500" cy="750" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-131" cx="2637" cy="833" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-132" cx="2774" cy="916" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-133" cx="2911" cy="999" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-134" cx="3048" cy="432" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-135" cx="3185" cy="515" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-136" cx="662" cy="598" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-137" cx="799" cy="681" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-138" cx="936" cy="764" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-139" cx="1073" cy="847" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-140" cx="1210" cy="930" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-141" cx="1347" cy="363" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-142" cx="1484" cy="446" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-143" cx="1621" cy="529" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-144" cx="1758" cy="612" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-145" cx="1895" cy="695" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-146" cx="2032" cy="778" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-147" cx="2169" cy="861" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-148" cx="2306" cy="944" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-149" cx="2443" cy="377" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-150" cx="2580" cy="460" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-151" cx="2717" cy="543" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-152" cx="2854" cy="626" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-153" cx="2991" cy="709" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-154" cx="3128" cy="792" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-155" cx="3265" cy="875" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-156" cx="742" cy="958" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-157" cx="879" cy="391" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-158" cx="1016" cy="474" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-159" cx="1153" cy="557" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-160" cx="1290" cy="640" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-161" cx="1427" cy="723" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-162" cx="1564" cy="806" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-163" cx="1701" cy="889" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-164" cx="1838" cy="972" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-165" cx="1975" cy="405" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-166" cx="2112" cy="488" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-167" cx="2249" cy="571" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-168" cx="2386" cy="654" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-169" cx="2523" cy="737" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-170" cx="2660" cy="820" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-171" cx="2797" cy="903" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-172" cx="2934" cy="986" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-173" cx="3071" cy="419" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-174" cx="3208" cy="502" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-175" cx="685" cy="585" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-176" cx="822" cy="668" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-177" cx="959" cy="751" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-178" cx="1096" cy="834" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-c star-delay-179" cx="1233" cy="917" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-a star-delay-180" cx="1370" cy="1000" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-b star-delay-181" cx="1507" cy="433" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-c star-delay-182" cx="1644" cy="516" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-a star-delay-183" cx="1781" cy="599" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-b star-delay-184" cx="1918" cy="682" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-c star-delay-185" cx="2055" cy="765" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-a star-delay-186" cx="2192" cy="848" r="4.2" fill="#F4F4E8" opacity="0.22"/>
+<circle class="star-b star-delay-187" cx="2329" cy="931" r="5.2" fill="#F4F4E8" opacity="0.13"/>
+<circle class="star-c star-delay-188" cx="2466" cy="364" r="2.5" fill="#F4F4E8" opacity="0.1"/>
+<circle class="star-a star-delay-189" cx="2603" cy="447" r="3.5" fill="#F4F4E8" opacity="0.16"/>
+<circle class="star-b star-delay-190" cx="2740" cy="530" r="4.2" fill="#F4F4E8" opacity="0.22"/></g>
+  <g class="distant-traffic" fill="none" stroke-linecap="round">
+   <path d="M1090 700L1165 676L1215 697L1165 706Z" fill="#273A43" stroke="#D3E5E3" stroke-width="5"/>
+   <path d="M1120 695L1160 685L1190 695" stroke="#C9E9F0" stroke-width="5"/>
+   <path d="M2630 566L2720 544L2792 565L2720 578Z" fill="#344950" stroke="#D9E7E1" stroke-width="5"/>
+   <path d="M2680 561L2722 550L2765 563" stroke="#A8D9E4" stroke-width="5"/>
+  </g>
+  <path class="glass-sweep" d="M650 320L1040 320L2200 1170H1900Z" fill="url(#glassSheen)"/>
  </g>
- <g id="pilot-controls">
-  <path d="M1120 2010L1260 1960H1430L1510 2020L1460 2125H1080Z" fill="url(#consoleGlass)" stroke="#507A9B" stroke-width="6"/><circle cx="1250" cy="2050" r="48" fill="#0A1930" stroke="#6FCFEA" stroke-width="5"/><circle cx="1250" cy="2050" r="20" fill="none" stroke="#D5BB7A" stroke-width="4"/>
-  <path d="M1250 1988V2014M1250 2086V2110M1188 2050H1214M1286 2050H1312" stroke="#81DFF4" stroke-width="4"/><path d="M1340 2028H1430M1340 2056H1410M1340 2084H1450" stroke="#7894AE" stroke-width="5" stroke-linecap="round"/>
-  <path d="M2420 2020L2500 1960H2680L2820 2010L2860 2125H2380Z" fill="url(#consoleGlass)" stroke="#507A9B" stroke-width="6"/><circle cx="2710" cy="2050" r="48" fill="#0A1930" stroke="#6FCFEA" stroke-width="5"/><circle cx="2710" cy="2050" r="20" fill="none" stroke="#D5BB7A" stroke-width="4"/>
-  <path d="M2710 1988V2014M2710 2086V2110M2648 2050H2674M2746 2050H2772" stroke="#81DFF4" stroke-width="4"/><path d="M2460 2028H2570M2460 2056H2550M2460 2084H2570" stroke="#7894AE" stroke-width="5" stroke-linecap="round"/>
- </g>
- <g id="left-console">
-  <path d="M140 1835L315 1788H1020L1075 1840V1980H195L140 1935Z" fill="url(#consoleGlass)" stroke="#3B668A" stroke-width="5"/>
-  <text x="230" y="1815" fill="#6F9FC0" font-family="Consolas,monospace" font-size="16" letter-spacing="3">FLIGHT STATUS / NODE BRIDGE</text>
-  <path d="M240 1860H355M240 1885H440M240 1910H380M700 1855H990M700 1880H950M700 1905H985" stroke="#3B7193" stroke-width="5" stroke-linecap="round"/>
-  <circle class="cockpit-light" cx="1010" cy="1860" r="9" fill="#42CFEA"/><circle cx="1010" cy="1895" r="9" fill="#D5BB7A" opacity=".78"/><circle cx="1010" cy="1930" r="9" fill="#8CC84B" opacity=".88"/>
- </g>
- <g id="right-console">
-  <path d="M2765 1840L2820 1788H3525L3700 1835V1935L3645 1980H2765Z" fill="url(#consoleGlass)" stroke="#3B668A" stroke-width="5"/>
-  <text x="2860" y="1815" fill="#6F9FC0" font-family="Consolas,monospace" font-size="16" letter-spacing="3">ORBITAL ROUTE / TACTICAL</text>
-  <path d="M2870 1860H3000M2870 1885H3100M2870 1910H3000" stroke="#3B7193" stroke-width="5" stroke-linecap="round"/>
-  <path d="M3200 1855L3300 1835L3410 1860L3500 1838M3200 1902L3300 1880L3410 1900L3500 1880" fill="none" stroke="#42CFEA" stroke-width="5"/>
-  <circle class="cockpit-light" cx="3570" cy="1860" r="9" fill="#42CFEA"/><circle cx="3570" cy="1895" r="9" fill="#D5BB7A" opacity=".78"/><circle cx="3570" cy="1930" r="9" fill="#8CC84B" opacity=".88"/>
- </g>
- <path d="M0 2130H3840M600 2160L710 2070H1070L1120 2160M2720 2160L2770 2070H3130L3240 2160" fill="none" stroke="url(#armorEdge)" stroke-width="9"/>
- <text x="110" y="2090" fill="#617E9A" font-family="Consolas,monospace" font-size="16" letter-spacing="3">ORIGIN / FLIGHT DECK 01</text>
- <text x="3730" y="2090" fill="#617E9A" font-family="Consolas,monospace" font-size="16" text-anchor="end" letter-spacing="3">FLASH / PILOT VIEW</text>
+ <!-- Canopy glass seams and thick structural mullions. -->
+ <path d="M600 455Q1120 296 1908 314Q2704 296 3240 470L3412 1113Q1920 1038 428 1113Z" fill="none" stroke="#171F20" stroke-width="76" stroke-linejoin="round"/>
+ <path d="M600 455Q1120 296 1908 314Q2704 296 3240 470L3412 1113Q1920 1038 428 1113Z" fill="none" stroke="#7D8175" stroke-opacity=".62" stroke-width="19"/>
+ <path d="M1908 314L1918 1055M605 455L1730 1004M3240 470L2122 1000M430 900Q1920 830 3410 900" fill="none" stroke="#202827" stroke-width="42" stroke-linecap="round"/>
+ <path d="M1908 314L1918 1055M605 455L1730 1004M3240 470L2122 1000M430 900Q1920 830 3410 900" fill="none" stroke="#9D9F91" stroke-opacity=".44" stroke-width="8"/>
+ <path d="M700 500L1720 955M3150 515L2135 960" fill="none" stroke="#D8D4C1" stroke-opacity=".14" stroke-width="7"/>
+ <path d="M730 420Q1890 250 3130 445" fill="none" stroke="#D6D0BC" stroke-opacity=".48" stroke-width="10"/>
+ <path class="deck-light" d="M520 1090Q1920 1005 3320 1090" fill="none" stroke="#C7B58A" stroke-width="13"/>
 </g>
-<g id="cockpit-frame-glints" fill="none" stroke="#8EE5FF" stroke-opacity=".68"><path d="M0 220C520 118 860 132 1110 220M3840 220C3320 118 2980 132 2730 220" stroke-width="4"/><path d="M480 340L585 460L510 1000M3360 340L3255 460L3330 1000" stroke-width="3" opacity=".46"/><path d="M80 1685L400 1618L640 1660M3760 1685L3440 1618L3200 1660" stroke-width="5" opacity=".55"/></g>
+<!-- Upper roof and overhead systems. -->
+<g id="upper-cockpit">
+ <path d="M0 0H3840V260Q3620 302 3470 430L3260 500Q2740 324 2300 282L2140 0H1710L1540 286Q1050 314 560 510L320 435Q170 295 0 245Z" fill="#101819"/>
+ <path d="M0 0H3840V155Q3440 210 3230 340L3020 380Q2550 224 2200 202H1640Q1210 218 770 375L560 340Q280 196 0 155Z" fill="url(#armor)"/>
+ <path d="M0 192Q360 268 570 440L720 518M3840 192Q3480 268 3270 440L3120 518" fill="none" stroke="#717468" stroke-width="34" opacity=".5"/>
+ <path d="M0 244Q330 298 535 450M3840 244Q3510 298 3305 450" fill="none" stroke="#0A1014" stroke-width="74"/>
+ <path d="M150 76L620 212L760 302L615 320L190 205Z M3690 76L3220 212L3080 302L3225 320L3650 205Z" fill="#353A34" stroke="#111A1D" stroke-width="24"/>
+ <path d="M310 92L590 190L642 230L510 226L276 158Z M3530 92L3250 190L3198 230L3330 226L3564 158Z" fill="#080F13"/>
+ <path d="M1560 0L1725 0L1815 295L1692 365L1570 266Z" fill="#090F13" stroke="#5B625A" stroke-width="18"/>
+ <path d="M2278 0L2115 0L2025 295L2148 365L2270 266Z" fill="#090F13" stroke="#5B625A" stroke-width="18"/>
+ <path d="M1664 0H2180L2142 284Q1920 375 1698 284Z" fill="url(#ivoryMetal)" stroke="#0B1215" stroke-width="30"/>
+ <path d="M1780 0H2070L2050 210Q1920 278 1800 210Z" fill="#0A141B" stroke="#68746F" stroke-width="16"/>
+ <path d="M1835 76H2005L1992 152H1848Z" fill="#7DA9B3" opacity=".48"/>
+ <path class="panel-light" d="M1860 83H1980" stroke="#9DEBFF" stroke-width="12" stroke-linecap="round"/>
+ <path d="M126 35L275 84M3520 35L3669 84M470 275L585 322M3255 322L3370 275" stroke="#7BA3B2" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+ <g fill="#4B8CB8" class="panel-light"><circle cx="170" cy="86" r="13"/><circle cx="214" cy="102" r="8"/><circle cx="3670" cy="86" r="13"/><circle cx="3626" cy="102" r="8"/></g>
+</g>
+<!-- Flight deck floor, warm metallic plates and perspective seams. -->
+<g id="flight-deck">
+ <path d="M0 1100Q1900 1010 3840 1100V2160H0Z" fill="#242923"/>
+ <path d="M0 1170Q1920 1050 3840 1170V2160H0Z" fill="url(#interiorBase)"/>
+ <path d="M0 1130Q1920 1032 3840 1130L3840 1330Q1920 1190 0 1330Z" fill="#4A4D41" opacity=".88"/>
+ <path d="M0 1318L1280 1210L1710 1220L1030 2160H0Z" fill="#3C413A"/>
+ <path d="M3840 1318L2560 1210L2130 1220L2810 2160H3840Z" fill="#3B403B"/>
+ <path d="M1040 2160L1620 1218M2800 2160L2220 1218M0 1600L1470 1320M3840 1600L2370 1320" fill="none" stroke="url(#goldTrim)" stroke-width="26"/>
+ <path d="M0 1680L1460 1370M3840 1680L2380 1370" fill="none" stroke="#10191B" stroke-width="28"/>
+ <path d="M500 2160L1320 1310M3340 2160L2520 1310" fill="none" stroke="#A5A18B" stroke-opacity=".26" stroke-width="8"/>
+ <path d="M0 1450H1190M2650 1450H3840M0 1860H890M2950 1860H3840" stroke="#131B1D" stroke-width="18" opacity=".75"/>
+ <path d="M0 1434H1180M2660 1434H3840" stroke="#B9A77C" stroke-width="8" opacity=".52"/>
+ <path d="M180 1900L760 1835L1090 1900M3660 1900L3080 1835L2750 1900" fill="none" stroke="#778075" stroke-width="11" opacity=".4"/>
+ <path d="M0 2140H3840" stroke="#070C10" stroke-width="40"/>
+</g>
+<!-- Main central helm / navigation table. -->
+<g id="central-helm" filter="url(#shadow)">
+ <ellipse cx="1920" cy="1375" rx="780" ry="260" fill="#070C10" opacity=".74"/>
+ <ellipse cx="1920" cy="1338" rx="720" ry="230" fill="url(#consoleMetal)" stroke="#121A1B" stroke-width="54"/>
+ <ellipse cx="1920" cy="1310" rx="650" ry="190" fill="#797968" stroke="url(#goldTrim)" stroke-width="32"/>
+ <ellipse cx="1920" cy="1295" rx="556" ry="146" fill="#BBB49B" stroke="#393D36" stroke-width="30"/>
+ <ellipse cx="1920" cy="1284" rx="442" ry="106" fill="#D1C7A9" opacity=".72"/>
+ <ellipse cx="1920" cy="1275" rx="356" ry="82" fill="#8A8B79" stroke="#232D2D" stroke-width="24"/>
+ <ellipse cx="1920" cy="1265" rx="270" ry="54" fill="#3A4140" stroke="#D0B980" stroke-width="14"/>
+ <g class="flight-dial" fill="none" stroke="#E1D2A8" stroke-linecap="round">
+  <path d="M1920 1190V1240M1920 1330V1380M1810 1285H1860M1980 1285H2030" stroke-width="12"/>
+  <circle cx="1920" cy="1285" r="305" stroke-width="8" stroke-dasharray="7 34" opacity=".56"/>
+ </g>
+ <circle class="deck-light" cx="1920" cy="1285" r="28" fill="#D6C18F" filter="url(#softGlow)"/>
+</g>
+<g id="helm-console">
+ <path d="M1530 1125L1620 1078H2220L2310 1125L2270 1212H1570Z" fill="#1C282C" stroke="#6D756B" stroke-width="24"/>
+ <path d="M1640 1100H2200L2240 1156H1600Z" fill="#09141D" stroke="#9C9C86" stroke-width="10"/>
+ <path d="M1690 1120H1780M1820 1120H1920M1960 1120H2080M2120 1120H2180" stroke="#69CBE8" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+ <g fill="#B5A579"><circle cx="1645" cy="1158" r="10"/><circle cx="2192" cy="1158" r="10"/></g>
+ <path d="M1710 1170L1742 1155L1774 1170M2065 1170L2097 1155L2129 1170" fill="none" stroke="#D8E9E5" stroke-width="8"/>
+</g>
+<!-- First-person armored pilot in the left foreground. -->
+<g id="pilot-frame" filter="url(#shadow)">
+ <path d="M160 2160L120 1360Q152 1055 340 880L410 766L360 650Q284 466 404 315Q544 138 726 300Q883 439 854 665L813 812L950 930Q1088 1050 1120 1290L1160 2160Z" fill="#050A0E" opacity=".9"/>
+ <!-- Backpack and left shoulder silhouette -->
+ <path d="M160 1190Q120 925 246 752Q360 630 520 720L540 950L400 1370L260 1600Z" fill="url(#armor)" stroke="#0A1116" stroke-width="36"/>
+ <path d="M170 1000Q230 770 382 720L500 815L430 1100L238 1260Z" fill="#182326" stroke="#5E6660" stroke-width="18"/>
+ <path d="M270 820L410 754L455 828L370 1010L220 1120Z" fill="#090F14"/>
+ <path d="M246 1088L365 994L420 1050L334 1190L206 1260Z" fill="none" stroke="#8A9182" stroke-opacity=".38" stroke-width="15"/>
+ <!-- Main torso, angled as the pilot looks toward the canopy -->
+ <path d="M420 760Q570 670 765 770L930 960Q1038 1150 996 1430L1088 2160H250L270 1460Q248 1110 350 920Z" fill="url(#armor)" stroke="#080E13" stroke-width="44"/>
+ <path d="M442 826Q574 740 725 823L865 1006L822 1210L600 1300L390 1120Z" fill="#222C2D" stroke="#687069" stroke-width="17"/>
+ <path d="M440 860L560 806L690 842L746 970L658 1072L456 1024L376 935Z" fill="#111A1E"/>
+ <path d="M478 1012L610 1080L770 1026L838 1178L747 1344L506 1318L390 1160Z" fill="#0A1217" stroke="#59635F" stroke-width="18"/>
+ <path d="M500 1115L620 1150L740 1100L790 1208L718 1282L548 1270Z" fill="#2A3331"/>
+ <path d="M548 1335L776 1320L882 1480L795 1668L512 1608L390 1448Z" fill="#131C20" stroke="#626A60" stroke-width="16"/>
+ <path d="M540 1410L710 1394L804 1490L724 1570L548 1544L460 1466Z" fill="#080E13"/>
+ <path d="M380 1650L580 1605L750 1695L720 1920L520 2050L320 1940Z" fill="#202A2A" stroke="#60665C" stroke-width="17"/>
+ <path d="M440 1700L565 1668L655 1726L610 1842L460 1880L360 1805Z" fill="#090F13"/>
+ <path d="M715 1710L860 1680L1000 1830L1060 2160H760L660 1930Z" fill="#0D171C" stroke="#56615B" stroke-width="18"/>
+ <!-- Shoulder armor and segmented plates -->
+ <path d="M315 850Q390 738 558 738Q650 760 695 890L622 1090Q468 1120 320 1038L250 938Z" fill="url(#armorEdge)" stroke="#080E12" stroke-width="28"/>
+ <path d="M328 858Q420 780 552 795L622 900L550 1000L350 982L285 918Z" fill="#1B2527"/>
+ <path d="M335 1002L506 1028L584 1090L500 1150L334 1106Z" fill="#090F14"/>
+ <path d="M590 860L700 910L760 1032L684 1120L594 1068Z" fill="#37403C" stroke="#11191D" stroke-width="18"/>
+ <path d="M360 1200L472 1265L438 1395L332 1358Z M774 1250L866 1315L840 1430L744 1380Z" fill="#3C4640" stroke="#11191C" stroke-width="16"/>
+ <!-- Helmet shell, neck and jaw plates -->
+ <path d="M394 754Q284 644 323 485Q357 308 504 243Q650 181 766 314Q892 462 816 669L770 798L652 872L492 832Z" fill="url(#helmet)" stroke="#080D11" stroke-width="36"/>
+ <path d="M370 520Q400 328 545 280Q672 256 766 382L817 537L752 705L615 790L472 708Z" fill="#111A20" stroke="#4E5752" stroke-width="18"/>
+ <path d="M420 438Q500 342 632 345Q725 354 772 444L755 572L665 675L520 656L423 568Z" fill="#0A1218"/>
+ <path d="M739 390Q832 460 805 652L752 772L696 704L725 566Z" fill="#27302D" stroke="#72786D" stroke-width="17"/>
+ <path d="M777 436Q837 515 790 704L762 767L739 690L763 548Z" fill="url(#visor)" class="visor-light" filter="url(#softGlow)"/>
+ <path d="M756 468Q788 548 766 671" fill="none" stroke="#FFF4C7" stroke-width="18" stroke-linecap="round" opacity=".86"/>
+ <path d="M445 337L520 280L628 268L716 330L653 386L522 394Z" fill="#39413B" opacity=".68"/>
+ <path d="M420 698L530 770L665 782L734 734L688 834L566 880L452 822Z" fill="#131C20" stroke="#69716A" stroke-width="16"/>
+ <path d="M510 810L614 845L700 810L738 876L680 940L540 916L470 863Z" fill="#070D11"/>
+ <path d="M462 875L535 920L660 918" fill="none" stroke="#798176" stroke-width="13" opacity=".6"/>
+ <path d="M650 884L714 948L760 1064L700 1130L638 1050Z" fill="#111A1D" stroke="#4C5855" stroke-width="15"/>
+ <!-- Armor inlays, tiny luminous pins and etched seams -->
+ <g fill="none" stroke="#899087" stroke-width="10" opacity=".52">
+  <path d="M395 958L460 1020L510 1024M425 1230L540 1308L720 1300M420 1460L515 1528L710 1536M318 1810L440 1880L570 1848"/>
+  <path d="M520 470L575 436L646 448M528 540L624 564L690 540M540 610L650 635"/>
+ </g>
+ <g class="suit-glow" fill="#4EAEEC" filter="url(#softGlow)">
+  <circle cx="412" cy="760" r="12"/><circle cx="310" cy="1015" r="11"/><circle cx="575" cy="1175" r="9"/><circle cx="830" cy="1435" r="10"/><circle cx="468" cy="1672" r="11"/><circle cx="680" cy="1840" r="9"/>
+  <circle cx="520" cy="392" r="8"/><circle cx="690" cy="340" r="7"/>
+ </g>
+ <g fill="none" stroke="#D5C9A6" stroke-width="8" opacity=".68"><path d="M350 940L470 1005M470 1164L615 1210M380 1500L512 1570M590 1650L710 1702"/></g>
+ <!-- left edge shoulder plate catches canopy light -->
+ <path d="M268 892Q318 760 420 735" fill="none" stroke="#D6C9A3" stroke-width="11" opacity=".34"/>
+</g>
+<!-- Right-side ship systems and illuminated vertical status modules. -->
+<g id="right-console" filter="url(#shadow)">
+ <path d="M2950 880L3090 824L3660 860L3840 950V1555L3735 1628L3018 1570L2900 1460Z" fill="url(#consoleMetal)" stroke="#111A20" stroke-width="44"/>
+ <path d="M3024 944L3178 900L3672 936L3770 1010V1492L3660 1550L3062 1502L2978 1400Z" fill="#202D31" stroke="#7A8277" stroke-width="18"/>
+ <path d="M3120 1000L3260 950L3660 978L3732 1040V1390L3650 1460L3150 1420Z" fill="#111C23"/>
+ <path d="M3160 1050L3290 1002V1400L3160 1380Z" fill="#303C3D" stroke="#7B8C88" stroke-width="16"/>
+ <path d="M3205 1090L3260 1070V1360L3205 1355Z" fill="#071624" stroke="#4B90C1" stroke-width="14"/>
+ <rect class="panel-light" x="3220" y="1115" width="28" height="224" rx="14" fill="url(#blueLight)" filter="url(#softGlow)"/>
+ <rect x="3290" y="1024" width="44" height="30" rx="12" fill="#0A1720" stroke="#657E8A" stroke-width="8"/>
+ <rect x="3364" y="1018" width="44" height="30" rx="12" fill="#0A1720" stroke="#657E8A" stroke-width="8"/>
+ <rect x="3438" y="1022" width="44" height="30" rx="12" fill="#0A1720" stroke="#657E8A" stroke-width="8"/>
+ <g class="panel-light" fill="url(#blueLight)" filter="url(#softGlow)"><rect x="3301" y="1028" width="22" height="76" rx="11"/><rect x="3375" y="1022" width="22" height="82" rx="11"/><rect x="3449" y="1026" width="22" height="78" rx="11"/></g>
+ <path d="M3515 1088H3650M3515 1130H3674M3515 1172H3640M3515 1214H3670" stroke="#83BAD1" stroke-width="9" stroke-linecap="round" opacity=".62"/>
+ <path d="M3515 1285H3670M3515 1327H3628M3515 1369H3660" stroke="#506E80" stroke-width="10" stroke-linecap="round"/>
+ <path d="M3030 1465L3180 1500L3180 1560L3018 1512Z" fill="#0B141B"/>
+ <path class="panel-light" d="M3300 1460H3555" stroke="#78DDFD" stroke-width="11" stroke-linecap="round"/>
+ <circle cx="3650" cy="1452" r="19" fill="#D6BD85" filter="url(#softGlow)"/>
+</g>
+<!-- Node.js runtime bridge, physically integrated into the starboard console rail. -->
+<g id="nodejs-runtime">
+ <path d="M2515 1680L2628 1608L3515 1608L3622 1680V1996L3500 2054H2600L2515 1980Z" fill="url(#consoleGlass)" stroke="#69766D" stroke-width="20"/>
+ <path d="M2554 1698L2650 1640H3485L3578 1698V1960L3488 2010H2640L2554 1958Z" fill="#08131C" stroke="#243F4B" stroke-width="9"/>
+ <path d="M2600 1735H3508" stroke="#42616D" stroke-width="8"/>
+ <path d="M2605 1770H2678L2712 1804V1940L2678 1970H2605Z" fill="#07150D" stroke="url(#nodeGreen)" stroke-width="10"/>
+ <path class="node-pulse" d="M2640 1796L2694 1827V1900L2640 1931L2586 1900V1827Z" fill="none" stroke="#8CC84B" stroke-width="8"/>
+ <g fill="none" stroke="#8CC84B" stroke-width="12" stroke-linecap="round"><path d="M2638 1830L2620 1845V1882L2648 1900L2665 1887"/><path d="M2667 1822L2682 1838V1880"/></g>
+ <text x="2755" y="1810" fill="#C5E5A0" font-family="Consolas,monospace" font-size="32" letter-spacing="5">NODE.JS / LOCAL RUNTIME</text>
+ <text x="2755" y="1873" fill="#8CC84B" font-family="Consolas,monospace" font-size="26" letter-spacing="4">ONLINE  ·  ORIGIN-01</text>
+ <text x="2755" y="1930" fill="#B3C5C6" font-family="Consolas,monospace" font-size="21" letter-spacing="3">BUILD   /   PREVIEW   /   VALIDATE</text>
+ <path d="M2755 1965H3460" stroke="#36535A" stroke-width="6"/>
+ <path class="node-pulse" d="M2755 1965H3050" stroke="#8CC84B" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- Lower left and right pilot control clusters. -->
+<g id="pilot-controls">
+ <path d="M1150 1895L1300 1810H1630L1718 1880L1680 2138H1100Z" fill="url(#consoleMetal)" stroke="#121B20" stroke-width="30"/>
+ <path d="M1202 1908L1322 1842H1598L1650 1900L1620 2080H1160Z" fill="#141F24" stroke="#8B8A76" stroke-width="14"/>
+ <circle cx="1408" cy="1958" r="76" fill="#08131B" stroke="#8BC9D8" stroke-width="12"/><circle cx="1408" cy="1958" r="32" fill="#2F4850" stroke="#D5C49B" stroke-width="10"/>
+ <path d="M1408 1855V1890M1408 2025V2060M1305 1958H1340M1476 1958H1511" stroke="#9DDDEA" stroke-width="9" stroke-linecap="round"/>
+ <path d="M1540 1908H1600M1540 1944H1600M1540 1980H1600" stroke="#849697" stroke-width="10" stroke-linecap="round"/>
+ <path d="M2200 1880L2288 1810H2618L2760 1895L2810 2138H2160Z" fill="url(#consoleMetal)" stroke="#121B20" stroke-width="30"/>
+ <path d="M2250 1900L2320 1842H2600L2715 1908L2750 2080H2205Z" fill="#141F24" stroke="#8B8A76" stroke-width="14"/>
+ <circle cx="2490" cy="1958" r="76" fill="#08131B" stroke="#8BC9D8" stroke-width="12"/><circle cx="2490" cy="1958" r="32" fill="#2F4850" stroke="#D5C49B" stroke-width="10"/>
+ <path d="M2490 1855V1890M2490 2025V2060M2387 1958H2422M2558 1958H2593" stroke="#9DDDEA" stroke-width="9" stroke-linecap="round"/>
+ <path d="M2610 1908H2670M2610 1944H2670M2610 1980H2670" stroke="#849697" stroke-width="10" stroke-linecap="round"/>
+</g>
+<!-- Cockpit tactical glass and restrained flight telemetry. -->
+<g id="flight-hud" fill="none" stroke="#BEE7E6" stroke-opacity=".52">
+ <path d="M1550 470H1680L1715 506H1810M2290 470H2160L2125 506H2030" stroke-width="7"/>
+ <path d="M1785 575H2055M1830 610H2010" stroke-width="5" opacity=".45"/>
+ <path d="M1840 880H2000M1920 800V960M1870 830L1970 930M1970 830L1870 930" stroke-width="5" opacity=".24"/>
+ <circle cx="1920" cy="890" r="88" stroke-width="5" opacity=".28"/>
+ <path d="M640 730L640 670L710 670M3200 730L3200 670L3130 670M640 870V930H710M3200 870V930H3130" stroke-width="8"/>
+ <path class="hud-sweep" d="M1240 650H2580" stroke="#BDEFFF" stroke-width="4" opacity=".55"/>
+</g>
+<g id="hud-copy" font-family="Consolas,monospace" fill="#E5F2E9" opacity=".78" letter-spacing="4">
+ <text x="1540" y="450" font-size="22">CANOPY / PRESSURE SEALED</text>
+ <text x="2300" y="450" font-size="22">ORBITER NAV / STABLE</text>
+ <text x="1920" y="1010" text-anchor="middle" font-size="20">FLIGHT PATH  /  ORIGIN SYSTEM</text>
+ <text x="220" y="2078" font-size="20" fill="#C8D0C6">TENNO FLIGHT DECK / 01</text>
+ <text x="3650" y="2078" text-anchor="end" font-size="20" fill="#C8D0C6">FLASH / PILOT VIEW</text>
+</g>
+<!-- Frame bevels, illuminated seams and final glass reflections. -->
+<g id="cockpit-frame-glints" fill="none">
+ <path d="M0 220Q250 250 480 475L540 640M3840 220Q3590 250 3360 475L3300 640" stroke="#A5A794" stroke-width="16" opacity=".42"/>
+ <path d="M0 0L340 0L620 270M3840 0L3500 0L3220 270" stroke="#5C6864" stroke-width="24" opacity=".48"/>
+ <path d="M60 1550L330 1480L550 1550M3780 1550L3510 1480L3290 1550" stroke="#BBA77C" stroke-width="10" opacity=".38"/>
+ <path d="M760 1135Q1920 1070 3080 1135" stroke="#F0DFB9" stroke-width="9" opacity=".28"/>
+</g>
 </svg>
