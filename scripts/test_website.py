@@ -161,7 +161,7 @@ class WebsiteTests(unittest.TestCase):
             self.assertFalse((ROOT / relative).exists(), f"Retired profile asset still exists: {relative}")
         for page in ("index.html", "README.md"):
             source = (ROOT / page).read_text(encoding="utf-8")
-            self.assertNotRegex(source, r"profile-(?:fallen-silver|languages)\\.svg|profile-3d-contrib")
+            self.assertNotRegex(source, r"profile-(?:fallen-silver|languages)\.svg|profile-3d-contrib")
         self.assertIn('rel="preload" as="image" href="./assets/flash-fallen-orbiter-poster.webp"', self.html)
         self.assertRegex(self.html, r'loading="lazy" decoding="async" fetchpriority="low"')
         build = (ROOT / "scripts/build-site.mjs").read_text(encoding="utf-8")
@@ -214,6 +214,10 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("--void-black:#040914", theme)
         self.assertIn("--wf-energy:#42CFEA", orbiter)
         self.assertIn("--wf-gold:#D5BB7A", orbiter)
+        vibrant = (ROOT / "assets/origin-system-vibrance.css").read_text(encoding="utf-8")
+        self.assertIn("--origin-cyan: #22D3EE", vibrant)
+        self.assertIn("--origin-violet: #A78BFA", vibrant)
+        self.assertIn("--origin-gold: #FBBF24", vibrant)
 
     def test_origin_system_motion_is_adaptive_accessible_and_local(self) -> None:
         css = (ROOT / "assets/origin-system-motion.css").read_text(encoding="utf-8")
