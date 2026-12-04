@@ -15,9 +15,7 @@ const REQUIRED = [
   "assets/origin-system-motion.js", "package.json",
   "scripts/dev-server.mjs", "scripts/build-site.mjs",
   "scripts/node-site.test.mjs", "scripts/render_orbiter_motion.py", ".github/workflows/orbiter-motion.yml", "data/live-telemetry.json",
-  "assets/origin-orbiter-video.js",
-  "profile-3d-contrib/profile-fallen-silver.svg",
-  "profile-3d-contrib/profile-languages.svg"
+  "assets/origin-orbiter-video.js", "assets/origin-system-vibrance.css"
 ];
 
 function assert(condition, message) {
@@ -30,11 +28,12 @@ export async function validateSite(root = ROOT) {
     await access(resolve(project, relativePath));
   }
 
-  const [html, svg, heroCss, motionCss, packageText, manifestText] = await Promise.all([
+  const [html, svg, heroCss, motionCss, vibranceCss, packageText, manifestText] = await Promise.all([
     readFile(resolve(project, "index.html"), "utf8"),
     readFile(resolve(project, "assets/flash-fallen-hero.svg"), "utf8"),
     readFile(resolve(project, "assets/flash-fallen-hero.css"), "utf8"),
     readFile(resolve(project, "assets/origin-system-motion.css"), "utf8"),
+    readFile(resolve(project, "assets/origin-system-vibrance.css"), "utf8"),
     readFile(resolve(project, "package.json"), "utf8"),
     readFile(resolve(project, "site.webmanifest"), "utf8")
   ]);
@@ -77,6 +76,7 @@ export async function validateSite(root = ROOT) {
   for (const marker of [
     "./assets/flash-fallen-hero.css",
     "./assets/origin-system-motion.css",
+    "./assets/origin-system-vibrance.css",
     "./script.js",
     "./assets/origin-system-motion.js",
     "default-src 'self'",
@@ -89,6 +89,10 @@ export async function validateSite(root = ROOT) {
     "The hero must load the same-origin 4K Orbiter SVG player.");
   assert(html.includes('class="orbiter-render-cta"'),
     "The Orbiter SVG launch link is missing.");
+  assert(/loading="lazy" decoding="async" fetchpriority="low"/.test(html),
+    "Below-the-fold artwork must use lazy loading, asynchronous decoding, and low fetch priority.");
+  assert(!/profile-(?:fallen-silver|languages)\.svg|profile-3d-contrib/.test(html),
+    "Retired contribution SVGs must not be referenced by the website.");
   const orbiterSvg = await readFile(resolve(project, "assets/flash-fallen-orbiter-4k.svg"), "utf8");
   assert(/width="3840" height="2160"/.test(orbiterSvg),
     "The animated Orbiter SVG must be 3840×2160.");
@@ -98,6 +102,13 @@ export async function validateSite(root = ROOT) {
     "The Orbiter SVG must reference the same-origin MP4 asset.");
   assert(orbiterSvg.includes("./flash-fallen-orbiter-poster.webp"),
     "The Orbiter SVG must reference the 4K WebP poster.");
+  assert(orbiterSvg.includes('preload="none"') && !orbiterSvg.includes('autoplay="autoplay"'),
+    "The Orbiter MP4 must wait for viewport-aware playback.");
+  const orbiterController = await readFile(resolve(project, "assets/origin-orbiter-video.js"), "utf8");
+  assert(orbiterController.includes("iframe.orbiter-svg-player") && orbiterController.includes("IntersectionObserver"),
+    "The Orbiter iframe must use visibility-aware playback.");
+  assert(vibranceCss.includes("--origin-cyan: #22D3EE") && vibranceCss.includes("--origin-violet: #A78BFA"),
+    "The saturated Origin System palette is missing.");
   assert(heroCss.includes(".orbiter-svg-player"),
     "The Orbiter SVG iframe styling is missing.");
   for (const marker of [
