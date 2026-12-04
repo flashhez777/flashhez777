@@ -59,22 +59,22 @@
 }
 
 @keyframes flashCosmicWash {
-  0%, 10% { fill: #6B7CFF; }
-  33.333%, 43.333% { fill: #45D5E8; }
-  66.666%, 76.666% { fill: #D8BC76; }
-  100% { fill: #6B7CFF; }
+  0%, 10% { fill: #7A8FFF; }
+  33.333%, 43.333% { fill: #42D5E9; }
+  66.666%, 76.666% { fill: #D5BB7A; }
+  100% { fill: #7A8FFF; }
 }
 @keyframes flashCosmicStroke {
-  0%, 10% { stroke: #6B7CFF; }
-  33.333%, 43.333% { stroke: #45D5E8; }
-  66.666%, 76.666% { stroke: #D8BC76; }
-  100% { stroke: #6B7CFF; }
+  0%, 10% { stroke: #7A8FFF; }
+  33.333%, 43.333% { stroke: #42D5E9; }
+  66.666%, 76.666% { stroke: #D5BB7A; }
+  100% { stroke: #7A8FFF; }
 }
 @keyframes flashCosmicFill {
-  0%, 10% { fill: #6B7CFF; }
-  33.333%, 43.333% { fill: #45D5E8; }
-  66.666%, 76.666% { fill: #D8BC76; }
-  100% { fill: #6B7CFF; }
+  0%, 10% { fill: #7A8FFF; }
+  33.333%, 43.333% { fill: #42D5E9; }
+  66.666%, 76.666% { fill: #D5BB7A; }
+  100% { fill: #7A8FFF; }
 }
   33.333%, 43.333% { fill: #13AFD3; }
   66.666%, 76.666% { fill: #31CFFF; }
@@ -712,7 +712,7 @@
 <circle class="dust-b" cx="3716" cy="1432" r="2.03"/>
 <circle class="dust-a" cx="1508" cy="2005" r="4.22"/></g>
 <g stroke="#C4E8F4" stroke-linecap="round" fill="none" opacity=".52"><path d="M720 610V740M655 675H785" stroke-width="4"/><path d="M3180 238V322M3138 280H3222" stroke-width="3"/><path d="M1100 1820V1900M1060 1860H1140" stroke-width="2.5"/></g>
-<rect id="phase-wash" width="3840" height="2160" fill="#6B7CFF" opacity=".075"/>
+<rect id="phase-wash" width="3840" height="2160" fill="#7A8FFF" opacity=".075"/>
 <rect width="3840" height="2160" fill="none" stroke="#020102" stroke-width="150" opacity=".34"/>
 <rect x="2" y="2" width="3836" height="2156" rx="38" fill="none" stroke="#3FC0E7" stroke-opacity=".26" stroke-width="4"/>
 <path d="M80 260V90H260M3580 90H3760V260M80 1900V2070H260M3580 2070H3760V1900" fill="none" stroke="#0F85A3" stroke-opacity=".6" stroke-width="5"/>
