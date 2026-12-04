@@ -29,8 +29,7 @@ await Promise.all([
   copyFile(
     resolve(ROOT, "data/live-telemetry.json"),
     resolve(OUT, "data/live-telemetry.json")
-  ),
-
+  )
 ]);
 await writeFile(resolve(OUT, ".nojekyll"), "", "utf8");
 
