@@ -53,21 +53,21 @@
 }
 
 @keyframes flashPaletteWash {
-  0%, 33.333% { fill: #E8B968; }
-  33.334%, 66.666% { fill: #58B9FF; }
-  66.667%, 99.999% { fill: #FF526F; }
+  0%, 10% { fill: #E8B968; }
+  33.333%, 43.333% { fill: #58B9FF; }
+  66.666%, 76.666% { fill: #FF526F; }
   100% { fill: #E8B968; }
 }
 @keyframes flashPaletteStroke {
-  0%, 33.333% { stroke: #E8B968; }
-  33.334%, 66.666% { stroke: #58B9FF; }
-  66.667%, 99.999% { stroke: #FF526F; }
+  0%, 10% { stroke: #E8B968; }
+  33.333%, 43.333% { stroke: #58B9FF; }
+  66.666%, 76.666% { stroke: #FF526F; }
   100% { stroke: #E8B968; }
 }
 @keyframes flashPaletteFill {
-  0%, 33.333% { fill: #E8B968; }
-  33.334%, 66.666% { fill: #58B9FF; }
-  66.667%, 99.999% { fill: #FF526F; }
+  0%, 10% { fill: #E8B968; }
+  33.333%, 43.333% { fill: #58B9FF; }
+  66.666%, 76.666% { fill: #FF526F; }
   100% { fill: #E8B968; }
 }
 @keyframes flashReducedGlow {
