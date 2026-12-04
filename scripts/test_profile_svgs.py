@@ -169,6 +169,32 @@ class RepositorySvgTests(unittest.TestCase):
             self.assertIn(marker, source)
         self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 100)
 
+    def test_hero_reduced_motion_keeps_glow_and_palette_animation(self):
+        _path, _root, source = self.load("assets/flash-fallen-hero.svg")
+        reduced = source.split("@media (prefers-reduced-motion: reduce)", 1)[1]
+        self.assertIn("flashReducedGlow", reduced)
+        self.assertIn("flashPaletteStroke", reduced)
+        self.assertIn("animation: none !important", reduced)
+        self.assertIn("#phase-wash", reduced)
+
+    def test_hero_palette_cycles_gold_blue_red_every_three_seconds(self):
+        _path, _root, source = self.load("assets/flash-fallen-hero.svg")
+        self.assertIn("@keyframes flashPaletteStroke", source)
+        self.assertIn("animation-duration: 8s, 3s", source)
+        self.assertIn("#E8B968", source)
+        self.assertIn("#58B9FF", source)
+        self.assertIn("#FF526F", source)
+
+    def test_runtime_controller_syncs_wall_clock_and_adapts_performance(self):
+        script = (ROOT / "script.js").read_text(encoding="utf-8")
+        for marker in (
+            "getSeconds()", "1000 - (Date.now() % 1000)",
+            "prefers-reduced-motion: reduce", "hardwareConcurrency",
+            "deviceMemory", "requestAnimationFrame", "visibilitychange",
+            '"balanced"', '"reduced"', '"paused"', "DOMParser",
+        ):
+            self.assertIn(marker, script)
+
 
 if __name__ == "__main__":
     unittest.main()

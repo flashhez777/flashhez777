@@ -1,0 +1,167 @@
+
+@keyframes nebulaDriftA{0%,100%{transform:translate(-22px,12px) scale(1);opacity:.58}50%{transform:translate(28px,-24px) scale(1.065);opacity:.86}}
+@keyframes nebulaDriftB{0%,100%{transform:translate(15px,-10px) scale(1.02);opacity:.34}50%{transform:translate(-24px,18px) scale(.96);opacity:.64}}
+@keyframes galaxyTurn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes galaxyPulse{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes starTwinkle{0%,100%{opacity:.22}46%{opacity:1}}
+@keyframes planetShimmer{0%,100%{opacity:.34}50%{opacity:.78}}
+@keyframes energyPulse{0%,100%{opacity:.4;stroke-width:5}50%{opacity:1;stroke-width:10}}
+@keyframes orbitTurn{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes cometFlight{0%{transform:translate(-480px,250px);opacity:0}8%{opacity:.95}74%{opacity:.82}100%{transform:translate(820px,-330px);opacity:0}}
+@keyframes dustFloatA{0%,100%{transform:translate(0,0);opacity:.18}50%{transform:translate(18px,-25px);opacity:.75}}
+@keyframes dustFloatB{0%,100%{transform:translate(0,0);opacity:.13}50%{transform:translate(-20px,-16px);opacity:.56}}
+@keyframes shipGlide{0%,100%{transform:translate(0,0)}50%{transform:translate(54px,-19px)}}
+@keyframes lightSweep{0%,100%{opacity:.08}50%{opacity:.45}}
+.nebula-a{animation:nebulaDriftA 68s ease-in-out infinite;transform-origin:1200px 900px}
+.nebula-b{animation:nebulaDriftB 84s ease-in-out infinite;transform-origin:1900px 1250px}
+.galaxy-spin{animation:galaxyTurn 220s linear infinite;transform-origin:1150px 1040px}
+.galaxy-core{animation:galaxyPulse 11s ease-in-out infinite}
+.star-a{animation:starTwinkle 4.8s ease-in-out infinite}
+.star-b{animation:starTwinkle 6.4s ease-in-out infinite}
+.star-c{animation:starTwinkle 8.2s ease-in-out infinite}
+.planet-light{animation:planetShimmer 15s ease-in-out infinite}
+.energy-pulse{animation:energyPulse 8s ease-in-out infinite}
+.orbit-ring{animation:orbitTurn 36s ease-in-out infinite alternate;transform-origin:2700px 1150px}
+.comet{animation:cometFlight 31s ease-in-out infinite}
+.dust-a{animation:dustFloatA 22s ease-in-out infinite}
+.dust-b{animation:dustFloatB 29s ease-in-out infinite}
+.ship-glide{animation:shipGlide 46s ease-in-out infinite}
+.light-sweep{animation:lightSweep 13s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce) {
+  /* No spatial translation, orbital rotation, ship travel or comet flight. */
+  .nebula-a,.nebula-b,.galaxy-spin,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide {
+    animation: none !important;
+  }
+  /* Ambient luminance and palette changes remain active without spatial movement. */
+  .galaxy-core,.star-a,.star-b,.star-c,.planet-light,.light-sweep {
+    animation: flashReducedGlow 11s ease-in-out infinite !important;
+  }
+  .energy-pulse {
+    animation: flashReducedGlow 12s ease-in-out infinite, flashPaletteStroke 3s linear infinite !important;
+    stroke-width: 7;
+  }
+  #phase-wash { animation: flashPaletteWash 3s linear infinite !important; opacity: .10; }
+  #voidship circle[filter="url(#softGlow)"] { animation: flashPaletteFill 3s linear infinite !important; }
+  .phase-accent { animation: flashPaletteStroke 3s linear infinite !important; }
+  .nebula-a { opacity: .66; }
+  .nebula-b { opacity: .46; }
+  .galaxy-core { opacity: .82; }
+  animate,animateTransform { display:none !important; }
+}
+
+@keyframes flashPaletteWash {
+  0%, 33.333% { fill: #E8B968; }
+  33.334%, 66.666% { fill: #58B9FF; }
+  66.667%, 99.999% { fill: #FF526F; }
+  100% { fill: #E8B968; }
+}
+@keyframes flashPaletteStroke {
+  0%, 33.333% { stroke: #E8B968; }
+  33.334%, 66.666% { stroke: #58B9FF; }
+  66.667%, 99.999% { stroke: #FF526F; }
+  100% { stroke: #E8B968; }
+}
+@keyframes flashPaletteFill {
+  0%, 33.333% { fill: #E8B968; }
+  33.334%, 66.666% { fill: #58B9FF; }
+  66.667%, 99.999% { fill: #FF526F; }
+  100% { fill: #E8B968; }
+}
+@keyframes flashReducedGlow {
+  0%,100% { opacity: .48; }
+  50% { opacity: .92; }
+}
+#phase-wash { animation: flashPaletteWash 3s linear infinite; }
+.energy-pulse {
+  animation-name: energyPulse, flashPaletteStroke;
+  animation-duration: 8s, 3s;
+  animation-timing-function: ease-in-out, linear;
+  animation-iteration-count: infinite, infinite;
+}
+#voidship circle[filter="url(#softGlow)"] { animation: flashPaletteFill 3s linear infinite; }
+.phase-accent { animation: flashPaletteStroke 3s linear infinite; }
+
+
+
+html[data-flash-time-phase="gold"] { --flash-phase-color: #E8B968; }
+html[data-flash-time-phase="blue"] { --flash-phase-color: #58B9FF; }
+html[data-flash-time-phase="red"] { --flash-phase-color: #FF526F; }
+.hero-inline-art .energy-pulse {
+  stroke: var(--flash-phase-color, #E8B968);
+  animation-name: energyPulse !important;
+  transition: stroke .72s ease, filter .72s ease;
+  filter: drop-shadow(0 0 18px var(--flash-phase-color, #E8B968));
+}
+.hero-inline-art #phase-wash {
+  fill: var(--flash-phase-color, #E8B968);
+  animation: none !important;
+  transition: fill .72s ease;
+}
+.hero-inline-art .phase-accent {
+  stroke: var(--flash-phase-color, #E8B968);
+  animation: none !important;
+  transition: stroke .72s ease;
+}
+.hero-inline-art #voidship circle[filter="url(#softGlow)"] {
+  fill: var(--flash-phase-color, #E8B968);
+  animation: none !important;
+  transition: fill .72s ease;
+}
+html[data-flash-motion-mode="balanced"] .hero-inline-art .nebula-a { animation-duration: 96s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .nebula-b { animation-duration: 120s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .galaxy-spin { animation-duration: 320s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .orbit-ring { animation-duration: 54s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .comet { animation-duration: 48s !important; }
+html[data-flash-motion-mode="balanced"] .hero-inline-art .dust-a,
+html[data-flash-motion-mode="balanced"] .hero-inline-art .dust-b,
+html[data-flash-motion-mode="balanced"] .hero-inline-art .ship-glide {
+  animation-play-state: paused !important;
+}
+@keyframes flashRuntimeReducedGlow {
+  0%,100% { opacity: .50; }
+  50% { opacity: .88; }
+}
+html[data-flash-motion-mode="reduced"] .hero-inline-art .nebula-a,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .nebula-b,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .galaxy-spin,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .orbit-ring,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .comet,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .dust-a,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .dust-b,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .ship-glide {
+  animation: none !important;
+}
+html[data-flash-motion-mode="reduced"] .hero-inline-art .star-a,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .star-b,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .star-c,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .galaxy-core,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .planet-light,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .light-sweep,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
+  animation: flashRuntimeReducedGlow 11s ease-in-out infinite !important;
+  animation-duration: 11s !important;
+  animation-iteration-count: infinite !important;
+}
+html[data-flash-motion-mode="reduced"] .hero-inline-art .energy-pulse {
+  stroke: var(--flash-phase-color, #E8B968) !important;
+  stroke-width: 7 !important;
+}
+html[data-flash-motion-mode="reduced"] .hero-inline-art #phase-wash,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .phase-accent,
+html[data-flash-motion-mode="reduced"] .hero-inline-art #voidship circle[filter="url(#softGlow)"] {
+  animation: none !important;
+}
+html[data-flash-motion-mode="paused"] .hero-inline-art *,
+html[data-flash-motion-mode="paused"] .hero-inline-art *::before,
+html[data-flash-motion-mode="paused"] .hero-inline-art *::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual::before {
+    animation: none !important;
+    transition: background-color .72s ease, opacity .72s ease !important;
+    opacity: .07;
+  }
+  .hero-visual { transition: border-color .72s ease !important; }
+  .hero-phase-readout { transition: color .72s ease !important; }
+}

@@ -31,13 +31,59 @@
 .ship-glide{animation:shipGlide 46s ease-in-out infinite}
 .light-sweep{animation:lightSweep 13s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce) {
-.nebula-a,.nebula-b,.galaxy-spin,.galaxy-core,.star-a,.star-b,.star-c,.planet-light,.energy-pulse,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide,.light-sweep {
-  animation: none !important;
+  /* No spatial translation, orbital rotation, ship travel or comet flight. */
+  .nebula-a,.nebula-b,.galaxy-spin,.orbit-ring,.comet,.dust-a,.dust-b,.ship-glide {
+    animation: none !important;
+  }
+  /* Ambient luminance and palette changes remain active without spatial movement. */
+  .galaxy-core,.star-a,.star-b,.star-c,.planet-light,.light-sweep {
+    animation: flashReducedGlow 11s ease-in-out infinite !important;
+  }
+  .energy-pulse {
+    animation: flashReducedGlow 12s ease-in-out infinite, flashPaletteStroke 3s linear infinite !important;
+    stroke-width: 7;
+  }
+  #phase-wash { animation: flashPaletteWash 3s linear infinite !important; opacity: .10; }
+  #voidship circle[filter="url(#softGlow)"] { animation: flashPaletteFill 3s linear infinite !important; }
+  .phase-accent { animation: flashPaletteStroke 3s linear infinite !important; }
+  .nebula-a { opacity: .66; }
+  .nebula-b { opacity: .46; }
+  .galaxy-core { opacity: .82; }
+  animate,animateTransform { display:none !important; }
 }
-.nebula-a{opacity:.66}.nebula-b{opacity:.46}.galaxy-core{opacity:.82}
-.planet-light,.energy-pulse,.light-sweep{opacity:.62}
-animate,animateTransform{display:none!important}
+
+@keyframes flashPaletteWash {
+  0%, 33.333% { fill: #E8B968; }
+  33.334%, 66.666% { fill: #58B9FF; }
+  66.667%, 99.999% { fill: #FF526F; }
+  100% { fill: #E8B968; }
 }
+@keyframes flashPaletteStroke {
+  0%, 33.333% { stroke: #E8B968; }
+  33.334%, 66.666% { stroke: #58B9FF; }
+  66.667%, 99.999% { stroke: #FF526F; }
+  100% { stroke: #E8B968; }
+}
+@keyframes flashPaletteFill {
+  0%, 33.333% { fill: #E8B968; }
+  33.334%, 66.666% { fill: #58B9FF; }
+  66.667%, 99.999% { fill: #FF526F; }
+  100% { fill: #E8B968; }
+}
+@keyframes flashReducedGlow {
+  0%,100% { opacity: .48; }
+  50% { opacity: .92; }
+}
+#phase-wash { animation: flashPaletteWash 3s linear infinite; }
+.energy-pulse {
+  animation-name: energyPulse, flashPaletteStroke;
+  animation-duration: 8s, 3s;
+  animation-timing-function: ease-in-out, linear;
+  animation-iteration-count: infinite, infinite;
+}
+#voidship circle[filter="url(#softGlow)"] { animation: flashPaletteFill 3s linear infinite; }
+.phase-accent { animation: flashPaletteStroke 3s linear infinite; }
+
 </style>
 <defs>
 <linearGradient id="spaceBackground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#02030A"/><stop offset=".35" stop-color="#080B18"/><stop offset=".72" stop-color="#0B0918"/><stop offset="1" stop-color="#02040A"/></linearGradient>
@@ -337,7 +383,7 @@ animate,animateTransform{display:none!important}
 <g class="orbit-ring" fill="none">
 <ellipse cx="2700" cy="1150" rx="1510" ry="440" transform="rotate(-23 2700 1150)" stroke="url(#goldMetal)" stroke-width="18" opacity=".5"/>
 <ellipse cx="2700" cy="1150" rx="1410" ry="390" transform="rotate(-23 2700 1150)" stroke="#B8D7F2" stroke-width="4" stroke-dasharray="4 28" opacity=".4"/>
-<ellipse cx="2700" cy="1150" rx="1260" ry="330" transform="rotate(-23 2700 1150)" stroke="#F2D8A5" stroke-width="4" stroke-dasharray="42 30" opacity=".54"/>
+<ellipse class="phase-accent" cx="2700" cy="1150" rx="1260" ry="330" transform="rotate(-23 2700 1150)" stroke="#F2D8A5" stroke-width="4" stroke-dasharray="42 30" opacity=".54"/>
 </g>
 <g fill="#9AAEC4" opacity=".66"><path d="M360 1430l42-14 27 31-41 22z"/><path d="M470 1510l31-19 18 27-26 22z"/><path d="M1250 330l35-22 28 20-31 31z"/><path d="M2040 320l46-18 25 36-42 23z"/><path d="M2210 1810l31-25 34 31-28 24z"/><path d="M3410 520l38-20 27 37-41 19z"/><path d="M3630 930l32-22 29 32-35 22z"/></g>
 
@@ -465,6 +511,7 @@ animate,animateTransform{display:none!important}
 <circle class="dust-b" cx="3716" cy="1432" r="2.03"/>
 <circle class="dust-a" cx="1508" cy="2005" r="4.22"/></g>
 <g stroke="#F5E4C4" stroke-linecap="round" fill="none" opacity=".52"><path d="M720 610V740M655 675H785" stroke-width="4"/><path d="M3180 238V322M3138 280H3222" stroke-width="3"/><path d="M1100 1820V1900M1060 1860H1140" stroke-width="2.5"/></g>
+<rect id="phase-wash" width="3840" height="2160" fill="#E8B968" opacity=".075" style="mix-blend-mode:soft-light;pointer-events:none"/>
 <rect width="3840" height="2160" fill="none" stroke="#02030A" stroke-width="150" opacity=".34"/>
 <rect x="2" y="2" width="3836" height="2156" rx="38" fill="none" stroke="#D8C49B" stroke-opacity=".26" stroke-width="4"/>
 <path d="M80 260V90H260M3580 90H3760V260M80 1900V2070H260M3580 2070H3760V1900" fill="none" stroke="#D7C090" stroke-opacity=".6" stroke-width="5"/>

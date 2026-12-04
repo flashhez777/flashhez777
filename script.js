@@ -30,6 +30,173 @@
     });
   }
 
+
+  // FLASH adaptive space-motion controller.
+  // Inline the same-origin SVG so this page can manage its individual animation layers.
+  const initAdaptiveHeroMotion = () => {
+    const hero = one(".hero-visual");
+    const image = hero && one("img", hero);
+    if (!hero || !image) return;
+
+    const motionPreference = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : { matches: false, addEventListener: () => {} };
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const threads = Number(navigator.hardwareConcurrency || 0);
+    const memory = Number(navigator.deviceMemory || 0);
+    const lowPowerHardware = (threads > 0 && threads <= 4)
+      || (memory > 0 && memory <= 4)
+      || Boolean(connection && connection.saveData)
+      || Boolean(connection && /^(slow-2g|2g)$/.test(connection.effectiveType || ""));
+
+    const phases = [
+      { name: "gold", label: "PHASE / GOLD" },
+      { name: "blue", label: "PHASE / BLUE" },
+      { name: "red", label: "PHASE / RED" }
+    ];
+    let activeMode = "";
+    let frameDegraded = false;
+    let healthyWindows = 0;
+    let rafId = 0;
+    let phaseTimer = 0;
+    let lastFrame = 0;
+    let windowStarted = 0;
+    let frames = 0;
+    let slowFrames = 0;
+
+    const setPhase = () => {
+      const now = new Date();
+      const phase = phases[now.getSeconds() % 3];
+      document.documentElement.dataset.flashTimePhase = phase.name;
+      hero.dataset.timePhase = phase.name;
+      const readout = one("#flash-phase-readout");
+      if (readout) readout.textContent = phase.label + " / " + now.toLocaleTimeString();
+    };
+
+    const schedulePhase = () => {
+      if (phaseTimer) window.clearTimeout(phaseTimer);
+      setPhase();
+      if (!document.hidden) {
+        phaseTimer = window.setTimeout(schedulePhase, 1000 - (Date.now() % 1000) + 4);
+      }
+    };
+
+    const applyMode = () => {
+      const next = document.hidden
+        ? "paused"
+        : motionPreference.matches
+          ? "reduced"
+          : (lowPowerHardware || frameDegraded)
+            ? "balanced"
+            : "full";
+      if (next === activeMode) return;
+      activeMode = next;
+      hero.dataset.motionMode = next;
+      document.documentElement.dataset.flashMotionMode = next;
+    };
+
+    const installInlineSvg = async () => {
+      try {
+        const url = new URL(image.getAttribute("src"), document.baseURI);
+        if (url.origin !== window.location.origin) return;
+        const response = await fetch(url.href, {
+          cache: "force-cache",
+          credentials: "same-origin",
+          headers: { Accept: "image/svg+xml" }
+        });
+        if (!response.ok) throw new Error("Hero SVG request failed: " + response.status);
+        const markup = await response.text();
+        if (markup.length > 2_000_000) throw new Error("Hero SVG exceeds the inline asset budget.");
+        const parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
+        if (parsed.querySelector("parsererror") || parsed.documentElement.localName !== "svg") {
+          throw new Error("Hero SVG could not be parsed.");
+        }
+        // External stylesheet provides SVG styles under the site's strict style-src 'self' policy.
+        parsed.querySelectorAll("style").forEach((node) => node.remove());
+        const imported = document.importNode(parsed.documentElement, true);
+        imported.classList.add("hero-inline-art");
+        imported.setAttribute("role", "img");
+        imported.setAttribute("aria-labelledby", "title desc");
+        imported.setAttribute("focusable", "false");
+        image.replaceWith(imported);
+        applyMode();
+      } catch (error) {
+        // The original SVG image remains a fully animated, self-contained fallback.
+        console.warn("FLASH hero remains in standalone SVG image mode.", error);
+      }
+    };
+
+    const monitorFrames = (timestamp) => {
+      if (document.hidden || motionPreference.matches) return;
+      if (!windowStarted) windowStarted = timestamp;
+      if (lastFrame && timestamp - lastFrame > 34) slowFrames += 1;
+      lastFrame = timestamp;
+      frames += 1;
+      if (timestamp - windowStarted >= 5000) {
+        const fps = frames / ((timestamp - windowStarted) / 1000);
+        if (fps < 42 || slowFrames > 18) {
+          frameDegraded = true;
+          healthyWindows = 0;
+        } else if (fps > 52) {
+          healthyWindows += 1;
+          if (healthyWindows >= 3 && !lowPowerHardware) frameDegraded = false;
+        } else {
+          healthyWindows = 0;
+        }
+        windowStarted = timestamp;
+        frames = 0;
+        slowFrames = 0;
+        applyMode();
+      }
+      rafId = window.requestAnimationFrame(monitorFrames);
+    };
+
+    const startFrameMonitor = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastFrame = 0;
+      windowStarted = 0;
+      frames = 0;
+      slowFrames = 0;
+      if (!document.hidden && !motionPreference.matches) {
+        rafId = window.requestAnimationFrame(monitorFrames);
+      }
+    };
+
+    const onVisibilityChange = () => {
+      applyMode();
+      if (document.hidden) {
+        if (phaseTimer) window.clearTimeout(phaseTimer);
+        phaseTimer = 0;
+        if (rafId) window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else {
+        schedulePhase();
+        startFrameMonitor();
+      }
+    };
+
+    const onPreferenceChange = () => {
+      applyMode();
+      startFrameMonitor();
+    };
+
+    if (motionPreference.addEventListener) {
+      motionPreference.addEventListener("change", onPreferenceChange);
+    } else if (motionPreference.addListener) {
+      motionPreference.addListener(onPreferenceChange);
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    if (connection && connection.addEventListener) connection.addEventListener("change", applyMode);
+
+    applyMode();
+    schedulePhase();
+    installInlineSvg();
+    startFrameMonitor();
+  };
+
+  initAdaptiveHeroMotion();
+
   const year = one("#current-year");
   if (year) year.textContent = String(new Date().getFullYear());
 
