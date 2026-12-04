@@ -234,11 +234,11 @@ class ProfileDecorationTests(unittest.TestCase):
         self.assertIn("libwebp_anim", builder_source)
         self.assertIn("inspect_animated_webp", builder_source)
 
-    def test_readme_uses_corrected_animated_webp_assets(self) -> None:
+    def test_readme_uses_updated_white_svg_collaborator_panels(self) -> None:
         source = README.read_text(encoding="utf-8")
-        self.assertIn('src="./assets/flash-badgemaxxer-credits-animated.webp"', source)
-        self.assertIn('srcset="./assets/flash-badgemaxxer-credits-mobile-animated.webp"', source)
-        self.assertNotIn('src="./assets/flash-badgemaxxer-credits-animated.png"', source)
+        self.assertIn('src="./assets/flash-badgemaxxer-credits.svg"', source)
+        self.assertIn('srcset="./assets/flash-badgemaxxer-credits-mobile.svg"', source)
+        self.assertNotIn("flash-badgemaxxer-credits-animated.webp", source)
 
 
 

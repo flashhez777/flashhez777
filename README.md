@@ -34,10 +34,8 @@
 <div align="center">
 
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile.svg" />
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/flash-badgemaxxer-credits.svg" />
-    <source type="image/webp" media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile-animated.webp" />
-    <img src="./assets/flash-badgemaxxer-credits-animated.webp" width="100%" alt="Animated collaborator profile cards for Shadow, wept and rockykln" />
+    <source media="(max-width: 700px)" srcset="./assets/flash-badgemaxxer-credits-mobile.svg" />
+    <img src="./assets/flash-badgemaxxer-credits.svg" width="100%" alt="Animated SVG collaborator profile cards for Shadow, wept and rockykln; wept uses white and pearl accents" />
   </picture>
 
 </div>
