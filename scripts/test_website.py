@@ -68,6 +68,9 @@ class WebsiteTests(unittest.TestCase):
             "docs/WEBSITE.md", "data/live-telemetry.json",
             "assets/flash-fallen-hero.svg",
             "assets/origin-system-motion.css", "assets/origin-system-motion.js",
+            "assets/flash-fallen-hero.css", "package.json",
+            "scripts/dev-server.mjs", "scripts/validate-site.mjs",
+            "scripts/build-site.mjs", "scripts/node-site.test.mjs",
             "assets/flash-live-telemetry.svg",
             "profile-3d-contrib/profile-fallen-silver.svg",
         )
@@ -159,6 +162,19 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("SNAPSHOT DATA", self.html)
         self.assertIn('data-metric="pushes">—</span> <small>push events</small>', self.html)
         self.assertIn('data-metric="events7">—</span> public events', self.html)
+
+    def test_node_toolchain_is_dependency_free_and_in_pages_workflow(self) -> None:
+        package = __import__("json").loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(int(package["engines"]["node"].replace(">=", "")), 22)
+        for command in ("dev", "validate", "test", "build", "check"):
+            self.assertIn(command, package["scripts"])
+        self.assertEqual(package.get("dependencies", {}), {})
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn("actions/setup-node@v6", workflow)
+        self.assertIn("npm run validate", workflow)
+        self.assertIn("npm test", workflow)
+        self.assertIn("npm run build", workflow)
+        self.assertIn("node --check scripts/dev-server.mjs", workflow)
 
     def test_pages_workflow_stages_only_the_static_website(self) -> None:
         workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")

@@ -1,9 +1,10 @@
 <div align="center">
 
-  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="4K Origin System cosmic hero artwork" />
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="4K first-person starship cockpit view over the Origin System" />
 
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=TELEMETRY&color=0F5778" alt="Telemetry workflow" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=SYSTEMS%20CI&color=10213A" alt="Systems CI workflow" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/NODE.JS-22%2B-8CC84B?style=for-the-badge&logo=node.js&logoColor=071020" alt="Node.js 22 or newer local tooling" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/profile-3d.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/profile-3d.yml?branch=main&style=for-the-badge&label=4K%20ACTIVITY&color=0F5778" alt="Contribution graph workflow" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/fetch-shadow-discord-decoration.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/fetch-shadow-discord-decoration.yml?branch=main&style=for-the-badge&label=DECORATION%20FOUNDRY&color=10213A" alt="Decoration workflow" /></a>
 

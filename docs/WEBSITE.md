@@ -1,41 +1,55 @@
 # FLASH Origin System Website
 
-The repository includes a dependency-free static website at the repository root.
+The repository includes a dependency-free static website at the repository root and a Node.js 22+ toolchain for secure local preview, validation, tests and static production builds. Node.js tooling uses only built-in modules; it does not add a runtime dependency to the published page.
 
 ## Local preview
 
-Run from the repository root with Python 3:
+Run from the repository root:
 
-```bash
-python3 -m http.server 8000
-```
+~~~bash
+npm run dev
+~~~
 
-Open `http://localhost:8000`. The site loads the checked-in assets and `data/live-telemetry.json` using relative paths, so the same build works under the project-site path on GitHub Pages.
+Open http://127.0.0.1:8000. The Node.js preview server binds to loopback by default, serves only the public website allowlist, blocks repository internals and traversal paths, disables directory listings, and sets defensive response headers. Change the port with PORT=8081 npm run dev.
+
+The site loads checked-in assets and data/live-telemetry.json through relative same-origin paths, so the static build also works under the GitHub Pages project-site path.
+
+## Node.js commands
+
+- npm run dev — start the loopback-only local preview server.
+- npm run validate — validate source assets and site contracts.
+- npm test — run Node.js server and tooling tests.
+- npm run build — create the GitHub Pages-ready _site/ directory.
+- npm run check — validate and run the Node.js test suite.
 
 ## Production publishing
 
-The `.github/workflows/pages.yml` workflow validates the site, stages only the required website files, uploads the Pages artifact, and deploys it from `main`.
+The .github/workflows/pages.yml workflow runs Python regression suites, validates and tests the Node.js tooling, builds the static artifact, uploads the Pages artifact, and deploys it from main.
 
-For the first deployment, open the repository's **Settings → Pages** and select **GitHub Actions** as the publishing source under **Build and deployment**. After that, pushes to `main` and manual workflow runs publish the static site.
+For the first deployment, open the repository's Settings → Pages and select GitHub Actions as the publishing source under Build and deployment. After that, pushes to main and manual workflow runs publish the static site.
 
-Expected project-site address: `https://flashhez777.github.io/flashhez777/`.
+Expected project-site address: https://flashhez777.github.io/flashhez777/.
 
-The site uses a same-origin Content Security Policy, local CSS/JavaScript and local visual assets, including the adaptive Origin System motion controller. The telemetry panel fetches only the committed same-origin JSON snapshot. The site is independent of the Cloudflare Worker. It does not expose Worker APIs, local environment files, credentials, or the `worker/.wrangler` state. The Worker remains a local development runtime.
+The site uses a same-origin Content Security Policy, local CSS/JavaScript and local visual assets, including the adaptive Origin System motion controller. The telemetry panel fetches only the committed same-origin JSON snapshot. The site is independent of the Cloudflare Worker. It does not expose Worker APIs, local environment files, credentials, or the worker/.wrangler state. The Worker remains a local development runtime.
 
 ## Data flow
 
-The telemetry section fetches the committed `data/live-telemetry.json` snapshot at page load. GitHub Actions owns that data file; the browser does not call private endpoints or require a token. The page labels the values as a snapshot rather than a live stream.
+The telemetry section fetches the committed data/live-telemetry.json snapshot at page load. GitHub Actions owns that data file; the browser does not call private endpoints or require a token. The page labels the values as a snapshot rather than a live stream.
 
 ## Design
 
-The Origin System uses midnight navy, blue-gunmetal surfaces, starlight typography, ion-cyan and electric-blue energy, restrained Void violet, and Orokin-gold details. The 4K vector hero retains its local time-based Void phases. A page-wide motion controller adds a responsive canvas starfield, slowly drifting nebula layers, orbital geometry, scroll-triggered reveals, animated telemetry and interface details, and anchor-arrival feedback. Motion adapts to reduced-motion preferences, hardware hints, data-saving connections, and page visibility; all assets remain same-origin and dependency-free.
+The Origin System uses midnight navy, blue-gunmetal surfaces, starlight typography, ion-cyan and electric-blue energy, restrained Void violet, and Orokin-gold details, with a restrained Node.js green status accent on the flight-deck bridge. The 4K vector hero is a first-person flight-deck composition: armored cockpit framing and glass, pilot controls, a Node.js systems console, a planet horizon, orbital cathedral, Void megastructure, distant traffic and tactical targeting HUD. It retains its local time-based Void phases. Page-wide motion adds a responsive canvas starfield, slowly drifting nebula layers, orbital geometry, scroll-triggered reveals, animated telemetry and interface details, and anchor-arrival feedback. Motion adapts to reduced-motion preferences, hardware hints, data-saving connections, and page visibility; all assets remain same-origin and dependency-free.
 
 ## Validation
 
 Run:
 
-```bash
+~~~bash
+npm run validate
+npm test
+npm run build
 python3 -m unittest discover -s scripts -p "test_website.py" -v
-```
+python3 -m unittest discover -s scripts -p "test_profile_svgs.py" -v
+~~~
 
-The test suite checks required site files, document structure, internal links/assets, security-sensitive markup, relative asset loading and reduced-motion support.
+The Node.js validator checks the 4K cockpit SVG structure, internal references, Node.js bridge marker, same-origin page assets and build configuration. The Node.js tests exercise the local preview server, including allowed assets, blocked repository internals and HTTP method handling. The Python suites provide strict XML parsing and wider repository regression coverage. npm run build writes only the static publication allowlist to _site/; Node.js is a build-time and local-development tool, not a browser runtime.
