@@ -17,6 +17,8 @@ on:
       - "scripts/test_fetch_profile_calendar.py"
       - "scripts/test_profile_svg_engine.py"
       - "scripts/test_profile_svgs.py"
+      - "script.js"
+      - "assets/flash-fallen-hero.css"
       - "assets/*.svg"
       - ".github/workflows/profile-3d.yml"
   schedule:
@@ -46,6 +48,9 @@ jobs:
           ref: 7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39
           path: .cache/profile-3d-contrib
           persist-credentials: false
+
+      - name: Validate adaptive homepage motion controller
+        run: node --check script.js
 
       - name: Test dated SVG engine and upstream bundle patchers
         run: |
