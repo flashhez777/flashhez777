@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate device-sized AVIF and WebP derivatives for the 4K Orbiter poster.
+"""Generate device-sized AVIF/WebP artwork while preserving original assets.
 
-The original 3840x2160 WebP is retained as the final fallback and is never
-overwritten. This script only writes size-specific derivatives beside it.
+The native 4K Orbiter poster is retained as the final fallback. The animated
+Badgemaxxer WebP keeps its original frame count, frame durations and loop.
 """
 
 from __future__ import annotations
@@ -11,13 +11,16 @@ import argparse
 from pathlib import Path
 import sys
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageSequence
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE = ROOT / "assets" / "flash-fallen-orbiter-poster.webp"
+DEFAULT_ANIMATED_SOURCE = ROOT / "assets" / "flash-badgemaxxer-credits-animated.webp"
 DEFAULT_OUTPUT = ROOT / "assets"
 SIZES = (480, 768, 1200, 1600, 2400)
+ANIMATED_SIZES = (480, 768, 1200)
 BASE_NAME = "flash-fallen-orbiter-poster"
+ANIMATED_BASE_NAME = "flash-badgemaxxer-credits-animated"
 
 
 def _open_source(source: Path) -> tuple[Image.Image, bytes | None]:
@@ -124,7 +127,7 @@ def check_responsive_images(
     output_dir: Path = DEFAULT_OUTPUT,
     widths: tuple[int, ...] = SIZES,
 ) -> list[Path]:
-    """Verify all generated responsive variants without changing any files."""
+    """Verify all generated responsive poster variants without changing files."""
     checked: list[Path] = []
     for width in sorted(widths):
         height = round(2160 * width / 3840)
@@ -144,27 +147,171 @@ def check_responsive_images(
     return checked
 
 
+def generate_animated_webp_variants(
+    source: Path = DEFAULT_ANIMATED_SOURCE,
+    output_dir: Path = DEFAULT_OUTPUT,
+    widths: tuple[int, ...] = ANIMATED_SIZES,
+) -> list[Path]:
+    """Resize an animated WebP without dropping frames, durations or looping."""
+    if not source.is_file():
+        raise FileNotFoundError(f"Animated WebP source is missing: {source}")
+    if not widths or any(width <= 0 for width in widths):
+        raise ValueError("Animated WebP widths must be positive integers.")
+
+    generated: list[Path] = []
+    with Image.open(source) as original:
+        if original.format != "WEBP" or getattr(original, "n_frames", 1) < 2:
+            raise ValueError("The Badgemaxxer source must be an animated WebP.")
+
+        source_width, source_height = original.size
+        frame_count = original.n_frames
+        loop = original.info.get("loop", 0)
+        icc_profile = original.info.get("icc_profile")
+
+        for width in sorted(widths):
+            if width > source_width:
+                continue
+            height = round(source_height * width / source_width)
+            frames: list[Image.Image] = []
+            durations: list[int] = []
+
+            for frame in ImageSequence.Iterator(original):
+                durations.append(int(frame.info.get("duration", original.info.get("duration", 100))))
+                rgba = frame.convert("RGBA")
+                frames.append(
+                    rgba.resize(
+                        (width, height),
+                        resample=Image.Resampling.LANCZOS,
+                    )
+                )
+                rgba.close()
+
+            if len(frames) != frame_count:
+                raise RuntimeError(
+                    f"Animation frame count changed while reading source: {len(frames)} != {frame_count}."
+                )
+
+            destination = output_dir / f"{ANIMATED_BASE_NAME}-{width}.webp"
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            options: dict[str, object] = {
+                "format": "WEBP",
+                "save_all": True,
+                "append_images": frames[1:],
+                "duration": durations,
+                "loop": loop,
+                "quality": 80,
+                "method": 5,
+                "exact": True,
+            }
+            if icc_profile:
+                options["icc_profile"] = icc_profile
+
+            try:
+                frames[0].save(destination, **options)
+            finally:
+                for frame in frames:
+                    frame.close()
+
+            with Image.open(destination) as check:
+                if check.format != "WEBP" or check.size != (width, height):
+                    raise RuntimeError(
+                        f"Invalid responsive animation: {destination.name} {check.format} {check.size}."
+                    )
+                if check.n_frames != frame_count:
+                    raise RuntimeError(
+                        f"{destination.name} lost animation frames: {check.n_frames} != {frame_count}."
+                    )
+                check.verify()
+
+            if destination.stat().st_size <= 0:
+                raise RuntimeError(f"Generated animation is empty: {destination}")
+
+            generated.append(destination)
+            print(
+                f"{destination.name}: {width}x{height}, {frame_count} frames, "
+                f"{destination.stat().st_size:,} bytes"
+            )
+
+    return generated
+
+
+def check_animated_webp_variants(
+    source: Path = DEFAULT_ANIMATED_SOURCE,
+    output_dir: Path = DEFAULT_OUTPUT,
+    widths: tuple[int, ...] = ANIMATED_SIZES,
+) -> list[Path]:
+    """Verify the responsive animations retain the source frame count and timing."""
+    with Image.open(source) as original:
+        source_width, source_height = original.size
+        frame_count = original.n_frames
+        loop = original.info.get("loop", 0)
+        durations = []
+        for frame in ImageSequence.Iterator(original):
+            durations.append(int(frame.info.get("duration", original.info.get("duration", 100))))
+
+    checked: list[Path] = []
+    for width in sorted(widths):
+        if width > source_width:
+            continue
+        height = round(source_height * width / source_width)
+        path = output_dir / f"{ANIMATED_BASE_NAME}-{width}.webp"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing responsive animated WebP variant: {path}")
+
+        with Image.open(path) as image:
+            if image.format != "WEBP" or image.size != (width, height):
+                raise RuntimeError(
+                    f"{path.name} is {image.format} {image.size}; expected WEBP {(width, height)}."
+                )
+            if image.n_frames != frame_count or image.info.get("loop", 0) != loop:
+                raise RuntimeError(f"{path.name} does not preserve the source animation metadata.")
+            actual_durations = []
+            for frame in ImageSequence.Iterator(image):
+                actual_durations.append(int(frame.info.get("duration", image.info.get("duration", 100))))
+            if actual_durations != durations:
+                raise RuntimeError(f"{path.name} changed the animation frame durations.")
+            image.verify()
+
+        checked.append(path)
+
+    return checked
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--animated-source", type=Path, default=DEFAULT_ANIMATED_SOURCE)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify existing AVIF/WebP variants without regenerating them.",
+        help="Verify existing poster and animated WebP variants without regenerating.",
     )
     args = parser.parse_args()
 
     try:
         if args.check:
-            checked = check_responsive_images(args.output_dir)
-            print(f"Verified {len(checked)} responsive AVIF/WebP files.")
-        else:
-            generated = generate_responsive_images(args.source, args.output_dir)
-            checked = check_responsive_images(args.output_dir)
+            poster_files = check_responsive_images(args.output_dir)
+            animation_files = check_animated_webp_variants(
+                args.animated_source, args.output_dir
+            )
             print(
-                f"Generated {len(generated)} responsive images and "
-                f"verified {len(checked)} files."
+                f"Verified {len(poster_files)} responsive poster images and "
+                f"{len(animation_files)} responsive animated WebP files."
+            )
+        else:
+            poster_files = generate_responsive_images(args.source, args.output_dir)
+            animation_files = generate_animated_webp_variants(
+                args.animated_source, args.output_dir
+            )
+            checked_posters = check_responsive_images(args.output_dir)
+            checked_animation = check_animated_webp_variants(
+                args.animated_source, args.output_dir
+            )
+            print(
+                f"Generated {len(poster_files)} responsive poster images and "
+                f"{len(animation_files)} animations; verified "
+                f"{len(checked_posters) + len(checked_animation)} files."
             )
     except Exception as error:
         print(f"Responsive image generation failed: {error}", file=sys.stderr)
