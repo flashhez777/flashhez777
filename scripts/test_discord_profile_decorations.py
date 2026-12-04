@@ -117,7 +117,8 @@ class ProfileDecorationTests(unittest.TestCase):
                 self.assertIn("shadowPortraitOverlay", ids)
                 source = svg_path.read_text(encoding="utf-8")
                 self.assertIn('fill="url(#shadowPortraitOverlay)"', source)
-                self.assertEqual(source.count('fill="url(#shadowFont)"'), 3)
+                self.assertEqual(source.count('fill="url(#shadowFont)"'), 1)
+                self.assertIn('fill="#FFD4DC"', source)
                 self.assertIn("#E53B56", source)
                 self.assertIn("github.com/ItzMeShadow999", source)
 
@@ -132,7 +133,7 @@ class ProfileDecorationTests(unittest.TestCase):
                 self.assertIn("weptPortraitOverlay", ids)
                 source = svg_path.read_text(encoding="utf-8")
                 self.assertIn('fill="url(#weptPortraitOverlay)"', source)
-                self.assertEqual(source.count('fill="url(#weptFont)"'), 2)
+                self.assertEqual(source.count('fill="url(#weptFont)"'), 1)
                 self.assertIn("#D5B8DE", source)
 
     def test_original_shadow_and_wept_collectible_decorations_are_kept_in_the_build_pipeline(self) -> None:
@@ -169,7 +170,8 @@ class ProfileDecorationTests(unittest.TestCase):
             with self.subTest(svg=svg_path.name):
                 source = svg_path.read_text(encoding="utf-8")
                 self.assertIn('id="rockyBlueFont"', source)
-                self.assertEqual(source.count('fill="url(#rockyBlueFont)"'), 3)
+                self.assertEqual(source.count('fill="url(#rockyBlueFont)"'), 1)
+                self.assertIn('fill="#B8E5FF"', source)
                 self.assertIn("#55B9FF", source)
                 self.assertIn("github.com/Rockykln", source)
 
