@@ -79,7 +79,7 @@
 </g>
 <g font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" text-anchor="middle" filter="url(#drop)">
   <g transform="translate(10 55)">
-    <g transform="scale(.92)"><animateTransform/g attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="10.08s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(.92)"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="10.08s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
       <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">RUNTIME</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="31.9" letter-spacing="1.3" fill="url(#silver)" font-weight="600" font-style="normal">Node.js</text>
@@ -90,7 +90,7 @@
     </g>
   </g>
   <g transform="translate(240 48)">
-    <g transform="scale(.92)"><animateTransform/g attributeName="transform" type="translate" values="0 0;0 4;0 0;0 -4;0 0" dur="11.2s" begin="-2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(.92)"><animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0;0 -4;0 0" dur="11.2s" begin="-2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
       <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">LANGUAGE</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="31.9" letter-spacing="1.3" fill="url(#silver)" font-weight="600" font-style="normal">Python</text>
@@ -101,7 +101,7 @@
     </g>
   </g>
   <g transform="translate(470 55)">
-    <g transform="scale(.92)"><animateTransform/g attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 5;0 0" dur="10.53s" begin="-4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(.92)"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 5;0 0" dur="10.53s" begin="-4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
       <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">SYSTEMS</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="37.4" letter-spacing="2" fill="url(#silver)" font-weight="600" font-style="normal">C++</text>
@@ -112,7 +112,7 @@
     </g>
   </g>
   <g transform="translate(700 48)">
-    <g transform="scale(.92)"><animateTransform/g attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 5;0 0" dur="11.31s" begin="-2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(.92)"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 5;0 0" dur="11.31s" begin="-2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
       <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">DOTNET / WINDOWS</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="37.4" letter-spacing="2" fill="url(#silver)" font-weight="600" font-style="normal">C#</text>
@@ -123,7 +123,7 @@
     </g>
   </g>
   <g transform="translate(930 48)">
-    <g transform="scale(.92)"><animateTransform/g attributeName="transform" type="translate" values="0 0;0 5;0 0;0 -4;0 0" dur="10.98s" begin="-1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(.92)"><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0;0 -4;0 0" dur="10.98s" begin="-1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
       <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">DISCORD COMMUNITY</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24.2" letter-spacing=".2" fill="url(#silver)" font-weight="600" font-style="normal">BadgeMaxxer</text>
@@ -134,7 +134,7 @@
     </g>
   </g>
   <g transform="translate(1160 55)">
-    <g transform="scale(.92)"><animateTransform/g attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="11.42s" begin="-3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+    <g transform="scale(.92)"><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 3;0 0" dur="11.42s" begin="-3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
       <use href="#card"/>
       <text x="121" y="52" font-size="9.9" letter-spacing="3.8" fill="#91A8BE" font-weight="600" font-style="normal">DEVELOPER</text>
       <text x="121" y="88" font-family="'DejaVu Serif','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="29.7" letter-spacing="1" fill="url(#silver)" font-weight="600" font-style="normal">GitHub</text>
