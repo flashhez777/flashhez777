@@ -32,19 +32,21 @@ on:
       - "assets/*.svg"
       - ".github/workflows/profile-3d.yml"
   schedule:
-    - cron: "*/15 * * * *"
+    # Refresh the daily contribution window every two hours without excessive API churn.
+    - cron: "13 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Keep the expensive 3D profile build independent from the separate live-telemetry collector.
 concurrency:
-  group: flash-profile-automation
+  group: flash-profile-3d-refresh
   cancel-in-progress: false
 
 jobs:
   generate:
-    name: Generate 4K animated silver graph with widescreen dashboard and transform-safe cube motion
+    name: Generate 4K animated silver graph with current contribution and language data
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -80,25 +82,61 @@ jobs:
       - name: Generate 3D contribution graph
         run: node .cache/profile-3d-contrib/dist/index.js
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          USERNAME: \${{ github.repository_owner }}
           SETTING_JSON: ./profile-3d-settings.json
 
       - name: Fetch exact daily contribution data for the generated SVG period
         run: python3 scripts/fetch_profile_calendar.py --svg profile-3d-contrib/profile-fallen-silver.svg --output data/profile-contribution-calendar.json
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          USERNAME: \${{ github.repository_owner }}
 
       - name: Fetch live language byte totals from public owned repositories
-        run: python3 scripts/fetch_profile_languages.py --username "${{ github.repository_owner }}" --output data/profile-language-stats.json
+        run: python3 scripts/fetch_profile_languages.py --username "\${{ github.repository_owner }}" --output data/profile-language-stats.json
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          USERNAME: \${{ github.repository_owner }}
 
       - name: Run FLASH Fallen Silver engine with exact activity and language data
         run: |
-          python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "${{ github.repository_owner }}" --calendar-json data/profile-contribution-calendar.json --languages-json data/profile-language-stats.json
+          python3 scripts/profile_svg_engine.py profile-3d-contrib/profile-fallen-silver.svg --colors profile-language-colors.json --username "\${{ github.repository_owner }}" --calendar-json data/profile-contribution-calendar.json --languages-json data/profile-language-stats.json
+
+      - name: Reject stale or reconstructed contribution telemetry
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          calendar = json.loads(Path("data/profile-contribution-calendar.json").read_text(encoding="utf-8"))
+          root = ET.parse("profile-3d-contrib/profile-fallen-silver.svg").getroot()
+          metadata = next(
+              (node for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "metadata"
+               and node.get("id") == "flash-contribution-metadata"),
+              None,
+          )
+          if metadata is None or not metadata.text:
+              raise SystemExit("Generated Fallen Silver SVG has no machine-readable contribution metadata.")
+          rendered = json.loads(metadata.text)
+          today = dt.datetime.now(dt.timezone.utc).date()
+          end = dt.date.fromisoformat(calendar["dateEnd"])
+          start = dt.date.fromisoformat(calendar["dateStart"])
+          if end > today:
+              raise SystemExit(f"Contribution calendar ends in the future: {end}.")
+          if (today - end).days > 2:
+              raise SystemExit(f"Contribution telemetry is stale: latest day is {end}; UTC today is {today}.")
+          if rendered.get("countSource") != "github-graphql":
+              raise SystemExit("Refusing to publish compatibility-mode cube heights instead of exact GitHub GraphQL daily counts.")
+          if rendered.get("dateStart") != start.isoformat() or rendered.get("dateEnd") != end.isoformat():
+              raise SystemExit("SVG date window does not match the fetched GitHub contribution calendar.")
+          if rendered.get("totalContributions") != calendar.get("totalContributions"):
+              raise SystemExit("SVG contribution total does not match the authoritative GitHub calendar.")
+          if len(calendar.get("days", [])) != (end - start).days + 1:
+              raise SystemExit("Contribution calendar is missing one or more UTC days.")
+          print(f"Verified {len(calendar['days'])} exact UTC days through {end}: {calendar['totalContributions']} contributions.")
+          PY
 
       - name: Render dedicated live 4K language profile
         run: |
@@ -114,7 +152,7 @@ jobs:
 
       - name: Commit generated graph and live language profiles
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -124,8 +162,6 @@ jobs:
           else
             git commit -m "Refresh live contribution and language profiles"
             published=false
-            # Rebase onto the newest main because the independent Orbiter render
-            # workflow can publish its video assets concurrently.
             for attempt in 1 2 3; do
               git fetch origin main
               if git rebase origin/main && git push; then
