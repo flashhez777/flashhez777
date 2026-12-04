@@ -67,10 +67,6 @@
   66.666%, 76.666% { fill: #D5BB7A; }
   100% { fill: #7A8FFF; }
 }
-  33.333%, 43.333% { fill: #13AFD3; }
-  66.666%, 76.666% { fill: #31CFFF; }
-  100% { fill: #0B6879; }
-}
 @keyframes flashReducedGlow {
   0%,100% { opacity: .48; }
   50% { opacity: .92; }
