@@ -1,7 +1,7 @@
 <div align="center" style="font-family:'DejaVu Serif',Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.02em;">
-  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — native 4K biomechanical space-opera scene with a gilded orbital cathedral, vast rim-lit planet, blue energy conduits, nebulae, asteroid belts and distant spacecraft" />
+  <img src="./assets/flash-fallen-hero.svg" width="100%" alt="FLASH — native 4K biomechanical space-opera scene with an obsidian-armored orbital cathedral, eclipsed blood-red planet, crimson energy conduits, scarlet nebulae and hunter craft" />
   <p><sub>Native 4K UHD · 3840 × 2160 · animated vector artwork · biomechanical void architecture</sub></p>
-  <p><sub>LIVE COLOR PHASE · GOLD / BLUE / RED · 1-SECOND WALL-CLOCK SYNC · ADAPTIVE FULL / BALANCED / REDUCED MOTION</sub></p>
+  <p><sub>LIVE COLOR PHASE · BLOOD / CRIMSON / SCARLET · 1-SECOND WALL-CLOCK SYNC · ADAPTIVE FULL / BALANCED / REDUCED MOTION</sub></p>
 
   <h1 aria-label="FLASH · THE FALLEN ANGEL"><strong><em>✦ FLASH · THE FALLEN ANGEL ✦</em></strong></h1>
   <p><strong><em>OBSIDIAN SYSTEMS · GOTHIC ENGINEERING · DARKCORE VISUALS</em></strong></p>
@@ -38,7 +38,7 @@
 
 ## ***Navigation***
 
-[Onyx-Dark website](https://flashhez777.github.io/flashhez777/) · [Overview](#overview) · [Projects](#projects) · [Telemetry](#1-live-telemetry--flash-sync) · [CopyGuard](#2-copyguard-and-repository-activity) · [Adaptive Scaling](#3-flash-adaptive-scaling) · [Fallen Silver graph](#4-fallen-silver-3d-contribution-graph) · [Creative pipeline](#5-visual-and-creative-pipeline) · [Development](#engineering-and-development) · [Automation](#automation-and-quality) · [Security](#security-and-data-boundaries) · [Policies](#policies-and-ownership)
+[Stalker Protocol website](https://flashhez777.github.io/flashhez777/) · [Overview](#overview) · [Projects](#projects) · [Telemetry](#1-live-telemetry--flash-sync) · [CopyGuard](#2-copyguard-and-repository-activity) · [Adaptive Scaling](#3-flash-adaptive-scaling) · [Fallen Silver graph](#4-fallen-silver-3d-contribution-graph) · [Creative pipeline](#5-visual-and-creative-pipeline) · [Development](#engineering-and-development) · [Automation](#automation-and-quality) · [Security](#security-and-data-boundaries) · [Policies](#policies-and-ownership)
 
 ## ***Overview***
 
