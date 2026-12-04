@@ -1,4 +1,4 @@
-name: Deploy Onyx-Dark Website
+name: Deploy Origin System Website
 
 on:
   push:

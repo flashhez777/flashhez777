@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free checks for the FLASH Onyx-Dark static website."""
+"""Dependency-free checks for the FLASH Origin System static website."""
 from __future__ import annotations
 
 import re
@@ -67,6 +67,7 @@ class WebsiteTests(unittest.TestCase):
             "site.webmanifest", "robots.txt", "404.html",
             "docs/WEBSITE.md", "data/live-telemetry.json",
             "assets/flash-fallen-hero.svg",
+            "assets/origin-system-motion.css", "assets/origin-system-motion.js",
             "assets/flash-live-telemetry.svg",
             "profile-3d-contrib/profile-fallen-silver.svg",
         )
@@ -104,8 +105,12 @@ class WebsiteTests(unittest.TestCase):
                 self.assertTrue(target.is_file(), f"Missing local reference: {reference}")
 
     def test_site_loads_only_local_styles_and_scripts(self) -> None:
-        self.assertEqual(self.parser.stylesheets, ["./styles.css"])
-        self.assertEqual(self.parser.scripts, ["./script.js"])
+        self.assertEqual(self.parser.stylesheets, [
+            "./styles.css", "./assets/flash-fallen-hero.css",
+            "./assets/origin-system-theme.css", "./assets/warframe-orbiter-ui.css",
+            "./assets/origin-system-motion.css",
+        ])
+        self.assertEqual(self.parser.scripts, ["./script.js", "./assets/origin-system-motion.js"])
         self.assertNotRegex(self.html, r"<script\b(?![^>]*\bsrc=)")
         self.assertNotRegex(self.html, r"<style\b")
         self.assertFalse(self.parser.inline_handlers, "Do not use inline event handlers.")
@@ -126,6 +131,22 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn("--onyx: #08090C", css)
         self.assertIn("--garnet:", css)
+
+    def test_origin_system_motion_is_adaptive_accessible_and_local(self) -> None:
+        css = (ROOT / "assets/origin-system-motion.css").read_text(encoding="utf-8")
+        script = (ROOT / "assets/origin-system-motion.js").read_text(encoding="utf-8")
+        self.assertIn("@keyframes origin-nebula-drift", css)
+        self.assertIn("@keyframes origin-hero-float", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertIn("IntersectionObserver", script)
+        self.assertIn("visibilitychange", script)
+        self.assertIn("deviceMemory", script)
+        self.assertIn("saveData", script)
+        self.assertIn("requestAnimationFrame", script)
+        self.assertNotIn(".innerHTML", script)
+        self.assertNotIn(".style.setProperty", script)
+        self.assertIn("./assets/origin-system-motion.css", self.html)
+        self.assertIn("./assets/origin-system-motion.js", self.html)
 
     def test_telemetry_snapshot_is_loaded_from_checked_in_public_json(self) -> None:
         script = (ROOT / "script.js").read_text(encoding="utf-8")
