@@ -274,6 +274,12 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertIn("@media (prefers-reduced-motion:reduce)", ui)
         self.assertIn("transition-duration:.72s !important", ui)
 
+    def test_orbiter_navigation_uses_one_scroll_observer(self):
+        script = (ROOT / "script.js").read_text(encoding="utf-8")
+        self.assertEqual(script.count("new IntersectionObserver"), 1)
+        self.assertIn('setAttribute("aria-current", "location")', script)
+        self.assertIn('getAttribute("href")', script)
+
 
 if __name__ == "__main__":
     unittest.main()

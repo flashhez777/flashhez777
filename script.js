@@ -221,32 +221,6 @@
       if (!document.hidden) updateClock();
     });
 
-    const navLinks = all(".primary-navigation a[href^='#']");
-    const targets = navLinks
-      .map((link) => one(link.getAttribute("href")))
-      .filter(Boolean);
-    const setActiveScreen = (id) => {
-      navLinks.forEach((link) => {
-        if (link.getAttribute("href") === "#" + id) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-      document.documentElement.dataset.orbiterScreen = id;
-    };
-    if (navLinks.length && targets.length) {
-      setActiveScreen(targets[0].id);
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          if (visible[0]) setActiveScreen(visible[0].target.id);
-        }, { rootMargin: "-25% 0px -62% 0px", threshold: [0, .15, .35, .6] });
-        targets.forEach((target) => observer.observe(target));
-      }
-    }
   };
 
   initOrbiterHUD();
