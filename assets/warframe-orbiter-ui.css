@@ -40,7 +40,7 @@ body {
     radial-gradient(ellipse at 82% 0%,rgba(20,89,109,.18),transparent 34rem),
     radial-gradient(ellipse at 8% 38%,rgba(12,52,63,.14),transparent 36rem),
     radial-gradient(ellipse at 52% 100%,rgba(9,34,41,.22),transparent 46rem),
-    linear-gradient(180deg,#08070A 0%,#050306 55%,#030204 100%);
+    linear-gradient(180deg,#071020 0%,#040914 55%,#020611 100%);
 }
 body::before {
   opacity:.22;
@@ -129,7 +129,7 @@ button { font-family:var(--wf-font); }
 .primary-navigation {
   display:flex; align-items:center; gap:4px; padding:5px;
   border:1px solid rgba(164,181,186,.11);
-  background:linear-gradient(180deg,rgba(15,22,24,.74),rgba(6,5,8,.88));
+  background:linear-gradient(180deg,rgba(15,28,44,.78),rgba(4,9,20,.94));
   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
 }
 .primary-navigation a {
@@ -180,7 +180,7 @@ button { font-family:var(--wf-font); }
   position:relative; min-height:78px; display:grid; grid-template-columns:40px 1fr auto;
   align-items:center; gap:13px; padding:14px 18px;
   border:1px solid rgba(176,188,192,.16);
-  background:linear-gradient(110deg,rgba(17,25,27,.88),rgba(8,6,9,.96));
+  background:linear-gradient(110deg,rgba(12,31,49,.92),rgba(3,8,18,.98));
   clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
   transition:background .22s ease,border-color .22s ease,transform .22s ease;
 }
@@ -190,7 +190,7 @@ button { font-family:var(--wf-font); }
 }
 .orbiter-quicknav a:hover {
   border-color:rgba(65,188,222,.52);
-  background:linear-gradient(110deg,rgba(17,68,82,.54),rgba(7,10,11,.98));
+  background:linear-gradient(110deg,rgba(17,73,100,.46),rgba(5,12,25,.98));
   transform:translateY(-2px);
 }
 .quicknav-index {
@@ -266,7 +266,7 @@ button { font-family:var(--wf-font); }
 .fact-index { color:#3FB1D0; font:700 9px var(--wf-mono); }
 .hero-visual {
   position:relative; padding:12px; border:1px solid rgba(50,157,187,.48); border-radius:0;
-  background:linear-gradient(140deg,rgba(15,24,26,.93),rgba(4,3,5,.98));
+  background:linear-gradient(140deg,rgba(11,26,44,.94),rgba(2,6,17,.99));
   box-shadow:0 30px 80px rgba(0,0,0,.58),inset 0 0 65px rgba(25,124,151,.12),0 0 35px rgba(23,112,137,.10);
   clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
 }
@@ -333,7 +333,7 @@ button { font-family:var(--wf-font); }
 .principle-card {
   min-height:215px; padding:23px 22px;
   border:1px solid rgba(177,185,195,.16);
-  background:linear-gradient(145deg,rgba(18,23,24,.96),rgba(7,6,8,.99));
+  background:linear-gradient(145deg,rgba(10,25,43,.96),rgba(2,6,17,.99));
   box-shadow:inset 0 1px rgba(255,255,255,.025);
   transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
 }
@@ -355,7 +355,7 @@ button { font-family:var(--wf-font); }
 .telemetry-section { padding-top:86px; }
 .telemetry-panel {
   position:relative; padding:20px; border:1px solid rgba(174,182,193,.21); border-radius:0;
-  background:linear-gradient(145deg,rgba(17,16,20,.97),rgba(6,5,7,.99));
+  background:linear-gradient(145deg,rgba(9,23,40,.97),rgba(2,6,17,.99));
   box-shadow:0 28px 80px rgba(0,0,0,.36),inset 0 0 50px rgba(19,86,104,.06);
   clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
 }
@@ -436,7 +436,7 @@ button { font-family:var(--wf-font); }
 .visual-card:hover { transform:translateY(-3px); border-color:rgba(72,198,232,.56); box-shadow:0 18px 38px rgba(0,0,0,.32); }
 .visual-card-heading { color:#8D98A8; font:700 8px var(--wf-mono); letter-spacing:.14em; }
 .visual-card img { border:1px solid rgba(49,152,181,.16); background:#060407; }
-.visual-card img:not([src*="flash-badgemaxxer-credits"]) { filter:grayscale(1) sepia(1) saturate(2.4) hue-rotate(320deg) contrast(1.05); }
+.visual-card img { filter:none; }
 .visual-card-foot { color:#C7D0D2; font:700 8px var(--wf-mono); letter-spacing:.1em; text-transform:uppercase; }
 
 /* Foundry / terminal console. */
@@ -444,7 +444,7 @@ button { font-family:var(--wf-font); }
 .lab-links { gap:18px; }
 .terminal-card {
   border:1px solid rgba(49,156,186,.32); border-radius:0;
-  background:linear-gradient(145deg,#0C1315,#050306 82%);
+  background:linear-gradient(145deg,#0A1A2E,#020611 82%);
   box-shadow:0 24px 64px rgba(0,0,0,.4),inset 0 0 40px rgba(23,110,134,.07);
 }
 .terminal-top { border-bottom:1px solid rgba(45,159,191,.2); color:#8E99A8; font:700 8px var(--wf-mono); letter-spacing:.14em; }
@@ -468,7 +468,7 @@ button { font-family:var(--wf-font); }
   border:1px solid rgba(48,164,196,.38); border-radius:0;
   background:
     radial-gradient(ellipse at 50% 80%,rgba(23,114,140,.24),transparent 52%),
-    linear-gradient(140deg,#0C1618,#050306 72%);
+    linear-gradient(140deg,#0B1C32,#020611 72%);
   box-shadow:inset 0 0 60px rgba(24,116,141,.09),0 20px 70px rgba(0,0,0,.3);
   clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));
 }
@@ -491,7 +491,7 @@ button { font-family:var(--wf-font); }
 .footer-links { color:#8F9AA9; font:8px var(--wf-mono); letter-spacing:.08em; text-transform:uppercase; }
 .footer-links a:hover { color:#48C6E8; }
 
-/* Live phase tints affect the whole HUD without ever leaving the Stalker red family. */
+/* Live phase tints follow the Origin System's Void, Aurora and Nova palette. */
 html[data-flash-time-phase="void"] { --flash-phase-color:#7A8FFF; }
 html[data-flash-time-phase="aurora"] { --flash-phase-color:#42D5E9; }
 html[data-flash-time-phase="nova"] { --flash-phase-color:#D5BB7A; }
@@ -597,3 +597,43 @@ html[data-flash-time-phase] .orbiter-quicknav a:hover { border-color:color-mix(i
     transition-duration:.2s !important;
   }
 }
+
+
+/* Origin System surface harmonizer — every site panel uses midnight blue, not neutral grey. */
+:root {
+ --wf-black:#040914;--wf-void:#071020;--wf-panel:#0A1423;--wf-panel-2:#101F32;
+ --wf-panel-3:#1A2B43;--wf-steel:#66819B;--wf-steel-light:#C6D9EB;--wf-white:#EAF4FF;
+ --wf-muted:#91A8BE;--wf-energy:#42CFEA;--wf-energy-hot:#7CE8FF;--wf-energy-deep:#0B648A;
+ --wf-energy-dim:#0B2D45;--wf-violet:#9285FF;--wf-gold:#D5BB7A;
+}
+html,body{background-color:#040914}
+body{background:radial-gradient(ellipse at 82% 0%,rgba(20,89,109,.22),transparent 36rem),
+radial-gradient(ellipse at 8% 38%,rgba(38,77,145,.13),transparent 38rem),
+radial-gradient(ellipse at 54% 100%,rgba(12,41,77,.18),transparent 48rem),
+linear-gradient(180deg,#071020 0%,#040914 55%,#020611 100%)}
+body::before{background-image:linear-gradient(rgba(66,207,234,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(66,207,234,.025) 1px,transparent 1px),
+radial-gradient(circle at 20% 30%,#D7F4FF 0 1px,transparent 1.4px),
+radial-gradient(circle at 78% 16%,#7A8FFF 0 1px,transparent 1.5px)}
+.site-header,.primary-navigation,.orbiter-statusline,.hero-visual,.principle-card,
+.telemetry-panel,.metric-card,.project-card,.visual-card,.terminal-card,.connect-section{background-color:#071426}
+.site-header{background:linear-gradient(180deg,rgba(4,9,20,.985),rgba(4,9,20,.94))}
+.primary-navigation{background:linear-gradient(180deg,rgba(13,31,53,.88),rgba(4,10,24,.96));border-color:rgba(83,218,250,.20)}
+.brand-mark{background:linear-gradient(145deg,#143B63,#071020 74%);color:#F1FAFF;filter:drop-shadow(0 0 12px rgba(66,207,234,.25))}
+.brand-copy small,.section-kicker,.eyebrow::before,.orbiter-status-pip,.status-pip,.fact-index,
+.section-title em,.hero-copy h1 span,.principle-symbol,.project-icon,.terminal-prompt,.lab-links a,
+.text-link,.footer-brand .brand-copy small{color:#42CFEA}
+.hero-visual,.telemetry-panel,.metric-card,.principle-card,.project-card,.visual-card,.terminal-card,.connect-section{
+border-color:rgba(83,218,250,.22);box-shadow:inset 0 0 30px rgba(22,99,145,.08),0 18px 55px rgba(0,0,0,.24)}
+.button-primary{border-color:rgba(124,232,255,.62);background:linear-gradient(120deg,#2185A1,#113D49 86%);color:#F2FBFD}
+.button-primary:hover{background:linear-gradient(120deg,#2FA8CA,#195A6C)}
+.button-quiet{background:rgba(7,16,32,.80)}
+.metric-value,.project-card h3,.principle-card h3,.hero-copy h1,.section-title,.connect-section h2{color:#EAF4FF}
+.chart-bar{background:linear-gradient(180deg,#7CE8FF 0%,#2390AE 52%,#0B3049 100%)}
+.visual-card img{filter:none!important}
+.terminal-dots span:nth-child(1){background:#42CFEA}
+.terminal-dots span:nth-child(2){background:#9285FF}
+.terminal-dots span:nth-child(3){background:#D5BB7A}
+.connect-section{background:radial-gradient(ellipse at 50% 80%,rgba(23,114,140,.24),transparent 52%),linear-gradient(140deg,#0B1C32,#020611 72%)}
+.site-footer{border-top-color:rgba(79,202,240,.20)}
+@media(prefers-reduced-motion:reduce){.visual-card img{filter:none!important}}

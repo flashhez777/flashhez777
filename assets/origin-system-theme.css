@@ -17,7 +17,7 @@ a{color:#DEE6E8}a:hover{color:#65CFEC}.skip-link{background:#2CA2C3;color:#03060
 .eyebrow{color:#C0CBCE}.eyebrow::before{content:"";width:20px;height:1px;background:#30ACCF;box-shadow:0 0 12px rgba(48,172,207,.7)}
 .status-pip{background:#3DBADC;box-shadow:0 0 8px rgba(61,186,220,.72),0 0 18px rgba(61,186,220,.40)}
 .hero-copy h1 span,.section-title em,.connect-section h2 em{color:#2FA4C4}.hero-lede,.intro-copy,.muted-copy{color:#8893A3}
-.button{border-color:rgba(52,175,209,.34);background:linear-gradient(145deg,rgba(9,22,26,.86),rgba(4,7,7,.96));color:#E3EAEC;box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.button{border-color:rgba(52,175,209,.34);background:linear-gradient(145deg,rgba(9,28,44,.86),rgba(2,6,17,.96));color:#E3EAEC;box-shadow:inset 0 1px rgba(255,255,255,.025)}
 .button-primary{background:linear-gradient(120deg,#2185A1,#113D49 86%);border-color:rgba(85,202,234,.68);color:#F2FBFD;box-shadow:0 12px 32px rgba(16,76,92,.36),inset 0 1px rgba(162,226,243,.14)}
 .button-primary:hover{background:linear-gradient(120deg,#2FA8CA,#195A6C);color:#FFFFFF;box-shadow:0 14px 36px rgba(23,110,134,.44)}
 .button-quiet{color:#C0CBCE;background:rgba(7,16,18,.58)}.button-quiet:hover{color:#F2FBFD;border-color:rgba(72,198,232,.66);background:rgba(20,87,105,.24)}
@@ -46,7 +46,7 @@ a{color:#DEE6E8}a:hover{color:#65CFEC}.skip-link{background:#2CA2C3;color:#03060
 .visual-card{background:linear-gradient(150deg,rgba(8,22,26,.96),rgba(3,2,5,.99));border-color:rgba(45,165,198,.23)}
 .visual-card:hover{border-color:rgba(72,198,232,.60);box-shadow:0 18px 42px rgba(13,60,73,.22)}
 .visual-card-heading{color:#6C8187}.visual-card img{background:#030205;border:1px solid rgba(45,158,190,.16)}
-.visual-card img:not([src*="flash-badgemaxxer-credits"]){filter:grayscale(1) sepia(1) saturate(3.6) hue-rotate(325deg) contrast(1.06)}
+.visual-card img{filter:none}
 .visual-card-foot{color:#C2CED2}.lab-copy,.terminal-body{color:#C0CBCE}
 .lab-links a{color:#44AECC}.lab-links a:hover{color:#97DEF2}
 .terminal-card{border-color:rgba(47,169,203,.36);background:linear-gradient(145deg,#081214,#030205 82%);box-shadow:0 25px 65px rgba(0,0,0,.40),inset 0 0 34px rgba(23,110,134,.08)}

@@ -1,115 +1,72 @@
-# FLASH Visual Identity — Obsidian / Fallen Angel
+# FLASH Visual Identity — Origin System / Void
 
 ## Core direction
 
-A fallen-angel gothic identity: cathedral-scale silhouettes, blackened
-architecture, feathered wings, a fractured halo, thorned filigree, moonlit
-haze and quiet metallic detail. The mood is nocturnal, solemn, elegant,
-technical and cinematic—not neon cyberpunk and not generic purple gaming UI.
+An original Warframe-inspired science-fantasy interface: immense orbital
+structures, planetary horizons, deep nebulae, Void energy, cool metal,
+biomechanical silhouettes and precise tactical instrumentation. The visual
+language is cinematic, spacious and readable rather than red-on-grey or
+neon-heavy. The website uses original artwork and CSS, not Warframe game
+assets, logos, fonts or proprietary interface files.
 
 ## Palette
 
-| Token | Hex | Use |
+| Token | Hex | Role |
 |---|---|---|
-| Obsidian | `#07060B` | Main canvas and deepest shadow |
-| Black plum | `#120D17` | Secondary surfaces |
-| Ash silver | `#D8D1DA` | Primary type, borders and wing highlights |
-| Bone white | `#EEE8F0` | High-contrast labels and glints |
-| Dust mauve | `#B0A3B5` | Secondary labels and atmospheric light |
-| Fallen garnet | `#762D45` | Restrained accent and edge glow |
-| Dried rose | `#8D718C` | Secondary accent and ornamental gradients |
-| Tarnished metal | `#796D80` | Muted detail and inactive states |
+| Void black | `#040914` | Deepest page canvas |
+| Deep space | `#020611` | Background and shadow |
+| Midnight blue | `#0A1423` | Main panels |
+| Raised steel | `#101F32` | Cards and interactive surfaces |
+| Gunmetal blue | `#1A2B43` | Secondary panel faces |
+| Starlight | `#EAF4FF` | Primary type and highlights |
+| Silver-blue | `#C6D9EB` | Supporting type and outlines |
+| Ion cyan | `#42CFEA` | Primary energy accent |
+| Aurora blue | `#7A8FFF` | Secondary energy accent |
+| Void violet | `#9285FF` | Tertiary energy accent |
+| Orokin gold | `#D5BB7A` | Restrained premium detail |
 
+## Website interface
 
-## Onyx-Dark website system
+The homepage is an original Orbiter command deck with a status rail, segmented
+navigation, active section indicators, tactical telemetry, project cards,
+Codex artwork, terminal panels and a compact connection footer. Surfaces use
+navy and blue-gunmetal values so cyan, violet and gold accents remain distinct
+without sitting on flat neutral grey. Focus indicators, links and controls
+retain visible contrast and keyboard accessibility.
 
-The standalone repository website uses a quieter onyx-dark expression of the same identity:
-deep neutral surfaces, ash-silver type, muted mauve atmosphere and restrained garnet accents.
-It is intentionally more editorial and less ornament-heavy than the profile artwork.
+The site uses locally hosted CSS, JavaScript and vector assets. It does not
+load remote fonts. The stylesheet stack remains compatible with the page's
+restrictive content security policy. GitHub renders README Markdown in its
+own interface; the README therefore uses image panels and tables rather than
+assuming it can install the local website's CSS.
 
-| Website token | Hex | Use |
-|---|---|---|
-| Onyx | `#08090C` | Main canvas |
-| Deep onyx | `#050609` | Contrast / deepest surface |
-| Surface | `#0E1015` | Cards and navigation |
-| Raised surface | `#13161D` | Interactive panels |
-| Ash silver | `#E5E2E9` | Primary text |
-| Muted silver | `#92919D` | Secondary text |
-| Mauve | `#94849B` | Quiet visual accent |
-| Garnet | `#8C3E59` | Primary accent / focus detail |
+## Collaborator artwork
 
-The website uses semantic HTML, local CSS and JavaScript, a Georgia/DejaVu
-Serif type system, responsive layouts, keyboard navigation and a
-`prefers-reduced-motion` fallback. Its telemetry panel reads the committed
-public-data JSON snapshot; it does not pretend to be a private or streaming API.
+- Shadow retains the supplied dark portrait and its original garnet identity.
+- wept uses a monochrome portrait with a white frame, pearl-white typography
+  and cool silver highlights.
+- rockykln retains the original full-colour blue portrait, blue typography
+  and electric-blue overlay.
 
-The static GitHub Pages site is separate from the Cloudflare Worker. The Worker
-remains a local development runtime and no hosted Worker endpoint is implied.
+The original supplied Discord decoration animations remain individual
+compositing layers. The local artwork does not recolor the source portraits.
 
-## Refined gothic-serif typography
+## Artwork and motion
 
-Use `Georgia, "DejaVu Serif", "Times New Roman", serif` for website copy
-and `"DejaVu Serif", Georgia, "Times New Roman", serif` for SVG artwork.
-The high-contrast serif treatment follows the supplied reference while
-keeping counters open, letter spacing controlled and small labels legible.
+The 4K Origin System hero uses deep-space black, a blue planetary horizon,
+cyan and violet nebulae, orbital structures and restrained Orokin-gold detail.
+The 3D badge and skill insignia assets use a cool cosmic metal palette. Live
+telemetry and decorative dividers use the same cyan/blue/violet spectrum.
 
-Use bold display weights and measured tracking for headings, names and
-profile labels. Reserve italics for deliberate emphasis rather than
-slanting every UI element. Avoid synthetic outlines, excessively negative
-tracking and unsupported `text-rendering: geometricPrecision` hints, which
-can corrupt glyphs in SVG rasterizers.
+Motion is layered and deliberate: orbital rotation, star twinkle, energy
+pulses and restrained light sweeps. The browser's reduced-motion preference
+is respected; the hero keeps its low-motion glow treatment and phase readout
+where supported without continuing large spatial travel.
 
-Keep monospace for code and telemetry values. Do not load remote font files:
-the standalone site retains its restrictive content-security policy and
-works offline with installed system fonts. GitHub renders README Markdown
-inside its own interface, so apply the typography to embedded SVG artwork
-rather than assuming the Markdown page can install a font.
+## Rendering and ownership
 
-## Animated fallen-angel background
-
-The profile hero uses a full-width fallen-angel scene with feathered wings,
-a fractured celestial halo, cathedral silhouettes and drifting feathers.
-Its luminous white treatment slowly crossfades into ash-grey monochrome and
-returns to silver, while halo and feather accents move independently. The
-local dashboard uses the same artwork as a subdued background with a
-white-to-ash grayscale cycle; UI panels retain dark translucent surfaces
-for contrast. Respect reduced-motion preferences.
-
-## 4K UHD 3D artwork
-
-- `profile-3d-contrib/profile-fallen-silver.svg` is a vector 3840 × 2160
-  UHD canvas. Each dated contribution cube receives its own staggered
-  transform/opacity animation, while language slices, labels, radar and
-  orbital details animate independently.
-- `assets/flash-3d-badges.svg` is a 3840 × 2160 UHD composition. Its five
-  technology plates float independently, with rotating depth orbits,
-  drifting glints and ambient particles.
-- Both assets retain SVG vector geometry so browsers can scale them without
-  raster pixelation. They provide reduced-motion handling where supported.
-  A browser or image host may choose its own rasterization size and may not
-  honor every SVG animation feature.
-
-## Motifs and motion
-
-Use balanced feathered wings, celestial rings, broken or offset halos,
-pointed arches, lancet windows, subtle stars, smoke-like radial gradients
-and thin ornamental geometry. Animation should be slow and deliberate:
-orbital rotation, feather drift, a muted garnet light passing across silver,
-and low-amplitude breathing. Keep motion layered and legible; never obscure
-text, data or attribution.
-
-## Asset guidance
-
-- Keep contribution language colors distinguishable and maintain contrast.
-- Preserve credited third-party Discord portraits and decoration artwork.
-  Those assets remain the property of their respective creators/rightsholders.
-- Use the Obsidian / Ash Silver / Fallen Garnet tokens in README assets,
-  telemetry art and the local Fallen Angel desktop.
-- Use the gothic-serif stack consistently for headings, labels and names;
-  keep dense copy clean and avoid excessive tracking or decorative effects.
-- Keep GitHub Actions badges dark and low-contrast. Do not include cloud
-  deployment or hosted-service status badges.
-
-The GitHub profile page chrome itself is controlled by GitHub. Repository
-styling applies to the README composition, SVG assets, badges and local
-dashboard UI.
+SVG artwork stays vector-first and uses local system-font fallbacks.
+Collaborator portraits, Discord decorations, logos and other third-party
+material remain owned by their respective creators/rightsholders. The
+Warframe-inspired art direction is original and does not imply affiliation
+with or ownership of Warframe intellectual property.
