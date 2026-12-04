@@ -25,7 +25,10 @@ test("local preview serves the static site and same-origin assets", async (t) =>
   assert.equal(page.status, 200);
   assert.match(page.headers.get("content-type") || "", /text\/html/);
   assert.equal(page.headers.get("x-content-type-options"), "nosniff");
-  assert.match(await page.text(), /ORIGIN SYSTEM/);
+  const pageText = await page.text();
+  assert.match(pageText, /ORIGIN SYSTEM/);
+  assert.match(pageText, /flash-badgemaxxer-credits-animated-480\\.webp 480w/);
+  assert.match(pageText, /flash-fallen-orbiter-poster-2400\\.avif 2400w/);
 
   const hero = await fetch(base + "/assets/flash-fallen-hero.svg");
   assert.equal(hero.status, 200);
