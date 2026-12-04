@@ -21,17 +21,17 @@
                       style="position:absolute;inset:0;display:block;width:100%;height:100%">
         <xhtml:source
             type="image/avif"
-            sizes="(max-width: 980px) 92vw, 48vw"
+            sizes="100vw"
             srcset="./flash-fallen-orbiter-poster-480.avif 480w, ./flash-fallen-orbiter-poster-768.avif 768w, ./flash-fallen-orbiter-poster-1200.avif 1200w, ./flash-fallen-orbiter-poster-1600.avif 1600w, ./flash-fallen-orbiter-poster-2400.avif 2400w"/>
         <xhtml:source
             type="image/webp"
-            sizes="(max-width: 980px) 92vw, 48vw"
+            sizes="100vw"
             srcset="./flash-fallen-orbiter-poster-480.webp 480w, ./flash-fallen-orbiter-poster-768.webp 768w, ./flash-fallen-orbiter-poster-1200.webp 1200w, ./flash-fallen-orbiter-poster-1600.webp 1600w, ./flash-fallen-orbiter-poster-2400.webp 2400w, ./flash-fallen-orbiter-poster.webp 3840w"/>
         <xhtml:img
             class="orbiter-responsive-image"
             src="./flash-fallen-orbiter-poster.webp"
             srcset="./flash-fallen-orbiter-poster-480.webp 480w, ./flash-fallen-orbiter-poster-768.webp 768w, ./flash-fallen-orbiter-poster-1200.webp 1200w, ./flash-fallen-orbiter-poster-1600.webp 1600w, ./flash-fallen-orbiter-poster-2400.webp 2400w, ./flash-fallen-orbiter-poster.webp 3840w"
-            sizes="(max-width: 980px) 92vw, 48vw"
+            sizes="100vw"
             width="3840" height="2160"
             decoding="async" fetchpriority="high"
             style="display:block;width:100%;height:100%;object-fit:cover;background:#030916"
