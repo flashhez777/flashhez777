@@ -20,7 +20,6 @@ await validateSite(ROOT);
 await rm(OUT, { recursive: true, force: true });
 await mkdir(resolve(OUT, "assets"), { recursive: true });
 await mkdir(resolve(OUT, "data"), { recursive: true });
-await mkdir(resolve(OUT, "profile-3d-contrib"), { recursive: true });
 
 for (const name of ROOT_FILES) {
   await copyFile(resolve(ROOT, name), resolve(OUT, name));
@@ -31,14 +30,7 @@ await Promise.all([
     resolve(ROOT, "data/live-telemetry.json"),
     resolve(OUT, "data/live-telemetry.json")
   ),
-  copyFile(
-    resolve(ROOT, "profile-3d-contrib/profile-fallen-silver.svg"),
-    resolve(OUT, "profile-3d-contrib/profile-fallen-silver.svg")
-  ),
-  copyFile(
-    resolve(ROOT, "profile-3d-contrib/profile-languages.svg"),
-    resolve(OUT, "profile-3d-contrib/profile-languages.svg")
-  )
+
 ]);
 await writeFile(resolve(OUT, ".nojekyll"), "", "utf8");
 
