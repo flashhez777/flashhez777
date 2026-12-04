@@ -17,7 +17,8 @@
   <foreignObject x="0" y="0" width="3840" height="2160">
     <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
                style="position:relative;width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#030916">
-      <xhtml:picture class="orbiter-responsive-picture">
+      <xhtml:picture class="orbiter-responsive-picture"
+                      style="position:absolute;inset:0;display:block;width:100%;height:100%">
         <xhtml:source
             type="image/avif"
             sizes="(max-width: 980px) 92vw, 48vw"
@@ -33,6 +34,7 @@
             sizes="(max-width: 980px) 92vw, 48vw"
             width="3840" height="2160"
             decoding="async" fetchpriority="high"
+            style="display:block;width:100%;height:100%;object-fit:cover;background:#030916"
             alt="FLASH 4K Orbiter bridge still frame"/>
       </xhtml:picture>
       <xhtml:video class="orbiter-motion-video" aria-label="4K animated Orbiter bridge"
