@@ -32,6 +32,13 @@ test("local preview serves the static site and same-origin assets", async (t) =>
   assert.match(hero.headers.get("content-type") || "", /image\/svg\+xml/);
   assert.match(await hero.text(), /NODE\.JS/);
 
+  const orbiterSvg = await fetch(base + "/assets/flash-fallen-orbiter-4k.svg");
+  assert.equal(orbiterSvg.status, 200);
+  assert.match(orbiterSvg.headers.get("content-type") || "", /image\/svg\+xml/);
+  assert.match(orbiterSvg.headers.get("content-security-policy") || "", /frame-ancestors 'self'/);
+  assert.match(orbiterSvg.headers.get("content-security-policy") || "", /media-src 'self' data:/);
+  assert.match(await orbiterSvg.text(), /<foreignObject[\s\S]*<xhtml:video/);
+
   const languages = await fetch(base + "/profile-3d-contrib/profile-languages.svg");
   assert.equal(languages.status, 200);
   assert.match(languages.headers.get("content-type") || "", /image\/svg\+xml/);

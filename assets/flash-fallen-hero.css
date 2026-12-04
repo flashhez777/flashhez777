@@ -95,3 +95,21 @@ html[data-flash-time-phase="nova"] .hero-visual::after {
 /* Preserve the true source frame. The renderer is required to deliver square-pixel 16:9 media. */
 .orbiter-render-link img,
 .orbiter-render-link video { object-fit: contain; background: #040914; }
+
+/* Same-origin standalone SVG player used by the Orbiter hero. */
+.orbiter-svg-player {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  border:0;
+  background:#030916;
+}
+.orbiter-render-cta {
+  pointer-events:auto;
+  text-decoration:none;
+}
+.orbiter-render-link:hover .orbiter-svg-player { filter:brightness(1.035); }
+@media (prefers-reduced-motion: reduce) {
+  .orbiter-render-link:hover .orbiter-svg-player { filter:none; }
+}

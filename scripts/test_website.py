@@ -69,6 +69,7 @@ class WebsiteTests(unittest.TestCase):
             "docs/WEBSITE.md", "data/live-telemetry.json",
             "assets/flash-fallen-hero.svg",
             "assets/flash-fallen-orbiter-reference.webp",
+            "assets/flash-fallen-orbiter-4k.svg",
             "assets/origin-system-motion.css", "assets/origin-system-motion.js",
             "assets/flash-fallen-hero.css", "assets/origin-orbiter-video.js", "package.json",
             "scripts/dev-server.mjs", "scripts/validate-site.mjs",
@@ -131,15 +132,20 @@ class WebsiteTests(unittest.TestCase):
         self.assertFalse(self.parser.inline_handlers, "Do not use inline event handlers.")
 
 
-    def test_orbiter_hero_autoplays_the_same_origin_4k_video(self) -> None:
-        self.assertIn('data-origin-orbiter autoplay muted loop playsinline', self.html)
-        self.assertIn('<source src="./assets/flash-fallen-orbiter-4k.mp4" type="video/mp4">', self.html)
-        self.assertIn('poster="./assets/flash-fallen-orbiter-reference.webp"', self.html)
-        self.assertIn('href="./assets/flash-fallen-orbiter-4k.mp4"', self.html)
+    def test_orbiter_hero_uses_the_4k_svg_video_player(self) -> None:
+        self.assertIn('<iframe class="orbiter-svg-player" src="./assets/flash-fallen-orbiter-4k.svg"', self.html)
+        self.assertIn('allow="autoplay; fullscreen"', self.html)
+        self.assertIn('href="./assets/flash-fallen-orbiter-4k.svg"', self.html)
         self.assertIn('class="orbiter-render-cta"', self.html)
+        svg = (ROOT / "assets/flash-fallen-orbiter-4k.svg").read_text(encoding="utf-8")
+        self.assertIn('width="3840" height="2160"', svg)
+        self.assertIn("<foreignObject", svg)
+        self.assertIn("<xhtml:video", svg)
+        self.assertIn("./flash-fallen-orbiter-4k.mp4", svg)
         workflow = (ROOT / ".github/workflows/orbiter-motion.yml").read_text(encoding="utf-8")
         renderer = (ROOT / "scripts/render_orbiter_motion.py").read_text(encoding="utf-8")
         self.assertIn("render_orbiter_motion.py", workflow)
+        self.assertIn("flash-fallen-orbiter-4k.mp4", workflow)
         self.assertIn("3840", renderer)
         self.assertIn("FRAMES = 144", renderer)
         self.assertIn("libx264", renderer)

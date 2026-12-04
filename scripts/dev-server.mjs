@@ -37,10 +37,14 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self'",
   "font-src 'self'",
   "connect-src 'self'",
+  "frame-src 'self'",
+  "media-src 'self' data:",
   "object-src 'none'",
   "form-action 'self'",
   "frame-ancestors 'none'"
 ].join("; ");
+const SVG_CONTENT_SECURITY_POLICY = CONTENT_SECURITY_POLICY
+  .replace("frame-ancestors 'none'", "frame-ancestors 'self'");
 
 function isPublicSitePath(value) {
   const normalized = value.split(sep).join("/");
@@ -114,13 +118,16 @@ export function createSiteServer(options = {}) {
 
       const body = await readFile(realPath);
       const extension = relativePath.slice(relativePath.lastIndexOf(".")).toLowerCase();
+      const contentSecurityPolicy = extension === ".svg"
+        ? SVG_CONTENT_SECURITY_POLICY
+        : CONTENT_SECURITY_POLICY;
       res.writeHead(200, {
         "Content-Type": MIME_TYPES.get(extension) || "application/octet-stream",
         "Content-Length": body.length,
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
-        "Content-Security-Policy": CONTENT_SECURITY_POLICY,
+        "Content-Security-Policy": contentSecurityPolicy,
         "Cross-Origin-Resource-Policy": "same-origin"
       });
       res.end(req.method === "HEAD" ? undefined : body);

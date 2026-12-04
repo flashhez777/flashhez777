@@ -8,6 +8,7 @@ const REQUIRED = [
   "index.html", "styles.css", "script.js", "404.html", "favicon.svg",
   "site.webmanifest", "assets/flash-fallen-hero.svg",
   "assets/flash-fallen-orbiter-reference.webp",
+  "assets/flash-fallen-orbiter-4k.svg",
   "assets/flash-fallen-hero.css", "assets/origin-system-motion.css",
   "assets/origin-system-motion.js", "package.json",
   "scripts/dev-server.mjs", "scripts/build-site.mjs",
@@ -82,27 +83,19 @@ export async function validateSite(root = ROOT) {
     assert(html.includes(marker), "HTML is missing required site/security marker: " + marker);
   }
 
-  const orbiterVideoActive = html.includes('data-origin-orbiter')
-    && html.includes('./assets/flash-fallen-orbiter-4k.mp4')
-    && html.includes('./assets/flash-fallen-orbiter-poster.webp');
-  const referenceImageActive = html.includes('./assets/flash-fallen-orbiter-reference.webp');
-  const svgHeroFallback = html.includes('./assets/flash-fallen-hero.svg');
-  assert(orbiterVideoActive || referenceImageActive || svgHeroFallback,
-    "The hero must expose its self-hosted Orbiter reference, SVG fallback, or activated native 4K video.");
-  if (referenceImageActive || orbiterVideoActive) {
-    assert(html.includes('class="orbiter-render-cta"'),
-      "The Orbiter video launch overlay is missing.");
-  }
-  assert(html.includes('data-origin-orbiter autoplay muted loop playsinline'),
-    "The Orbiter hero video must autoplay silently and loop inline.");
-  assert(html.includes('href="./assets/flash-fallen-orbiter-4k.mp4"'),
-    "The Orbiter hero must open its same-origin MP4 asset.");
-  if (orbiterVideoActive) {
-    assert(html.includes('./assets/origin-orbiter-video.js'),
-      "Animated Orbiter playback must include the reduced-motion controller.");
-    assert(heroCss.includes(".hero-visual video"),
-      "Animated Orbiter video styling is missing.");
-  }
+  assert(html.includes('src="./assets/flash-fallen-orbiter-4k.svg"'),
+    "The hero must load the same-origin 4K Orbiter SVG player.");
+  assert(html.includes('class="orbiter-render-cta"'),
+    "The Orbiter SVG launch link is missing.");
+  const orbiterSvg = await readFile(resolve(project, "assets/flash-fallen-orbiter-4k.svg"), "utf8");
+  assert(/width="3840" height="2160"/.test(orbiterSvg),
+    "The animated Orbiter SVG must be 3840×2160.");
+  assert(orbiterSvg.includes("<foreignObject") && orbiterSvg.includes("<xhtml:video"),
+    "The Orbiter SVG must expose its HTML5 video player.");
+  assert(orbiterSvg.includes("./flash-fallen-orbiter-4k.mp4"),
+    "The Orbiter SVG must reference the same-origin MP4 asset.");
+  assert(heroCss.includes(".orbiter-svg-player"),
+    "The Orbiter SVG iframe styling is missing.");
   for (const marker of [
     'data-flash-time-phase="void"',
     'data-flash-time-phase="aurora"',

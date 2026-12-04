@@ -1,6 +1,6 @@
 <div align="center">
 
-  <a href="./assets/flash-fallen-orbiter-4k.mp4" target="_blank" rel="noopener noreferrer"><img src="./assets/flash-fallen-orbiter-reference.webp" width="100%" alt="Looping 4K Orbiter bridge video with animated hologram and atmospheric particles" /></a>
+  <a href="./assets/flash-fallen-orbiter-4k.svg" target="_blank" rel="noopener noreferrer"><img src="./assets/flash-fallen-orbiter-reference.webp" width="100%" alt="FLASH 4K animated Orbiter bridge player with armored operator, blue navigation hologram and planetary horizon; open the SVG video player" /></a>
 
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/live-telemetry.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/live-telemetry.yml?branch=main&style=for-the-badge&label=TELEMETRY&color=0F5778" alt="Telemetry workflow" /></a>
   <a href="https://github.com/flashhez777/flashhez777/actions/workflows/worker-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/flashhez777/flashhez777/worker-ci.yml?branch=main&style=for-the-badge&label=SYSTEMS%20CI&color=10213A" alt="Systems CI workflow" /></a>

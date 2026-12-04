@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#040914">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'self'; media-src 'self' data:; form-action 'self'">
   <meta name="description" content="FLASH — systems engineering, GPU/display tooling, telemetry and automation from a first-person Origin System flight deck.">
   <meta name="author" content="FLASH">
   <meta property="og:type" content="website">
@@ -88,13 +88,10 @@
 
         <div class="hero-visual">
           <div class="hero-visual-label"><span>FLIGHT DECK / ORIGIN-01</span><span id="flash-phase-readout" class="hero-phase-readout" aria-live="off">VOID / DEEP SPACE</span></div>
-          <a class="orbiter-render-link" href="./assets/flash-fallen-orbiter-4k.mp4" target="_blank" rel="noopener noreferrer" aria-label="Open the 4K Orbiter animation in a new tab">
-            <video class="orbiter-hero-video" data-origin-orbiter autoplay muted loop playsinline preload="metadata" poster="./assets/flash-fallen-orbiter-reference.webp" aria-label="Six-second looping 4K Orbiter bridge animation with subtle rotating navigation hologram, drifting space particles and breathing blue-white lights">
-              <source src="./assets/flash-fallen-orbiter-4k.mp4" type="video/mp4">
-              <img src="./assets/flash-fallen-orbiter-reference.webp" width="1280" height="720" alt="Orbiter bridge with armored operator, central blue navigation hologram, planetary horizon and Orokin orbital structure">
-            </video>
-            <span class="orbiter-render-cta" aria-hidden="true">OPEN 4K VIDEO ↗</span>
-          </a>
+          <div class="orbiter-render-link">
+            <iframe class="orbiter-svg-player" src="./assets/flash-fallen-orbiter-4k.svg" title="FLASH 4K animated Orbiter bridge — six-second seamless loop" width="3840" height="2160" loading="eager" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
+            <a class="orbiter-render-cta" href="./assets/flash-fallen-orbiter-4k.svg" target="_blank" rel="noopener noreferrer">OPEN 4K SVG ↗</a>
+          </div>
           <div class="hero-visual-foot"><span>VOID SIGNAL / ACTIVE</span><span>VOID SECTOR · 001</span></div>
         </div>
 

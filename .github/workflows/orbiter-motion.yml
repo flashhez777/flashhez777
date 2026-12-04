@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/render_orbiter_motion.py"
       - "assets/flash-fallen-orbiter-reference.webp"
+      - "assets/flash-fallen-orbiter-4k.svg"
       - ".github/workflows/orbiter-motion.yml"
   workflow_dispatch:
 

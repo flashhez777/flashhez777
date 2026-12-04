@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml"
+     width="3840" height="2160" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid meet"
+     role="img" aria-labelledby="orbiter-title orbiter-description">
+  <title id="orbiter-title">FLASH — 4K Animated Orbiter Bridge</title>
+  <desc id="orbiter-description">A 4K SVG video player. Its same-origin MP4 source plays at native 3840 by 2160 dimensions. The poster remains visible when reduced motion is requested.</desc>
+  <metadata>4K UHD; 16:9; H.264; 24 FPS; 144 frames; six-second loop.</metadata>
+  <style>@media (prefers-reduced-motion: reduce) { foreignObject { display:none; } }</style>
+  <rect width="3840" height="2160" fill="#030916"/>
+  <image x="0" y="0" width="3840" height="2160" preserveAspectRatio="xMidYMid meet" href="./flash-fallen-orbiter-reference.webp"/>
+  <foreignObject x="0" y="0" width="3840" height="2160">
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;margin:0;padding:0">
+      <xhtml:video aria-label="4K animated Orbiter bridge" width="3840" height="2160"
+          autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline"
+          controls="controls" preload="auto" poster="./flash-fallen-orbiter-reference.webp"
+          style="display:block;width:100%;height:100%;object-fit:contain;background:#030916">
+        <xhtml:source src="./flash-fallen-orbiter-4k.mp4" type="video/mp4"/>
+      </xhtml:video>
+    </xhtml:div>
+  </foreignObject>
+</svg>
