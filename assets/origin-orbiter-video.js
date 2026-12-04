@@ -1,49 +1,95 @@
-/* FLASH // ORIGIN SYSTEM — accessible playback controller for the 4K Orbiter loop. */
+/* FLASH // ORIGIN SYSTEM — visibility-aware 4K Orbiter playback. */
 (() => {
   "use strict";
 
-  const videos = Array.from(document.querySelectorAll("video[data-origin-orbiter]"));
-  if (!videos.length) return;
+  const directVideos = Array.from(document.querySelectorAll("video[data-origin-orbiter]"));
+  const frames = Array.from(document.querySelectorAll("iframe.orbiter-svg-player"));
+  if (!directVideos.length && !frames.length) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedMotion = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : { matches: false, addEventListener: () => {} };
+
+  const frameVideos = new Map();
 
   const shouldPlay = video =>
     !reducedMotion.matches &&
     !document.hidden &&
-    video.dataset.originVisible !== "false";
+    video.dataset.originVisible === "true";
 
-  const synchronize = () => {
-    for (const video of videos) {
-      if (!shouldPlay(video)) {
-        video.pause();
-        continue;
-      }
+  const syncVideo = video => {
+    if (!shouldPlay(video)) {
+      if (!video.paused) video.pause();
+      return;
+    }
 
-      if (video.paused) {
-        const playback = video.play();
-        if (playback && typeof playback.catch === "function") {
-          playback.catch(() => {
-            // Keep the high-resolution poster visible when autoplay is unavailable.
-          });
-        }
+    if (video.paused) {
+      const playback = video.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(() => {
+          // Keep the high-resolution poster visible when autoplay is unavailable.
+        });
       }
     }
   };
 
+  const synchronize = () => {
+    for (const video of directVideos) syncVideo(video);
+    for (const [frame, video] of frameVideos) {
+      video.dataset.originVisible = frame.dataset.originVisible === "true" ? "true" : "false";
+      syncVideo(video);
+    }
+  };
+
+  const bindFrame = frame => {
+    frame.dataset.originVisible = "false";
+
+    const connectEmbeddedVideo = () => {
+      try {
+        const documentInsideFrame = frame.contentDocument;
+        if (!documentInsideFrame) return;
+
+        const video = documentInsideFrame.querySelector("video");
+        if (!video) return;
+
+        // The SVG stays eager so its lightweight vector/poster frame paints quickly.
+        // Its 4K MP4 is fetched only after this iframe approaches the viewport.
+        video.removeAttribute("autoplay");
+        video.autoplay = false;
+        video.preload = "none";
+        video.muted = true;
+        frameVideos.set(frame, video);
+        synchronize();
+      } catch {
+        // Cross-origin or blocked iframe documents remain on their poster fallback.
+      }
+    };
+
+    frame.addEventListener("load", connectEmbeddedVideo);
+    if (frame.contentDocument && frame.contentDocument.readyState === "complete") {
+      connectEmbeddedVideo();
+    }
+  };
+
+  directVideos.forEach(video => {
+    video.dataset.originVisible = "false";
+  });
+  frames.forEach(bindFrame);
+
+  const observed = [...directVideos, ...frames];
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         entry.target.dataset.originVisible = entry.isIntersecting ? "true" : "false";
       }
       synchronize();
-    }, { rootMargin: "120px 0px", threshold: 0.01 });
+    }, { rootMargin: "240px 0px", threshold: 0.01 });
 
-    for (const video of videos) {
-      video.dataset.originVisible = "false";
-      observer.observe(video);
-    }
+    observed.forEach(node => observer.observe(node));
   } else {
-    for (const video of videos) video.dataset.originVisible = "true";
+    observed.forEach(node => {
+      node.dataset.originVisible = "true";
+    });
   }
 
   document.addEventListener("visibilitychange", synchronize);
