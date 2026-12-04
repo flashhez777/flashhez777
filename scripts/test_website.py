@@ -163,7 +163,7 @@ class WebsiteTests(unittest.TestCase):
     def test_responsive_image_pipeline_generates_and_checks_avif_webp_sources(self) -> None:
         generator = (ROOT / "scripts/generate_responsive_images.py").read_text(encoding="utf-8")
         workflow = (ROOT / ".github/workflows/responsive-images.yml").read_text(encoding="utf-8")
-        self.assertIn("SIZES = (480, 768, 1200, 1600, 2400)", generator)
+        self.assertIn("SIZES = (480, 768, 1200, 1600, 2400, 3840)", generator)
         self.assertIn('quality=62', generator)
         self.assertIn('quality=84', generator)
         self.assertIn("ANIMATED_SIZES = (480, 768, 1200)", generator)
