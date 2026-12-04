@@ -203,6 +203,15 @@ class RepositorySvgTests(unittest.TestCase):
         self.assertIn(".hero-inline-art .star-delay-190", stylesheet)
         self.assertIn("mix-blend-mode: soft-light", stylesheet)
 
+    def test_reduced_motion_preserves_staggered_star_delays(self):
+        _path, _root, source = self.load("assets/flash-fallen-hero.svg")
+        reduced = source.split("@media (prefers-reduced-motion: reduce)", 1)[1]
+        self.assertIn("animation-name: starTwinkle", reduced)
+        self.assertIn("star-delay-190", source)
+        stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
+        self.assertIn("html[data-flash-motion-mode=\"reduced\"] .hero-inline-art .star-a", stylesheet)
+        self.assertIn("animation-delay: -0.92s !important", stylesheet)
+
 
 if __name__ == "__main__":
     unittest.main()

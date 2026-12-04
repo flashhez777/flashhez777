@@ -36,7 +36,13 @@
     animation: none !important;
   }
   /* Ambient luminance and palette changes remain active without spatial movement. */
-  .galaxy-core,.star-a,.star-b,.star-c,.planet-light,.light-sweep {
+  .star-a,.star-b,.star-c {
+    animation-name: starTwinkle !important;
+    animation-duration: 11s !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: ease-in-out !important;
+  }
+  .galaxy-core,.planet-light,.light-sweep {
     animation: flashReducedGlow 11s ease-in-out infinite !important;
   }
   .energy-pulse {

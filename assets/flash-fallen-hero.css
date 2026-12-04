@@ -133,7 +133,12 @@ html[data-flash-motion-mode="reduced"] .hero-inline-art .ship-glide {
 }
 html[data-flash-motion-mode="reduced"] .hero-inline-art .star-a,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .star-b,
-html[data-flash-motion-mode="reduced"] .hero-inline-art .star-c,
+html[data-flash-motion-mode="reduced"] .hero-inline-art .star-c {
+  animation-name: starTwinkle !important;
+  animation-duration: 11s !important;
+  animation-iteration-count: infinite !important;
+  animation-timing-function: ease-in-out !important;
+}
 html[data-flash-motion-mode="reduced"] .hero-inline-art .galaxy-core,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .planet-light,
 html[data-flash-motion-mode="reduced"] .hero-inline-art .light-sweep,
