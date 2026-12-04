@@ -1,4 +1,5 @@
 name: Render 4K 3D Orbiter Scene
+# Fresh render trigger: rebuild the six-second native 4K loop from the current main branch.
 
 on:
   push:
