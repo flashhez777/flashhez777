@@ -116,9 +116,9 @@
   </circle>
   <path d="M218 111 H430" stroke="#F6A2B0" stroke-opacity=".24"/>
   <rect x="291" y="80" width="66" height="23" rx="11.5" fill="#641226" fill-opacity=".24" stroke="url(#shadowAccent)" stroke-opacity=".84" stroke-width="1"/>
-  <text x="324" y="95.5" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.35" fill="#FFE3E8" font-weight="700" font-style="normal" text-rendering="geometricPrecision">OWNER</text>
-  <text x="324" y="164" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="48" letter-spacing="0.25" fill="url(#shadowFont)" font-weight="700" font-style="normal" text-rendering="geometricPrecision">Shadow</text>
-  <text x="324" y="194" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="14.5" letter-spacing="0.15" fill="#FFD4DC" font-weight="700" font-style="normal" text-rendering="geometricPrecision">github.com/ItzMeShadow999</text>
+  <text x="324" y="95.5" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.35" fill="#FFE3E8" font-weight="700" font-style="normal">OWNER</text>
+  <text x="324" y="164" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="48" letter-spacing="0.25" fill="url(#shadowFont)" font-weight="700" font-style="normal">Shadow</text>
+  <text x="324" y="194" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="14.5" letter-spacing="0.15" fill="#FFD4DC" font-weight="700" font-style="normal">github.com/ItzMeShadow999</text>
   </g>
 
 <g>
@@ -150,8 +150,8 @@
   </circle>
   <path d="M670 111 H882" stroke="#f4f1f7" stroke-opacity=".13"/>
   <rect x="752" y="80" width="48" height="23" rx="11.5" fill="#665476" fill-opacity=".32" stroke="url(#weptAccent)" stroke-opacity=".90" stroke-width="1"/>
-  <text x="776" y="95.5" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.25" fill="#F8EAFE" font-style="normal" text-rendering="geometricPrecision">DEV</text>
-  <text x="776" y="164" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="48" letter-spacing="0.3" fill="url(#weptFont)" font-weight="700" font-style="normal" text-rendering="geometricPrecision">wept</text>
+  <text x="776" y="95.5" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.25" fill="#F8EAFE" font-style="normal">DEV</text>
+  <text x="776" y="164" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="48" letter-spacing="0.3" fill="url(#weptFont)" font-weight="700" font-style="normal">wept</text>
   
   </g>
 
@@ -184,8 +184,8 @@
   </circle>
   <path d="M1122 111 H1334" stroke="#52B4FF" stroke-opacity=".28"/>
   <rect x="1204" y="80" width="48" height="23" rx="11.5" fill="#0D5EA8" fill-opacity=".36" stroke="url(#rockyBlue)" stroke-opacity=".96" stroke-width="1"/>
-  <text x="1228" y="95.5" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.25" fill="#DDF3FF" font-style="normal" text-rendering="geometricPrecision">DEV</text>
-  <text x="1228" y="164" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="46" letter-spacing="0.2" fill="url(#rockyBlueFont)" font-weight="700" font-style="normal" text-rendering="geometricPrecision">rockykln</text>
-  <text x="1228" y="194" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="14.5" letter-spacing="0.1" fill="#B8E5FF" font-weight="700" font-style="normal" text-rendering="geometricPrecision">github.com/Rockykln</text>
+  <text x="1228" y="95.5" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.25" fill="#DDF3FF" font-style="normal">DEV</text>
+  <text x="1228" y="164" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="46" letter-spacing="0.2" fill="url(#rockyBlueFont)" font-weight="700" font-style="normal">rockykln</text>
+  <text x="1228" y="194" text-anchor="middle" font-family="'gg sans',Arial,Helvetica,sans-serif" font-size="14.5" letter-spacing="0.1" fill="#B8E5FF" font-weight="700" font-style="normal">github.com/Rockykln</text>
   </g>
 </svg>

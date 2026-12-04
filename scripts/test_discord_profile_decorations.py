@@ -206,7 +206,7 @@ class ProfileDecorationTests(unittest.TestCase):
                     self.assertAlmostEqual(float(node.get("font-size")), size)
                     self.assertAlmostEqual(float(node.get("letter-spacing")), spacing)
                     self.assertEqual(node.get("font-weight"), "700")
-                    self.assertEqual(node.get("text-rendering"), "geometricPrecision")
+                    self.assertIsNone(node.get("text-rendering"), "Avoid CairoSVG geometricPrecision glyph corruption.")
                     self.assertIn("Arial", node.get("font-family", ""))
                 for label in ("github.com/ItzMeShadow999", "github.com/Rockykln"):
                     self.assertNotIn("url(#", nodes[label].get("fill", ""))
