@@ -49,7 +49,8 @@
         const documentInsideFrame = frame.contentDocument;
         if (!documentInsideFrame) return;
 
-        const video = documentInsideFrame.querySelector("video");
+        const videos = documentInsideFrame.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "video");
+        const video = videos && videos.length ? videos[0] : null;
         if (!video) return;
 
         // The SVG stays eager so its lightweight vector/poster frame paints quickly.
