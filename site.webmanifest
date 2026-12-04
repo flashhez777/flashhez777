@@ -1,12 +1,12 @@
 {
-  "name": "FLASH — Onyx Dark Systems",
-  "short_name": "FLASH",
-  "description": "Systems engineering beyond the visible.",
+  "name": "FLASH — Stalker Protocol / Red Veil",
+  "short_name": "FLASH // RED VEIL",
+  "description": "Systems engineering beyond the visible, in the Stalker Protocol red-and-black visual system.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#08090c",
-  "theme_color": "#08090c",
+  "background_color": "#050204",
+  "theme_color": "#050204",
   "icons": [
     {
       "src": "./favicon.svg",

@@ -165,7 +165,7 @@ class RepositorySvgTests(unittest.TestCase):
         _path, root, source = self.load("assets/flash-fallen-hero.svg")
         self.assertEqual((root.get("width"), root.get("height")), ("3840", "2160"))
         for marker in ("gilded", "orbital cathedral", "energy conduits",
-                       'id="goldMetal"', 'id="energyBlue"'):
+                       'id="bloodMetal"', 'id="energyRed"'):
             self.assertIn(marker, source)
         self.assertGreaterEqual(len(root.findall(f".//{Q('circle')}")), 100)
 
@@ -211,6 +211,40 @@ class RepositorySvgTests(unittest.TestCase):
         stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
         self.assertIn("html[data-flash-motion-mode=\"reduced\"] .hero-inline-art .star-a", stylesheet)
         self.assertIn("animation-delay: -0.92s !important", stylesheet)
+
+    def test_stalker_red_black_theme_is_linked_and_covers_all_site_surfaces(self):
+        theme = (ROOT / "assets" / "stalker-red-theme.css").read_text(encoding="utf-8")
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        for marker in (
+            "--onyx:#050204", "--garnet-bright:#E51A45",
+            ".primary-navigation a[aria-current=\"location\"]",
+            ".telemetry-panel", ".project-card", ".visual-card",
+            ".terminal-card", ".connect-section", ".site-footer",
+        ):
+            self.assertIn(marker, theme)
+        self.assertIn("stalker-red-theme.css", page)
+        self.assertIn("Stalker Protocol / Red Veil", page)
+        self.assertIn('content="#050204"', page)
+
+    def test_stalker_hero_uses_only_red_phase_accents(self):
+        _path, _root, source = self.load("assets/flash-fallen-hero.svg")
+        stylesheet = (ROOT / "assets" / "flash-fallen-hero.css").read_text(encoding="utf-8")
+        script = (ROOT / "script.js").read_text(encoding="utf-8")
+        for legacy in ("#E8B968", "#58B9FF", "#2877C8", "#6BCBFF", "#A27BD6"):
+            self.assertNotIn(legacy, source + stylesheet)
+        for marker in ('data-flash-time-phase="blood"', 'data-flash-time-phase="crimson"',
+                       'data-flash-time-phase="scarlet"', "VEIL / BLOOD",
+                       "VEIL / CRIMSON", "VEIL / SCARLET"):
+            self.assertIn(marker, stylesheet + script)
+
+    def test_stalker_favicon_and_pwa_manifest_use_red_black_theme(self):
+        favicon = (ROOT / "favicon.svg").read_text(encoding="utf-8")
+        manifest = (ROOT / "site.webmanifest").read_text(encoding="utf-8")
+        self.assertIn("#390713", favicon)
+        self.assertIn("#C51B42", favicon)
+        self.assertIn('"background_color": "#050204"', manifest)
+        self.assertIn('"theme_color": "#050204"', manifest)
+        self.assertIn("Stalker Protocol / Red Veil", manifest)
 
 
 if __name__ == "__main__":

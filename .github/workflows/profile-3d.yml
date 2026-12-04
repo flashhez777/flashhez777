@@ -19,6 +19,10 @@ on:
       - "scripts/test_profile_svgs.py"
       - "script.js"
       - "assets/flash-fallen-hero.css"
+      - "assets/stalker-red-theme.css"
+      - "favicon.svg"
+      - "site.webmanifest"
+      - "index.html"
       - "assets/*.svg"
       - ".github/workflows/profile-3d.yml"
   schedule:

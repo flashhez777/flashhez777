@@ -1,11 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FLASH Stalker Protocol">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#292431"/>
-      <stop offset="1" stop-color="#090A0E"/>
+      <stop offset="0" stop-color="#390713"/>
+      <stop offset="1" stop-color="#030102"/>
+    </linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF526F"/>
+      <stop offset="1" stop-color="#970D31"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#g)" stroke="#777080" stroke-opacity=".72"/>
-  <path d="M43 16H22C17 16 15 19 15 24V47H22V35H39V28H22V23H43Z" fill="#E5E2E9"/>
-  <path d="M45 43H30" stroke="#B3657F" stroke-width="3" stroke-linecap="round"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#g)" stroke="#C51B42" stroke-opacity=".9"/>
+  <path d="M43 16H22C17 16 15 19 15 24V47H22V35H39V28H22V23H43Z" fill="#F4E7EA"/>
+  <path d="M45 43H30" stroke="url(#r)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M48 13L51 7L54 13L60 16L54 19L51 25L48 19L42 16Z" fill="#F32650" opacity=".8"/>
 </svg>
