@@ -124,6 +124,9 @@ export async function validateSite(root = ROOT) {
   const orbiterController = await readFile(resolve(project, "assets/origin-orbiter-video.js"), "utf8");
   assert(orbiterController.includes("iframe.orbiter-svg-player") && orbiterController.includes("IntersectionObserver"),
     "The Orbiter iframe must use visibility-aware playback.");
+  assert(orbiterController.includes("restoreOriginalPoster")
+      && orbiterController.includes('image.src = "./flash-fallen-orbiter-poster.webp"'),
+    "The Orbiter player must fall back to the original 4K WebP if a derivative is unavailable.");
   assert(motionCss.includes("--origin-cyan: #22D3EE") && motionCss.includes("--origin-violet: #A78BFA"),
     "The saturated Origin System palette is missing.");
   assert(heroCss.includes(".orbiter-svg-player"),
