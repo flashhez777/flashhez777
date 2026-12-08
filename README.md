@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/fallen-angel-hero.svg" alt="Fallen Angel — an editorial dark-fantasy vector portrait of a woman with flowing silver hair, a fractured halo and layered wings, balanced with elegant gothic typography." width="100%">
+  <img src="./assets/fallen-angel-hero.svg" alt="Fallen Angel — a realistic human-style illustration of an adult woman with natural features, flowing silver hair, a black couture gown, layered feathered wings and a fractured halo." width="100%">
 </p>
 
 <h1 align="center">F L A S H</h1>
