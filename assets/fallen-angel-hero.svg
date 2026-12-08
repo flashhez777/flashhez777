@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
-  <title id="title">Flash — Anime Fallen Angel</title>
-  <desc id="desc">An original anime-inspired adult woman fallen angel with flowing silver hair, violet eyes, a fractured halo and vast moonlit feather wings, floating in a dark celestial cathedral.</desc>
+  <title id="title">Flash — Anime Fallen Angel: Violet Reverie</title>
+  <desc id="desc">A more expressive anime-style adult woman fallen angel, with oversized luminous violet eyes, fine lashes, layered silver hair, a delicate face, a fractured halo and vast moonlit feather wings.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#070711"/>
@@ -49,6 +49,17 @@
       <stop offset=".5" stop-color="#9670c8"/>
       <stop offset="1" stop-color="#40345f"/>
     </linearGradient>
+    <radialGradient id="animeIris" cx=".35" cy=".28" r=".8">
+      <stop offset="0" stop-color="#fff5ff"/>
+      <stop offset=".18" stop-color="#e4caff"/>
+      <stop offset=".42" stop-color="#b58ae9"/>
+      <stop offset=".72" stop-color="#7547b3"/>
+      <stop offset="1" stop-color="#241735"/>
+    </radialGradient>
+    <linearGradient id="lash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171322"/>
+      <stop offset="1" stop-color="#51415d"/>
+    </linearGradient>
     <linearGradient id="halo" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#fff5e8"/>
       <stop offset=".5" stop-color="#d7c6ec"/>
@@ -81,6 +92,7 @@
     .wing-left { transform-box:view-box; transform-origin:690px 270px; animation:leftWing 8s ease-in-out infinite; }
     .wing-right { transform-box:view-box; transform-origin:710px 270px; animation:rightWing 8s ease-in-out infinite; }
     .hair-flow { transform-box:fill-box; transform-origin:50% 12%; animation:hairFlow 7s ease-in-out infinite; }
+    .anime-eyes { transform-box:fill-box; transform-origin:center; animation:animeBlink 7.2s ease-in-out infinite; }
     .halo { transform-box:fill-box; transform-origin:center; animation:haloPulse 6s ease-in-out infinite; }
     .floating-feather { transform-box:fill-box; transform-origin:center; animation:featherDrift 11s ease-in-out infinite; }
     .light-orb { animation:orbPulse 4s ease-in-out infinite; }
@@ -88,11 +100,12 @@
     @keyframes leftWing { 0%,100% { transform:rotate(0deg) translateY(0); } 50% { transform:rotate(-1.1deg) translateY(-4px); } }
     @keyframes rightWing { 0%,100% { transform:rotate(0deg) translateY(0); } 50% { transform:rotate(1.1deg) translateY(-4px); } }
     @keyframes hairFlow { 0%,100% { transform:skewX(0deg) translateY(0); } 50% { transform:skewX(-1deg) translateY(3px); } }
+    @keyframes animeBlink { 0%,45%,48%,100% { transform:scaleY(1); } 46.5%,47.2% { transform:scaleY(.08); } }
     @keyframes haloPulse { 0%,100% { opacity:.72; transform:scale(.98); } 50% { opacity:1; transform:scale(1.04); } }
     @keyframes featherDrift { 0%,100% { transform:translate(0,0) rotate(-12deg); opacity:.25; } 50% { transform:translate(13px,-22px) rotate(8deg); opacity:.9; } }
     @keyframes orbPulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
     @media (prefers-reduced-motion:reduce) {
-      .star,.wing-left,.wing-right,.hair-flow,.halo,.floating-feather,.light-orb { animation:none !important; }
+      .star,.wing-left,.wing-right,.hair-flow,.anime-eyes,.halo,.floating-feather,.light-orb { animation:none !important; }
     }
   </style>
 
@@ -224,31 +237,64 @@
     </g>
   </g>
 
-  <!-- Neck and face -->
-  <path d="M681 216 Q682 240 673 250 Q700 271 727 250 Q718 240 719 216Z" fill="url(#skin)" stroke="#c994a9" stroke-opacity=".45" stroke-width="1"/>
-  <path d="M655 160 C660 126 683 116 700 117 C729 117 746 139 745 174 C744 211 725 239 700 244 C675 239 656 211 655 160Z" fill="url(#skin)" stroke="#e6cbd6" stroke-width="1.2"/>
-  <path d="M658 190 Q665 222 684 235 M742 190 Q735 222 716 235" fill="none" stroke="#b87f99" stroke-opacity=".26" stroke-width="1.2"/>
-  <ellipse cx="668" cy="204" rx="6" ry="10" fill="#e7b9c9"/>
-  <ellipse cx="732" cy="204" rx="6" ry="10" fill="#e7b9c9"/>
+  <!-- Delicate anime face, blush and neck -->
+  <path d="M681 215 Q682 240 671 251 Q700 268 729 251 Q718 239 719 215Z" fill="url(#skin)" stroke="#c994a9" stroke-opacity=".5" stroke-width="1"/>
+  <path d="M653 161 C655 128 675 111 700 111 C725 111 745 128 747 161 C749 199 730 233 700 246 C670 233 651 199 653 161Z" fill="url(#skin)" stroke="#d8b8c8" stroke-width="1.25"/>
+  <path d="M658 177 C657 205 672 229 691 239 Q671 234 661 216 Q653 198 658 177Z" fill="#b87998" opacity=".12"/>
+  <path d="M742 177 C743 205 728 229 709 239 Q729 234 739 216 Q747 198 742 177Z" fill="#b87998" opacity=".12"/>
+  <path d="M666 224 Q679 235 689 235 M734 224 Q721 235 711 235" fill="none" stroke="#fff5f4" stroke-opacity=".65" stroke-width="1.2"/>
+  <path d="M658 190 Q650 190 651 202 Q653 213 663 211 M742 190 Q750 190 749 202 Q747 213 737 211" fill="#eac4d1" stroke="#c994a9" stroke-opacity=".55" stroke-width="1"/>
+  <path d="M655 201 Q660 207 663 202 M745 201 Q740 207 737 202" fill="none" stroke="#b57f99" stroke-width="1"/>
 
-  <!-- Anime eyes -->
-  <g>
-    <path d="M663 185 Q676 173 691 185 Q681 200 665 193Z" fill="#fff9fc" stroke="#49374f" stroke-width="1.3"/>
-    <path d="M709 185 Q724 173 737 185 L735 193 Q719 200 709 185Z" fill="#fff9fc" stroke="#49374f" stroke-width="1.3"/>
-    <ellipse cx="679" cy="188" rx="6.8" ry="9.3" fill="url(#violet)"/>
-    <ellipse cx="721" cy="188" rx="6.8" ry="9.3" fill="url(#violet)"/>
-    <ellipse cx="679" cy="190" rx="3.2" ry="5.6" fill="#21182f"/>
-    <ellipse cx="721" cy="190" rx="3.2" ry="5.6" fill="#21182f"/>
-    <circle cx="677" cy="184" r="2.5" fill="#fff"/>
-    <circle cx="719" cy="184" r="2.5" fill="#fff"/>
-    <path d="M660 185 Q675 169 693 182 M707 182 Q725 169 740 185" fill="none" stroke="#382a43" stroke-width="3" stroke-linecap="round"/>
-    <path d="M664 198 Q678 203 690 197 M710 197 Q722 203 736 198" fill="none" stroke="#a56f8c" stroke-opacity=".7" stroke-width="1"/>
-    <path d="M699 194 L696 208 L701 210" fill="none" stroke="#b67f98" stroke-width="1" stroke-linecap="round"/>
-    <path d="M692 222 Q700 226 708 222" fill="none" stroke="#9c5d7c" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M691 225 Q700 230 709 225" fill="none" stroke="#fff0f2" stroke-opacity=".75" stroke-width=".8"/>
-    <ellipse cx="669" cy="211" rx="7" ry="3" fill="#df9bad" opacity=".28"/>
-    <ellipse cx="731" cy="211" rx="7" ry="3" fill="#df9bad" opacity=".28"/>
+  <!-- Large expressive anime eyes -->
+  <g class="anime-eyes">
+    <!-- soft upper-eye shadow -->
+    <path d="M656 184 Q673 165 698 180 Q690 170 677 170 Q664 171 656 184Z" fill="#a96f94" opacity=".22"/>
+    <path d="M744 184 Q727 165 702 180 Q710 170 723 170 Q736 171 744 184Z" fill="#a96f94" opacity=".22"/>
+
+    <!-- eye whites -->
+    <path d="M657 185 C666 171 683 168 698 181 C696 198 686 207 674 205 C664 203 659 195 657 185Z" fill="#fffaff" stroke="#44334f" stroke-width="1.15"/>
+    <path d="M743 185 C734 171 717 168 702 181 C704 198 714 207 726 205 C736 203 741 195 743 185Z" fill="#fffaff" stroke="#44334f" stroke-width="1.15"/>
+
+    <!-- oversized violet irises -->
+    <ellipse cx="679" cy="189" rx="9.5" ry="14.2" fill="url(#animeIris)" stroke="#49305e" stroke-width=".8"/>
+    <ellipse cx="721" cy="189" rx="9.5" ry="14.2" fill="url(#animeIris)" stroke="#49305e" stroke-width=".8"/>
+    <path d="M670 184 Q679 176 688 184 M712 184 Q721 176 730 184" fill="none" stroke="#f3d9ff" stroke-opacity=".72" stroke-width="1.3"/>
+
+    <!-- pupils and iris texture -->
+    <ellipse cx="679" cy="191" rx="4.3" ry="8.3" fill="#21152f"/>
+    <ellipse cx="721" cy="191" rx="4.3" ry="8.3" fill="#21152f"/>
+    <path d="M673 194 Q679 199 685 194 M715 194 Q721 199 727 194" fill="none" stroke="#e1bfff" stroke-opacity=".7" stroke-width="1.1"/>
+    <path d="M679 176 V180 M674 178 L676 182 M684 178 L682 182 M721 176 V180 M716 178 L718 182 M726 178 L724 182" stroke="#f4ddff" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/>
+
+    <!-- multiple glassy eye highlights -->
+    <ellipse cx="675.5" cy="183.5" rx="3.3" ry="4.2" fill="#fff"/>
+    <ellipse cx="683.5" cy="193.5" rx="1.8" ry="2.2" fill="#f3dfff"/>
+    <circle cx="672.5" cy="190.5" r="1.15" fill="#fff" opacity=".9"/>
+    <ellipse cx="717.5" cy="183.5" rx="3.3" ry="4.2" fill="#fff"/>
+    <ellipse cx="725.5" cy="193.5" rx="1.8" ry="2.2" fill="#f3dfff"/>
+    <circle cx="714.5" cy="190.5" r="1.15" fill="#fff" opacity=".9"/>
+
+    <!-- bold upper lashes, outer flicks and lower lash lines -->
+    <path d="M656 185 Q672 166 698 181 Q689 175 681 175 Q666 174 656 185Z" fill="url(#lash)"/>
+    <path d="M744 185 Q728 166 702 181 Q711 175 719 175 Q734 174 744 185Z" fill="url(#lash)"/>
+    <path d="M659 181 L653 174 M665 175 L662 168 M736 175 L738 168 M741 181 L747 174" fill="none" stroke="#241a30" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M664 200 Q678 210 691 199 M709 199 Q722 210 736 200" fill="none" stroke="#73536f" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M668 202 L665 205 M675 205 L674 208 M725 205 L726 208 M733 202 L736 205" stroke="#664b68" stroke-width=".9" stroke-linecap="round"/>
+
+    <!-- expressive brows -->
+    <path d="M662 166 Q677 158 692 166" fill="none" stroke="#81718b" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M708 166 Q723 158 738 166" fill="none" stroke="#81718b" stroke-width="2.1" stroke-linecap="round"/>
   </g>
+
+  <!-- tiny anime nose, soft lips and cheek blush -->
+  <path d="M700 198 Q697 207 699 210" fill="none" stroke="#b67f98" stroke-opacity=".76" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M697 211 Q700 213 703 211" fill="none" stroke="#f9dfe9" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M691 224 Q700 229 709 224 Q700 232 691 224Z" fill="#b96e88" opacity=".78"/>
+  <path d="M694 224 Q700 226 706 224" fill="none" stroke="#fff0f3" stroke-width=".8" stroke-linecap="round"/>
+  <ellipse cx="667" cy="214" rx="8.5" ry="3.5" fill="#e99cb4" opacity=".28"/>
+  <ellipse cx="733" cy="214" rx="8.5" ry="3.5" fill="#e99cb4" opacity=".28"/>
+  <path d="M662 215 L666 213 M668 216 L672 214 M728 214 L732 216 M734 213 L738 215" stroke="#d887a5" stroke-opacity=".48" stroke-width=".8" stroke-linecap="round"/>
 
   <!-- Hair cap, bangs and long front locks -->
   <g class="hair-flow">

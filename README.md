@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/fallen-angel-hero.svg" alt="Anime Fallen Angel — an adult woman with flowing silver hair, violet eyes, a broken halo and vast silver feathered wings in a moonlit gothic sky." width="100%">
+  <img src="./assets/fallen-angel-hero.svg" alt="Anime Fallen Angel — an adult anime heroine with oversized violet eyes, flowing silver hair, a fractured halo and vast silver feathered wings in a moonlit gothic sky." width="100%">
 </p>
 
 <h1 align="center">F L A S H</h1>
