@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/fallen-angel-hero.svg" alt="Flash — Fallen Angel: a fractured halo, silver wings and a drifting celestial night sky." width="100%">
+  <img src="./assets/fallen-angel-hero.svg" alt="Anime Fallen Angel — an adult woman with flowing silver hair, violet eyes, a broken halo and vast silver feathered wings in a moonlit gothic sky." width="100%">
 </p>
 
 <h1 align="center">F L A S H</h1>
