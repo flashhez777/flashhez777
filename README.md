@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/fallen-angel-hero.svg" alt="Fallen Angel — a realistic human-style illustration of an adult woman with natural features, flowing silver hair, a black couture gown, layered feathered wings and a fractured halo." width="100%">
+  <img src="./assets/fallen-angel-hero.svg" alt="Monochrome anime Fallen Angel — a silver-haired adult heroine with black gothic clothing, silver and charcoal feather wings, and a fractured halo." width="100%">
 </p>
 
 <h1 align="center">F L A S H</h1>
 <p align="center">
-  <sub><b>FALLEN ANGEL</b> &nbsp;·&nbsp; DIGITAL AFTERLIGHT</sub>
+  <sub><strong>FALLEN ANGEL</strong> &nbsp;·&nbsp; MONOCHROME REVERIE</sub>
 </p>
 
 <p align="center">
@@ -19,38 +19,44 @@
 
 ---
 
-### ✦  THE ORBIT
+### ✦ THE ORBIT
 
 I explore the space where engineering, experimentation, and visual design meet.  
 I like understanding how systems work, pushing them further, and turning ambitious ideas into useful things.
 
 <table>
-  <tr>
-    <td width="33%" align="center">
-      <sub>01 / ENGINEERING</sub><br><br>
-      **Systems & performance**<br>
-      <sub>Architecture · optimization · reliability</sub>
-    </td>
-    <td width="33%" align="center">
-      <sub>02 / EXPERIMENTS</sub><br><br>
-      **Code & automation**<br>
-      <sub>Tools · scripting · AI research</sub>
-    </td>
-    <td width="33%" align="center">
-      <sub>03 / AESTHETICS</sub><br><br>
-      **Interfaces & motion**<br>
-      <sub>Visual systems · identity · interaction</sub>
-    </td>
-  </tr>
+  <thead>
+    <tr>
+      <th align="center">01 / ENGINEERING</th>
+      <th align="center">02 / EXPERIMENTS</th>
+      <th align="center">03 / AESTHETICS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <strong>Systems &amp; performance</strong><br>
+        <sub>Architecture · optimization · reliability</sub>
+      </td>
+      <td align="center">
+        <strong>Code &amp; automation</strong><br>
+        <sub>Tools · scripting · AI research</sub>
+      </td>
+      <td align="center">
+        <strong>Interfaces &amp; motion</strong><br>
+        <sub>Visual systems · identity · interaction</sub>
+      </td>
+    </tr>
+  </tbody>
 </table>
 
-### ✧  CURRENT CONSTELLATION
+### ✧ CURRENT CONSTELLATION
 
-`SYSTEMS` &nbsp; `PERFORMANCE` &nbsp; `AUTOMATION` &nbsp; `OPEN SOURCE` &nbsp; `AI` &nbsp; `VISUAL DESIGN`
+<code>SYSTEMS</code> &nbsp; <code>PERFORMANCE</code> &nbsp; <code>AUTOMATION</code> &nbsp; <code>OPEN SOURCE</code> &nbsp; <code>AI</code> &nbsp; <code>VISUAL DESIGN</code>
 
 ---
 
 <p align="center">
-  <sub><i>“Not every fall is an ending. Some are another way to become.”</i></sub><br><br>
-  <sub>✦ &nbsp; STAY CURIOUS · KEEP BUILDING &nbsp; ✦</sub>
+  <i>“Not every fall is an ending. Some are another way to become.”</i><br><br>
+  ✦ &nbsp; STAY CURIOUS · KEEP BUILDING &nbsp; ✦
 </p>
