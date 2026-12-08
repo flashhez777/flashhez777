@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
 <title id="title">FLASH — Fallen Angel: The Cosmic Void</title>
-<desc id="desc">A vast monochrome fallen-angel universe: eclipsed moon, fractured orbital halo, abstract feather-like nebulae, distant gothic spires and drifting stars. No person or character appears.</desc>
+<desc id="desc">A vast multigalaxy fallen-angel universe: an eclipsed moon, fractured orbital halo, violet and teal nebulae, distant gothic spires, and drifting stars. No person or character appears.</desc>
 <defs>
-  <linearGradient id="space" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#040404"/><stop offset=".44" stop-color="#1a1a1a"/><stop offset=".78" stop-color="#0b0b0b"/><stop offset="1" stop-color="#030303"/></linearGradient>
+  <linearGradient id="space" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050313"/><stop offset=".34" stop-color="#11102d"/><stop offset=".68" stop-color="#090d25"/><stop offset="1" stop-color="#02030d"/></linearGradient>
   <linearGradient id="leftShade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#060606" stop-opacity=".99"/><stop offset=".7" stop-color="#090909" stop-opacity=".91"/><stop offset="1" stop-color="#090909" stop-opacity="0"/></linearGradient>
-  <radialGradient id="cosmicGlow" cx=".7" cy=".46" r=".61"><stop stop-color="#e0e0e0" stop-opacity=".23"/><stop offset=".32" stop-color="#9d9d9d" stop-opacity=".1"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></radialGradient>
-  <radialGradient id="eclipse" cx=".36" cy=".29" r=".8"><stop stop-color="#2a2a2a"/><stop offset=".55" stop-color="#0d0d0d"/><stop offset="1" stop-color="#030303"/></radialGradient>
+  <radialGradient id="cosmicGlow" cx=".7" cy=".46" r=".68"><stop stop-color="#8b5cff" stop-opacity=".34"/><stop offset=".34" stop-color="#287dff" stop-opacity=".19"/><stop offset=".68" stop-color="#e43fc4" stop-opacity=".08"/><stop offset="1" stop-color="#050313" stop-opacity="0"/></radialGradient>
+  <radialGradient id="eclipse" cx=".36" cy=".29" r=".8"><stop stop-color="#24204b"/><stop offset=".55" stop-color="#0c0b22"/><stop offset="1" stop-color="#03030c"/></radialGradient>
   <radialGradient id="corona"><stop offset=".72" stop-color="#f9f9f9" stop-opacity="0"/><stop offset=".82" stop-color="#e3e3e3" stop-opacity=".1"/><stop offset=".9" stop-color="#ffffff" stop-opacity=".72"/><stop offset=".97" stop-color="#cacaca" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#dbdbdb"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d8ff"/><stop offset=".32" stop-color="#8feaff"/><stop offset=".68" stop-color="#b39aff"/><stop offset="1" stop-color="#ff9bdc"/></linearGradient>
   <linearGradient id="mist" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#f8f8f8" stop-opacity=".72"/><stop offset=".35" stop-color="#c8c8c8" stop-opacity=".47"/><stop offset=".75" stop-color="#707070" stop-opacity=".15"/><stop offset="1" stop-color="#1b1b1b" stop-opacity=".02"/></linearGradient>
   <linearGradient id="mistDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c2c2c2" stop-opacity=".3"/><stop offset="1" stop-color="#2f2f2f" stop-opacity=".04"/></linearGradient>
-  <linearGradient id="titleInk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9e9e9e"/><stop offset=".54" stop-color="#f7f7f7"/><stop offset="1" stop-color="#b5b5b5"/></linearGradient>
+  <linearGradient id="titleInk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a9a0ff"/><stop offset=".48" stop-color="#fff0ff"/><stop offset="1" stop-color="#8eeaff"/></linearGradient>
   <filter id="blur30" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="30"/></filter>
   <filter id="blur9" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
   <filter id="blur3" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
@@ -149,6 +149,20 @@
 <g class="dust" fill="#f5f5f5"><circle cx="755" cy="550" r="1.3"/><circle cx="894" cy="585" r="1"/><circle cx="1278" cy="560" r="1.2"/><circle cx="1457" cy="490" r="1"/></g>
 <g class="dust delay" fill="#b4b4b4"><circle cx="702" cy="575" r="1.1"/><circle cx="1195" cy="590" r="1.2"/><circle cx="1378" cy="552" r=".9"/></g>
 
+<!-- Layered multigalaxy color fields: separate galaxies converge around the eclipse -->
+<g class="cloudB" opacity=".92">
+  <ellipse cx="1010" cy="236" rx="300" ry="76" transform="rotate(-24 1010 236)" fill="#754cff" opacity=".22" filter="url(#blur30)"/>
+  <ellipse cx="1290" cy="350" rx="330" ry="82" transform="rotate(-18 1290 350)" fill="#18c9e8" opacity=".16" filter="url(#blur30)"/>
+  <ellipse cx="1115" cy="430" rx="250" ry="58" transform="rotate(13 1115 430)" fill="#ed4bc8" opacity=".13" filter="url(#blur30)"/>
+  <path d="M720 300C890 160 1050 135 1190 180S1450 320 1590 220" fill="none" stroke="#a47aff" stroke-opacity=".48" stroke-width="22" filter="url(#blur9)"/>
+  <path d="M760 420C930 315 1080 290 1230 330S1450 430 1590 380" fill="none" stroke="#49dff2" stroke-opacity=".34" stroke-width="16" filter="url(#blur9)"/>
+  <path d="M850 125C1030 50 1210 65 1390 165" fill="none" stroke="#f08cdd" stroke-opacity=".34" stroke-width="12" filter="url(#blur9)"/>
+</g>
+<g fill="none" stroke-linecap="round">
+  <path d="M748 265C920 145 1052 126 1198 174" stroke="#a98aff" stroke-opacity=".52" stroke-width="1.5"/>
+  <path d="M803 447C972 345 1115 324 1268 365" stroke="#64e4f2" stroke-opacity=".42" stroke-width="1.2"/>
+  <path d="M1050 108C1175 82 1300 111 1402 183" stroke="#f3a0e3" stroke-opacity=".4" stroke-width="1.1"/>
+</g>
 <!-- Type column -->
 <rect width="640" height="640" fill="url(#leftShade)"/>
 <g fill="#f1f1f1">
@@ -157,9 +171,9 @@
   <text x="122" y="291" font-family="Georgia, 'Times New Roman', serif" font-size="62" letter-spacing="2" fill="url(#titleInk)">Fallen</text>
   <text x="122" y="357" font-family="Georgia, 'Times New Roman', serif" font-size="62" letter-spacing="2" fill="url(#titleInk)">Angel</text>
   <path d="M128 383H350" stroke="#c5c5c5" stroke-opacity=".55"/>
-  <text x="128" y="416" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3.2" fill="#cdcdcd">THE SILENCE BETWEEN STARS</text>
-  <text x="128" y="448" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2.2" fill="#999999">FLASH  /  SPACE · CREATION · UNKNOWN</text>
-  <text x="128" y="520" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="3" fill="#ababab">BEYOND HEAVEN. BEYOND LIGHT.</text>
+  <text x="128" y="416" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3.2" fill="#cdcdcd">A THOUSAND GALAXIES. ONE FALL.</text>
+  <text x="128" y="448" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2.2" fill="#999999">FLASH  /  MULTIGALAXY · SPACE · UNKNOWN</text>
+  <text x="128" y="520" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="3" fill="#ababab">BEYOND ONE UNIVERSE.</text>
 </g>
 <g fill="none" stroke="#bababa" stroke-opacity=".42">
   <path d="M128 548H166M128 548V510"/><path d="M445 548H407M445 548V510"/>
