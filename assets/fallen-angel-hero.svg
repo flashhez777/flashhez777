@@ -37,7 +37,20 @@
   @keyframes dust{0%{transform:translate(0,28px);opacity:0}15%{opacity:.65}82%{opacity:.28}100%{transform:translate(18px,-430px);opacity:0}}
   @keyframes flare{0%,100%{opacity:.32}50%{opacity:.9}}
   @keyframes comet{0%,70%,100%{opacity:0;transform:translate(-60px,45px)}76%{opacity:.85}88%{opacity:.3;transform:translate(90px,-72px)}}
-  @media(prefers-reduced-motion:reduce){.star,.cloudA,.cloudB,.orbit,.dust,.flare,.comet{animation:none!important}}
+  /* Intentional design choice: keep the cosmos animated in every motion preference. */
+  @media(prefers-reduced-motion:reduce){
+    .star{animation-duration:12s}
+    .star.slow{animation-duration:16s}
+    .star.fast{animation-duration:10s}
+    .cloudA{animation-duration:48s}
+    .cloudB{animation-duration:56s}
+    .orbit{animation-duration:180s}
+    .orbit.reverse{animation-duration:220s}
+    .dust{animation-duration:42s}
+    .dust.delay{animation-duration:50s}
+    .flare{animation-duration:14s}
+    .comet{animation-duration:28s}
+  }
 </style>
 
 <rect width="1600" height="640" fill="url(#space)"/>
