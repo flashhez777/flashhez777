@@ -1,271 +1,154 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
-  <title id="title">FLASH — Monochrome Fallen Angel</title>
-  <desc id="desc">Original black, grey and white anime fallen-angel artwork. An adult silver-haired heroine with luminous grey eyes, black gothic clothing, expansive feathered wings and a fractured halo stands beneath a moonlit cathedral sky.</desc>
-  <defs>
-    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#060606"/><stop offset=".48" stop-color="#191919"/><stop offset="1" stop-color="#080808"/>
-    </linearGradient>
-    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#060606" stop-opacity=".99"/><stop offset=".68" stop-color="#090909" stop-opacity=".9"/><stop offset="1" stop-color="#090909" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="moonGlow" cx=".72" cy=".35" r=".58">
-      <stop offset="0" stop-color="#e7e7e7" stop-opacity=".24"/><stop offset=".48" stop-color="#a2a2a2" stop-opacity=".1"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="moon" cx=".35" cy=".3" r=".75">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".27"/><stop offset=".55" stop-color="#c9c9c9" stop-opacity=".1"/><stop offset="1" stop-color="#666666" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="skin" x1=".12" y1=".02" x2=".88" y2=".98">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#e8e8e8"/><stop offset=".72" stop-color="#c4c4c4"/><stop offset="1" stop-color="#8b8b8b"/>
-    </linearGradient>
-    <radialGradient id="faceLight" cx=".3" cy=".2" r=".8">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".96"/><stop offset=".52" stop-color="#f1f1f1" stop-opacity=".44"/><stop offset="1" stop-color="#cacaca" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="faceShade" cx=".7" cy=".56" r=".74">
-      <stop offset="0" stop-color="#515151" stop-opacity=".3"/><stop offset="1" stop-color="#7d7d7d" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="iris" cx=".32" cy=".22" r=".82">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#e2e2e2"/><stop offset=".5" stop-color="#959595"/><stop offset=".82" stop-color="#484848"/><stop offset="1" stop-color="#181818"/>
-    </radialGradient>
-    <linearGradient id="hair" x1=".08" y1=".02" x2=".92" y2=".98">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#eaeaea"/><stop offset=".46" stop-color="#c7c7c7"/><stop offset=".73" stop-color="#878787"/><stop offset="1" stop-color="#3a3a3a"/>
-    </linearGradient>
-    <linearGradient id="hairDeep" x1=".08" y1="0" x2=".92" y2="1">
-      <stop offset="0" stop-color="#dbdbdb"/><stop offset=".5" stop-color="#818181"/><stop offset="1" stop-color="#272727"/>
-    </linearGradient>
-    <linearGradient id="hairShine" x1="0" y1="0" x2="1" y2=".1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".36"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="dress" x1=".1" y1="0" x2=".9" y2="1">
-      <stop offset="0" stop-color="#3f3f3f"/><stop offset=".3" stop-color="#1e1e1e"/><stop offset=".72" stop-color="#0b0b0b"/><stop offset="1" stop-color="#030303"/>
-    </linearGradient>
-    <linearGradient id="feather" x1=".12" y1="0" x2=".86" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".32" stop-color="#e3e3e3"/><stop offset=".68" stop-color="#aeaeae"/><stop offset="1" stop-color="#575757"/>
-    </linearGradient>
-    <linearGradient id="featherDark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#989898"/><stop offset=".5" stop-color="#4c4c4c"/><stop offset="1" stop-color="#181818"/>
-    </linearGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d1d1d1"/><stop offset="1" stop-color="#7a7a7a"/>
-    </linearGradient>
-    <linearGradient id="type" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#959595"/><stop offset=".54" stop-color="#f6f6f6"/><stop offset="1" stop-color="#b8b8b8"/>
-    </linearGradient>
-    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
-    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
-    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-    <pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="12" r=".7" fill="#ffffff" opacity=".14"/><circle cx="72" cy="28" r=".5" fill="#ffffff" opacity=".1"/><circle cx="88" cy="82" r=".65" fill="#ffffff" opacity=".12"/><circle cx="35" cy="76" r=".45" fill="#ffffff" opacity=".1"/>
-    </pattern>
-    <clipPath id="faceClip">
-      <path d="M1010 165C1017 119 1051 94 1093 97C1141 100 1173 133 1176 181C1179 230 1158 282 1127 310C1113 323 1100 331 1087 333C1058 328 1033 306 1017 273C1006 246 1004 204 1010 165Z"/>
-    </clipPath>
-  </defs>
+<title id="title">FLASH — Fallen Angel: The Cosmic Void</title>
+<desc id="desc">A vast monochrome fallen-angel universe: eclipsed moon, fractured orbital halo, abstract feather-like nebulae, distant gothic spires and drifting stars. No person or character appears.</desc>
+<defs>
+  <linearGradient id="space" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#040404"/><stop offset=".44" stop-color="#1a1a1a"/><stop offset=".78" stop-color="#0b0b0b"/><stop offset="1" stop-color="#030303"/></linearGradient>
+  <linearGradient id="leftShade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#060606" stop-opacity=".99"/><stop offset=".7" stop-color="#090909" stop-opacity=".91"/><stop offset="1" stop-color="#090909" stop-opacity="0"/></linearGradient>
+  <radialGradient id="cosmicGlow" cx=".7" cy=".46" r=".61"><stop stop-color="#e0e0e0" stop-opacity=".23"/><stop offset=".32" stop-color="#9d9d9d" stop-opacity=".1"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="eclipse" cx=".36" cy=".29" r=".8"><stop stop-color="#2a2a2a"/><stop offset=".55" stop-color="#0d0d0d"/><stop offset="1" stop-color="#030303"/></radialGradient>
+  <radialGradient id="corona"><stop offset=".72" stop-color="#f9f9f9" stop-opacity="0"/><stop offset=".82" stop-color="#e3e3e3" stop-opacity=".1"/><stop offset=".9" stop-color="#ffffff" stop-opacity=".72"/><stop offset=".97" stop-color="#cacaca" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#dbdbdb"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+  <linearGradient id="mist" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#f8f8f8" stop-opacity=".72"/><stop offset=".35" stop-color="#c8c8c8" stop-opacity=".47"/><stop offset=".75" stop-color="#707070" stop-opacity=".15"/><stop offset="1" stop-color="#1b1b1b" stop-opacity=".02"/></linearGradient>
+  <linearGradient id="mistDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c2c2c2" stop-opacity=".3"/><stop offset="1" stop-color="#2f2f2f" stop-opacity=".04"/></linearGradient>
+  <linearGradient id="titleInk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9e9e9e"/><stop offset=".54" stop-color="#f7f7f7"/><stop offset="1" stop-color="#b5b5b5"/></linearGradient>
+  <filter id="blur30" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="blur9" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="blur3" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+  <pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="11" cy="12" r=".65" fill="#ffffff" opacity=".12"/><circle cx="73" cy="28" r=".5" fill="#ffffff" opacity=".09"/><circle cx="88" cy="83" r=".6" fill="#ffffff" opacity=".1"/><circle cx="34" cy="75" r=".45" fill="#ffffff" opacity=".1"/></pattern>
+  <pattern id="microStars" width="83" height="79" patternUnits="userSpaceOnUse"><circle cx="12" cy="17" r=".7" fill="#ffffff" opacity=".4"/><circle cx="49" cy="42" r=".45" fill="#ffffff" opacity=".3"/><circle cx="71" cy="12" r=".55" fill="#ffffff" opacity=".34"/><circle cx="26" cy="67" r=".4" fill="#ffffff" opacity=".28"/></pattern>
+</defs>
+<style>
+  .star{transform-box:fill-box;transform-origin:center;animation:twinkle 5.8s ease-in-out infinite}
+  .star.slow{animation-delay:-2.7s;animation-duration:8s}
+  .star.fast{animation-delay:-4s;animation-duration:4.7s}
+  .cloudA{transform-box:view-box;transform-origin:1125px 310px;animation:cloudA 24s ease-in-out infinite}
+  .cloudB{transform-box:view-box;transform-origin:1125px 310px;animation:cloudB 29s ease-in-out infinite}
+  .orbit{transform-box:view-box;transform-origin:1120px 306px;animation:orbit 90s linear infinite}
+  .orbit.reverse{animation-duration:125s;animation-direction:reverse}
+  .dust{animation:dust 20s linear infinite}
+  .dust.delay{animation-delay:-10s;animation-duration:25s}
+  .flare{animation:flare 6s ease-in-out infinite}
+  .comet{animation:comet 16s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.16;transform:scale(.8)}50%{opacity:1;transform:scale(1.4)}}
+  @keyframes cloudA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-9px,5px) scale(1.012)}}
+  @keyframes cloudB{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,-7px)}}
+  @keyframes orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes dust{0%{transform:translate(0,28px);opacity:0}15%{opacity:.65}82%{opacity:.28}100%{transform:translate(18px,-430px);opacity:0}}
+  @keyframes flare{0%,100%{opacity:.32}50%{opacity:.9}}
+  @keyframes comet{0%,70%,100%{opacity:0;transform:translate(-60px,45px)}76%{opacity:.85}88%{opacity:.3;transform:translate(90px,-72px)}}
+  @media(prefers-reduced-motion:reduce){.star,.cloudA,.cloudB,.orbit,.dust,.flare,.comet{animation:none!important}}
+</style>
 
-  <style>
-    .star{transform-box:fill-box;transform-origin:center;animation:twinkle 6s ease-in-out infinite}
-    .star.slow{animation-delay:-2.7s;animation-duration:8s}
-    .star.fast{animation-delay:-4s;animation-duration:5.2s}
-    .wingL{transform-box:view-box;transform-origin:1060px 340px;animation:wingL 10s ease-in-out infinite}
-    .wingR{transform-box:view-box;transform-origin:1120px 340px;animation:wingR 10s ease-in-out infinite}
-    .hairMove{transform-box:fill-box;transform-origin:50% 4%;animation:hairMove 8s ease-in-out infinite}
-    .haloMove{transform-box:fill-box;transform-origin:center;animation:haloMove 7s ease-in-out infinite}
-    .blink{transform-box:fill-box;transform-origin:center;animation:blink 8.6s ease-in-out infinite}
-    .ash{animation:ash 18s linear infinite}
-    .ash.delay{animation-delay:-9s;animation-duration:23s}
-    .shine{animation:shine 4.8s ease-in-out infinite}
-    @keyframes twinkle{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.95;transform:scale(1.35)}}
-    @keyframes wingL{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-.8deg) translateY(-4px)}}
-    @keyframes wingR{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(.8deg) translateY(-4px)}}
-    @keyframes hairMove{0%,100%{transform:translateY(0) skewX(0)}50%{transform:translateY(3px) skewX(-.5deg)}}
-    @keyframes haloMove{0%,100%{opacity:.72;transform:scale(.985)}50%{opacity:1;transform:scale(1.025)}}
-    @keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46.5%,47.2%{transform:scaleY(.12)}}
-    @keyframes ash{0%{transform:translate(0,30px);opacity:0}16%{opacity:.65}84%{opacity:.3}100%{transform:translate(18px,-430px);opacity:0}}
-    @keyframes shine{0%,100%{opacity:.24}50%{opacity:1}}
-    @media(prefers-reduced-motion:reduce){.star,.wingL,.wingR,.hairMove,.haloMove,.blink,.ash,.shine{animation:none!important}}
-  </style>
+<rect width="1600" height="640" fill="url(#space)"/>
+<rect width="1600" height="640" fill="url(#cosmicGlow)"/>
+<rect width="1600" height="640" fill="url(#microStars)" opacity=".8"/>
+<rect width="1600" height="640" fill="url(#grain)"/>
 
-  <!-- Monochrome moonlit void -->
-  <rect width="1600" height="640" fill="url(#night)"/>
-  <rect width="1600" height="640" fill="url(#moonGlow)"/>
-  <circle cx="1095" cy="250" r="248" fill="url(#moon)"/>
-  <circle cx="1095" cy="250" r="270" fill="none" stroke="#dadada" stroke-opacity=".07"/>
-  <ellipse cx="1090" cy="390" rx="430" ry="260" fill="#d4d4d4" opacity=".075" filter="url(#glow)"/>
-  <rect width="700" height="640" fill="url(#leftFade)"/>
-  <rect width="1600" height="640" fill="url(#grain)"/>
+<!-- Immense diffuse galactic clouds -->
+<g class="cloudA">
+  <ellipse cx="1135" cy="298" rx="470" ry="215" fill="#cccccc" opacity=".075" filter="url(#blur30)"/>
+  <ellipse cx="1045" cy="246" rx="330" ry="116" fill="#f0f0f0" opacity=".065" filter="url(#blur30)" transform="rotate(-18 1045 246)"/>
+  <ellipse cx="1270" cy="378" rx="305" ry="88" fill="#999999" opacity=".1" filter="url(#blur30)" transform="rotate(-22 1270 378)"/>
+  <path d="M715 396C866 285 983 188 1173 199C1321 207 1418 315 1570 250" fill="none" stroke="#dddddd" stroke-opacity=".14" stroke-width="58" filter="url(#blur30)"/>
+  <path d="M758 449C923 333 1056 260 1210 280C1363 299 1454 391 1580 353" fill="none" stroke="#afafaf" stroke-opacity=".14" stroke-width="30" filter="url(#blur9)"/>
+  <path d="M829 152C1011 56 1195 65 1390 177" fill="none" stroke="#f6f6f6" stroke-opacity=".09" stroke-width="18" filter="url(#blur30)"/>
+</g>
+<g class="cloudB" fill="none">
+  <path d="M690 210C851 103 1042 95 1206 144C1380 196 1464 293 1600 278" stroke="#f2f2f2" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M690 223C877 125 1043 123 1199 168C1373 218 1484 320 1603 309" stroke="#c5c5c5" stroke-opacity=".14" stroke-width="1.2"/>
+  <path d="M715 462C884 370 1049 346 1197 383C1350 422 1465 493 1602 472" stroke="#ececec" stroke-opacity=".13" stroke-width="1.3"/>
+  <path d="M801 490C953 410 1084 399 1238 436C1371 467 1462 531 1586 521" stroke="#bfbfbf" stroke-opacity=".12" stroke-width="1.1"/>
+</g>
 
-  <!-- Gothic arches -->
-  <g fill="none" stroke="#d0d0d0" stroke-width="1" opacity=".14">
-    <path d="M790 620V253Q790 78 965 78Q1140 78 1140 253V620"/>
-    <path d="M828 620V267Q828 116 965 116Q1102 116 1102 267V620"/>
-    <path d="M1280 620V288Q1280 160 1408 160Q1536 160 1536 288V620"/>
-    <path d="M1312 620V301Q1312 194 1408 194Q1504 194 1504 301V620"/>
-  </g>
+<!-- Gravitational lens and event horizon -->
+<ellipse cx="1123" cy="305" rx="342" ry="176" fill="none" stroke="#e0e0e0" stroke-opacity=".07"/>
+<ellipse cx="1123" cy="305" rx="390" ry="205" fill="none" stroke="#cacaca" stroke-opacity=".045"/>
+<circle cx="1120" cy="303" r="152" fill="#e8e8e8" opacity=".09" filter="url(#blur30)"/>
+<circle cx="1120" cy="303" r="130" fill="url(#corona)"/>
+<circle cx="1120" cy="303" r="112" fill="url(#eclipse)" stroke="#e3e3e3" stroke-opacity=".35" stroke-width="1.2"/>
+<path d="M1035 229C1066 205 1115 190 1166 201" fill="none" stroke="#f9f9f9" stroke-opacity=".12" stroke-width="1.4"/>
+<path d="M1014 327C1037 377 1082 405 1135 412" fill="none" stroke="#e3e3e3" stroke-opacity=".1"/>
+<ellipse cx="1120" cy="303" rx="181" ry="62" fill="none" stroke="#dcdcdc" stroke-opacity=".42" stroke-width="1.4" transform="rotate(-19 1120 303)"/>
+<ellipse cx="1120" cy="303" rx="215" ry="92" fill="none" stroke="#b5b5b5" stroke-opacity=".24" stroke-width="1" transform="rotate(-19 1120 303)"/>
+<path d="M915 367C1012 293 1231 237 1332 238" fill="none" stroke="#e3e3e3" stroke-opacity=".24" stroke-width="10" filter="url(#blur3)"/>
 
-  <!-- Starfield and drifting ash -->
-  <g fill="#f5f5f5">
-    <circle class="star" cx="98" cy="93" r="1.6"/><circle class="star slow" cx="250" cy="183" r="1.1"/>
-    <circle class="star fast" cx="375" cy="69" r="1.4"/><circle class="star slow" cx="514" cy="126" r="1"/>
-    <circle class="star" cx="674" cy="65" r="1.35"/><circle class="star fast" cx="830" cy="83" r="1.6"/>
-    <circle class="star slow" cx="1235" cy="84" r="1.25"/><circle class="star" cx="1463" cy="132" r="1.5"/>
-    <circle class="star fast" cx="1544" cy="61" r="1"/><circle class="star slow" cx="119" cy="339" r="1"/>
-    <circle class="star" cx="462" cy="423" r="1.2"/><circle class="star fast" cx="1428" cy="396" r="1.2"/>
-    <circle class="star slow" cx="1326" cy="487" r="1"/>
-  </g>
-  <g class="ash" fill="#f3f3f3"><circle cx="740" cy="550" r="1.4"/><circle cx="865" cy="590" r="1.1"/><circle cx="1300" cy="540" r="1.3"/><circle cx="1460" cy="484" r="1"/></g>
-  <g class="ash delay" fill="#b4b4b4"><circle cx="685" cy="570" r="1.2"/><circle cx="1176" cy="585" r="1.4"/><circle cx="1380" cy="560" r="1.1"/></g>
+<!-- Fractured celestial ring -->
+<g class="orbit">
+  <ellipse cx="1120" cy="303" rx="212" ry="254" fill="none" stroke="url(#silver)" stroke-opacity=".7" stroke-width="1.8" transform="rotate(58 1120 303)" stroke-dasharray="220 22 95 18 250 35"/>
+  <ellipse cx="1120" cy="303" rx="236" ry="280" fill="none" stroke="#cdcdcd" stroke-opacity=".26" stroke-width="1.1" transform="rotate(58 1120 303)" stroke-dasharray="140 35 260 70 95 24"/>
+  <path d="M922 121L904 97L934 110M1312 480L1341 497L1310 505M1273 80L1285 52L1291 91" fill="none" stroke="#f6f6f6" stroke-opacity=".74" stroke-width="1.4"/>
+  <circle cx="952" cy="105" r="3" fill="#ffffff"/><circle cx="1303" cy="496" r="2.4" fill="#f5f5f5"/><circle cx="1326" cy="104" r="2" fill="#ffffff"/>
+</g>
+<g class="orbit reverse">
+  <ellipse cx="1120" cy="303" rx="282" ry="170" fill="none" stroke="#f0f0f0" stroke-opacity=".2" stroke-width="1" transform="rotate(-28 1120 303)" stroke-dasharray="8 17 130 27 50 38"/>
+  <path d="M822 206L803 194L831 189M1414 385L1435 400L1405 405" fill="none" stroke="#dcdcdc" stroke-opacity=".68" stroke-width="1.2"/>
+</g>
 
-  <!-- Expansive feather wings -->
-  <g class="wingL">
-    <path d="M1060 338C930 235 776 100 528 110C560 180 590 250 656 322C757 421 910 458 1068 411Z" fill="#2c2c2c" opacity=".84" stroke="#c7c7c7" stroke-opacity=".34" stroke-width="1.3"/>
-    <g fill="url(#feather)" stroke="#f9f9f9" stroke-opacity=".38" stroke-width=".8">
-      <path d="M1056 347C906 256 756 130 532 111C649 247 829 346 1064 415C1017 387 982 360 944 327Z"/>
-      <path d="M1053 360C911 301 764 205 570 149C694 282 858 367 1062 430C1014 407 980 383 942 351Z"/>
-      <path d="M1048 374C917 345 783 278 628 202C745 318 892 391 1058 443C1010 423 976 403 940 377Z"/>
-      <path d="M1042 388C920 380 801 329 687 255C785 361 918 416 1053 456C1011 441 977 422 941 399Z"/>
-      <path d="M1037 401C928 419 820 392 731 312C809 402 930 447 1048 472C1008 464 975 448 942 424Z"/>
-      <path d="M1032 414C944 453 849 446 777 374C843 450 947 484 1043 487C1009 485 978 472 946 449Z"/>
-    </g>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-linecap="round">
-      <path d="M1058 357Q808 205 532 111" stroke-width="1.4"/><path d="M1054 377Q832 289 570 149" stroke-width="1.3"/>
-      <path d="M1048 398Q856 358 628 202" stroke-width="1.2"/><path d="M1044 418Q877 414 687 255" stroke-width="1.1"/>
-      <path d="M1039 439Q901 469 731 312" stroke-width="1"/><path d="M1035 461Q927 497 777 374" stroke-width=".95"/>
-      <path d="M955 336Q805 231 663 178" stroke-width=".7" opacity=".6"/><path d="M958 370Q827 314 718 239" stroke-width=".7" opacity=".6"/>
-    </g>
-  </g>
-  <g transform="translate(2180 0) scale(-1 1)">
-    <g class="wingR">
-      <path d="M1060 338C930 235 776 100 528 110C560 180 590 250 656 322C757 421 910 458 1068 411Z" fill="#2c2c2c" opacity=".84" stroke="#c7c7c7" stroke-opacity=".34" stroke-width="1.3"/>
-      <g fill="url(#feather)" stroke="#f9f9f9" stroke-opacity=".38" stroke-width=".8">
-        <path d="M1056 347C906 256 756 130 532 111C649 247 829 346 1064 415C1017 387 982 360 944 327Z"/>
-        <path d="M1053 360C911 301 764 205 570 149C694 282 858 367 1062 430C1014 407 980 383 942 351Z"/>
-        <path d="M1048 374C917 345 783 278 628 202C745 318 892 391 1058 443C1010 423 976 403 940 377Z"/>
-        <path d="M1042 388C920 380 801 329 687 255C785 361 918 416 1053 456C1011 441 977 422 941 399Z"/>
-        <path d="M1037 401C928 419 820 392 731 312C809 402 930 447 1048 472C1008 464 975 448 942 424Z"/>
-        <path d="M1032 414C944 453 849 446 777 374C843 450 947 484 1043 487C1009 485 978 472 946 449Z"/>
-      </g>
-      <g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-linecap="round">
-        <path d="M1058 357Q808 205 532 111" stroke-width="1.4"/><path d="M1054 377Q832 289 570 149" stroke-width="1.3"/>
-        <path d="M1048 398Q856 358 628 202" stroke-width="1.2"/><path d="M1044 418Q877 414 687 255" stroke-width="1.1"/>
-        <path d="M1039 439Q901 469 731 312" stroke-width="1"/><path d="M1035 461Q927 497 777 374" stroke-width=".95"/>
-        <path d="M955 336Q805 231 663 178" stroke-width=".7" opacity=".6"/><path d="M958 370Q827 314 718 239" stroke-width=".7" opacity=".6"/>
-      </g>
-    </g>
-  </g>
+<!-- Abstract feather-like nebula formations: the entire cosmos suggests fallen wings -->
+<g class="cloudA" fill="url(#mist)" stroke="#f1f1f1" stroke-opacity=".17" stroke-width="1">
+  <path d="M936 331C833 225 753 147 675 128C734 228 826 305 936 331Z" opacity=".66"/>
+  <path d="M937 341C816 279 721 225 646 216C733 304 836 342 937 341Z" opacity=".58"/>
+  <path d="M946 351C822 346 734 313 673 285C757 365 847 377 946 351Z" opacity=".48"/>
+  <path d="M952 365C847 409 776 405 718 373C790 443 882 426 952 365Z" opacity=".4"/>
+  <path d="M1300 326C1403 220 1483 142 1561 123C1502 223 1410 300 1300 326Z" opacity=".66"/>
+  <path d="M1299 336C1420 274 1515 220 1590 211C1503 299 1400 337 1299 336Z" opacity=".58"/>
+  <path d="M1290 346C1414 341 1502 308 1563 280C1479 360 1389 372 1290 346Z" opacity=".48"/>
+  <path d="M1284 360C1389 404 1460 400 1518 368C1446 438 1354 421 1284 360Z" opacity=".4"/>
+</g>
+<g class="cloudB" fill="none" stroke="#f3f3f3" stroke-opacity=".35" stroke-linecap="round">
+  <path d="M936 333C829 233 748 170 675 128" stroke-width="1.2"/><path d="M937 342C825 292 730 244 646 216" stroke-width="1.1"/>
+  <path d="M946 352C836 352 746 323 673 285" stroke-width="1"/><path d="M952 365C859 413 785 408 718 373" stroke-width=".9"/>
+  <path d="M1300 328C1407 226 1489 165 1561 123" stroke-width="1.2"/><path d="M1299 337C1411 287 1506 239 1590 211" stroke-width="1.1"/>
+  <path d="M1290 347C1400 347 1490 318 1563 280" stroke-width="1"/><path d="M1284 360C1377 408 1451 403 1518 368" stroke-width=".9"/>
+</g>
+<g fill="#ebebeb" opacity=".56" filter="url(#blur9)">
+  <ellipse cx="810" cy="260" rx="120" ry="14" transform="rotate(37 810 260)"/>
+  <ellipse cx="1434" cy="260" rx="120" ry="14" transform="rotate(-37 1434 260)"/>
+</g>
 
-  <!-- Broken silver halo -->
-  <g class="haloMove">
-    <circle cx="1090" cy="112" r="138" fill="none" stroke="#e4e4e4" stroke-opacity=".17" stroke-width="20" filter="url(#glow)"/>
-    <path d="M985 55A138 138 0 0 1 1188 42" fill="none" stroke="url(#ring)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M1213 72A138 138 0 0 1 1217 180" fill="none" stroke="url(#ring)" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M1188 222A138 138 0 0 1 1097 250" fill="none" stroke="url(#ring)" stroke-width="2" stroke-linecap="round" opacity=".85"/>
-    <path d="M1044 244A138 138 0 0 1 950 151" fill="none" stroke="url(#ring)" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
-    <path d="M970 63L950 43L959 83M1189 39L1211 19L1204 64M1220 188L1242 200L1212 206" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".8"/>
-    <circle cx="959" cy="105" r="2" fill="#ffffff"/><circle cx="1215" cy="117" r="1.8" fill="#ffffff"/>
-  </g>
+<!-- Distant gothic space spires -->
+<g fill="#0b0b0b" stroke="#a5a5a5" stroke-opacity=".26" stroke-width="1">
+  <path d="M660 520V397L676 359L691 397V520Z"/>
+  <path d="M645 520V431L660 404L675 431V520Z" opacity=".65"/>
+  <path d="M1450 520V385L1468 335L1486 385V520Z"/>
+  <path d="M1482 520V425L1497 393L1512 425V520Z" opacity=".7"/>
+  <path d="M760 520V449L775 416L790 449V520Z" opacity=".6"/>
+  <path d="M1362 520V448L1375 417L1388 448V520Z" opacity=".55"/>
+</g>
+<g fill="none" stroke="#cacaca" stroke-opacity=".22">
+  <path d="M676 359V341M660 404V388M1468 335V316M1497 393V376M775 416V398M1375 417V399"/>
+  <path d="M650 472H692M1440 462H1495"/>
+</g>
 
-  <!-- Rear hair flowing behind shoulders -->
-  <g class="hairMove">
-    <path d="M1001 169C959 201 951 275 956 362C962 454 918 541 862 618C936 594 989 531 1011 461L1040 238Z" fill="url(#hairDeep)" stroke="#e6e6e6" stroke-opacity=".54" stroke-width="1.2"/>
-    <path d="M1179 169C1221 201 1229 275 1224 362C1218 454 1262 541 1318 618C1244 594 1191 531 1169 461L1140 238Z" fill="url(#hairDeep)" stroke="#e6e6e6" stroke-opacity=".54" stroke-width="1.2"/>
-    <path d="M1000 216C980 298 989 387 950 474C930 521 900 559 876 589M1180 216C1200 298 1191 387 1230 474C1250 521 1280 559 1304 589" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="2"/>
-    <path d="M1018 230C1007 314 1018 396 988 470C968 520 940 555 914 582M1162 230C1173 314 1162 396 1192 470C1212 520 1240 555 1266 582" fill="none" stroke="#c4c4c4" stroke-opacity=".72" stroke-width="1.35"/>
-    <path d="M980 276C982 360 965 434 930 511M1200 276C1198 360 1215 434 1250 511" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/>
-  </g>
+<!-- Meteor trails and starbursts -->
+<g class="comet">
+  <path d="M725 95L850 165" stroke="#ededed" stroke-opacity=".24" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="850" cy="165" r="2.3" fill="#ffffff"/>
+</g>
+<g class="flare" fill="#ffffff">
+  <circle cx="895" cy="165" r="1.8"/><circle cx="1350" cy="190" r="1.7"/>
+  <circle cx="1200" cy="520" r="1.5"/><circle cx="1000" cy="464" r="1.4"/>
+</g>
+<g fill="#e8e8e8" opacity=".85">
+  <circle cx="895" cy="165" r="1.2"/><circle cx="1350" cy="190" r="1.1"/><circle cx="1200" cy="520" r="1"/>
+</g>
+<g class="dust" fill="#f5f5f5"><circle cx="755" cy="550" r="1.3"/><circle cx="894" cy="585" r="1"/><circle cx="1278" cy="560" r="1.2"/><circle cx="1457" cy="490" r="1"/></g>
+<g class="dust delay" fill="#b4b4b4"><circle cx="702" cy="575" r="1.1"/><circle cx="1195" cy="590" r="1.2"/><circle cx="1378" cy="552" r=".9"/></g>
 
-  <!-- Black gothic outfit -->
-  <ellipse cx="1090" cy="500" rx="250" ry="180" fill="#000000" opacity=".64" filter="url(#shadow)"/>
-  <path d="M992 350C1025 328 1055 320 1090 320C1125 320 1155 328 1188 350C1242 383 1274 454 1296 640H884C906 454 938 383 992 350Z" fill="url(#dress)" stroke="#c5c5c5" stroke-opacity=".5" stroke-width="1.5"/>
-  <path d="M992 358C1032 383 1060 396 1090 399C1120 396 1148 383 1188 358L1228 640H952Z" fill="#101010" opacity=".82"/>
-  <path d="M1036 358Q1090 409 1144 358L1180 640H1000Z" fill="#0a0a0a" stroke="#a4a4a4" stroke-opacity=".34" stroke-width="1"/>
-  <path d="M1090 406V640" stroke="#e2e2e2" stroke-opacity=".23" stroke-width="1.2"/>
-  <path d="M960 433Q1090 476 1220 433M929 502Q1090 548 1251 502M907 568Q1090 606 1273 568" fill="none" stroke="#c9c9c9" stroke-opacity=".28" stroke-width="1.1"/>
-  <path d="M992 372Q1038 398 1090 411Q1142 398 1188 372" fill="none" stroke="#eaeaea" stroke-opacity=".58" stroke-width="1.4"/>
-  <path d="M1060 363Q1090 403 1120 363L1134 424H1046Z" fill="#090909" stroke="#c7c7c7" stroke-opacity=".56" stroke-width="1"/>
-  <path d="M1090 392L1100 414L1090 429L1080 414Z" fill="#dcdcdc" stroke="#ffffff" stroke-opacity=".72" stroke-width=".9"/>
-  <path d="M962 456Q987 469 1016 462M1218 456Q1193 469 1164 462" fill="none" stroke="#e3e3e3" stroke-opacity=".34" stroke-width="1"/>
-
-  <!-- Neck and pale face -->
-  <path d="M1053 282C1058 321 1044 349 1025 361Q1090 410 1155 361C1136 349 1122 321 1127 282Z" fill="url(#skin)" stroke="#8f8f8f" stroke-opacity=".55" stroke-width="1"/>
-  <path d="M1053 330Q1090 359 1127 330M1060 344Q1090 363 1120 344" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.3"/>
-  <path d="M1010 165C1017 119 1051 94 1093 97C1141 100 1173 133 1176 181C1179 230 1158 282 1127 310C1113 323 1100 331 1087 333C1058 328 1033 306 1017 273C1006 246 1004 204 1010 165Z" fill="url(#skin)" stroke="#f5f5f5" stroke-opacity=".55" stroke-width="1.2"/>
-  <g clip-path="url(#faceClip)">
-    <ellipse cx="1045" cy="153" rx="95" ry="92" fill="url(#faceLight)"/>
-    <ellipse cx="1160" cy="249" rx="86" ry="140" fill="url(#faceShade)"/>
-    <path d="M1011 196C1018 254 1041 305 1082 333" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/>
-    <path d="M1173 186C1167 255 1141 307 1098 340" fill="none" stroke="#505050" stroke-opacity=".1" stroke-width="2"/>
-  </g>
-
-  <!-- Ears -->
-  <path d="M1014 216C998 203 991 220 997 245C1001 259 1010 263 1021 252" fill="url(#skin)" stroke="#8f8f8f" stroke-opacity=".6" stroke-width="1"/>
-  <path d="M1172 215C1188 202 1195 218 1189 243C1185 257 1176 261 1165 250" fill="url(#skin)" stroke="#8f8f8f" stroke-opacity=".6" stroke-width="1"/>
-
-  <!-- Anime eyes, luminous grey irises and detailed lashes -->
-  <g class="blink">
-    <path d="M1020 211C1035 192 1060 192 1077 209C1070 233 1052 241 1034 233C1026 228 1021 220 1020 211Z" fill="#fbfbfb" stroke="#515151" stroke-width="1.2"/>
-    <path d="M1103 209C1120 192 1146 193 1160 212C1158 226 1148 235 1132 236C1116 235 1108 226 1103 209Z" fill="#fbfbfb" stroke="#515151" stroke-width="1.2"/>
-    <ellipse cx="1049" cy="216" rx="9.4" ry="14.1" fill="url(#iris)" stroke="#6c6c6c" stroke-width=".8"/>
-    <ellipse cx="1133" cy="216" rx="9.1" ry="13.8" fill="url(#iris)" stroke="#6c6c6c" stroke-width=".8"/>
-    <ellipse cx="1050" cy="219" rx="4" ry="8.3" fill="#1b1b1b"/>
-    <ellipse cx="1134" cy="219" rx="3.9" ry="8.1" fill="#1b1b1b"/>
-    <path d="M1042 208Q1049 202 1056 208M1126 208Q1133 202 1140 208" fill="none" stroke="#f0f0f0" stroke-opacity=".8" stroke-width="1.2"/>
-    <ellipse cx="1045" cy="208" rx="2.5" ry="3.4" fill="#ffffff"/>
-    <ellipse cx="1129" cy="208" rx="2.5" ry="3.4" fill="#ffffff"/>
-    <circle cx="1055" cy="225" r="1.1" fill="#e5e5e5"/><circle cx="1139" cy="225" r="1.1" fill="#e5e5e5"/>
-    <path d="M1018 211Q1042 187 1079 207M1102 207Q1132 187 1162 210" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
-    <path d="M1022 204L1015 197M1030 198L1026 190M1153 198L1159 191M1160 205L1167 199" fill="none" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M1025 236Q1050 247 1072 233M1110 233Q1135 247 1155 235" fill="none" stroke="#8b8b8b" stroke-opacity=".8" stroke-width="1"/>
-    <path d="M1027 184Q1049 175 1072 184M1110 184Q1134 174 1155 186" fill="none" stroke="#6d6d6d" stroke-width="1.8" stroke-linecap="round"/>
-  </g>
-
-  <!-- Delicate nose and lips -->
-  <path d="M1090 218C1086 243 1077 266 1079 276Q1084 281 1094 277" fill="none" stroke="#919191" stroke-opacity=".72" stroke-width="1.15" stroke-linecap="round"/>
-  <path d="M1077 279Q1085 284 1095 279" fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M1076 291Q1084 286 1092 290Q1101 286 1108 292Q1100 303 1092 303Q1083 302 1076 291Z" fill="#8a8a8a" opacity=".84"/>
-  <path d="M1080 291Q1093 295 1105 290" fill="none" stroke="#f6f6f6" stroke-opacity=".9" stroke-width=".9"/>
-  <path d="M1082 306Q1092 309 1101 305" fill="none" stroke="#797979" stroke-opacity=".52" stroke-width=".8"/>
-
-  <!-- Long silver hair and broken tapered bangs -->
-  <g class="hairMove">
-    <path d="M980 203C948 154 961 95 1007 62C1052 29 1116 34 1160 66C1204 100 1207 156 1188 209C1179 236 1180 264 1190 290C1160 270 1145 236 1150 196C1126 153 1098 130 1075 120C1047 157 1018 177 985 187C980 224 967 257 944 284C938 252 950 222 980 203Z" fill="url(#hair)" stroke="#f9f9f9" stroke-opacity=".8" stroke-width="1.5"/>
-    <path d="M991 177C963 237 974 305 953 381C936 444 905 516 864 580C931 557 982 500 1000 433C1017 366 1004 265 1019 197Z" fill="url(#hair)" stroke="#e0e0e0" stroke-opacity=".7" stroke-width="1.1"/>
-    <path d="M1179 177C1207 237 1196 305 1217 381C1234 444 1265 516 1306 580C1239 557 1188 500 1170 433C1153 366 1166 265 1151 197Z" fill="url(#hair)" stroke="#e0e0e0" stroke-opacity=".7" stroke-width="1.1"/>
-    <path d="M983 151C1002 93 1044 57 1093 54C1140 57 1175 92 1190 149C1159 135 1132 111 1110 83C1103 124 1080 156 1047 180C1050 145 1036 113 1018 95C1013 135 992 165 968 186Z" fill="#f4f4f4" stroke="#cecece" stroke-opacity=".7" stroke-width="1"/>
-    <path d="M986 151C1008 105 1044 73 1078 62C1051 98 1040 138 1045 176C1020 183 1000 178 986 193Z" fill="#ffffff" opacity=".68"/>
-    <path d="M1092 54C1073 100 1083 143 1102 171C1076 151 1061 122 1068 81Z" fill="#cbcbcb" opacity=".62"/>
-    <path d="M1120 79C1157 111 1180 149 1178 194C1162 158 1141 130 1115 108Z" fill="#ffffff" opacity=".62"/>
-    <path d="M1000 180C991 255 997 323 975 390C954 450 920 507 891 546" fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
-    <path d="M1017 188C1011 258 1020 331 994 405C977 455 948 501 925 529" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.25" stroke-linecap="round"/>
-    <path d="M1170 180C1179 255 1173 323 1195 390C1216 450 1250 507 1279 546" fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
-    <path d="M1153 188C1159 258 1150 331 1176 405C1193 455 1222 501 1245 529" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.25" stroke-linecap="round"/>
-    <path d="M1008 117C1030 79 1060 61 1091 55M1023 131C1043 91 1072 71 1100 61M1132 70C1171 103 1188 143 1182 181" fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M1007 210C1007 274 996 327 980 365M1165 210C1165 274 1176 327 1192 365" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="1"/>
-    <path d="M968 256C956 324 937 375 910 423M1204 256C1216 324 1235 375 1262 423" fill="none" stroke="#727272" stroke-opacity=".55" stroke-width="1.3"/>
-  </g>
-
-  <!-- Broken halo fragments and glints -->
-  <g fill="none" stroke="#f6f6f6" stroke-width="1.2" opacity=".84">
-    <path d="M1185 124L1207 104L1199 137L1220 127M1190 132L1209 143M965 221Q953 233 963 250"/>
-  </g>
-  <circle cx="1207" cy="104" r="2.2" fill="#ffffff"/>
-  <g class="shine" fill="#ffffff"><circle cx="918" cy="270" r="1.8"/><circle cx="1274" cy="296" r="1.8"/><circle cx="1090" cy="35" r="1.8"/></g>
-  <g class="ash delay" fill="none" stroke="#e8e8e8" stroke-width="1.35" stroke-linecap="round">
-    <path d="M750 382Q733 349 747 321Q777 343 769 371Q754 353 747 321"/>
-    <path d="M1376 353Q1392 328 1380 304Q1355 323 1360 346Q1373 331 1380 304"/>
-  </g>
-
-  <!-- Monochrome editorial title -->
-  <g fill="#f2f2f2">
-    <text x="128" y="188" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="5" opacity=".74">THE EXILED CELESTIAL</text>
-    <path d="M128 211H420" stroke="#c5c5c5" stroke-opacity=".48"/>
-    <text x="122" y="291" font-family="Georgia, 'Times New Roman', serif" font-size="62" letter-spacing="2" fill="url(#type)">Fallen</text>
-    <text x="122" y="357" font-family="Georgia, 'Times New Roman', serif" font-size="62" letter-spacing="2" fill="url(#type)">Angel</text>
-    <path d="M128 383H350" stroke="#c5c5c5" stroke-opacity=".58"/>
-    <text x="128" y="416" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3.2" fill="#cdcdcd">MONOCHROME REVERIE</text>
-    <text x="128" y="448" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2.2" fill="#959595">FLASH  /  DESIGN · SYSTEMS · CREATION</text>
-    <text x="128" y="520" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="3" fill="#a7a7a7">NO HEAVEN. NO HOME. ONLY LIGHT.</text>
-  </g>
-  <g fill="none" stroke="#b4b4b4" stroke-opacity=".44" stroke-width="1">
-    <path d="M128 548H166M128 548V510"/><path d="M445 548H407M445 548V510"/>
-  </g>
+<!-- Type column -->
+<rect width="640" height="640" fill="url(#leftShade)"/>
+<g fill="#f1f1f1">
+  <text x="128" y="188" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="5" opacity=".74">A UNIVERSE AFTER THE FALL</text>
+  <path d="M128 211H420" stroke="#c5c5c5" stroke-opacity=".45"/>
+  <text x="122" y="291" font-family="Georgia, 'Times New Roman', serif" font-size="62" letter-spacing="2" fill="url(#titleInk)">Fallen</text>
+  <text x="122" y="357" font-family="Georgia, 'Times New Roman', serif" font-size="62" letter-spacing="2" fill="url(#titleInk)">Angel</text>
+  <path d="M128 383H350" stroke="#c5c5c5" stroke-opacity=".55"/>
+  <text x="128" y="416" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3.2" fill="#cdcdcd">THE SILENCE BETWEEN STARS</text>
+  <text x="128" y="448" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2.2" fill="#999999">FLASH  /  SPACE · CREATION · UNKNOWN</text>
+  <text x="128" y="520" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="3" fill="#ababab">BEYOND HEAVEN. BEYOND LIGHT.</text>
+</g>
+<g fill="none" stroke="#bababa" stroke-opacity=".42">
+  <path d="M128 548H166M128 548V510"/><path d="M445 548H407M445 548V510"/>
+</g>
 </svg>
