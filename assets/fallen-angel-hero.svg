@@ -1,200 +1,306 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
-  <title id="title">Flash — Fallen Angel</title>
-  <desc id="desc">An animated celestial fallen angel with pale silver wings, a fractured halo, drifting stars and a dark violet cosmic sky.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
+  <title id="title">Flash — Anime Fallen Angel</title>
+  <desc id="desc">An original anime-inspired adult woman fallen angel with flowing silver hair, violet eyes, a fractured halo and vast moonlit feather wings, floating in a dark celestial cathedral.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#080811"/>
-      <stop offset=".48" stop-color="#171323"/>
-      <stop offset="1" stop-color="#090a13"/>
+      <stop offset="0" stop-color="#070711"/>
+      <stop offset=".48" stop-color="#191326"/>
+      <stop offset="1" stop-color="#080912"/>
     </linearGradient>
-    <radialGradient id="nebula" cx=".5" cy=".43" r=".65">
-      <stop offset="0" stop-color="#8f789f" stop-opacity=".28"/>
-      <stop offset=".48" stop-color="#4f456c" stop-opacity=".13"/>
-      <stop offset="1" stop-color="#080811" stop-opacity="0"/>
+    <radialGradient id="moon" cx=".5" cy=".43" r=".6">
+      <stop offset="0" stop-color="#e4d8ee" stop-opacity=".24"/>
+      <stop offset=".4" stop-color="#9c83b6" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#11101c" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="wing" x1=".1" y1=".1" x2=".85" y2="1">
-      <stop offset="0" stop-color="#f2edf1" stop-opacity=".92"/>
-      <stop offset=".42" stop-color="#b9afc5" stop-opacity=".8"/>
-      <stop offset="1" stop-color="#655a79" stop-opacity=".43"/>
+    <linearGradient id="silverHair" x1=".1" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#fffaff"/>
+      <stop offset=".28" stop-color="#ded8eb"/>
+      <stop offset=".62" stop-color="#a8a0bd"/>
+      <stop offset="1" stop-color="#625a78"/>
     </linearGradient>
-    <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4eff4" stop-opacity=".8"/>
-      <stop offset=".58" stop-color="#bcb1c8" stop-opacity=".58"/>
-      <stop offset="1" stop-color="#776b89" stop-opacity=".18"/>
+    <linearGradient id="hairShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#827991"/>
+      <stop offset=".5" stop-color="#514b68"/>
+      <stop offset="1" stop-color="#28243c"/>
+    </linearGradient>
+    <linearGradient id="skin" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#fff0eb"/>
+      <stop offset=".58" stop-color="#e9cbd0"/>
+      <stop offset="1" stop-color="#c994a9"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#282438"/>
+      <stop offset=".48" stop-color="#11111e"/>
+      <stop offset="1" stop-color="#05060e"/>
+    </linearGradient>
+    <linearGradient id="wing" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#fffaff"/>
+      <stop offset=".42" stop-color="#d5cce2"/>
+      <stop offset=".78" stop-color="#9890ac"/>
+      <stop offset="1" stop-color="#5a526d"/>
+    </linearGradient>
+    <linearGradient id="wingShadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a69ab8"/>
+      <stop offset="1" stop-color="#373149"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9b8ff"/>
+      <stop offset=".5" stop-color="#9670c8"/>
+      <stop offset="1" stop-color="#40345f"/>
     </linearGradient>
     <linearGradient id="halo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff5df"/>
-      <stop offset=".48" stop-color="#d8c6e7"/>
-      <stop offset="1" stop-color="#8e7ca8"/>
+      <stop offset="0" stop-color="#fff5e8"/>
+      <stop offset=".5" stop-color="#d7c6ec"/>
+      <stop offset="1" stop-color="#8f79ae"/>
     </linearGradient>
     <linearGradient id="type" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#b7a9c7"/>
-      <stop offset=".5" stop-color="#fff6f1"/>
-      <stop offset="1" stop-color="#b7a9c7"/>
+      <stop offset="0" stop-color="#b9a8ca"/>
+      <stop offset=".5" stop-color="#fff7f2"/>
+      <stop offset="1" stop-color="#b9a8ca"/>
     </linearGradient>
-    <filter id="blurGlow" x="-100%" y="-100%" width="300%" height="300%">
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
       <feGaussianBlur stdDeviation="13"/>
     </filter>
     <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
       <feGaussianBlur stdDeviation="4"/>
     </filter>
-    <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="18" r=".7" fill="#fff" opacity=".14"/>
-      <circle cx="72" cy="33" r=".55" fill="#fff" opacity=".1"/>
-      <circle cx="104" cy="91" r=".65" fill="#fff" opacity=".1"/>
-      <circle cx="42" cy="104" r=".5" fill="#fff" opacity=".12"/>
+    <pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="12" r=".7" fill="#fff" opacity=".13"/>
+      <circle cx="60" cy="30" r=".5" fill="#fff" opacity=".1"/>
+      <circle cx="86" cy="79" r=".7" fill="#fff" opacity=".12"/>
+      <circle cx="34" cy="88" r=".45" fill="#fff" opacity=".1"/>
     </pattern>
   </defs>
 
   <style>
-    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 5.5s ease-in-out infinite; }
-    .star.s2 { animation-delay: -1.7s; animation-duration: 7s; }
-    .star.s3 { animation-delay: -3.2s; animation-duration: 6s; }
-    .star.s4 { animation-delay: -4.1s; animation-duration: 8s; }
-    .wing-left { transform-box: view-box; transform-origin: 690px 270px; animation: left-drift 8s ease-in-out infinite; }
-    .wing-right { transform-box: view-box; transform-origin: 710px 270px; animation: right-drift 8s ease-in-out infinite; }
-    .halo { transform-box: fill-box; transform-origin: center; animation: halo-pulse 7s ease-in-out infinite; }
-    .orb { transform-box: fill-box; transform-origin: center; animation: orb-pulse 4.5s ease-in-out infinite; }
-    .dust { animation: rise 18s linear infinite; }
-    .dust.d2 { animation-delay: -7s; animation-duration: 22s; }
-    .dust.d3 { animation-delay: -13s; animation-duration: 25s; }
-    .title-glint { animation: glint 8s ease-in-out infinite; }
-    @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.75); } 50% { opacity: .95; transform: scale(1.35); } }
-    @keyframes left-drift { 0%,100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(-1.25deg) translateY(-4px); } }
-    @keyframes right-drift { 0%,100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(1.25deg) translateY(-4px); } }
-    @keyframes halo-pulse { 0%,100% { opacity: .76; transform: scale(.98); } 50% { opacity: 1; transform: scale(1.035); } }
-    @keyframes orb-pulse { 0%,100% { opacity: .72; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.12); } }
-    @keyframes rise { 0% { transform: translate3d(0,40px,0); opacity: 0; } 15% { opacity: .7; } 85% { opacity: .4; } 100% { transform: translate3d(20px,-430px,0); opacity: 0; } }
-    @keyframes glint { 0%,70%,100% { opacity: .15; } 82% { opacity: .8; } }
-    @media (prefers-reduced-motion: reduce) {
-      .star, .wing-left, .wing-right, .halo, .orb, .dust, .title-glint { animation: none !important; }
+    .star { transform-box:fill-box; transform-origin:center; animation:twinkle 5.5s ease-in-out infinite; }
+    .star.s2 { animation-delay:-1.8s; animation-duration:7s; }
+    .star.s3 { animation-delay:-3.1s; animation-duration:6.4s; }
+    .star.s4 { animation-delay:-4.3s; animation-duration:8s; }
+    .wing-left { transform-box:view-box; transform-origin:690px 270px; animation:leftWing 8s ease-in-out infinite; }
+    .wing-right { transform-box:view-box; transform-origin:710px 270px; animation:rightWing 8s ease-in-out infinite; }
+    .hair-flow { transform-box:fill-box; transform-origin:50% 12%; animation:hairFlow 7s ease-in-out infinite; }
+    .halo { transform-box:fill-box; transform-origin:center; animation:haloPulse 6s ease-in-out infinite; }
+    .floating-feather { transform-box:fill-box; transform-origin:center; animation:featherDrift 11s ease-in-out infinite; }
+    .light-orb { animation:orbPulse 4s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity:.2; transform:scale(.75); } 50% { opacity:.95; transform:scale(1.35); } }
+    @keyframes leftWing { 0%,100% { transform:rotate(0deg) translateY(0); } 50% { transform:rotate(-1.1deg) translateY(-4px); } }
+    @keyframes rightWing { 0%,100% { transform:rotate(0deg) translateY(0); } 50% { transform:rotate(1.1deg) translateY(-4px); } }
+    @keyframes hairFlow { 0%,100% { transform:skewX(0deg) translateY(0); } 50% { transform:skewX(-1deg) translateY(3px); } }
+    @keyframes haloPulse { 0%,100% { opacity:.72; transform:scale(.98); } 50% { opacity:1; transform:scale(1.04); } }
+    @keyframes featherDrift { 0%,100% { transform:translate(0,0) rotate(-12deg); opacity:.25; } 50% { transform:translate(13px,-22px) rotate(8deg); opacity:.9; } }
+    @keyframes orbPulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+    @media (prefers-reduced-motion:reduce) {
+      .star,.wing-left,.wing-right,.hair-flow,.halo,.floating-feather,.light-orb { animation:none !important; }
     }
   </style>
 
+  <!-- Midnight cathedral sky -->
   <rect width="1400" height="560" fill="url(#sky)"/>
-  <rect width="1400" height="560" fill="url(#nebula)"/>
-  <ellipse cx="700" cy="258" rx="480" ry="260" fill="#746386" opacity=".1" filter="url(#blurGlow)"/>
-  <path d="M0 420 C250 350 360 500 590 435 S1050 340 1400 430 V560 H0Z" fill="#070810" opacity=".48"/>
+  <rect width="1400" height="560" fill="url(#moon)"/>
+  <ellipse cx="700" cy="250" rx="440" ry="260" fill="#9c83b8" opacity=".13" filter="url(#glow)"/>
+  <path d="M0 390 Q200 330 390 405 T770 397 T1120 385 T1400 410 V560 H0Z" fill="#05060d" opacity=".55"/>
   <rect width="1400" height="560" fill="url(#grain)" opacity=".8"/>
 
-  <g fill="#f2eafb">
-    <circle class="star" cx="105" cy="89" r="1.8"/>
-    <circle class="star s2" cx="236" cy="186" r="1.2"/>
-    <circle class="star s3" cx="351" cy="67" r="1.4"/>
-    <circle class="star s4" cx="472" cy="128" r="1"/>
-    <circle class="star s2" cx="560" cy="56" r="1.6"/>
-    <circle class="star s3" cx="834" cy="67" r="1.3"/>
-    <circle class="star" cx="954" cy="135" r="1.8"/>
-    <circle class="star s4" cx="1096" cy="74" r="1.2"/>
-    <circle class="star s2" cx="1268" cy="156" r="1.5"/>
-    <circle class="star s3" cx="1320" cy="65" r="1"/>
-    <circle class="star s4" cx="88" cy="291" r="1.1"/>
-    <circle class="star s2" cx="184" cy="376" r="1.6"/>
-    <circle class="star" cx="315" cy="435" r="1"/>
-    <circle class="star s3" cx="1080" cy="405" r="1.4"/>
-    <circle class="star s2" cx="1218" cy="318" r="1.1"/>
-    <circle class="star s4" cx="1350" cy="430" r="1.6"/>
-    <circle class="star" cx="744" cy="42" r="1"/>
-    <circle class="star s3" cx="680" cy="90" r="1.5"/>
-    <circle class="star s2" cx="760" cy="177" r="1"/>
-    <circle class="star s4" cx="642" cy="349" r="1.2"/>
-    <circle class="star" cx="796" cy="382" r="1.5"/>
-    <circle class="star s3" cx="510" cy="330" r="1"/>
-    <circle class="star s2" cx="920" cy="300" r="1.1"/>
-    <circle class="star s4" cx="1138" cy="230" r="1"/>
+  <!-- Distant cathedral arches -->
+  <g fill="none" stroke="#a99ab9" stroke-width="1" opacity=".17">
+    <path d="M120 405 V215 Q120 90 255 90 Q390 90 390 215 V405"/>
+    <path d="M150 405 V225 Q150 120 255 120 Q360 120 360 225 V405"/>
+    <path d="M1010 405 V215 Q1010 90 1145 90 Q1280 90 1280 215 V405"/>
+    <path d="M1040 405 V225 Q1040 120 1145 120 Q1250 120 1250 225 V405"/>
+    <path d="M690 48 V105 M674 70 H726 M681 85 H719"/>
   </g>
 
-  <g class="dust" fill="#e9dff2">
-    <circle cx="270" cy="480" r="2" opacity=".65"/>
-    <circle cx="330" cy="525" r="1.2" opacity=".6"/>
-    <circle cx="1040" cy="490" r="1.7" opacity=".55"/>
-    <circle cx="1160" cy="510" r="1.1" opacity=".55"/>
-  </g>
-  <g class="dust d2" fill="#f2e8ff">
-    <circle cx="430" cy="510" r="1.3" opacity=".55"/>
-    <circle cx="970" cy="520" r="1.8" opacity=".5"/>
-    <circle cx="1240" cy="480" r="1.2" opacity=".55"/>
-  </g>
-  <g class="dust d3" fill="#cdb9e7">
-    <circle cx="170" cy="500" r="1.5" opacity=".55"/>
-    <circle cx="780" cy="520" r="1.2" opacity=".55"/>
-    <circle cx="900" cy="500" r="1.4" opacity=".5"/>
+  <!-- Stars -->
+  <g fill="#f3eaff">
+    <circle class="star" cx="105" cy="88" r="1.7"/>
+    <circle class="star s2" cx="230" cy="180" r="1.2"/>
+    <circle class="star s3" cx="350" cy="65" r="1.4"/>
+    <circle class="star s4" cx="470" cy="125" r="1"/>
+    <circle class="star s2" cx="560" cy="55" r="1.5"/>
+    <circle class="star s3" cx="845" cy="65" r="1.2"/>
+    <circle class="star" cx="955" cy="130" r="1.8"/>
+    <circle class="star s4" cx="1095" cy="75" r="1.2"/>
+    <circle class="star s2" cx="1265" cy="155" r="1.5"/>
+    <circle class="star s3" cx="1320" cy="64" r="1"/>
+    <circle class="star s4" cx="86" cy="300" r="1.1"/>
+    <circle class="star s2" cx="185" cy="375" r="1.5"/>
+    <circle class="star" cx="320" cy="432" r="1"/>
+    <circle class="star s3" cx="1075" cy="405" r="1.4"/>
+    <circle class="star s2" cx="1220" cy="315" r="1.1"/>
+    <circle class="star s4" cx="1350" cy="430" r="1.5"/>
+    <circle class="star" cx="735" cy="43" r="1"/>
+    <circle class="star s3" cx="635" cy="95" r="1.4"/>
+    <circle class="star s2" cx="785" cy="174" r="1"/>
+    <circle class="star s4" cx="515" cy="330" r="1"/>
+    <circle class="star" cx="900" cy="300" r="1.1"/>
   </g>
 
-  <!-- Distant celestial architecture -->
-  <g fill="none" stroke="#b6a2c6" stroke-width="1" opacity=".2">
-    <path d="M700 35 V95 M680 51 H720 M690 63 H710"/>
-    <path d="M140 120 C140 55 190 25 245 25 C300 25 350 55 350 120" />
-    <path d="M1050 120 C1050 55 1100 25 1155 25 C1210 25 1260 55 1260 120"/>
-    <path d="M700 400 V454 M690 414 L700 400 L710 414"/>
-  </g>
-
-  <!-- Wings: layered feather shapes with a slow, restrained drift -->
+  <!-- Silver-black wings behind the character -->
   <g class="wing-left">
-    <path d="M692 257 C568 157 425 79 208 88 C256 145 277 211 300 274 C339 365 497 386 669 311Z" fill="url(#wing)" opacity=".72" stroke="#e8deee" stroke-opacity=".48" stroke-width="1.4"/>
-    <path d="M678 273 C548 172 421 116 242 108 C341 174 469 262 662 316Z" fill="url(#feather)" opacity=".72"/>
-    <path d="M669 290 C527 233 403 186 279 151 C376 235 500 296 661 326Z" fill="url(#feather)" opacity=".65"/>
-    <path d="M657 306 C520 289 410 256 323 215 C400 296 518 340 646 341Z" fill="url(#feather)" opacity=".56"/>
-    <path d="M647 319 C531 343 431 330 365 285 C423 354 536 376 631 354Z" fill="url(#feather)" opacity=".48"/>
-    <path d="M681 261 C598 157 506 103 395 88 C489 156 566 232 672 300Z" fill="none" stroke="#f4edf6" stroke-opacity=".45" stroke-width="2"/>
-    <path d="M666 284 C548 198 435 149 310 124 M660 304 C536 258 434 216 339 180 M650 323 C534 308 446 280 369 245 M640 340 C541 350 467 333 405 300" fill="none" stroke="#f7eff8" stroke-opacity=".24" stroke-width="1.5"/>
-    <path d="M680 257 C568 157 425 79 208 88" fill="none" stroke="#fff7ff" stroke-opacity=".45" stroke-width="1.2"/>
+    <path d="M688 266 C585 174 470 91 215 88 C259 141 279 209 305 271 C350 369 518 388 669 316Z" fill="url(#wingShadow)" opacity=".67" stroke="#e8e0ef" stroke-opacity=".5" stroke-width="1.3"/>
+    <path d="M678 274 C560 174 427 118 246 105 C350 184 494 269 667 319Z" fill="url(#wing)" opacity=".88"/>
+    <path d="M673 286 C539 225 412 172 281 146 C380 237 515 298 663 331Z" fill="url(#wing)" opacity=".8"/>
+    <path d="M663 303 C532 280 420 237 324 205 C414 292 526 337 652 345Z" fill="url(#wing)" opacity=".72"/>
+    <path d="M653 320 C543 333 444 316 363 273 C433 349 540 373 641 358Z" fill="url(#wing)" opacity=".62"/>
+    <path d="M645 335 C552 371 472 365 411 332 C468 385 556 397 631 371Z" fill="url(#wingShadow)" opacity=".48"/>
+    <g fill="none" stroke="#fffaff" stroke-opacity=".46" stroke-linecap="round">
+      <path d="M679 274 Q526 151 245 105" stroke-width="2"/>
+      <path d="M668 292 Q511 216 280 146" stroke-width="1.8"/>
+      <path d="M658 313 Q514 283 324 205" stroke-width="1.7"/>
+      <path d="M649 335 Q523 352 363 273" stroke-width="1.5"/>
+      <path d="M639 354 Q533 389 411 332" stroke-width="1.4"/>
+      <path d="M651 276 Q529 173 364 130" stroke-width="1"/>
+    </g>
+    <g fill="#f4eff8" opacity=".34">
+      <path d="M652 296 Q511 226 353 172 Q457 263 652 319Z"/>
+      <path d="M643 321 Q529 296 390 245 Q492 325 643 341Z"/>
+      <path d="M632 344 Q533 355 445 319 Q509 373 632 359Z"/>
+    </g>
   </g>
   <g class="wing-right">
-    <path d="M708 257 C832 157 975 79 1192 88 C1144 145 1123 211 1100 274 C1061 365 903 386 731 311Z" fill="url(#wing)" opacity=".72" stroke="#e8deee" stroke-opacity=".48" stroke-width="1.4"/>
-    <path d="M722 273 C852 172 979 116 1158 108 C1059 174 931 262 738 316Z" fill="url(#feather)" opacity=".72"/>
-    <path d="M731 290 C873 233 997 186 1121 151 C1024 235 900 296 739 326Z" fill="url(#feather)" opacity=".65"/>
-    <path d="M743 306 C880 289 990 256 1077 215 C1000 296 882 340 754 341Z" fill="url(#feather)" opacity=".56"/>
-    <path d="M753 319 C869 343 969 330 1035 285 C977 354 864 376 769 354Z" fill="url(#feather)" opacity=".48"/>
-    <path d="M719 261 C802 157 894 103 1005 88 C911 156 834 232 728 300Z" fill="none" stroke="#f4edf6" stroke-opacity=".45" stroke-width="2"/>
-    <path d="M734 284 C852 198 965 149 1090 124 M740 304 C864 258 966 216 1061 180 M750 323 C866 308 954 280 1031 245 M760 340 C859 350 933 333 995 300" fill="none" stroke="#f7eff8" stroke-opacity=".24" stroke-width="1.5"/>
-    <path d="M720 257 C832 157 975 79 1192 88" fill="none" stroke="#fff7ff" stroke-opacity=".45" stroke-width="1.2"/>
+    <path d="M712 266 C815 174 930 91 1185 88 C1141 141 1121 209 1095 271 C1050 369 882 388 731 316Z" fill="url(#wingShadow)" opacity=".67" stroke="#e8e0ef" stroke-opacity=".5" stroke-width="1.3"/>
+    <path d="M722 274 C840 174 973 118 1154 105 C1050 184 906 269 733 319Z" fill="url(#wing)" opacity=".88"/>
+    <path d="M727 286 C861 225 988 172 1119 146 C1020 237 885 298 737 331Z" fill="url(#wing)" opacity=".8"/>
+    <path d="M737 303 C868 280 980 237 1076 205 C986 292 874 337 748 345Z" fill="url(#wing)" opacity=".72"/>
+    <path d="M747 320 C857 333 956 316 1037 273 C967 349 860 373 759 358Z" fill="url(#wing)" opacity=".62"/>
+    <path d="M755 335 C848 371 928 365 989 332 C932 385 844 397 769 371Z" fill="url(#wingShadow)" opacity=".48"/>
+    <g fill="none" stroke="#fffaff" stroke-opacity=".46" stroke-linecap="round">
+      <path d="M721 274 Q874 151 1155 105" stroke-width="2"/>
+      <path d="M732 292 Q889 216 1120 146" stroke-width="1.8"/>
+      <path d="M742 313 Q886 283 1076 205" stroke-width="1.7"/>
+      <path d="M751 335 Q877 352 1037 273" stroke-width="1.5"/>
+      <path d="M761 354 Q867 389 989 332" stroke-width="1.4"/>
+      <path d="M749 276 Q871 173 1036 130" stroke-width="1"/>
+    </g>
+    <g fill="#f4eff8" opacity=".34">
+      <path d="M748 296 Q889 226 1047 172 Q943 263 748 319Z"/>
+      <path d="M757 321 Q871 296 1010 245 Q908 325 757 341Z"/>
+      <path d="M768 344 Q867 355 955 319 Q891 373 768 359Z"/>
+    </g>
   </g>
 
   <!-- Fractured halo -->
   <g class="halo">
-    <circle cx="700" cy="164" r="62" fill="none" stroke="#bca9d0" stroke-opacity=".22" stroke-width="18" filter="url(#blurGlow)"/>
-    <path d="M652 124 A61 61 0 0 1 742 118" fill="none" stroke="url(#halo)" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M753 137 A61 61 0 0 1 747 197" fill="none" stroke="url(#halo)" stroke-width="2.4" stroke-linecap="round" opacity=".78"/>
-    <path d="M735 211 A61 61 0 0 1 672 220" fill="none" stroke="url(#halo)" stroke-width="2" stroke-linecap="round" opacity=".72"/>
-    <path d="M650 197 A61 61 0 0 1 642 151" fill="none" stroke="url(#halo)" stroke-width="2.8" stroke-linecap="round" opacity=".85"/>
-    <path d="M648 120 L635 108 L642 135 M750 113 L766 99 L758 130 M754 203 L770 214 L747 213" fill="none" stroke="#eadff1" stroke-width="1.2" opacity=".72"/>
-    <circle cx="640" cy="144" r="2.4" fill="#fff3e4"/>
-    <circle cx="757" cy="151" r="2" fill="#fff3e4"/>
+    <circle cx="700" cy="112" r="57" fill="none" stroke="#cfbce3" stroke-opacity=".25" stroke-width="16" filter="url(#glow)"/>
+    <path d="M654 82 A57 57 0 0 1 742 72" fill="none" stroke="url(#halo)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M755 98 A57 57 0 0 1 748 150" fill="none" stroke="url(#halo)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M732 163 A57 57 0 0 1 674 167" fill="none" stroke="url(#halo)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M650 145 A57 57 0 0 1 646 105" fill="none" stroke="url(#halo)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M650 78 L637 65 L645 93 M748 69 L763 55 L756 85 M751 153 L768 164 L744 163" fill="none" stroke="#f4eafa" stroke-width="1.2" opacity=".8"/>
+    <circle cx="646" cy="98" r="2.2" fill="#fff5e8"/>
+    <circle cx="754" cy="103" r="2" fill="#fff5e8"/>
   </g>
 
-  <!-- Fallen angel silhouette -->
+  <!-- Back hair: long silver ribbons flowing behind her shoulders -->
+  <g class="hair-flow">
+    <path d="M650 143 C615 159 610 203 623 245 C635 286 613 332 584 391 C631 379 664 344 674 302 L681 213Z" fill="url(#hairShade)" stroke="#d9d0e7" stroke-opacity=".55" stroke-width="1.2"/>
+    <path d="M750 143 C785 159 790 203 777 245 C765 286 787 332 816 391 C769 379 736 344 726 302 L719 213Z" fill="url(#hairShade)" stroke="#d9d0e7" stroke-opacity=".55" stroke-width="1.2"/>
+    <path d="M650 166 C632 231 656 290 615 366 M666 183 C646 252 671 304 641 354 M750 166 C768 231 744 290 785 366 M734 183 C754 252 729 304 759 354" fill="none" stroke="#f5effa" stroke-opacity=".52" stroke-width="2"/>
+    <path d="M650 151 C628 195 644 250 631 297 M750 151 C772 195 756 250 769 297" fill="none" stroke="#fffaff" stroke-opacity=".32" stroke-width="1.3"/>
+  </g>
+
+  <!-- Gothic dress and shoulders -->
   <g>
-    <circle cx="700" cy="173" r="21" fill="#090912" stroke="#cfc1d8" stroke-opacity=".55" stroke-width="1.2"/>
-    <path d="M685 201 C681 220 675 239 665 263 C655 289 661 325 675 354 C690 365 711 365 726 354 C739 323 744 290 735 263 C726 238 719 219 715 201 C706 207 694 207 685 201Z" fill="#0b0b15" stroke="#c9bbd4" stroke-opacity=".5" stroke-width="1.2"/>
-    <path d="M688 215 C670 236 652 252 633 264 C622 271 615 282 619 289 C627 295 646 283 661 276 L687 255" fill="#0b0b15" stroke="#c9bbd4" stroke-opacity=".46" stroke-width="1.1"/>
-    <path d="M712 215 C730 236 748 252 767 264 C778 271 785 282 781 289 C773 295 754 283 739 276 L713 255" fill="#0b0b15" stroke="#c9bbd4" stroke-opacity=".46" stroke-width="1.1"/>
-    <path d="M674 349 C683 365 690 382 683 400 C699 393 704 376 700 358 C696 378 702 395 717 401 C709 381 717 363 726 349" fill="#0a0a13" stroke="#c9bbd4" stroke-opacity=".28" stroke-width="1"/>
-    <path d="M690 224 C696 241 697 257 700 277 C703 257 704 241 710 224" fill="none" stroke="#e4d8eb" stroke-opacity=".18" stroke-width="1"/>
+    <path d="M661 238 Q700 221 739 238 C760 262 775 295 782 346 L755 389 Q700 407 645 389 L618 346 C625 295 640 262 661 238Z" fill="url(#dress)" stroke="#c3b4d2" stroke-opacity=".72" stroke-width="1.3"/>
+    <path d="M660 243 Q642 248 626 273 L615 332 Q630 345 652 337 L674 275Z" fill="#171522" stroke="#b7a9c5" stroke-opacity=".65" stroke-width="1.1"/>
+    <path d="M740 243 Q758 248 774 273 L785 332 Q770 345 748 337 L726 275Z" fill="#171522" stroke="#b7a9c5" stroke-opacity=".65" stroke-width="1.1"/>
+    <path d="M666 246 Q700 260 734 246 L747 359 Q700 381 653 359Z" fill="#0b0b16" stroke="#aa9abf" stroke-opacity=".62" stroke-width="1.2"/>
+    <path d="M672 252 Q700 265 728 252 L735 350 Q700 367 665 350Z" fill="#211b30" stroke="#d0c0dc" stroke-opacity=".55" stroke-width="1"/>
+    <path d="M685 263 L700 277 L715 263 L725 352 Q700 362 675 352Z" fill="#0a0a13" stroke="#a99bb8" stroke-opacity=".55" stroke-width="1"/>
+    <path d="M674 283 Q700 294 726 283 M671 300 Q700 311 729 300 M668 317 Q700 328 732 317" fill="none" stroke="#9e8aaf" stroke-opacity=".65" stroke-width="1.2"/>
+    <path d="M700 282 V346" stroke="#e7d9ec" stroke-opacity=".58" stroke-width="1"/>
+    <path d="M660 350 Q700 365 740 350 L757 390 Q700 414 643 390Z" fill="#11101c" stroke="#b7a9c5" stroke-opacity=".6" stroke-width="1.2"/>
+    <path d="M649 375 Q700 397 751 375 M655 386 Q700 405 745 386" fill="none" stroke="#8e7c9f" stroke-opacity=".72" stroke-width="1"/>
+    <path d="M681 239 L700 257 L719 239 L714 278 L686 278Z" fill="#090912" stroke="#d1c0db" stroke-width="1.1"/>
+    <path d="M700 246 L705 256 L700 267 L695 256Z" fill="url(#violet)" stroke="#f0e2f5" stroke-width=".8"/>
+    <path d="M632 270 Q645 292 643 326 M768 270 Q755 292 757 326" fill="none" stroke="#cbbbd8" stroke-opacity=".52" stroke-width="1.4"/>
+    <path d="M624 331 Q638 340 652 333 M776 331 Q762 340 748 333" fill="none" stroke="#eee5f2" stroke-opacity=".58" stroke-width="1.2"/>
+    <path d="M661 244 Q700 229 739 244" fill="none" stroke="#fff7ff" stroke-opacity=".64" stroke-width="1.5"/>
+    <g fill="#d9c8e7">
+      <circle cx="680" cy="290" r="1.7"/><circle cx="720" cy="290" r="1.7"/>
+      <circle cx="680" cy="325" r="1.4"/><circle cx="720" cy="325" r="1.4"/>
+    </g>
   </g>
 
-  <!-- A small falling star at the heart -->
-  <g class="orb">
-    <circle cx="700" cy="278" r="27" fill="#d9c4e7" opacity=".17" filter="url(#softGlow)"/>
-    <circle cx="700" cy="278" r="8" fill="#fff4e8"/>
-    <circle cx="700" cy="278" r="16" fill="none" stroke="#e8d9f0" stroke-opacity=".6" stroke-width="1"/>
-    <path d="M700 249 V262 M700 294 V307 M671 278 H684 M716 278 H729" stroke="#fff2e4" stroke-opacity=".7" stroke-width="1"/>
-  </g>
-  <path d="M700 305 C694 329 687 347 674 367" fill="none" stroke="#d8c8e5" stroke-opacity=".24" stroke-width="1.2" stroke-dasharray="3 7"/>
+  <!-- Neck and face -->
+  <path d="M681 216 Q682 240 673 250 Q700 271 727 250 Q718 240 719 216Z" fill="url(#skin)" stroke="#c994a9" stroke-opacity=".45" stroke-width="1"/>
+  <path d="M655 160 C660 126 683 116 700 117 C729 117 746 139 745 174 C744 211 725 239 700 244 C675 239 656 211 655 160Z" fill="url(#skin)" stroke="#e6cbd6" stroke-width="1.2"/>
+  <path d="M658 190 Q665 222 684 235 M742 190 Q735 222 716 235" fill="none" stroke="#b87f99" stroke-opacity=".26" stroke-width="1.2"/>
+  <ellipse cx="668" cy="204" rx="6" ry="10" fill="#e7b9c9"/>
+  <ellipse cx="732" cy="204" rx="6" ry="10" fill="#e7b9c9"/>
 
-  <!-- Foreground typography and fine ornaments -->
+  <!-- Anime eyes -->
+  <g>
+    <path d="M663 185 Q676 173 691 185 Q681 200 665 193Z" fill="#fff9fc" stroke="#49374f" stroke-width="1.3"/>
+    <path d="M709 185 Q724 173 737 185 L735 193 Q719 200 709 185Z" fill="#fff9fc" stroke="#49374f" stroke-width="1.3"/>
+    <ellipse cx="679" cy="188" rx="6.8" ry="9.3" fill="url(#violet)"/>
+    <ellipse cx="721" cy="188" rx="6.8" ry="9.3" fill="url(#violet)"/>
+    <ellipse cx="679" cy="190" rx="3.2" ry="5.6" fill="#21182f"/>
+    <ellipse cx="721" cy="190" rx="3.2" ry="5.6" fill="#21182f"/>
+    <circle cx="677" cy="184" r="2.5" fill="#fff"/>
+    <circle cx="719" cy="184" r="2.5" fill="#fff"/>
+    <path d="M660 185 Q675 169 693 182 M707 182 Q725 169 740 185" fill="none" stroke="#382a43" stroke-width="3" stroke-linecap="round"/>
+    <path d="M664 198 Q678 203 690 197 M710 197 Q722 203 736 198" fill="none" stroke="#a56f8c" stroke-opacity=".7" stroke-width="1"/>
+    <path d="M699 194 L696 208 L701 210" fill="none" stroke="#b67f98" stroke-width="1" stroke-linecap="round"/>
+    <path d="M692 222 Q700 226 708 222" fill="none" stroke="#9c5d7c" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M691 225 Q700 230 709 225" fill="none" stroke="#fff0f2" stroke-opacity=".75" stroke-width=".8"/>
+    <ellipse cx="669" cy="211" rx="7" ry="3" fill="#df9bad" opacity=".28"/>
+    <ellipse cx="731" cy="211" rx="7" ry="3" fill="#df9bad" opacity=".28"/>
+  </g>
+
+  <!-- Hair cap, bangs and long front locks -->
+  <g class="hair-flow">
+    <path d="M650 174 C638 133 653 96 690 91 C727 85 757 112 751 158 C748 178 739 192 735 208 C733 183 726 163 714 149 C704 166 687 176 666 180 C663 201 659 219 651 231 C646 211 645 191 650 174Z" fill="url(#silverHair)" stroke="#f8f2fb" stroke-opacity=".8" stroke-width="1.2"/>
+    <path d="M650 159 C659 120 677 103 703 102 C726 104 742 125 746 151 C725 137 713 128 706 112 C695 140 675 156 650 159Z" fill="#f4eef8" opacity=".78"/>
+    <path d="M650 151 C656 177 668 187 679 197 C669 190 663 181 660 170 C659 193 655 212 648 226 C643 201 642 174 650 151Z" fill="#e4ddec"/>
+    <path d="M672 112 C661 145 670 162 687 176 C676 171 665 162 660 147 M704 101 C696 132 701 151 710 163 M729 113 C738 140 735 161 726 180" fill="none" stroke="#fffaff" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+    <path d="M744 152 C756 185 749 213 741 238 C760 213 765 180 756 153Z" fill="url(#silverHair)" stroke="#f4edf8" stroke-opacity=".6" stroke-width="1"/>
+    <path d="M650 174 C640 205 648 239 637 277 C630 304 616 332 600 355 C639 340 661 300 665 258 L664 204Z" fill="url(#silverHair)" stroke="#e8e0ef" stroke-opacity=".6" stroke-width="1"/>
+    <path d="M750 174 C760 205 752 239 763 277 C770 304 784 332 800 355 C761 340 739 300 735 258 L736 204Z" fill="url(#silverHair)" stroke="#e8e0ef" stroke-opacity=".6" stroke-width="1"/>
+    <path d="M645 194 C652 242 638 292 617 335 M656 211 C660 251 654 292 642 318 M755 194 C748 242 762 292 783 335 M744 211 C740 251 746 292 758 318" fill="none" stroke="#fffaff" stroke-opacity=".67" stroke-width="1.6"/>
+    <path d="M681 108 C672 127 675 149 686 163 M698 99 C689 126 694 146 701 157" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+    <path d="M665 120 Q674 99 699 96 Q729 96 741 121" fill="none" stroke="#fffaff" stroke-opacity=".75" stroke-width="2"/>
+  </g>
+
+  <!-- Silver ornamental hair pins -->
+  <g fill="none" stroke="#e9dff2" stroke-width="1.2">
+    <path d="M738 139 L754 125 L751 146 L765 135"/>
+    <path d="M744 143 L759 152"/>
+    <path d="M663 143 L649 130 L651 150 L638 140"/>
+  </g>
+  <g fill="#d9c8e7">
+    <circle cx="754" cy="125" r="2.2"/>
+    <circle cx="649" cy="130" r="2"/>
+  </g>
+
+  <!-- Floating feathers and small celestial glints -->
+  <g class="floating-feather" fill="none" stroke="#e8deef" stroke-width="1.5" stroke-linecap="round">
+    <path d="M355 330 Q340 312 345 293 Q365 303 365 321 Q354 315 345 293"/>
+    <path d="M1035 300 Q1050 282 1045 263 Q1025 273 1025 291 Q1036 285 1045 263"/>
+  </g>
+  <g class="light-orb" fill="#fff4e8">
+    <circle cx="617" cy="248" r="2.2"/>
+    <circle cx="784" cy="248" r="2.2"/>
+    <circle cx="700" cy="82" r="2"/>
+  </g>
+  <g fill="none" stroke="#e9dff2" stroke-opacity=".7" stroke-width="1">
+    <path d="M700 63 V73 M695 68 H705"/>
+    <path d="M590 210 V220 M585 215 H595"/>
+    <path d="M810 210 V220 M805 215 H815"/>
+  </g>
+
+  <!-- Editorial title -->
   <g text-anchor="middle">
-    <text x="700" y="457" fill="url(#type)" font-family="Georgia, 'Times New Roman', serif" font-size="39" letter-spacing="13">F A L L E N   A N G E L</text>
-    <path d="M477 474 H615 M785 474 H923" stroke="#b7a4c7" stroke-opacity=".5" stroke-width="1"/>
-    <path d="M691 470 L700 478 L709 470" fill="none" stroke="#e7d8ed" stroke-opacity=".7" stroke-width="1"/>
-    <text x="700" y="502" fill="#c6b8d2" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="5">FLASH  /  BUILT BETWEEN HEAVEN &amp; THE UNKNOWN</text>
-    <text x="700" y="530" fill="#81758e" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="3">SYSTEMS  ·  CREATION  ·  AFTERLIGHT</text>
+    <text x="700" y="455" fill="url(#type)" font-family="Georgia, 'Times New Roman', serif" font-size="35" letter-spacing="10">F A L L E N   A N G E L</text>
+    <path d="M470 472 H615 M785 472 H930" stroke="#b7a4c7" stroke-opacity=".55" stroke-width="1"/>
+    <path d="M692 468 L700 476 L708 468" fill="none" stroke="#e7d8ed" stroke-opacity=".78" stroke-width="1"/>
+    <text x="700" y="500" fill="#c6b8d2" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="5">FLASH  /  BEAUTY IN THE AFTERLIGHT</text>
+    <text x="700" y="526" fill="#81758e" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="3">SYSTEMS  ·  CREATION  ·  UNKNOWN</text>
   </g>
-  <path class="title-glint" d="M390 444 L410 444 M990 444 L1010 444" stroke="#fff4e8" stroke-width="1.2"/>
-  <g fill="none" stroke="#a997bb" stroke-opacity=".35" stroke-width="1">
+  <g fill="none" stroke="#a997bb" stroke-opacity=".36" stroke-width="1">
     <path d="M54 52 H112 M54 52 V110 M1288 52 H1346 V110"/>
     <path d="M54 450 V508 H112 M1288 508 H1346 V450"/>
-    <path d="M80 80 L94 94 M1320 80 L1306 94"/>
   </g>
 </svg>
