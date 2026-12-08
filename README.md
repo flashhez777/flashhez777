@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/fallen-angel-hero.svg" alt="Monochrome anime Fallen Angel — a silver-haired adult heroine with black gothic clothing, silver and charcoal feather wings, and a fractured halo." width="100%">
+  <img src="./assets/fallen-angel-hero.svg" alt="Monochrome Fallen Angel cosmos — an immense universe with an eclipsed moon, fractured orbital halo, abstract feather-like nebulae, distant gothic spires and drifting stars. No character." width="100%">
 </p>
 
 <h1 align="center">F L A S H</h1>
 <p align="center">
-  <sub><strong>FALLEN ANGEL</strong> &nbsp;·&nbsp; MONOCHROME REVERIE</sub>
+  <sub><strong>FALLEN ANGEL</strong> &nbsp;·&nbsp; THE COSMIC VOID</sub>
 </p>
 
 <p align="center">
