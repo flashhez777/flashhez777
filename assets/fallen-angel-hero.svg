@@ -40,11 +40,21 @@
 @keyframes glimmer{0%,100%{opacity:.68}50%{opacity:.96}}
 @keyframes fracture{0%,100%{opacity:.62;stroke-dashoffset:0}50%{opacity:.88;stroke-dashoffset:-34}}
 @keyframes dust{from{transform:translateY(0)}to{transform:translateY(-13px)}}
+@keyframes drift-a-reduced{from{transform:translate(-1px,1px)}to{transform:translate(2px,-2px)}}
+@keyframes drift-b-reduced{from{transform:translate(1px,-1px)}to{transform:translate(-2px,2px)}}
+@keyframes drift-c-reduced{from{transform:translate(-1px,-1px)}to{transform:translate(2px,2px)}}
+@keyframes dust-reduced{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes fracture-reduced{0%,100%{opacity:.72;stroke-dashoffset:0}50%{opacity:.8;stroke-dashoffset:-10}}
+@keyframes glimmer-reduced{0%,100%{opacity:.82}50%{opacity:.9}}
 svg:hover .motion{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
-.drift-a{animation-duration:150s}.drift-b{animation-duration:180s}.drift-c{animation-duration:210s}
+.drift-a{animation-name:drift-a-reduced;animation-duration:150s}
+.drift-b{animation-name:drift-b-reduced;animation-duration:180s}
+.drift-c{animation-name:drift-c-reduced;animation-duration:210s}
 .spin-a{animation-duration:420s}.spin-b{animation-duration:480s}.spin-c{animation-duration:450s}
-.glimmer{animation-duration:44s}.fracture{animation-duration:75s}.dust{animation-duration:190s}
+.glimmer{animation-name:glimmer-reduced;animation-duration:44s}
+.fracture{animation-name:fracture-reduced;animation-duration:75s}
+.dust{animation-name:dust-reduced;animation-duration:190s}
 }
 @media print{.motion{animation:none!important}}
 </style>
