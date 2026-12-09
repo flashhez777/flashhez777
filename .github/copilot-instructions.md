@@ -1,29 +1,27 @@
 # GitHub Copilot instructions — FLASH profile
 
-Before making changes, read the repository-root `AGENTS.md`. It is the detailed project guidance and remains the primary source of truth. These Copilot instructions make the key constraints explicit for Copilot surfaces that load `.github/copilot-instructions.md`.
+Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the canonical source for repository purpose, current design direction, SVG requirements, security, and verification.
 
-## Project identity
+## Project context
 
-- This repository is FLASH's public GitHub profile and visual-identity site, not a generic application.
-- Preserve the established Fallen Angel / cosmic void art direction: spacious, atmospheric, celestial, restrained, monochrome or near-monochrome, and cohesive.
-- The hero artwork is an abstract universe, not a character portrait. Do not add a human character, literal angel, or portrait to the main hero unless explicitly requested.
-- Preserve existing identity, messaging, navigation, responsive composition, and established assets unless the task specifically requests a change.
-- Prefer the smallest complete change. Avoid unrelated rewrites, speculative features, and unnecessary dependencies.
+- This is FLASH's public GitHub profile and visual identity repository, not a general-purpose application.
+- The root `README.md` is the profile landing page. The hero is `assets/fallen-angel-hero.svg`.
+- The current art direction is **Fallen Angel — The Multiverse**: multiple distinct galaxies and pocket realities, layered violet/cyan/warm nebulae, suspended planets, and branching spacetime fractures.
+- Keep the Fallen Angel reference abstract. Do not introduce a human portrait or literal angel into the hero unless explicitly requested.
+- Do not revert to the older monochrome/eclipse composition or treat a simple recolor as a new composition.
 
-## Engineering expectations
+## Implementation expectations
 
-- Inspect the existing files, dependencies, deployment configuration, and relevant history before editing. Do not assume a framework or build command.
-- Preserve semantic HTML, keyboard access, visible focus, contrast, responsive behavior, and meaningful alternative text.
-- For SVG, keep valid XML, a deliberate `viewBox`, stable IDs/references, bounded complexity, and no broken relative asset paths.
-- Make motion intentional, subtle, and non-flashing. Respect the task's explicit reduced-motion requirements and provide practical pause/static alternatives where feasible.
-- For the current Fallen Angel multiverse hero, follow the durable visual and motion decisions in the repository-root `AGENTS.md`; it supersedes older monochrome/eclipse-era composition notes for this asset.
-- Do not introduce hidden network calls, telemetry, tracking pixels, obfuscated code, or unreviewed external dependencies.
-- Never commit secrets, tokens, private notes, personal archives, or credentials.
+- Inspect the relevant files and history before editing. Preserve unrelated work and keep changes scoped to the task.
+- Keep the SVG self-contained, valid XML, responsive, and free of remote dependencies, JavaScript animation, telemetry, or tracking.
+- Preserve the SVG title/description, accurate README alternative text, stable IDs, and the `1600 × 640` viewBox unless asked otherwise.
+- Motion must remain slow, subtle, and non-flashing. The explicit design requirement keeps very slow, low-amplitude animation active under `prefers-reduced-motion: reduce`; preserve that behavior.
+- Keep Markdown, relative links, and project descriptions accurate. Do not invent capabilities, metrics, badges, contact information, or deployment status.
+- Never expose secrets or private information in this public repository.
 
-## Verification and Git
+## Verification and reporting
 
-- Run only checks actually defined by the repository. Do not invent test scripts or claim checks passed without observing their results.
-- Review the final diff for unrelated edits, accidental deletions, broken links/assets, accessibility regressions, and exposed secrets.
-- Preserve unrelated work. Do not force-push, rewrite history, or use destructive cleanup.
-- Report exactly what changed and what was or was not verified. Do not claim a commit, merge, or deployment unless confirmed.
-- Keep private memory/archive content in its designated private repository; do not put it in this public profile repository.
+- Run only checks that the repository actually supports; do not invent build or test commands.
+- For SVG changes, parse the XML and inspect IDs, references, dimensions, accessibility text, and motion rules.
+- Check local paths and links, inspect the final diff, and report precisely what was and was not verified.
+- Do not claim a commit, push, merge, or deployment unless confirmed.
