@@ -1,76 +1,76 @@
-# AGENTS.md — Flash project instructions
+# Repository instructions — FLASH
 
-These instructions apply to the entire `flashhez777/flashhez777` repository.
+These instructions apply to the public `flashhez777/flashhez777` profile repository. Read them before changing files. They are the canonical source of project context for coding agents.
 
-## Project identity and design direction
+## 1. Repository purpose
 
-- Treat this repository as Flash's public GitHub profile and visual identity site, not as a generic application.
-- Preserve the established **Fallen Angel / cosmic void** art direction: spacious, atmospheric, celestial, restrained, and cohesive.
-- Prefer the existing monochrome or near-monochrome visual language, orbital geometry, eclipses, stars, nebulae, and abstract feather-like forms.
-- Do not introduce a human character, portrait, or literal angel into the main hero artwork unless the user explicitly requests one.
-- Keep the existing identity, messaging, navigation, and overall composition intact unless the task specifically asks to redesign them.
-- Make the smallest complete change that solves the task. Avoid unrelated rewrites, speculative features, and unnecessary dependencies.
+- This repository is FLASH's public GitHub profile and visual identity, not a general-purpose application.
+- The root `README.md` is the profile landing page.
+- The main visual asset is `assets/fallen-angel-hero.svg`.
+- The repository is intentionally lightweight. Do not assume a JavaScript framework, package manager, build pipeline, or test suite exists.
+- Keep private notes, credentials, personal archives, and other non-public material out of this public repository.
 
-## Working method
+## 2. Current visual direction
 
-1. Inspect the repository structure, current branch, recent relevant changes, and existing conventions before editing.
-2. Read the relevant source files and existing build, lint, test, and deployment configuration. Do not assume a framework or command that is not present.
-3. Establish the current behavior before changing it. Trace dependencies and callers when modifying shared assets or components.
-4. Implement the requested change with a focused diff. Preserve unrelated user work and existing content.
-5. Run the most relevant available checks, inspect their output, and review the final diff for regressions.
-6. Report what changed, what checks actually ran, and any remaining limitations. Never claim a test, build, preview, deployment, or verification succeeded unless it was run and its result was observed.
+The active art direction is **Fallen Angel — The Multiverse**.
 
-## Visual design, SVG, and motion
+- Use a spacious, cinematic, layered multiverse panorama.
+- Make multiple distinct spiral galaxies and pocket realities visible. Use balanced violet, cyan, and warm nebula accents against a deep midnight background.
+- Let branching spacetime fractures connect separate regions. Suspended planets, star fields, and drifting particles add scale and depth.
+- Keep the Fallen Angel reference abstract: a small broken halo or separated feather fragments are appropriate.
+- Do not introduce a human character, portrait, or literal angel into the hero unless the user explicitly asks for one.
+- Do not revert to the superseded monochrome/eclipse composition, a single central black portal, concentric orbital frame, symmetrical feather wings, bottom spires, or boxed title panel.
+- Do not satisfy a request for a new composition with only a palette change or minor rearrangement. Make the visual structure genuinely match the requested direction.
 
-- Keep layouts responsive and verify that content remains readable on narrow screens as well as desktop.
-- Maintain semantic HTML, meaningful alternative text, keyboard accessibility, visible focus states, and sufficient text contrast.
-- For SVG, use valid, well-formed XML; set an appropriate `viewBox`; keep important shapes inside the viewBox; and avoid unnecessary filters, excessive path complexity, and oversized embedded raster data.
-- Prefer self-contained assets where practical. Do not add remote dependencies or third-party trackers for decorative effects.
-- Motion should feel intentional and smooth, not distracting. Avoid flashing, rapid strobing, or large unexpected movement.
-- Normally provide a reduced-motion alternative. When the user's explicit design brief requires animation to remain active with reduced-motion enabled, preserve that requested behavior while keeping it subtle and non-flashing; add a practical pause or static alternative where feasible.
-- Do not replace a working design or asset with a placeholder, blank state, or unrelated visual concept.
+## 3. SVG and motion requirements
 
-## Engineering and security
+When editing `assets/fallen-angel-hero.svg`:
 
-- Prefer native platform capabilities and the repository's existing toolchain over adding dependencies.
-- Validate external input and escape untrusted content before rendering it.
-- Never commit API keys, access tokens, passwords, private keys, session cookies, personal data, or other secrets. Use environment variables or an established secret manager when a task genuinely requires credentials.
-- Do not add opaque/minified code, obfuscated scripts, hidden network calls, telemetry, or tracking pixels.
-- Treat downloaded files, generated code, SVG markup, and external responses as untrusted until inspected.
-- Keep file names, links, metadata, and asset references consistent. Check for broken relative paths and case-sensitive path mismatches.
+- Preserve its responsive `1600 × 640` viewBox unless the user explicitly requests a different layout.
+- Keep the SVG valid, well-formed XML with stable IDs and valid references.
+- Keep important artwork within the viewBox and preserve intentional clipping.
+- Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
+- Prefer self-contained SVG/CSS. Do not add JavaScript, remote assets, external animation packages, telemetry, or tracking.
+- Keep motion ambient, slow, smooth, and non-flashing. Galaxy rotation, nebula drift, star shimmer, dust, and fracture light should support the scene rather than distract from it.
+- The design brief explicitly requires animation to remain present under `prefers-reduced-motion: reduce`. In that mode, use very slow, low-amplitude movement; do not silently replace the requested behavior with full-speed motion or a flashing effect.
+- Preserve the print rule that makes motion static.
+- The current hover-pause rule only applies where the SVG document itself receives hover events. Do not claim that it provides a universal pause control in every embedding context.
 
-## Git and change management
+## 4. README and content
 
-- Work on the current task's intended branch. Do not silently switch branches or overwrite another branch's work.
-- Use clear, scoped commit messages that describe the actual change.
-- Never use force-push, destructive history rewriting, hard resets, or broad cleanup commands that could discard work unless the user explicitly authorizes that exact operation.
-- Do not discard, overwrite, or reformat unrelated user changes.
-- For pull requests the user asks to complete, inspect the diff, mergeability, required checks, and review status; complete the requested merge when repository rules and checks permit it. If blocked, report the exact blocker rather than bypassing protections.
-- Do not claim a change is committed, pushed, merged, or deployed without confirming the corresponding result.
+- Keep the README focused on the profile, genuine areas of interest, public projects, and this repository's visual identity.
+- Do not invent qualifications, project capabilities, release status, metrics, badges, endorsements, contact details, or deployment URLs.
+- Link only to verified public resources. Never expose private repository names, private notes, internal paths, or credentials in profile content.
+- Keep the hero alternative text specific to the actual artwork and update it whenever the composition changes.
+- Avoid remote badge generators, analytics, tracking pixels, and unnecessary external embeds.
 
-## Verification
+## 5. Engineering and security
 
-- Discover and use the checks defined by the repository; do not invent package scripts.
-- For documentation and profile-site changes, check Markdown/HTML structure, local asset paths, links where practical, and `git diff --check` when a local checkout is available.
-- For SVG changes, parse the SVG as XML and inspect its dimensions, viewBox, IDs/references, animation behavior, and rendering in the target context where possible.
-- For code changes, run the focused tests first, then relevant broader checks.
-- Review the final diff for accidental deletions, unrelated formatting changes, exposed secrets, broken links, and accessibility regressions.
+- Inspect the current files and relevant commit history before making changes.
+- Prefer the existing platform and standard-library tools. Add dependencies only when the task clearly requires them.
+- Preserve semantic structure, readable contrast, responsive behavior, meaningful alternative text, and accessible link text.
+- Treat external text, downloaded assets, SVG markup, and generated content as untrusted until inspected.
+- Never commit API keys, access tokens, passwords, private keys, session cookies, or personal data.
+- Do not add obfuscated code, hidden network calls, telemetry, or tracking.
+- Preserve unrelated work. Do not force-push, rewrite history, or use destructive cleanup commands.
 
-## Scope boundaries
+## 6. Verification
 
-- Keep private research, credentials, personal archives, and non-public notes out of this public repository.
-- Store private memory/archive material only in the designated private repository when the user explicitly requests that workflow.
-- Store generated images in the designated image-storage repository only when the user requests archiving and the upload can be verified.
-- These instructions guide work in this repository; they do not prove that a local Codex desktop session is signed in, that a deployment is configured, or that another repository has the same instructions.
+Run only checks supported by the repository. Do not invent test scripts or claim that a build, test, preview, or deployment succeeded unless its result was observed.
 
+For documentation and artwork changes:
 
-## Fallen Angel multiverse hero — durable design memory
+- Check local links and asset paths.
+- Review Markdown structure and the rendered GitHub profile.
+- Parse the SVG as XML, and inspect its viewBox, IDs, references, title, description, and animation rules when the artwork changes.
+- Review the final diff for unrelated edits, accidental deletions, broken links, accessibility regressions, and exposed secrets.
 
-- The hero asset is `assets/fallen-angel-hero.svg`. Its current direction is a full-width, layered multiverse panorama: distinct spiral galaxies and pocket realities, colored nebula clouds, suspended planets, and branching spacetime fractures that visibly connect separate universes.
-- Do not revert to the previously rejected composition: a large central eclipse/black portal, concentric orbital frame, symmetrical feather wings, bottom spires, or a boxed left title panel. The user explicitly asked for a genuinely different multiverse composition rather than another recolor or rearrangement.
-- Keep the Fallen Angel connection abstract: a small broken-halo / feather-fragment relic is acceptable; do not introduce a human character, portrait, or literal angel into the hero.
-- Keep the atmosphere spacious and cinematic. Use a restrained midnight palette with distinct but balanced violet, cyan, and warm nebula accents. The multiverse must be legible through multiple separate galaxies and realities, not just a single portal.
-- Motion is an explicit requirement: use self-contained CSS/SVG animation for gentle galaxy rotation, nebula drift, star shimmer, dust movement, and spacetime-fracture light. No JavaScript or remote animation dependencies.
-- The user explicitly wants animation to remain present under `prefers-reduced-motion: reduce`. In that mode, keep motion very slow, subtle, and low-amplitude; never flash or strobe. Provide a practical pause affordance such as hover pause where the embedding context supports it, and keep print output static.
-- Preserve the responsive `1600 × 640` viewBox, meaningful SVG title/description, valid XML, stable IDs, and README alternative text that accurately describes the asset.
-- Treat this section as durable project context for Codex-style agents. Update it when the user explicitly changes these hero requirements; do not store secrets, private personal data, or unrelated conversation history in this public repository.
+A minimal SVG XML check is:
+
+```bash
+python -c "import xml.etree.ElementTree as ET; ET.parse('assets/fallen-angel-hero.svg'); print('SVG XML: OK')"
+```
+
+## 7. Change reporting
+
+Report exactly which files changed and which checks actually ran. Distinguish source-level inspection from rendered-browser verification. Never claim a commit, push, merge, or deployment without confirming the result.
