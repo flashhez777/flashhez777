@@ -62,3 +62,15 @@ These instructions apply to the entire `flashhez777/flashhez777` repository.
 - Store private memory/archive material only in the designated private repository when the user explicitly requests that workflow.
 - Store generated images in the designated image-storage repository only when the user requests archiving and the upload can be verified.
 - These instructions guide work in this repository; they do not prove that a local Codex desktop session is signed in, that a deployment is configured, or that another repository has the same instructions.
+
+
+## Fallen Angel multiverse hero — durable design memory
+
+- The hero asset is `assets/fallen-angel-hero.svg`. Its current direction is a full-width, layered multiverse panorama: distinct spiral galaxies and pocket realities, colored nebula clouds, suspended planets, and branching spacetime fractures that visibly connect separate universes.
+- Do not revert to the previously rejected composition: a large central eclipse/black portal, concentric orbital frame, symmetrical feather wings, bottom spires, or a boxed left title panel. The user explicitly asked for a genuinely different multiverse composition rather than another recolor or rearrangement.
+- Keep the Fallen Angel connection abstract: a small broken-halo / feather-fragment relic is acceptable; do not introduce a human character, portrait, or literal angel into the hero.
+- Keep the atmosphere spacious and cinematic. Use a restrained midnight palette with distinct but balanced violet, cyan, and warm nebula accents. The multiverse must be legible through multiple separate galaxies and realities, not just a single portal.
+- Motion is an explicit requirement: use self-contained CSS/SVG animation for gentle galaxy rotation, nebula drift, star shimmer, dust movement, and spacetime-fracture light. No JavaScript or remote animation dependencies.
+- The user explicitly wants animation to remain present under `prefers-reduced-motion: reduce`. In that mode, keep motion very slow, subtle, and low-amplitude; never flash or strobe. Provide a practical pause affordance such as hover pause where the embedding context supports it, and keep print output static.
+- Preserve the responsive `1600 × 640` viewBox, meaningful SVG title/description, valid XML, stable IDs, and README alternative text that accurately describes the asset.
+- Treat this section as durable project context for Codex-style agents. Update it when the user explicitly changes these hero requirements; do not store secrets, private personal data, or unrelated conversation history in this public repository.
