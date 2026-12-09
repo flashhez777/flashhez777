@@ -16,6 +16,7 @@ Before making changes, read the repository-root `AGENTS.md`. It is the detailed 
 - Preserve semantic HTML, keyboard access, visible focus, contrast, responsive behavior, and meaningful alternative text.
 - For SVG, keep valid XML, a deliberate `viewBox`, stable IDs/references, bounded complexity, and no broken relative asset paths.
 - Make motion intentional, subtle, and non-flashing. Respect the task's explicit reduced-motion requirements and provide practical pause/static alternatives where feasible.
+- For the current Fallen Angel multiverse hero, follow the durable visual and motion decisions in the repository-root `AGENTS.md`; it supersedes older monochrome/eclipse-era composition notes for this asset.
 - Do not introduce hidden network calls, telemetry, tracking pixels, obfuscated code, or unreviewed external dependencies.
 - Never commit secrets, tokens, private notes, personal archives, or credentials.
 
