@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/fallen-angel-hero.svg" alt="Monochrome Fallen Angel cosmos — an immense universe with an eclipsed moon, fractured orbital halo, abstract feather-like nebulae, distant gothic spires and drifting stars. No character." width="100%">
+  <img src="./assets/fallen-angel-hero.svg" alt="Animated multiverse panorama: distinct spiral galaxies, nebulae, suspended planets and branching spacetime fractures connect separate realities; a broken halo and feather fragments suggest Fallen Angel." width="100%">
 </p>
 
 <h1 align="center">F L A S H</h1>
