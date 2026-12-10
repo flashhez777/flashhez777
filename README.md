@@ -97,7 +97,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://cdn.discordapp.com/avatars/1003968507517607976/fd40a69b246901bd7b68dc37a8612745.webp?size=256" width="88" height="88" alt="wept">
       </a><br>
       <img src="./assets/contributor-wept-neon-v2.svg" width="160" height="26" alt="wept"><br>
-      <sub><img src="./assets/dev-code-black-outline.svg" width="26" height="18" alt="Black code symbol with light outline"> <strong>DEV</strong></sub><br>
+      <sub><img src="./assets/dev-code-black-clean-v2.svg" width="26" height="18" alt="Black code symbol"> <strong>DEV</strong></sub><br>
       <sub><a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
     </td>
     <td align="center" width="160">
@@ -112,8 +112,8 @@ The model families remain separate; the project connects them through routing an
       <a href="https://github.com/flashhez777">
         <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="88" height="88" alt="flash GitHub profile avatar">
       </a><br>
-      <img src="./assets/contributor-flash-neon-v2.svg" width="160" height="26" alt="flash"><br>
-      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <img src="./assets/helper-label-monochrome-v2.svg" width="90" height="20" alt="HELPER"></sub><br>
+      <img src="./assets/contributor-flash-monochrome-v3.svg" width="160" height="26" alt="flash"><br>
+      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <img src="./assets/helper-label-black-white-v3.svg" width="90" height="20" alt="HELPER"></sub><br>
       <sub><a href="https://discord.com/users/745262465092288523">Discord</a> · <a href="https://github.com/flashhez777">GitHub</a></sub>
     </td>
   </tr>
@@ -138,7 +138,7 @@ The artwork is in [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.sv
 | --- | --- |
 | [`README.md`](./README.md) | Public profile landing page and project overview |
 | [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.svg) | Responsive animated nebula hero with embedded reference texture |
-| `assets/contributor-*-neon-v2.svg` | Cache-busted contributor wordmarks with original-color neon pulses and reduced-motion support |
+| `assets/contributor-*-neon-v2.svg` | Original-color contributor wordmarks with matching neon pulses and reduced-motion support |
 | [`assets/helper-label-black-white-gray.svg`](./assets/helper-label-black-white-gray.svg) | Static monochrome HELPER role wordmark |
 | [`AGENTS.md`](./AGENTS.md) | Canonical repository-wide design and engineering guidance |
 | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Concise instructions for GitHub Copilot |
@@ -165,7 +165,7 @@ python -c "import xml.etree.ElementTree as ET; ET.parse('assets/fallen-angel-her
 
 The nebula hero animates its camera framing, warm and cool illumination, drifting dust, stars, and diffraction glints. Its reduced-motion treatment is specific to the hero: cycles become much slower and movement amplitude is reduced. The print stylesheet makes the scene static.
 
-Contributor names retain their original individual colors while their brightness and matching neon glow gently pulse in and out on an eight-second loop: literally.shadow stays red (#ff3b4f), wept stays white (#ffffff), rockykln stays blue (#42a5ff), and flash keeps its grey–white–black gradient. The animation changes only brightness, opacity, and glow; it never cycles through other hues. When `prefers-reduced-motion: reduce` is active, the pulse and glow are disabled and the original colors remain static. The `HELPER` role wordmark stays static in a black–white–grey gradient, while its `</>` code symbol remains red. No JavaScript or remote animation service is used.
+Contributor names retain their original individual colors while their brightness and matching neon glow gently pulse in and out on an eight-second loop: literally.shadow stays red (#ff3b4f), wept stays white (#ffffff), rockykln stays blue (#42a5ff), and flash now uses a black–white monochrome gradient. The animation changes only brightness, opacity, and glow; it never cycles through other hues. When `prefers-reduced-motion: reduce` is active, the pulse and glow are disabled and the original colors remain static. The `HELPER` role wordmark stays static in a black–white monochrome gradient, while its `</>` code symbol remains red. No JavaScript or remote animation service is used.
 
 GitHub's image rendering and sanitization can differ from a standalone browser, so verify the hosted profile when checking final playback.
 ---
