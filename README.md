@@ -134,7 +134,7 @@ I explore the intersection of software engineering, systems performance, automat
         <img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="76" height="76" alt="literally.shadow avatar">
       </a><br>
       <img src="./assets/contributor-literally-shadow-neon-v2.svg" width="150" height="26" alt="literally.shadow"><br>
-      <sub><img src="./assets/crown-red.svg" width="16" height="14" alt="Red crown"> <strong>CEO</strong></sub><br>
+      <div align="center"><img src="./assets/crown-red.svg" width="16" height="14" align="middle" alt="Red crown"> <strong>CEO</strong></div><br>
       <sub><a href="https://discord.com/users/1065604516399026176">Discord</a> · <a href="https://github.com/ItzMeShadow999">GitHub</a></sub>
     </td>
     <td align="center" width="25%" valign="top">
