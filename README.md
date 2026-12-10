@@ -21,7 +21,7 @@
   &nbsp; · &nbsp;
   <a href="#areas-of-focus">AREAS OF FOCUS</a>
   &nbsp; · &nbsp;
-  <a href="#community--credits">COMMUNITY</a>
+  <a href="#community">COMMUNITY</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/flashhez777">GITHUB PROFILE ↗</a>
 </p>
@@ -96,9 +96,9 @@ I explore the intersection of software engineering, systems performance, automat
   </tr>
 </table>
 
-<p align="center"><sub>04 / PEOPLE &amp; COLLABORATION</sub></p>
+<p align="center"><sub>04 / PEOPLE &amp; CREDITS</sub></p>
 
-## Community &amp; credits
+## Community
 
 <p align="center">
   <a href="https://github.com/ItzMeShadow999/BadgeMaxxer">BADGEMAXXER PROJECT ↗</a>
