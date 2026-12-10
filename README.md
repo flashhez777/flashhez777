@@ -138,7 +138,7 @@ The artwork is in [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.sv
 | --- | --- |
 | [`README.md`](./README.md) | Public profile landing page and project overview |
 | [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.svg) | Responsive animated nebula hero with embedded reference texture |
-| `assets/contributor-*.svg` | RGB-spectrum neon contributor wordmarks; static when reduced motion is requested |
+| `assets/contributor-*.svg` | Original contributor colors with matching animated neon pulse; static when reduced motion is requested |
 | [`assets/helper-label-black-white-gray.svg`](./assets/helper-label-black-white-gray.svg) | Static monochrome HELPER role wordmark |
 | [`AGENTS.md`](./AGENTS.md) | Canonical repository-wide design and engineering guidance |
 | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Concise instructions for GitHub Copilot |
@@ -165,7 +165,7 @@ python -c "import xml.etree.ElementTree as ET; ET.parse('assets/fallen-angel-her
 
 The nebula hero animates its camera framing, warm and cool illumination, drifting dust, stars, and diffraction glints. Its reduced-motion treatment is specific to the hero: cycles become much slower and movement amplitude is reduced. The print stylesheet makes the scene static.
 
-Contributor names use a separate RGB-spectrum neon effect: the gradient hue and glow gently fade through a continuous eight-second loop during normal viewing. When `prefers-reduced-motion: reduce` is active, the wordmark animation and glow are fully disabled; the same RGB gradient remains as a static treatment. The `HELPER` role wordmark is a static black–white–grey gradient, while its `</>` code symbol remains red. No JavaScript or remote animation service is used.
+Contributor names retain their original individual colors while their brightness and matching neon glow gently pulse in and out on an eight-second loop: literally.shadow stays red (#ff3b4f), wept stays white (#ffffff), rockykln stays blue (#42a5ff), and flash keeps its grey–white–black gradient. The animation changes only brightness, opacity, and glow; it never cycles through other hues. When `prefers-reduced-motion: reduce` is active, the pulse and glow are disabled and the original colors remain static. The `HELPER` role wordmark stays static in a black–white–grey gradient, while its `</>` code symbol remains red. No JavaScript or remote animation service is used.
 
 GitHub's image rendering and sanitization can differ from a standalone browser, so verify the hosted profile when checking final playback.
 ---
