@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="18" viewBox="0 0 26 18" role="img" aria-labelledby="title desc">
+  <title id="title">Black code symbol with light outline</title>
+  <desc id="desc">Black code glyph with a fine light outline for contrast on dark backgrounds.</desc>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <g stroke="#d8dde5" stroke-width="3.4">
+      <path d="M8 3.2 3 9l5 5.2M18 3.2 23 9l-5 5.2M15.2 2.2l-4.4 13.6"/>
+    </g>
+    <g stroke="#000000" stroke-width="1.9">
+      <path d="M8 3.2 3 9l5 5.2M18 3.2 23 9l-5 5.2M15.2 2.2l-4.4 13.6"/>
+    </g>
+  </g>
+</svg>
