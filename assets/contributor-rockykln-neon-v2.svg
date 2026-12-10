@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="26" viewBox="0 0 160 26" role="img" aria-labelledby="title desc">
+  <title id="title">rockykln</title>
+  <desc id="desc">Original blue name with a matching blue neon pulse. The animation changes only brightness and glow; colors remain fixed. It is disabled for reduced-motion preferences.</desc>
+  <style>
+    @keyframes matching-neon-pulse {
+      0%, 100% {
+        opacity: .78;
+        filter: brightness(.92) drop-shadow(0 0 2px #42a5ff) drop-shadow(0 0 5px #42a5ff);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.16) drop-shadow(0 0 3px #42a5ff) drop-shadow(0 0 8px #42a5ff);
+      }
+    }
+    .wordmark {
+      animation: matching-neon-pulse 8s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wordmark {
+        animation: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+  <text class="wordmark" x="80" y="19" text-anchor="middle" fill="#42a5ff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="0">rockykln</text>
+</svg>
