@@ -154,7 +154,9 @@ def render_recent_repository_tabs(repositories: list[dict[str, Any]]) -> str:
     if not cells:
         return '<p align="center"><sub>NO PUBLIC REPOSITORIES FOUND</sub></p>'
 
-    return "<table>\n  <tr>\n" + "\n".join(cells) + "\n  </tr>\n</table>"
+    # Explicit width prevents GitHub's renderer from shrink-wrapping the
+    # table to its content when fewer than four repositories are available.
+    return '<table width="100%">\n  <tr>\n' + "\n".join(cells) + "\n  </tr>\n</table>"
 
 
 def update_readme_content(readme: str, repositories: list[dict[str, Any]]) -> str:
