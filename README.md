@@ -87,27 +87,27 @@ I explore the intersection of software engineering, systems performance, automat
   <tr>
     <td width="25%" valign="top">
       <sub>LATEST &nbsp; / &nbsp; 2026-12-10</sub><br><br>
-      <strong><a href="https://github.com/flashhez777/windows-tools">windows-tools ↗</a></strong><br>
+      <strong><a href="https://github.com/flashhez777/windows-tools">windows-tools <img src="./assets/repository-verified-style.svg" width="14" height="14" alt="Decorative verification-style badge"></a></strong><br>
       <sub>PUBLIC REPOSITORY</sub><br><br>
-      <a href="https://github.com/flashhez777/windows-tools"><sub>OPEN REPOSITORY ↗</sub></a>
+      <a href="https://github.com/flashhez777/windows-tools"><sub>OPEN REPOSITORY</sub></a>
     </td>
     <td width="25%" valign="top">
       <sub>RECENT 02 &nbsp; / &nbsp; 2026-12-10</sub><br><br>
-      <strong><a href="https://github.com/flashhez777/comfy-nodes">comfy-nodes ↗</a></strong><br>
+      <strong><a href="https://github.com/flashhez777/comfy-nodes">comfy-nodes <img src="./assets/repository-verified-style.svg" width="14" height="14" alt="Decorative verification-style badge"></a></strong><br>
       <sub>PUBLIC REPOSITORY</sub><br><br>
-      <a href="https://github.com/flashhez777/comfy-nodes"><sub>OPEN REPOSITORY ↗</sub></a>
+      <a href="https://github.com/flashhez777/comfy-nodes"><sub>OPEN REPOSITORY</sub></a>
     </td>
     <td width="25%" valign="top">
       <sub>RECENT 03 &nbsp; / &nbsp; 2026-12-10</sub><br><br>
-      <strong><a href="https://github.com/flashhez777/discord-api-trace">discord-api-trace ↗</a></strong><br>
+      <strong><a href="https://github.com/flashhez777/discord-api-trace">discord-api-trace <img src="./assets/repository-verified-style.svg" width="14" height="14" alt="Decorative verification-style badge"></a></strong><br>
       <sub>PUBLIC REPOSITORY</sub><br><br>
-      <a href="https://github.com/flashhez777/discord-api-trace"><sub>OPEN REPOSITORY ↗</sub></a>
+      <a href="https://github.com/flashhez777/discord-api-trace"><sub>OPEN REPOSITORY</sub></a>
     </td>
     <td width="25%" valign="top">
       <sub>RECENT 04 &nbsp; / &nbsp; 2026-11-29</sub><br><br>
-      <strong><a href="https://github.com/flashhez777/comfy-flash-model">comfy-flash-model ↗</a></strong><br>
+      <strong><a href="https://github.com/flashhez777/comfy-flash-model">comfy-flash-model <img src="./assets/repository-verified-style.svg" width="14" height="14" alt="Decorative verification-style badge"></a></strong><br>
       <sub>PUBLIC REPOSITORY</sub><br><br>
-      <a href="https://github.com/flashhez777/comfy-flash-model"><sub>OPEN REPOSITORY ↗</sub></a>
+      <a href="https://github.com/flashhez777/comfy-flash-model"><sub>OPEN REPOSITORY</sub></a>
     </td>
   </tr>
 </table>
