@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-labelledby="title desc">
+  <title id="title">Verification-style badge</title>
+  <desc id="desc">Decorative blue scalloped badge with a white check mark. This is a visual accent, not an official account verification mark.</desc>
+  <path
+    fill="#1687F8"
+    d="M8 0.55 9.65 1.8 11.7 1.55 12.45 3.55 14.45 4.3 14.2 6.35 15.45 8 14.2 9.65 14.45 11.7 12.45 12.45 11.7 14.45 9.65 14.2 8 15.45 6.35 14.2 4.3 14.45 3.55 12.45 1.55 11.7 1.8 9.65 0.55 8 1.8 6.35 1.55 4.3 3.55 3.55 4.3 1.55 6.35 1.8Z"
+  />
+  <path
+    d="m4.55 8.15 2.1 2.05 4.85-4.45"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="1.65"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
