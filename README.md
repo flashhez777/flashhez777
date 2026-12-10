@@ -20,6 +20,8 @@
   <a href="https://github.com/flashhez777?tab=repositories">EXPLORE PROJECTS</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/flashhez777">GITHUB PROFILE</a>
+  &nbsp; · &nbsp;
+  <a href="https://discord.gg/DTEBqvv9fb">BADGEMAXXER DISCORD</a>
 </p>
 
 ---
@@ -67,6 +69,45 @@ An architecture-aware ComfyUI toolkit that coordinates separate image and video 
 The model families remain separate; the project connects them through routing and workflow design rather than presenting them as one merged checkpoint.
 
 [Explore the repository →](https://github.com/flashhez777/comfy-flash-model)
+
+## Community & credits
+
+<p align="center">
+  <a href="https://github.com/ItzMeShadow999/BadgeMaxxer">BadgeMaxxer project</a>
+  &nbsp; · &nbsp;
+  <a href="https://discord.gg/DTEBqvv9fb">Join the BadgeMaxxer Inc. Discord</a>
+</p>
+
+<p align="center">
+  <em>Community contributors</em>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://discord.com/users/1065604516399026176">
+        <img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="88" height="88" alt="literally.shadow">
+      </a><br>
+      <strong>literally.shadow</strong><br>
+      <sub>Shadow</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://discord.com/users/1003968507517607976">
+        <img src="https://cdn.discordapp.com/avatars/1003968507517607976/fd40a69b246901bd7b68dc37a8612745.webp?size=256" width="88" height="88" alt="wept">
+      </a><br>
+      <strong>wept</strong>
+    </td>
+    <td align="center" width="160">
+      <a href="https://discord.com/users/722068753617125466">
+        <img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="88" height="88" alt="rockykln">
+      </a><br>
+      <strong>rockykln</strong><br>
+      <sub><a href="https://github.com/Rockykln">GitHub</a></sub>
+    </td>
+  </tr>
+</table>
+
+<sub>BadgeMaxxer is an independent third-party project and is not affiliated with Discord. Its upstream README warns that its user-token and generated-activity behavior may violate Discord's Terms of Service and can put accounts at risk. Review the [project disclaimer](https://github.com/ItzMeShadow999/BadgeMaxxer#disclaimer) before using it.</sub>
 
 ## The visual identity
 
