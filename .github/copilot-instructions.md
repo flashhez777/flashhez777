@@ -17,12 +17,14 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 - Preserve the embedded WebP reference texture, accessible SVG title/description, accurate README alternative text, stable IDs, and the `2048 × 1236` viewBox unless asked otherwise.
 - Motion should be ambient and non-flashing. Preserve separate slow animation for camera drift, nebula illumination, dust, stars, and glints.
 - The explicit design requirement keeps animation active under `prefers-reduced-motion: reduce`, with much slower cycles and lower-amplitude movement.
+- Contributor name SVGs use a looping RGB-spectrum neon fade by default. Under `prefers-reduced-motion: reduce`, disable their animation and glow completely while preserving the static gradient colors.
+- Keep the HELPER role wordmark static in a black–white–grey gradient; retain the red code glyph.
 - Keep Markdown, relative links, and project descriptions accurate. Do not invent capabilities, metrics, badges, contact information, or deployment status.
 - Never expose secrets or private information in this public repository.
 
 ## Verification and reporting
 
 - Run only checks that the repository actually supports; do not invent build or test commands.
-- For SVG changes, parse the XML and inspect IDs, references, dimensions, accessible text, embedded image data, and motion rules.
+- For SVG changes, parse the XML and inspect IDs, references, dimensions, accessible text, embedded image data, and motion rules. Verify contributor wordmark animation stops under `prefers-reduced-motion: reduce`.
 - Check local paths and links, inspect the final diff, and report precisely what was and was not verified.
 - Do not claim a commit, push, merge, or deployment unless confirmed.
