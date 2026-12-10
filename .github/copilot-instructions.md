@@ -6,22 +6,23 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 
 - This is FLASH's public GitHub profile and visual identity repository, not a general-purpose application.
 - The root `README.md` is the profile landing page. The hero is `assets/fallen-angel-hero.svg`.
-- The current art direction is **Fallen Angel — The Multiverse**: multiple distinct galaxies and pocket realities, layered violet/cyan/warm nebulae, suspended planets, and branching spacetime fractures.
+- The current art direction is **Fallen Angel — Living Nebula**, based on the supplied astronomical reference: rust-red and ember-orange gas, pearl-white smoke filaments, a dark central cavity, an electric-blue star cluster, and a dense star field.
+- Preserve the original photographic nebula texture and its irregular cloud structure. Do not replace it with generic vector waves, simple gradients, galaxy icons, orbital frames, planets, or unrelated decorative graphics.
 - Keep the Fallen Angel reference abstract. Do not introduce a human portrait or literal angel into the hero unless explicitly requested.
-- Do not revert to the older monochrome/eclipse composition or treat a simple recolor as a new composition.
 
 ## Implementation expectations
 
 - Inspect the relevant files and history before editing. Preserve unrelated work and keep changes scoped to the task.
 - Keep the SVG self-contained, valid XML, responsive, and free of remote dependencies, JavaScript animation, telemetry, or tracking.
-- Preserve the SVG title/description, accurate README alternative text, stable IDs, and the `1600 × 640` viewBox unless asked otherwise.
-- Motion must remain slow, subtle, and non-flashing. The explicit design requirement keeps very slow, low-amplitude animation active under `prefers-reduced-motion: reduce`; preserve that behavior.
+- Preserve the embedded WebP reference texture, accessible SVG title/description, accurate README alternative text, stable IDs, and the `2048 × 1236` viewBox unless asked otherwise.
+- Motion should be ambient and non-flashing. Preserve separate slow animation for camera drift, nebula illumination, dust, stars, and glints.
+- The explicit design requirement keeps animation active under `prefers-reduced-motion: reduce`, with much slower cycles and lower-amplitude movement.
 - Keep Markdown, relative links, and project descriptions accurate. Do not invent capabilities, metrics, badges, contact information, or deployment status.
 - Never expose secrets or private information in this public repository.
 
 ## Verification and reporting
 
 - Run only checks that the repository actually supports; do not invent build or test commands.
-- For SVG changes, parse the XML and inspect IDs, references, dimensions, accessibility text, and motion rules.
+- For SVG changes, parse the XML and inspect IDs, references, dimensions, accessible text, embedded image data, and motion rules.
 - Check local paths and links, inspect the final diff, and report precisely what was and was not verified.
 - Do not claim a commit, push, merge, or deployment unless confirmed.
