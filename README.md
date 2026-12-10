@@ -105,7 +105,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="88" height="88" alt="rockykln">
       </a><br>
       <img src="./assets/contributor-rockykln-neon-v2.svg" width="160" height="26" alt="rockykln"><br>
-      <sub><img src="./assets/dev-code-black-outline.svg" width="26" height="18" alt="Black code symbol with light outline"> <strong>DEV</strong></sub><br>
+      <sub><img src="./assets/dev-code-black-clean-v2.svg" width="26" height="18" alt="Black code symbol"> <strong>DEV</strong></sub><br>
       <sub><a href="https://github.com/Rockykln">GitHub</a></sub>
     </td>
     <td align="center" width="160">
@@ -139,7 +139,10 @@ The artwork is in [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.sv
 | [`README.md`](./README.md) | Public profile landing page and project overview |
 | [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.svg) | Responsive animated nebula hero with embedded reference texture |
 | `assets/contributor-*-neon-v2.svg` | Original-color contributor wordmarks with matching neon pulses and reduced-motion support |
-| [`assets/helper-label-black-white-gray.svg`](./assets/helper-label-black-white-gray.svg) | Static monochrome HELPER role wordmark |
+| [`assets/contributor-flash-monochrome-v3.svg`](./assets/contributor-flash-monochrome-v3.svg) | Black–white animated `flash` wordmark |
+| [`assets/helper-label-black-white-v3.svg`](./assets/helper-label-black-white-v3.svg) | Static black–white HELPER role wordmark |
+| [`assets/dev-code-black-clean-v2.svg`](./assets/dev-code-black-clean-v2.svg) | Solid black DEV code glyph without a light overlay |
+| [`assets/helper-label-black-white-v3.svg`](./assets/helper-label-black-white-v3.svg) | Static black–white HELPER role wordmark |
 | [`AGENTS.md`](./AGENTS.md) | Canonical repository-wide design and engineering guidance |
 | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Concise instructions for GitHub Copilot |
 
