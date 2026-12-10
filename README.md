@@ -80,7 +80,7 @@ I explore the intersection of software engineering, systems performance, automat
 
 ## Recently added repositories
 
-<p><sub>NEWEST FIRST &nbsp; · &nbsp; AUTO-SYNC EVERY 5 MINUTES &nbsp; · &nbsp; PUBLIC REPOSITORIES ONLY</sub></p>
+<p><sub>NEWEST FIRST &nbsp; · &nbsp; 5-MINUTE POLL &nbsp; · &nbsp; PUBLIC REPOSITORIES ONLY</sub></p>
 
 <!-- RECENT_PUBLIC_REPOSITORIES:START -->
 <table>
@@ -101,7 +101,7 @@ I explore the intersection of software engineering, systems performance, automat
 </table>
 <!-- RECENT_PUBLIC_REPOSITORIES:END -->
 
-<p align="center"><sub>THE FOUR NEWEST PUBLIC REPOSITORIES · SORTED BY CREATION DATE</sub></p>
+<p align="center"><sub>NEW PUBLIC REPOSITORIES APPEAR ON THE NEXT SUCCESSFUL POLL · UNCHANGED LISTS DO NOT COMMIT · GITHUB MAY DELAY SCHEDULED RUNS</sub></p>
 
 <p align="center"><sub>04 / PEOPLE &amp; CREDITS</sub></p>
 
