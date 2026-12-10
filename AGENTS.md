@@ -40,7 +40,7 @@ When editing `assets/fallen-angel-hero.svg`:
 - Wept's DEV icon is a white `</>` glyph inside a compact black mini-hexagon.
 - RockyKln's DEV icon is a blue `#42a5ff` `</>` glyph inside a compact black mini-hexagon.
 - Flash's HELPER code icon is a grey-to-white `</>` glyph inside a compact black mini-hexagon.
-- Keep all three mini-hexagon assets on the same 22×18 canvas and use centered role-row containers in the contributor table. Align the code icon and role wordmark vertically.
+- Use a centered `<div align="center">` role row in all four contributor cards, including Shadow's CEO crown row. Keep role icons and labels vertically aligned.
 - The current hover-pause rule only applies where the SVG document itself receives hover events. Do not claim that it provides a universal pause control in every embedding context.
 - Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
 
