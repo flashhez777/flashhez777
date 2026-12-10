@@ -88,7 +88,7 @@ The model families remain separate; the project connects them through routing an
       <a href="https://discord.com/users/1065604516399026176">
         <img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="88" height="88" alt="literally.shadow">
       </a><br>
-      <img src="./assets/contributor-literally-shadow.svg" width="160" height="24" alt="literally.shadow"><br>
+      <img src="./assets/contributor-literally-shadow-neon-v2.svg" width="160" height="26" alt="literally.shadow"><br>
       <sub><span title="Chief Executive Officer"><img src="./assets/crown-red.svg" width="18" height="16" alt="Red crown"> <strong>CEO</strong></span></sub><br>
       <sub><a href="https://discord.com/users/1065604516399026176">Discord</a> · <a href="https://github.com/ItzMeShadow999">GitHub</a></sub>
     </td>
@@ -96,24 +96,24 @@ The model families remain separate; the project connects them through routing an
       <a href="https://discord.com/users/1003968507517607976">
         <img src="https://cdn.discordapp.com/avatars/1003968507517607976/fd40a69b246901bd7b68dc37a8612745.webp?size=256" width="88" height="88" alt="wept">
       </a><br>
-      <img src="./assets/contributor-wept.svg" width="160" height="24" alt="wept"><br>
-      <sub><img src="./assets/dev-code-black.svg" width="24" height="16" alt="Black code symbol"> <strong>DEV</strong></sub><br>
+      <img src="./assets/contributor-wept-neon-v2.svg" width="160" height="26" alt="wept"><br>
+      <sub><img src="./assets/dev-code-black-outline.svg" width="26" height="18" alt="Black code symbol with light outline"> <strong>DEV</strong></sub><br>
       <sub><a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
     </td>
     <td align="center" width="160">
       <a href="https://discord.com/users/722068753617125466">
         <img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="88" height="88" alt="rockykln">
       </a><br>
-      <img src="./assets/contributor-rockykln.svg" width="160" height="24" alt="rockykln"><br>
-      <sub><img src="./assets/dev-code-black.svg" width="24" height="16" alt="Black code symbol"> <strong>DEV</strong></sub><br>
+      <img src="./assets/contributor-rockykln-neon-v2.svg" width="160" height="26" alt="rockykln"><br>
+      <sub><img src="./assets/dev-code-black-outline.svg" width="26" height="18" alt="Black code symbol with light outline"> <strong>DEV</strong></sub><br>
       <sub><a href="https://github.com/Rockykln">GitHub</a></sub>
     </td>
     <td align="center" width="160">
       <a href="https://github.com/flashhez777">
         <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="88" height="88" alt="flash GitHub profile avatar">
       </a><br>
-      <img src="./assets/contributor-flash.svg" width="160" height="24" alt="flash"><br>
-      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <img src="./assets/helper-label-black-white-gray.svg" width="76" height="18" alt="HELPER"></sub><br>
+      <img src="./assets/contributor-flash-neon-v2.svg" width="160" height="26" alt="flash"><br>
+      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <img src="./assets/helper-label-monochrome-v2.svg" width="90" height="20" alt="HELPER"></sub><br>
       <sub><a href="https://discord.com/users/745262465092288523">Discord</a> · <a href="https://github.com/flashhez777">GitHub</a></sub>
     </td>
   </tr>
@@ -138,7 +138,7 @@ The artwork is in [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.sv
 | --- | --- |
 | [`README.md`](./README.md) | Public profile landing page and project overview |
 | [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.svg) | Responsive animated nebula hero with embedded reference texture |
-| `assets/contributor-*.svg` | Original contributor colors with matching animated neon pulse; static when reduced motion is requested |
+| `assets/contributor-*-neon-v2.svg` | Cache-busted contributor wordmarks with original-color neon pulses and reduced-motion support |
 | [`assets/helper-label-black-white-gray.svg`](./assets/helper-label-black-white-gray.svg) | Static monochrome HELPER role wordmark |
 | [`AGENTS.md`](./AGENTS.md) | Canonical repository-wide design and engineering guidance |
 | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Concise instructions for GitHub Copilot |
