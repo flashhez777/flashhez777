@@ -123,10 +123,15 @@ def _format_created_date(value: str) -> str:
         return "DATE UNAVAILABLE"
 
 
-def _safe_description(value: Any) -> str:
+def _safe_description(value: Any, repository_name: str | None = None) -> str:
+    fallback = "Public repository by @flashhez777."
     if not isinstance(value, str) or not value.strip():
-        return "Public repository by @flashhez777."
+        return fallback
     compact = re.sub(r"\s+", " ", value).strip()
+    # Some repositories use their own name as a placeholder description.
+    normalized = compact.strip(" .").casefold()
+    if repository_name and normalized == repository_name.strip().casefold():
+        return fallback
     return html.escape(textwrap.shorten(compact, width=92, placeholder="…"))
 
 
@@ -153,7 +158,7 @@ def render_recent_repository_tabs(repositories: list[dict[str, Any]]) -> str:
             language = "PUBLIC REPOSITORY"
         safe_language = html.escape(language.strip().upper())
         created = _format_created_date(repository["created_at"])
-        description = _safe_description(repository.get("description"))
+        description = _safe_description(repository.get("description"), name)
         tab_label = "LATEST" if index == 1 else f"RECENT 0{index}"
 
         cells.append(
