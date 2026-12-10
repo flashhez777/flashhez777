@@ -33,6 +33,8 @@ When editing `assets/fallen-angel-hero.svg`:
 - Motion must remain continuous, ambient, smooth, and non-flashing. Avoid abrupt movement, strobing, or aggressive zoom.
 - The design brief explicitly requires animation to remain present under `prefers-reduced-motion: reduce`. In that mode, use much slower cycles and lower-amplitude movement; do not revert to full-speed animation or silently replace the requested behavior with a static frame.
 - Preserve the print rule that makes motion static.
+- Contributor name SVGs use a shared RGB-spectrum neon fade loop during normal viewing. Under `prefers-reduced-motion: reduce`, disable the wordmark animation and glow completely while retaining the static RGB gradient.
+- Keep the HELPER role wordmark static in a black–white–grey gradient; its separate code glyph remains red.
 - The current hover-pause rule only applies where the SVG document itself receives hover events. Do not claim that it provides a universal pause control in every embedding context.
 - Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
 
@@ -63,7 +65,7 @@ For documentation and artwork changes:
 - Check local links and asset paths.
 - Review Markdown structure and the rendered GitHub profile.
 - Parse the SVG as XML, and inspect its viewBox, IDs, references, title, description, embedded image data, and animation rules.
-- Confirm that `prefers-reduced-motion: reduce` keeps motion subtle and slow, and that print output is static.
+- Confirm that the nebula hero follows its documented reduced-motion treatment, contributor wordmarks become fully static under `prefers-reduced-motion: reduce`, and print output is static.
 - Review the final diff for unrelated edits, accidental deletions, broken links, accessibility regressions, and exposed secrets.
 
 A minimal SVG XML check is:
