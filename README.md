@@ -108,6 +108,14 @@ The model families remain separate; the project connects them through routing an
       <sub><img src="./assets/dev-code-black.svg" width="24" height="16" alt="Black code symbol"> <strong>DEV</strong></sub><br>
       <sub><a href="https://github.com/Rockykln">GitHub</a></sub>
     </td>
+    <td align="center" width="160">
+      <a href="https://github.com/flashhez777">
+        <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="88" height="88" alt="flash GitHub profile avatar">
+      </a><br>
+      <img src="./assets/contributor-flash.svg" width="160" height="24" alt="flash"><br>
+      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <strong>HELPER</strong></sub><br>
+      <sub><a href="https://github.com/flashhez777">GitHub</a></sub>
+    </td>
   </tr>
 </table>
 
