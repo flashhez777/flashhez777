@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 24 16" role="img" aria-labelledby="title desc">
+  <title id="title">White-to-black code symbol</title>
+  <desc id="desc">The helper code glyph in a white-to-grey-to-black monochrome gradient.</desc>
+  <defs>
+    <linearGradient id="codeMonochrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#aeb5bf"/>
+      <stop offset="100%" stop-color="#171a20"/>
+    </linearGradient>
+  </defs>
+  <path d="M7.5 3 2.5 8l5 5M16.5 3l5 5-5 5M14 2l-4 12" fill="none" stroke="url(#codeMonochrome)" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
