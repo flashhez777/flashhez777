@@ -16,10 +16,10 @@ from update_profile_readme import (
 )
 
 
-def repo(name: str, created: str, **overrides):
+def repo(repository_name: str, created: str, **overrides):
     value = {
-        "name": name,
-        "full_name": f"flashhez777/{name}",
+        "name": repository_name,
+        "full_name": f"flashhez777/{repository_name}",
         "owner": {"login": "flashhez777"},
         "private": False,
         "html_url": f"https://github.com/flashhez777/{name}",
