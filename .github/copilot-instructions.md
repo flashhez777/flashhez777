@@ -19,7 +19,7 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 - The explicit design requirement keeps animation active under `prefers-reduced-motion: reduce`, with much slower cycles and lower-amplitude movement.
 - Preserve original contributor name colors and animate only opacity, brightness, and matching-color neon glow: literally.shadow red (#ff3b4f), wept white (#ffffff), rockykln blue (#42a5ff), and flash black–white monochrome. Do not use rainbow cycling or hue rotation.
 - Under `prefers-reduced-motion: reduce`, fully disable contributor-name animation and glow while preserving the original static colors.
-- Keep flash and the HELPER role wordmark in black–white monochrome gradients; retain the red HELPER code glyph.
+- Keep flash and the HELPER role wordmark in black–white monochrome gradients. Flash's HELPER `</>` code glyph uses a white–grey–black monochrome gradient.
 - The DEV code glyph for Wept and RockyKln must be solid black with no light outline or overlay stroke.
 - Keep Markdown, relative links, and project descriptions accurate. Do not invent capabilities, metrics, badges, contact information, or deployment status.
 - Never expose secrets or private information in this public repository.
