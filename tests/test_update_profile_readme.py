@@ -81,6 +81,16 @@ class RenderRepositoryTabsTests(unittest.TestCase):
         self.assertIn("newest", rendered)
         self.assertIn("https://github.com/flashhez777/older", rendered)
         self.assertEqual(rendered.count("<td"), 2)
+        self.assertIn('<table width="100%">', rendered)
+        self.assertIn('width="50%"', rendered)
+
+    def test_single_repository_tab_uses_full_row_width(self):
+        rendered = render_recent_repository_tabs([
+            repo("only-repo", "2026-12-10T00:00:00Z")
+        ])
+
+        self.assertIn('<table width="100%">', rendered)
+        self.assertIn('width="100%"', rendered)
 
     def test_escapes_repository_text_and_urls(self):
         item = repo(
