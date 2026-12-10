@@ -84,32 +84,38 @@ class RenderRepositoryTabsTests(unittest.TestCase):
 
     def test_escapes_repository_text_and_urls(self):
         item = repo(
-            "<script>",
+            "sample-repo",
             "2026-12-10T00:00:00Z",
             name="<script>",
-            description="<b>unsafe & text</b>",
+            html_url="https://github.com/flashhez777/<script>",
         )
 
         rendered = render_recent_repository_tabs([item])
 
         self.assertNotIn("<script>", rendered)
         self.assertIn("&lt;script&gt;", rendered)
-        self.assertIn("&lt;b&gt;unsafe &amp; text&lt;/b&gt;", rendered)
 
     def test_empty_list_has_a_fallback(self):
         self.assertIn("NO PUBLIC REPOSITORIES FOUND", render_recent_repository_tabs([]))
 
-    def test_repository_name_placeholder_uses_neutral_description(self):
-        item = repo(
+    def test_description_and_language_changes_do_not_change_tabs(self):
+        original = repo(
             "sample-repo",
             "2026-12-10T00:00:00Z",
-            description=".sample-repo",
+            description="Original description",
+            language="Python",
+        )
+        metadata_updated = repo(
+            "sample-repo",
+            "2026-12-10T00:00:00Z",
+            description="Edited description",
+            language="Rust",
         )
 
-        rendered = render_recent_repository_tabs([item])
-
-        self.assertIn("Public repository by @flashhez777.", rendered)
-        self.assertNotIn("<sub>.sample-repo</sub>", rendered)
+        self.assertEqual(
+            render_recent_repository_tabs([original]),
+            render_recent_repository_tabs([metadata_updated]),
+        )
 
 
 class UpdateReadmeTests(unittest.TestCase):
