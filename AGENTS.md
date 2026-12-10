@@ -12,29 +12,29 @@ These instructions apply to the public `flashhez777/flashhez777` profile reposit
 
 ## 2. Current visual direction
 
-The active art direction is **Fallen Angel — The Multiverse**.
+The active art direction is **Fallen Angel — Living Nebula**. Use the user-supplied astronomical reference as the visual source of truth.
 
-- Use a spacious, cinematic, layered multiverse panorama.
-- Make multiple distinct spiral galaxies and pocket realities visible. Use balanced violet, cyan, and warm nebula accents against a deep midnight background.
-- Let branching spacetime fractures connect separate regions. Suspended planets, star fields, and drifting particles add scale and depth.
-- Keep the Fallen Angel reference abstract: a small broken halo or separated feather fragments are appropriate.
+- Preserve the wide-field nebula composition: rust-red and ember-orange gas dominate the left and outer regions; pearl-white smoke filaments curl around a dark, irregular central cavity; a bright electric-blue star cluster forms the central focal point.
+- Retain the fine-grained photographic texture, dense star field, dark negative space, and natural irregularity of the gas clouds.
+- Keep the palette warm/cool balanced: copper, burnt orange, deep red, pearl white, icy blue, and near-black space.
+- Do not add a title panel, UI frame, galaxy icons, planets, orbital rings, geometric portals, feather wings, or unrelated decorative graphics.
+- Do not substitute generic vector waves or simple gradients for the reference image. Preserve the reference texture and make changes through careful compositing and motion layers.
 - Do not introduce a human character, portrait, or literal angel into the hero unless the user explicitly asks for one.
-- Do not revert to the superseded monochrome/eclipse composition, a single central black portal, concentric orbital frame, symmetrical feather wings, bottom spires, or boxed title panel.
-- Do not satisfy a request for a new composition with only a palette change or minor rearrangement. Make the visual structure genuinely match the requested direction.
 
 ## 3. SVG and motion requirements
 
 When editing `assets/fallen-angel-hero.svg`:
 
-- Preserve its responsive `1600 × 640` viewBox unless the user explicitly requests a different layout.
+- Preserve its responsive `2048 × 1236` viewBox unless the user explicitly requests a different layout.
 - Keep the SVG valid, well-formed XML with stable IDs and valid references.
-- Keep important artwork within the viewBox and preserve intentional clipping.
-- Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
-- Prefer self-contained SVG/CSS. Do not add JavaScript, remote assets, external animation packages, telemetry, or tracking.
-- Keep motion ambient, slow, smooth, and non-flashing. Galaxy rotation, nebula drift, star shimmer, dust, and fracture light should support the scene rather than distract from it.
-- The design brief explicitly requires animation to remain present under `prefers-reduced-motion: reduce`. In that mode, use very slow, low-amplitude movement; do not silently replace the requested behavior with full-speed motion or a flashing effect.
+- The current SVG embeds its optimized WebP reference texture as a data URI. Preserve the embedded texture when modifying the SVG; do not silently replace it with a remote URL or an unrelated image.
+- Keep the SVG self-contained: no JavaScript, remote assets, external animation packages, telemetry, or tracking.
+- Use subtle independent animation layers for camera drift, warm/cool nebula illumination, dust, star twinkle, and occasional diffraction glints.
+- Motion must remain continuous, ambient, smooth, and non-flashing. Avoid abrupt movement, strobing, or aggressive zoom.
+- The design brief explicitly requires animation to remain present under `prefers-reduced-motion: reduce`. In that mode, use much slower cycles and lower-amplitude movement; do not revert to full-speed animation or silently replace the requested behavior with a static frame.
 - Preserve the print rule that makes motion static.
 - The current hover-pause rule only applies where the SVG document itself receives hover events. Do not claim that it provides a universal pause control in every embedding context.
+- Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
 
 ## 4. README and content
 
@@ -62,7 +62,8 @@ For documentation and artwork changes:
 
 - Check local links and asset paths.
 - Review Markdown structure and the rendered GitHub profile.
-- Parse the SVG as XML, and inspect its viewBox, IDs, references, title, description, and animation rules when the artwork changes.
+- Parse the SVG as XML, and inspect its viewBox, IDs, references, title, description, embedded image data, and animation rules.
+- Confirm that `prefers-reduced-motion: reduce` keeps motion subtle and slow, and that print output is static.
 - Review the final diff for unrelated edits, accidental deletions, broken links, accessibility regressions, and exposed secrets.
 
 A minimal SVG XML check is:
