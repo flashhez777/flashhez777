@@ -89,19 +89,23 @@ The model families remain separate; the project connects them through routing an
         <img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="88" height="88" alt="literally.shadow">
       </a><br>
       <strong>literally.shadow</strong><br>
+      <sub><span title="Chief Executive Officer">👑 <strong>CEO</strong></span></sub><br>
       <sub><a href="https://discord.com/users/1065604516399026176">Discord</a> · <a href="https://github.com/ItzMeShadow999">GitHub</a></sub>
     </td>
     <td align="center" width="160">
       <a href="https://discord.com/users/1003968507517607976">
         <img src="https://cdn.discordapp.com/avatars/1003968507517607976/fd40a69b246901bd7b68dc37a8612745.webp?size=256" width="88" height="88" alt="wept">
       </a><br>
-      <strong>wept</strong>
+      <strong>wept</strong><br>
+      <sub><code>&lt;/&gt;</code> <strong>DEV</strong></sub><br>
+      <sub><a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
     </td>
     <td align="center" width="160">
       <a href="https://discord.com/users/722068753617125466">
         <img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="88" height="88" alt="rockykln">
       </a><br>
       <strong>rockykln</strong><br>
+      <sub><code>&lt;/&gt;</code> <strong>DEV</strong></sub><br>
       <sub><a href="https://github.com/Rockykln">GitHub</a></sub>
     </td>
   </tr>
