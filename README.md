@@ -192,6 +192,7 @@ Contributor names retain their original individual colors and use an eight-secon
 | --- | --- |
 | [`README.md`](./README.md) | Public profile, view counter, and auto-updating repository tabs |
 | [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.svg) | Responsive nebula hero artwork |
+| [`assets/repository-verified-style.svg`](./assets/repository-verified-style.svg) | Decorative blue verification-style check badge for repository tabs |
 | `assets/contributor-*-neon-v2.svg` | Contributor wordmarks with original-color neon pulses |
 | [`assets/contributor-flash-monochrome-v3.svg`](./assets/contributor-flash-monochrome-v3.svg) | Black–white `flash` wordmark |
 | [`assets/helper-label-black-white-v3.svg`](./assets/helper-label-black-white-v3.svg) | Black–white HELPER label |
