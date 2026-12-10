@@ -17,7 +17,12 @@
 <p align="center"><em>Building practical systems. Exploring the space between code and imagination.</em></p>
 
 <p align="center">
-  <a href="#selected-work">FEATURED WORK ↗</a>
+  <img src="https://komarev.com/ghpvc/?username=flashhez__&amp;style=flat-square&amp;color=30363d&amp;label=PROFILE+VIEWS" alt="Aggregate GitHub profile image hits for flashhez__">
+</p>
+<p align="center"><sub>AGGREGATE PROFILE IMAGE HITS · NOT UNIQUE VISITORS OR LINK CLICKS</sub></p>
+
+<p align="center">
+  <a href="#recently-added-repositories">RECENT REPOSITORIES ↗</a>
   &nbsp; · &nbsp;
   <a href="#areas-of-focus">AREAS OF FOCUS</a>
   &nbsp; · &nbsp;
@@ -71,30 +76,32 @@ I explore the intersection of software engineering, systems performance, automat
   </tr>
 </table>
 
-<p align="center"><sub>03 / FEATURED BUILD</sub></p>
+<p align="center"><sub>03 / LIVE PUBLIC REPOSITORIES</sub></p>
 
-## Selected work
+## Recently added repositories
 
-<h3><a href="https://github.com/flashhez777/comfy-flash-model">COMFY-FLASH OMNI ↗</a></h3>
+<p><sub>NEWEST FIRST &nbsp; · &nbsp; AUTO-SYNC EVERY 5 MINUTES &nbsp; · &nbsp; PUBLIC REPOSITORIES ONLY</sub></p>
 
-<p><sub>COMFYUI TOOLING &nbsp; · &nbsp; IMAGE / VIDEO MODEL ROUTING &nbsp; · &nbsp; NATIVE WORKFLOWS</sub></p>
-
+<!-- RECENT_PUBLIC_REPOSITORIES:START -->
 <table>
   <tr>
-    <td width="68%" valign="top">
-      An architecture-aware ComfyUI toolkit that coordinates separate image and video model routes through compatible native workflows. It includes hardware-aware setup, selective model installation, workflow guidance, and cinematic prompt tooling.
-      <br><br>
-      The model families remain separate. The project connects them through routing and workflow design rather than presenting them as one merged checkpoint.
-      <br><br>
-      <a href="https://github.com/flashhez777/comfy-flash-model"><strong>EXPLORE THE REPOSITORY ↗</strong></a>
+    <td width="50%" valign="top">
+      <sub>LATEST PUBLIC PROJECT</sub><br><br>
+      <strong><a href="https://github.com/flashhez777/discord-api-trace">discord-api-trace ↗</a></strong><br>
+      <sub>PUBLIC REPOSITORY</sub><br><br>
+      <a href="https://github.com/flashhez777/discord-api-trace"><sub>OPEN REPOSITORY ↗</sub></a>
     </td>
-    <td width="32%" align="center" valign="middle">
-      <strong>COMFY<br>FLASH</strong><br>
-      <sub>OMNI TOOLKIT</sub><br><br>
-      <sub>ROUTE · CONFIGURE · BUILD</sub>
+    <td width="50%" valign="top">
+      <sub>RECENT PUBLIC PROJECT</sub><br><br>
+      <strong><a href="https://github.com/flashhez777/comfy-flash-model">comfy-flash-model ↗</a></strong><br>
+      <sub>COMFYUI TOOLING</sub><br><br>
+      <a href="https://github.com/flashhez777/comfy-flash-model"><sub>OPEN REPOSITORY ↗</sub></a>
     </td>
   </tr>
 </table>
+<!-- RECENT_PUBLIC_REPOSITORIES:END -->
+
+<p align="center"><sub>THE FOUR NEWEST PUBLIC REPOSITORIES · SORTED BY CREATION DATE</sub></p>
 
 <p align="center"><sub>04 / PEOPLE &amp; CREDITS</sub></p>
 
@@ -171,15 +178,18 @@ Contributor names retain their original individual colors and use an eight-secon
 
 | Path | Purpose |
 | --- | --- |
-| [`README.md`](./README.md) | Public profile and project overview |
+| [`README.md`](./README.md) | Public profile, view counter, and auto-updating repository tabs |
 | [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.svg) | Responsive nebula hero artwork |
 | `assets/contributor-*-neon-v2.svg` | Contributor wordmarks with original-color neon pulses |
 | [`assets/contributor-flash-monochrome-v3.svg`](./assets/contributor-flash-monochrome-v3.svg) | Black–white `flash` wordmark |
 | [`assets/helper-label-black-white-v3.svg`](./assets/helper-label-black-white-v3.svg) | Black–white HELPER label |
 | [`assets/flash-helper-code-black-white-v1.svg`](./assets/flash-helper-code-black-white-v1.svg) | Monochrome HELPER code symbol |
+| [`scripts/update_profile_readme.py`](./scripts/update_profile_readme.py) | Fetches public repositories and updates the generated tabs |
+| [`.github/workflows/recent-repositories.yml`](./.github/workflows/recent-repositories.yml) | Five-minute scheduled sync and manual workflow trigger |
+| [`tests/test_update_profile_readme.py`](./tests/test_update_profile_readme.py) | Tests repository filtering and README generation |
 | [`AGENTS.md`](./AGENTS.md) | Repository-wide design and engineering guidance |
 | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | GitHub Copilot instructions |
 
 ## Working on this repository
 
-This is a static profile repository; it currently has no application runtime, package manager, or automated test suite. For visual changes, validate SVG XML, check local asset paths, and inspect the hosted GitHub profile. A local Markdown preview is not a substitute for checking GitHub's rendering and SVG sanitization.
+This is a static profile repository with a small standard-library Python utility and GitHub Actions workflow for refreshing the recent-public-repository tabs. Run `python -m unittest discover -s tests -v` to validate the synchronizer. The scheduled job polls GitHub every five minutes and commits only when the rendered public repository list changes. Use `workflow_dispatch` for a manual refresh.
