@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="18" viewBox="0 0 26 18" role="img" aria-labelledby="title desc">
+  <title id="title">Black code symbol</title>
+  <desc id="desc">A clean black code glyph with no light outline or overlay stroke.</desc>
+  <path d="M8 3.2 3 9l5 5.2M18 3.2 23 9l-5 5.2M15.2 2.2l-4.4 13.6" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
