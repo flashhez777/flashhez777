@@ -2,14 +2,6 @@
 
 Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the canonical source for repository purpose, current design direction, SVG requirements, security, and verification.
 
-## Recently added repositories and profile views
-
-- The README repository tabs are generated between `RECENT_PUBLIC_REPOSITORIES` markers by `scripts/update_profile_readme.py`. Edit the generator and tests, not the generated block.
-- Show only the newest four public repositories owned by `flashhez777`, ordered by creation date; exclude the profile repository and all private repositories.
-- The `.github/workflows/recent-repositories.yml` workflow polls every five minutes and also supports manual `workflow_dispatch`. GitHub may delay scheduled jobs, so describe it as a five-minute polling cadence rather than instantaneous real-time updates.
-- The workflow uses `GITHUB_TOKEN` with `contents: write`, runs the standard-library unit tests, and commits only when the rendered README block changes.
-- The Komarev counter key is `flashhez__`; it measures aggregate image hits, not unique people or outbound link clicks. GitHub Camo prevents visitor-level identification. Do not claim individual visitor or click tracking.
-
 ## Project context
 
 - This is FLASH's public GitHub profile and visual identity repository, not a general-purpose application.
@@ -17,6 +9,15 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 - The current art direction is **Fallen Angel — Living Nebula**, based on the supplied astronomical reference: rust-red and ember-orange gas, pearl-white smoke filaments, a dark central cavity, an electric-blue star cluster, and a dense star field.
 - Preserve the original photographic nebula texture and its irregular cloud structure. Do not replace it with generic vector waves, simple gradients, galaxy icons, orbital frames, planets, or unrelated decorative graphics.
 - Keep the Fallen Angel reference abstract. Do not introduce a human portrait or literal angel into the hero unless explicitly requested.
+
+## Recently added repositories and profile views
+
+- The README repository tabs are generated between `RECENT_PUBLIC_REPOSITORIES` markers by `scripts/update_profile_readme.py`. Edit the generator and tests, not the generated block.
+- Show only the newest four public repositories owned by `flashhez777`, ordered by creation date; exclude the profile repository and all private repositories.
+- Tabs depend only on repository name, creation date, and URL. Description or language edits must not cause README commits.
+- The `.github/workflows/recent-repositories.yml` workflow polls every five minutes and also supports manual `workflow_dispatch`. GitHub may delay scheduled jobs, so describe it as a five-minute polling cadence rather than instantaneous real-time updates.
+- The workflow uses `GITHUB_TOKEN` with `contents: write`, runs the standard-library unit tests, and commits only when the rendered README block changes.
+- The Komarev counter key is `flashhez__`; it measures aggregate image hits, not unique people or outbound link clicks. GitHub Camo prevents visitor-level identification. Do not claim individual visitor or click tracking.
 
 ## Implementation expectations
 
