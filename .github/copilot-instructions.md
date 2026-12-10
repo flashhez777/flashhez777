@@ -17,9 +17,10 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 - Preserve the embedded WebP reference texture, accessible SVG title/description, accurate README alternative text, stable IDs, and the `2048 × 1236` viewBox unless asked otherwise.
 - Motion should be ambient and non-flashing. Preserve separate slow animation for camera drift, nebula illumination, dust, stars, and glints.
 - The explicit design requirement keeps animation active under `prefers-reduced-motion: reduce`, with much slower cycles and lower-amplitude movement.
-- Preserve original contributor name colors and animate only opacity, brightness, and matching-color neon glow: literally.shadow red (#ff3b4f), wept white (#ffffff), rockykln blue (#42a5ff), and flash grey–white–black. Do not use rainbow cycling or hue rotation.
+- Preserve original contributor name colors and animate only opacity, brightness, and matching-color neon glow: literally.shadow red (#ff3b4f), wept white (#ffffff), rockykln blue (#42a5ff), and flash black–white monochrome. Do not use rainbow cycling or hue rotation.
 - Under `prefers-reduced-motion: reduce`, fully disable contributor-name animation and glow while preserving the original static colors.
-- Keep the HELPER role wordmark static in a black–white–grey gradient; retain the red code glyph.
+- Keep flash and the HELPER role wordmark in black–white monochrome gradients; retain the red HELPER code glyph.
+- The DEV code glyph for Wept and RockyKln must be solid black with no light outline or overlay stroke.
 - Keep Markdown, relative links, and project descriptions accurate. Do not invent capabilities, metrics, badges, contact information, or deployment status.
 - Never expose secrets or private information in this public repository.
 
