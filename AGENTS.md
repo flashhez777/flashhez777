@@ -33,9 +33,10 @@ When editing `assets/fallen-angel-hero.svg`:
 - Motion must remain continuous, ambient, smooth, and non-flashing. Avoid abrupt movement, strobing, or aggressive zoom.
 - The design brief explicitly requires animation to remain present under `prefers-reduced-motion: reduce`. In that mode, use much slower cycles and lower-amplitude movement; do not revert to full-speed animation or silently replace the requested behavior with a static frame.
 - Preserve the print rule that makes motion static.
-- Preserve each contributor name's original palette and animate only opacity, brightness, and a matching-color neon glow: literally.shadow red (#ff3b4f), wept white (#ffffff), rockykln blue (#42a5ff), and flash grey–white–black gradient. Do not hue-rotate or cycle through rainbow colors.
+- Preserve each contributor name's original palette and animate only opacity, brightness, and a matching-color neon glow: literally.shadow red (#ff3b4f), wept white (#ffffff), rockykln blue (#42a5ff), and flash black–white monochrome. Do not hue-rotate or cycle through rainbow colors.
 - Under `prefers-reduced-motion: reduce`, disable contributor wordmark animation and glow completely while retaining the original static colors.
-- Keep the HELPER role wordmark static in a black–white–grey gradient; its separate code glyph remains red.
+- Keep the HELPER role wordmark static in a black–white monochrome gradient; its separate code glyph remains red.
+- The DEV code glyph for Wept and RockyKln is solid black with no light outline or overlay stroke.
 - The current hover-pause rule only applies where the SVG document itself receives hover events. Do not claim that it provides a universal pause control in every embedding context.
 - Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
 
