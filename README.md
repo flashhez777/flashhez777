@@ -113,7 +113,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="88" height="88" alt="flash GitHub profile avatar">
       </a><br>
       <img src="./assets/contributor-flash-monochrome-v3.svg" width="160" height="26" alt="flash"><br>
-      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <img src="./assets/helper-label-black-white-v3.svg" width="90" height="20" alt="HELPER"></sub><br>
+      <sub><img src="./assets/flash-helper-code-black-white-v1.svg" width="24" height="16" alt="White-to-black code symbol"> <img src="./assets/helper-label-black-white-v3.svg" width="90" height="20" alt="HELPER"></sub><br>
       <sub><a href="https://discord.com/users/745262465092288523">Discord</a> · <a href="https://github.com/flashhez777">GitHub</a></sub>
     </td>
   </tr>
