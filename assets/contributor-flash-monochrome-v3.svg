@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="26" viewBox="0 0 160 26" role="img" aria-labelledby="title desc">
+  <title id="title">flash</title>
+  <desc id="desc">The flash wordmark in a black-to-white monochrome gradient with a subtle light edge for contrast, animated only by a soft neutral pulse. Animation is disabled for reduced-motion preferences.</desc>
+  <defs>
+    <linearGradient id="flashBlackWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#181b20"/>
+      <stop offset="27%" stop-color="#747b85"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="73%" stop-color="#8b929c"/>
+      <stop offset="100%" stop-color="#181b20"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes monochrome-neon-pulse {
+      0%, 100% {
+        opacity: .80;
+        filter: brightness(.94) drop-shadow(0 0 2px #cbd1da) drop-shadow(0 0 5px #8f98a5);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.14) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 8px #cbd1da);
+      }
+    }
+    .wordmark {
+      animation: monochrome-neon-pulse 8s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wordmark {
+        animation: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+  <text class="wordmark" x="80" y="19" text-anchor="middle" fill="url(#flashBlackWhite)" stroke="#d7dce4" stroke-width=".34" paint-order="stroke" stroke-linejoin="round" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing=".1">flash</text>
+</svg>
