@@ -2,20 +2,12 @@
 
 These instructions apply to the public `flashhez777/flashhez777` profile repository. Read them before changing files. They are the canonical source of project context for coding agents.
 
-## 4. README repository feed and profile counter
-
-- The Recently added repositories block in `README.md` is generated between `RECENT_PUBLIC_REPOSITORIES` markers. Do not hand-edit inside that block; change `scripts/update_profile_readme.py` and its tests instead.
-- The synchronizer uses GitHub's public user-repositories endpoint for `flashhez777`, sorts by `created_at` descending, displays at most four repositories, excludes the profile repository itself, and filters to public repositories owned by the account. Never include private repositories in the public README.
-- `.github/workflows/recent-repositories.yml` polls on a five-minute schedule and supports manual `workflow_dispatch`. Scheduled runs can be delayed by GitHub Actions load; describe this as a five-minute polling cadence, not instant real-time delivery.
-- The workflow uses the built-in `GITHUB_TOKEN` with `contents: write`, runs `python -m unittest discover -s tests -v`, and commits the README only when the generated repository block changes. Do not introduce a personal access token or unnecessary secrets.
-- The Komarev profile-view badge uses the requested counter key `flashhez__`. It counts aggregate image-request hits, not unique visitors; GitHub Camo hides visitor identity and the badge cannot record every outbound profile-link click. Never claim visitor-level or click analytics from this counter.
-
 ## 1. Repository purpose
 
 - This repository is FLASH's public GitHub profile and visual identity, not a general-purpose application.
 - The root `README.md` is the profile landing page.
 - The main visual asset is `assets/fallen-angel-hero.svg`.
-- The repository is intentionally lightweight. Do not assume a JavaScript framework, package manager, build pipeline, or test suite exists.
+- The repository is intentionally lightweight: it has no application runtime, JavaScript package manager, or front-end build pipeline. Its README synchronizer uses Python's standard library and has a small unittest suite.
 - Keep private notes, credentials, personal archives, and other non-public material out of this public repository.
 
 ## 2. Current visual direction
@@ -50,6 +42,15 @@ When editing `assets/fallen-angel-hero.svg`:
 - Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
 
 ## 4. README and content
+### Recent repository feed and profile counter
+
+- The Recently added repositories block in `README.md` is generated between `RECENT_PUBLIC_REPOSITORIES` markers. Do not hand-edit inside that block; change `scripts/update_profile_readme.py` and its tests instead.
+- The synchronizer uses GitHub's public user-repositories endpoint for `flashhez777`, sorts by `created_at` descending, displays at most four repositories, excludes the profile repository itself, and filters to public repositories owned by the account. Never include private repositories in the public README.
+- Repository tabs depend only on repository name, creation date, and URL. Changes to description or language must not create profile commits.
+- `.github/workflows/recent-repositories.yml` polls on a five-minute schedule and supports manual `workflow_dispatch`. Scheduled runs can be delayed by GitHub Actions load; describe this as a five-minute polling cadence, not instant real-time delivery.
+- The workflow uses the built-in `GITHUB_TOKEN` with `contents: write`, runs `python -m unittest discover -s tests -v`, and commits the README only when the generated repository block changes. Do not introduce a personal access token or unnecessary secrets.
+- The Komarev profile-view badge uses the requested counter key `flashhez__`. It counts aggregate image-request hits, not unique visitors; GitHub Camo hides visitor identity and the badge cannot record every outbound profile-link click. Never claim visitor-level or click analytics from this counter.
+
 
 - Keep the README focused on the profile, genuine areas of interest, public projects, and this repository's visual identity.
 - Do not invent qualifications, project capabilities, release status, metrics, badges, endorsements, contact details, or deployment URLs.
