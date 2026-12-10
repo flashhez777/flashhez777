@@ -89,14 +89,14 @@ I explore the intersection of software engineering, systems performance, automat
       <sub>LATEST &nbsp; / &nbsp; 2026-12-10</sub><br><br>
       <strong><a href="https://github.com/flashhez777/discord-api-trace">discord-api-trace ↗</a></strong><br>
       <sub>PUBLIC REPOSITORY</sub><br><br>
-      <sub>.discord-api-trace</sub><br><br>
+      <sub>Public repository by @flashhez777.</sub><br><br>
       <a href="https://github.com/flashhez777/discord-api-trace"><sub>OPEN REPOSITORY ↗</sub></a>
     </td>
     <td width="50%" valign="top">
       <sub>RECENT 02 &nbsp; / &nbsp; 2026-11-29</sub><br><br>
       <strong><a href="https://github.com/flashhez777/comfy-flash-model">comfy-flash-model ↗</a></strong><br>
       <sub>PYTHON</sub><br><br>
-      <sub>comfy-flash-model</sub><br><br>
+      <sub>Public repository by @flashhez777.</sub><br><br>
       <a href="https://github.com/flashhez777/comfy-flash-model"><sub>OPEN REPOSITORY ↗</sub></a>
     </td>
   </tr>
