@@ -1,7 +1,11 @@
 """Unit tests for the profile repository synchronizer."""
 from __future__ import annotations
 
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from update_profile_readme import (
     END_MARKER,
