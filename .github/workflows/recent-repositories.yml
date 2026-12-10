@@ -1,0 +1,57 @@
+name: Refresh recent public repositories
+
+on:
+  # Offset from the start of the hour to reduce schedule queue contention.
+  schedule:
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recent-public-repositories
+  cancel-in-progress: false
+
+jobs:
+  refresh-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test repository sync
+        run: python -m unittest discover -s tests -v
+        working-directory: .
+
+      - name: Refresh README repository tabs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/update_profile_readme.py
+
+      - name: Commit only when the repository list changes
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Recent repositories are unchanged; no commit is needed."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+
+          if git diff --cached --quiet; then
+            echo "No staged README changes."
+            exit 0
+          fi
+
+          git commit -m "chore(profile): refresh recent public repositories"
+          git push
