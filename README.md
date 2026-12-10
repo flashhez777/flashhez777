@@ -89,7 +89,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="88" height="88" alt="literally.shadow">
       </a><br>
       <strong>literally.shadow</strong><br>
-      <sub>Shadow</sub>
+      <sub><a href="https://github.com/ItzMeShadow999">Shadow on GitHub</a></sub>
     </td>
     <td align="center" width="160">
       <a href="https://discord.com/users/1003968507517607976">
