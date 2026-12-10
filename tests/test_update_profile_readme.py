@@ -99,6 +99,18 @@ class RenderRepositoryTabsTests(unittest.TestCase):
     def test_empty_list_has_a_fallback(self):
         self.assertIn("NO PUBLIC REPOSITORIES FOUND", render_recent_repository_tabs([]))
 
+    def test_repository_name_placeholder_uses_neutral_description(self):
+        item = repo(
+            "sample-repo",
+            "2026-12-10T00:00:00Z",
+            description=".sample-repo",
+        )
+
+        rendered = render_recent_repository_tabs([item])
+
+        self.assertIn("Public repository by @flashhez777.", rendered)
+        self.assertNotIn("<sub>.sample-repo</sub>", rendered)
+
 
 class UpdateReadmeTests(unittest.TestCase):
     def test_replaces_only_the_marked_generated_block(self):
