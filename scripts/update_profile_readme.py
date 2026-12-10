@@ -145,9 +145,9 @@ def render_recent_repository_tabs(repositories: list[dict[str, Any]]) -> str:
         cells.append(
             f"""    <td width="{width}%" valign="top">
       <sub>{tab_label} &nbsp; / &nbsp; {created}</sub><br><br>
-      <strong><a href="{safe_url}">{safe_name} ↗</a></strong><br>
+      <strong><a href="{safe_url}">{safe_name} <img src="./assets/repository-verified-style.svg" width="14" height="14" alt="Decorative verification-style badge"></a></strong><br>
       <sub>PUBLIC REPOSITORY</sub><br><br>
-      <a href="{safe_url}"><sub>OPEN REPOSITORY ↗</sub></a>
+      <a href="{safe_url}"><sub>OPEN REPOSITORY</sub></a>
     </td>"""
         )
 
