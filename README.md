@@ -113,7 +113,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="88" height="88" alt="flash GitHub profile avatar">
       </a><br>
       <img src="./assets/contributor-flash.svg" width="160" height="24" alt="flash"><br>
-      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <strong>HELPER</strong></sub><br>
+      <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <img src="./assets/helper-label-black-white-gray.svg" width="76" height="18" alt="HELPER"></sub><br>
       <sub><a href="https://discord.com/users/745262465092288523">Discord</a> · <a href="https://github.com/flashhez777">GitHub</a></sub>
     </td>
   </tr>
@@ -138,6 +138,8 @@ The artwork is in [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.sv
 | --- | --- |
 | [`README.md`](./README.md) | Public profile landing page and project overview |
 | [`assets/fallen-angel-hero.svg`](./assets/fallen-angel-hero.svg) | Responsive animated nebula hero with embedded reference texture |
+| `assets/contributor-*.svg` | RGB-spectrum neon contributor wordmarks; static when reduced motion is requested |
+| [`assets/helper-label-black-white-gray.svg`](./assets/helper-label-black-white-gray.svg) | Static monochrome HELPER role wordmark |
 | [`AGENTS.md`](./AGENTS.md) | Canonical repository-wide design and engineering guidance |
 | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Concise instructions for GitHub Copilot |
 
@@ -161,10 +163,11 @@ python -c "import xml.etree.ElementTree as ET; ET.parse('assets/fallen-angel-her
 
 ## Accessibility and motion
 
-The SVG animates its camera framing, warm and cool nebula illumination, drifting dust, individual stars, and diffraction glints. Motion is ambient and non-flashing. The print stylesheet makes the scene static.
+The nebula hero animates its camera framing, warm and cool illumination, drifting dust, stars, and diffraction glints. Its reduced-motion treatment is specific to the hero: cycles become much slower and movement amplitude is reduced. The print stylesheet makes the scene static.
 
-The design intentionally keeps animation present when `prefers-reduced-motion: reduce` is active, but stretches the animation cycles and reduces movement amplitude. This is a deliberate project requirement. A hover pause is included for contexts where the SVG document itself receives pointer events. GitHub's image rendering and sanitization can differ from a standalone browser, so verify the hosted profile when checking final playback.
+Contributor names use a separate RGB-spectrum neon effect: the gradient hue and glow gently fade through a continuous eight-second loop during normal viewing. When `prefers-reduced-motion: reduce` is active, the wordmark animation and glow are fully disabled; the same RGB gradient remains as a static treatment. The `HELPER` role wordmark is a static black–white–grey gradient, while its `</>` code symbol remains red. No JavaScript or remote animation service is used.
 
+GitHub's image rendering and sanitization can differ from a standalone browser, so verify the hosted profile when checking final playback.
 ---
 
 <p align="center">
