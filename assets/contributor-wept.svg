@@ -1,6 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="24" viewBox="0 0 160 24" role="img" aria-labelledby="title desc">
   <title id="title">wept</title>
-  <desc id="desc">wept, displayed in #ffffff.</desc>
-  <text x="80" y="18" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="0.1">wept</text>
+  <desc id="desc">wept, displayed in a looping RGB-spectrum neon gradient. The animation is disabled when reduced motion is requested.</desc>
+  <defs>
+    <linearGradient id="rgbSpectrum" x1="0%" y1="0%" x2="100%" y2="0%" color-interpolation="sRGB">
+      <stop offset="0%" stop-color="#ff3658"/>
+      <stop offset="16%" stop-color="#ff9f38"/>
+      <stop offset="33%" stop-color="#eaff4b"/>
+      <stop offset="50%" stop-color="#35efa7"/>
+      <stop offset="67%" stop-color="#35d8ff"/>
+      <stop offset="84%" stop-color="#7964ff"/>
+      <stop offset="100%" stop-color="#ff4fd8"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes rgb-neon-fade {
+      0%, 100% {
+        opacity: .70;
+        filter: hue-rotate(0deg) brightness(.94) drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 4px #ff4fd8);
+      }
+      25% {
+        opacity: .86;
+        filter: hue-rotate(90deg) brightness(1.04) drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 7px #35d8ff);
+      }
+      50% {
+        opacity: 1;
+        filter: hue-rotate(180deg) brightness(1.18) drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px #35efa7);
+      }
+      75% {
+        opacity: .86;
+        filter: hue-rotate(270deg) brightness(1.04) drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 7px #7964ff);
+      }
+    }
+    .wordmark {
+      animation: rgb-neon-fade 8s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wordmark {
+        animation: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+  <text class="wordmark" x="80" y="18" text-anchor="middle" fill="url(#rgbSpectrum)" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="0.1">wept</text>
 </svg>
