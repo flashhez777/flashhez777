@@ -17,7 +17,7 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 - Tabs depend only on repository name, creation date, and URL. Description or language edits must not cause README commits.
 - The `.github/workflows/recent-repositories.yml` workflow polls every five minutes and also supports manual `workflow_dispatch`. GitHub may delay scheduled jobs, so describe it as a five-minute polling cadence rather than instantaneous real-time updates.
 - The workflow uses `GITHUB_TOKEN` with `contents: write`, runs the standard-library unit tests, and commits only when the rendered README block changes.
-- The Komarev counter key is `flashhez__`; it measures aggregate image hits, not unique people or outbound link clicks. GitHub Camo prevents visitor-level identification. Do not claim individual visitor or click tracking.
+- The Komarev counter key is `flashhez777`; it measures aggregate image hits, not unique people or outbound link clicks. GitHub Camo prevents visitor-level identification. Do not claim individual visitor or click tracking.
 
 ## Implementation expectations
 
