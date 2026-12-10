@@ -9,8 +9,6 @@ from __future__ import annotations
 import html
 import json
 import os
-import re
-import textwrap
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -123,18 +121,6 @@ def _format_created_date(value: str) -> str:
         return "DATE UNAVAILABLE"
 
 
-def _safe_description(value: Any, repository_name: str | None = None) -> str:
-    fallback = "Public repository by @flashhez777."
-    if not isinstance(value, str) or not value.strip():
-        return fallback
-    compact = re.sub(r"\s+", " ", value).strip()
-    # Some repositories use their own name as a placeholder description.
-    normalized = compact.strip(" .").casefold()
-    if repository_name and normalized == repository_name.strip().casefold():
-        return fallback
-    return html.escape(textwrap.shorten(compact, width=92, placeholder="…"))
-
-
 def render_recent_repository_tabs(repositories: list[dict[str, Any]]) -> str:
     """Render a compact, GitHub-compatible row of clickable repository tabs."""
     if not repositories:
@@ -153,20 +139,14 @@ def render_recent_repository_tabs(repositories: list[dict[str, Any]]) -> str:
 
         safe_name = html.escape(name)
         safe_url = html.escape(url, quote=True)
-        language = repository.get("language")
-        if not isinstance(language, str) or not language.strip():
-            language = "PUBLIC REPOSITORY"
-        safe_language = html.escape(language.strip().upper())
         created = _format_created_date(repository["created_at"])
-        description = _safe_description(repository.get("description"), name)
         tab_label = "LATEST" if index == 1 else f"RECENT 0{index}"
 
         cells.append(
             f"""    <td width="{width}%" valign="top">
       <sub>{tab_label} &nbsp; / &nbsp; {created}</sub><br><br>
       <strong><a href="{safe_url}">{safe_name} ↗</a></strong><br>
-      <sub>{safe_language}</sub><br><br>
-      <sub>{description}</sub><br><br>
+      <sub>PUBLIC REPOSITORY</sub><br><br>
       <a href="{safe_url}"><sub>OPEN REPOSITORY ↗</sub></a>
     </td>"""
         )
