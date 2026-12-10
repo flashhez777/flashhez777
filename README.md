@@ -80,7 +80,7 @@ I explore the intersection of software engineering, systems performance, automat
 
 ## Recently added repositories
 
-<p><sub>NEWEST FIRST &nbsp; · &nbsp; 5-MINUTE POLL &nbsp; · &nbsp; PUBLIC REPOSITORIES ONLY</sub></p>
+<p><sub>NEWEST FIRST &nbsp; · &nbsp; 5-MINUTE AUTO-SYNC &nbsp; · &nbsp; PUBLIC REPOSITORIES ONLY</sub></p>
 
 <!-- RECENT_PUBLIC_REPOSITORIES:START -->
 <table>
