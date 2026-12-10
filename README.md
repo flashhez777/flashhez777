@@ -114,7 +114,7 @@ The model families remain separate; the project connects them through routing an
       </a><br>
       <img src="./assets/contributor-flash.svg" width="160" height="24" alt="flash"><br>
       <sub><img src="./assets/helper-code-red.svg" width="24" height="16" alt="Red code symbol"> <strong>HELPER</strong></sub><br>
-      <sub><a href="https://github.com/flashhez777">GitHub</a></sub>
+      <sub><a href="https://discord.com/users/745262465092288523">Discord</a> · <a href="https://github.com/flashhez777">GitHub</a></sub>
     </td>
   </tr>
 </table>
