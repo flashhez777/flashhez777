@@ -22,9 +22,9 @@ def repo(repository_name: str, created: str, **overrides):
         "full_name": f"flashhez777/{repository_name}",
         "owner": {"login": "flashhez777"},
         "private": False,
-        "html_url": f"https://github.com/flashhez777/{name}",
+        "html_url": f"https://github.com/flashhez777/{repository_name}",
         "created_at": created,
-        "description": f"{name} project description",
+        "description": f"{repository_name} project description",
         "language": "Python",
     }
     value.update(overrides)
