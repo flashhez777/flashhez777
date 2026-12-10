@@ -89,7 +89,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="88" height="88" alt="literally.shadow">
       </a><br>
       <img src="./assets/contributor-literally-shadow.svg" width="160" height="24" alt="literally.shadow"><br>
-      <sub><span title="Chief Executive Officer">👑 <strong>CEO</strong></span></sub><br>
+      <sub><span title="Chief Executive Officer"><img src="./assets/crown-red.svg" width="18" height="16" alt="Red crown"> <strong>CEO</strong></span></sub><br>
       <sub><a href="https://discord.com/users/1065604516399026176">Discord</a> · <a href="https://github.com/ItzMeShadow999">GitHub</a></sub>
     </td>
     <td align="center" width="160">

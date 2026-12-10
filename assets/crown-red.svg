@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="16" viewBox="0 0 36 32" role="img" aria-labelledby="title">
+  <title id="title">Red crown</title>
+  <path d="M3 9.5 10 15l8-10 8 10 7-5-3.5 17H6.5L3 9.5Z" fill="#ff304f" stroke="#b10f2b" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M7 25h22" stroke="#ff9aaa" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="10" cy="15" r="1.7" fill="#ffd7df"/>
+  <circle cx="18" cy="5" r="1.7" fill="#ffd7df"/>
+  <circle cx="26" cy="15" r="1.7" fill="#ffd7df"/>
+</svg>
