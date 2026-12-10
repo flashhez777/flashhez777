@@ -61,4 +61,22 @@ jobs:
           fi
 
           git commit -m "chore(profile): refresh recent public repositories"
-          git push
+
+          # Another workflow or a manual README edit may land after checkout.
+          # Rebase the generated README change onto the latest main before pushing.
+          git fetch origin main
+          git rebase origin/main
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              git fetch origin main
+              git rebase origin/main
+              sleep 2
+            fi
+          done
+
+          echo "Unable to push the repository feed update after three attempts."
+          exit 1
