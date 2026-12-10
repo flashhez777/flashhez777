@@ -35,11 +35,12 @@ When editing `assets/fallen-angel-hero.svg`:
 - Preserve the print rule that makes motion static.
 - Preserve each contributor name's original palette and animate only opacity, brightness, and a matching-color neon glow: literally.shadow red (#ff3b4f), wept white (#ffffff), rockykln blue (#42a5ff), and flash black–white monochrome. Do not hue-rotate or cycle through rainbow colors.
 - Under `prefers-reduced-motion: reduce`, disable contributor wordmark animation and glow completely while retaining the original static colors.
-- Keep the HELPER role wordmark static in a black–white monochrome gradient. Flash's HELPER `</>` code glyph uses a white–grey–black monochrome gradient.
+- Keep the HELPER role wordmark static in a black–white monochrome gradient. Flash's HELPER `</>` code glyph uses a grey-to-white gradient inside a black mini-hexagon.
 - Keep the README layout editorial and restrained: a visible nebula masthead with explicit intrinsic dimensions, a short profile introduction, three focus areas, one featured project, and the contributor row. Prefer simple GitHub-compatible HTML and Markdown over unsupported custom CSS.
 - Wept's DEV icon is a white `</>` glyph inside a compact black mini-hexagon.
 - RockyKln's DEV icon is a blue `#42a5ff` `</>` glyph inside a compact black mini-hexagon.
-- Keep these contributor DEV icons as separate SVG assets so their colors remain independent.
+- Flash's HELPER code icon is a grey-to-white `</>` glyph inside a compact black mini-hexagon.
+- Keep all three mini-hexagon assets on the same 22×18 canvas and use centered role-row containers in the contributor table. Align the code icon and role wordmark vertically.
 - The current hover-pause rule only applies where the SVG document itself receives hover events. Do not claim that it provides a universal pause control in every embedding context.
 - Maintain an accessible SVG `title` and `desc`, plus accurate README alternative text.
 
