@@ -21,6 +21,7 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 - Under `prefers-reduced-motion: reduce`, fully disable contributor-name animation and glow while preserving the original static colors.
 - Keep flash and the HELPER role wordmark in black–white monochrome gradients. Flash's HELPER `</>` code glyph uses a white–grey–black monochrome gradient.
 - Keep the README layout editorial and restrained: a visible nebula masthead with explicit intrinsic dimensions, a concise profile introduction, three focus areas, one featured project, and the contributor row. Prefer GitHub-compatible HTML and Markdown over unsupported custom CSS.
+- The DEV code glyph for Wept and RockyKln stays solid black with no light outline or overlay stroke.
 - Keep Markdown, relative links, and project descriptions accurate. Do not invent capabilities, metrics, badges, contact information, or deployment status.
 - Never expose secrets or private information in this public repository.
 
