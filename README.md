@@ -97,7 +97,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://cdn.discordapp.com/avatars/1003968507517607976/fd40a69b246901bd7b68dc37a8612745.webp?size=256" width="88" height="88" alt="wept">
       </a><br>
       <img src="./assets/contributor-wept.svg" width="160" height="24" alt="wept"><br>
-      <sub><code>&lt;/&gt;</code> <strong>DEV</strong></sub><br>
+      <sub><img src="./assets/dev-code-black.svg" width="24" height="16" alt="Black code symbol"> <strong>DEV</strong></sub><br>
       <sub><a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
     </td>
     <td align="center" width="160">
@@ -105,7 +105,7 @@ The model families remain separate; the project connects them through routing an
         <img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="88" height="88" alt="rockykln">
       </a><br>
       <img src="./assets/contributor-rockykln.svg" width="160" height="24" alt="rockykln"><br>
-      <sub><code>&lt;/&gt;</code> <strong>DEV</strong></sub><br>
+      <sub><img src="./assets/dev-code-black.svg" width="24" height="16" alt="Black code symbol"> <strong>DEV</strong></sub><br>
       <sub><a href="https://github.com/Rockykln">GitHub</a></sub>
     </td>
   </tr>
