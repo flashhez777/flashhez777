@@ -1,6 +1,13 @@
 name: Refresh recent public repositories
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/recent-repositories.yml"
+      - "scripts/update_profile_readme.py"
+      - "tests/test_update_profile_readme.py"
   # Offset from the start of the hour to reduce schedule queue contention.
   schedule:
     - cron: "2-59/5 * * * *"
