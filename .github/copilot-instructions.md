@@ -28,11 +28,12 @@ Before editing, read the repository-root [`AGENTS.md`](../AGENTS.md). It is the 
 - The explicit design requirement keeps animation active under `prefers-reduced-motion: reduce`, with much slower cycles and lower-amplitude movement.
 - Preserve original contributor name colors and animate only opacity, brightness, and matching-color neon glow: literally.shadow red (#ff3b4f), wept white (#ffffff), rockykln blue (#42a5ff), and flash black–white monochrome. Do not use rainbow cycling or hue rotation.
 - Under `prefers-reduced-motion: reduce`, fully disable contributor-name animation and glow while preserving the original static colors.
-- Keep flash and the HELPER role wordmark in black–white monochrome gradients. Flash's HELPER `</>` code glyph uses a white–grey–black monochrome gradient.
+- Keep flash and the HELPER role wordmark in black–white monochrome gradients. Flash's HELPER `</>` code glyph uses a grey-to-white gradient inside a black mini-hexagon.
 - Keep the README layout editorial and restrained: a visible nebula masthead with explicit intrinsic dimensions, a concise profile introduction, three focus areas, one featured project, and the contributor row. Prefer GitHub-compatible HTML and Markdown over unsupported custom CSS.
 - Wept's DEV icon is a white `</>` glyph inside a compact black mini-hexagon.
 - RockyKln's DEV icon is a blue `#42a5ff` `</>` glyph inside a compact black mini-hexagon.
-- Keep these contributor DEV icons as separate SVG assets so their colors remain independent.
+- Flash's HELPER code icon is a grey-to-white `</>` glyph inside a compact black mini-hexagon.
+- Keep all three mini-hexagon assets on the same 22×18 canvas and use centered role-row containers in the contributor table. Align the code icon and role wordmark vertically.
 - Keep Markdown, relative links, and project descriptions accurate. Do not invent capabilities, metrics, badges, contact information, or deployment status.
 - Never expose secrets or private information in this public repository.
 
