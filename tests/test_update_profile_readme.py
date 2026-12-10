@@ -92,6 +92,16 @@ class RenderRepositoryTabsTests(unittest.TestCase):
         self.assertIn('<table width="100%">', rendered)
         self.assertIn('width="100%"', rendered)
 
+    def test_repository_title_uses_decorative_verified_badge_not_arrow(self):
+        rendered = render_recent_repository_tabs([
+            repo("sample-repo", "2026-12-10T00:00:00Z")
+        ])
+
+        self.assertIn("repository-verified-style.svg", rendered)
+        self.assertIn('alt="Decorative verification-style badge"', rendered)
+        self.assertNotIn("↗", rendered)
+        self.assertIn("OPEN REPOSITORY", rendered)
+
     def test_escapes_repository_text_and_urls(self):
         item = repo(
             "sample-repo",
