@@ -49,7 +49,7 @@ When editing `assets/fallen-angel-hero.svg`:
 - Repository tabs depend only on repository name, creation date, and URL. Changes to description or language must not create profile commits.
 - `.github/workflows/recent-repositories.yml` polls on a five-minute schedule and supports manual `workflow_dispatch`. Scheduled runs can be delayed by GitHub Actions load; describe this as a five-minute polling cadence, not instant real-time delivery.
 - The workflow uses the built-in `GITHUB_TOKEN` with `contents: write`, runs `python -m unittest discover -s tests -v`, and commits the README only when the generated repository block changes. Do not introduce a personal access token or unnecessary secrets.
-- The Komarev profile-view badge uses the requested counter key `flashhez__`. It counts aggregate image-request hits, not unique visitors; GitHub Camo hides visitor identity and the badge cannot record every outbound profile-link click. Never claim visitor-level or click analytics from this counter.
+- The Komarev profile-view badge uses the requested counter key `flashhez777`. It counts aggregate image-request hits, not unique visitors; GitHub Camo hides visitor identity and the badge cannot record every outbound profile-link click. Never claim visitor-level or click analytics from this counter.
 
 
 - Keep the README focused on the profile, genuine areas of interest, public projects, and this repository's visual identity.
