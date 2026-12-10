@@ -142,7 +142,7 @@ I explore the intersection of software engineering, systems performance, automat
         <img src="https://cdn.discordapp.com/avatars/1003968507517607976/fd40a69b246901bd7b68dc37a8612745.webp?size=256" width="76" height="76" alt="wept avatar">
       </a><br>
       <img src="./assets/contributor-wept-neon-v2.svg" width="150" height="26" alt="wept"><br>
-      <sub><img src="./assets/dev-code-black-clean-v2.svg" width="24" height="17" alt="Black code symbol"> <strong>DEV</strong></sub><br>
+      <sub><img src="./assets/dev-wept-white-hex-v1.svg" width="26" height="22" alt="White DEV code symbol in black hexagon"> <strong>DEV</strong></sub><br>
       <sub><a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
     </td>
     <td align="center" width="25%" valign="top">
@@ -150,7 +150,7 @@ I explore the intersection of software engineering, systems performance, automat
         <img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="76" height="76" alt="rockykln avatar">
       </a><br>
       <img src="./assets/contributor-rockykln-neon-v2.svg" width="150" height="26" alt="rockykln"><br>
-      <sub><img src="./assets/dev-code-black-clean-v2.svg" width="24" height="17" alt="Black code symbol"> <strong>DEV</strong></sub><br>
+      <sub><img src="./assets/dev-rockykln-blue-hex-v1.svg" width="26" height="22" alt="Blue DEV code symbol in black hexagon"> <strong>DEV</strong></sub><br>
       <sub><a href="https://github.com/Rockykln">GitHub</a></sub>
     </td>
     <td align="center" width="25%" valign="top">
@@ -184,7 +184,7 @@ The hero artwork lives in <a href="./assets/fallen-angel-hero.svg"><code>assets/
 
 The nebula hero uses ambient, non-flashing motion. Under `prefers-reduced-motion: reduce`, its cycles become slower and movement amplitude is reduced; print output is static.
 
-Contributor names retain their original individual colors and use an eight-second brightness-and-matching-glow pulse. Reduced-motion mode disables these pulses while preserving the original colors. The `flash` and `HELPER` wordmarks use black–white monochrome; the HELPER code glyph uses a white–grey–black gradient. Wept and RockyKln keep their clean solid-black DEV glyphs without a light overlay.
+Contributor names retain their original individual colors and use an eight-second brightness-and-matching-glow pulse. Reduced-motion mode disables these pulses while preserving the original colors. The `flash` and `HELPER` wordmarks use black–white monochrome; the HELPER code glyph uses a white–grey–black gradient. Wept uses a white DEV code glyph inside a black mini-hexagon; RockyKln uses a blue (#42a5ff) DEV glyph inside a black mini-hexagon.
 
 ## Repository map
 
@@ -197,6 +197,8 @@ Contributor names retain their original individual colors and use an eight-secon
 | [`assets/contributor-flash-monochrome-v3.svg`](./assets/contributor-flash-monochrome-v3.svg) | Black–white `flash` wordmark |
 | [`assets/helper-label-black-white-v3.svg`](./assets/helper-label-black-white-v3.svg) | Black–white HELPER label |
 | [`assets/flash-helper-code-black-white-v1.svg`](./assets/flash-helper-code-black-white-v1.svg) | Monochrome HELPER code symbol |
+| [`assets/dev-wept-white-hex-v1.svg`](./assets/dev-wept-white-hex-v1.svg) | White DEV code glyph in a black mini-hexagon for Wept |
+| [`assets/dev-rockykln-blue-hex-v1.svg`](./assets/dev-rockykln-blue-hex-v1.svg) | Blue DEV code glyph in a black mini-hexagon for RockyKln |
 | [`scripts/update_profile_readme.py`](./scripts/update_profile_readme.py) | Fetches public repositories and updates the generated tabs |
 | [`.github/workflows/recent-repositories.yml`](./.github/workflows/recent-repositories.yml) | Five-minute scheduled sync and manual workflow trigger |
 | [`tests/test_update_profile_readme.py`](./tests/test_update_profile_readme.py) | Tests repository filtering and README generation |
