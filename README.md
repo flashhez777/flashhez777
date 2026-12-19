@@ -890,12 +890,30 @@ I want to build software that is capable, efficient, reliable, transparent, and 
 
 ---
 
-# 21. Find my work
+# 21. Live profile, public projects, and research journal
 
-- **GitHub profile:** [github.com/flashhez777](https://github.com/flashhez777)
-- **Discord API Trace:** [flashhez777/discord-api-trace](https://github.com/flashhez777/discord-api-trace)
-- **ComfyUI Latent & Neural Rendering Nodes:** [flashhez777/comfyui-latent-nodes](https://github.com/flashhez777/comfyui-latent-nodes)
-- **FLASH Windows Tools:** [flashhez777/windows-tools](https://github.com/flashhez777/windows-tools)
-- **BadgeMaxxer:** [flashhez777/BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer)
+This profile combines a curated developer biography with a generated section maintained by the repository's profile automation.
+
+The generated section discovers public repositories under this GitHub account and displays their current descriptions, primary languages, star counts, archive status, and last-push dates. It also renders public-safe research and development notes recorded in [`profile/updates.json`](profile/updates.json).
+
+<!-- FLASH_PROFILE_AUTO_START -->
+
+_Profile automation has not run yet._
+
+<!-- FLASH_PROFILE_AUTO_END -->
+
+## How this profile stays current
+
+- **Daily refresh:** GitHub Actions scans public repository metadata every day and refreshes the generated section.
+- **Immediate refresh on profile-data changes:** editing `profile/updates.json` or the generator triggers the workflow.
+- **Manual refresh:** use **Actions → Refresh FLASH developer profile → Run workflow** in this repository.
+- **Research and discoveries:** durable, public-safe findings and completed milestones can be added to the append-only research log. Each entry requires a date, category, concise explanation, and public HTTPS source.
+- **Biography changes:** the long-form description of your interests, approach, and goals remains curated. The automation does not infer personality or skill claims from commit messages.
+
+Read [the profile automation guide](docs/PROFILE-AUTOMATION.md) and [the profile data instructions](profile/README.md) for the exact workflow.
+
+**Privacy boundary:** this public workflow reads public GitHub repository metadata only. It does not access private repositories, private conversations, local/offline work, browser history, or another AI provider's memory. Information discovered in a conversation becomes part of the public profile only after a public-safe summary and supporting source are deliberately recorded.
+
+---
 
 *This profile is an evolving overview of my development interests and public work. Individual project repositories, source code, tests, and release notes remain the source of truth for current implementation status, supported environments, and usage instructions.*
