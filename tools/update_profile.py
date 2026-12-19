@@ -53,7 +53,7 @@ def validate_updates(data: Any) -> list[dict[str, str]]:
             raise ProfileRefreshError(f"entry {index} must be an object")
         required = ("id", "date", "kind", "area", "title", "summary", "source_url")
         if any(not isinstance(entry.get(key), str) or not entry[key].strip() for key in required):
-            raise ProfileRefreshError(&"entry {index} must contain non-empty string fields: {', '.join(required)}")
+            raise ProfileRefreshError(f"entry {index} must contain non-empty string fields: {', '.join(required)}")
         item = {key: entry[key].strip() for key in required}
         if item["id"] in seen_ids:
             raise ProfileRefreshError(f"duplicate profile update id: {item['id']}")
@@ -78,7 +78,7 @@ def load_updates(path: Path = UPDATES_PATH) -> list[dict[str, str]]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError as exc:
-        raise ProfileRefreshError(&"missing profile updates file: {path}") from exc
+        raise ProfileRefreshError(f"missing profile updates file: {path}") from exc
     except json.JSONDecodeError as exc:
         raise ProfileRefreshError(f"invalid JSON in {path}: {exc}") from exc
     return validate_updates(data)
