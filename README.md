@@ -1,6 +1,36 @@
-# FLASH — Developer, Systems Builder & Technology Explorer
+<div align="center">
 
-> **Building software with purpose. Understanding systems deeply. Pushing performance carefully. Turning ambitious ideas into working projects.**
+  <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="124" height="124" alt="FLASH GitHub profile picture" />
+
+  <h1>FLASH <sup><sub>@flashhez777</sub></sup></h1>
+
+  <p><strong>Software Development · Windows Engineering · Systems Research · AI &amp; Graphics</strong></p>
+  <p><em>Building practical software. Studying systems deeply. Measuring performance. Improving continuously.</em></p>
+
+  <p>
+    <a href="https://github.com/flashhez777">
+      <img src="https://img.shields.io/badge/GitHub-flashhez777-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: flashhez777" />
+    </a>
+    <a href="https://github.com/flashhez777/windows-tools">
+      <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=for-the-badge&logo=github&label=Windows%20Tools&color=0078D4" alt="Windows Tools stars" />
+    </a>
+    <a href="https://github.com/flashhez777/comfyui-latent-nodes">
+      <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=for-the-badge&logo=github&label=ComfyUI%20Nodes&color=8A2BE2" alt="ComfyUI nodes stars" />
+    </a>
+    <a href="https://discord.gg/DTEBqvv9fb">
+      <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=BadgeMaxxer%20Inc.&color=5865F2" alt="Join BadgeMaxxer Inc. on Discord" />
+    </a>
+  </p>
+
+  <p>
+    <a href="#-featured-public-projects">Featured projects</a> ·
+    <a href="#-engineering-focus">Engineering focus</a> ·
+    <a href="#-badgemaxxer-community--contributors">Contributors</a>
+  </p>
+
+</div>
+
+---
 
 I build under the **FLASH / flashhez777** identity. I am a project-driven developer and technology enthusiast with a strong interest in the way software, operating systems, hardware, networks, graphics, and artificial intelligence fit together.
 
@@ -9,6 +39,44 @@ I enjoy more than writing code that makes a screen change or a command complete.
 My approach is hands-on, curious, ambitious, and iterative. I like starting with a clear outcome, building a practical implementation, testing it, finding what can be improved, and continuing until the result is substantially closer to the intended goal. I want software to be useful on real machines, not merely impressive in a description.
 
 This README is an evolving developer profile and a personal engineering overview. It brings together my interests, working style, public projects, technical direction, and approach to AI-assisted development. It distinguishes demonstrated repository work from subjects I am still researching and goals I intend to pursue.
+
+## ✦ Featured public projects
+
+<table>
+  <tr>
+    <td width="76" align="center" valign="top">🪟</td>
+    <td valign="top">
+      <a href="https://github.com/flashhez777/windows-tools"><b>FLASH Windows Tools</b></a> · Windows 10 / Windows 11<br>
+      Windows configuration and maintenance utilities, operational profiles, backups, recovery helpers, and documentation.<br>
+      <a href="https://github.com/flashhez777/windows-tools"><img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&logo=github" alt="Windows Tools stars"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">🧠</td>
+    <td valign="top">
+      <a href="https://github.com/flashhez777/comfyui-latent-nodes"><b>Flash ComfyUI Latent Nodes</b></a> · Python / PyTorch / ComfyUI<br>
+      Custom workflow nodes for latent operations, image and video processing, tensor-aware transformations, tiling, and GPU-conscious inference.<br>
+      <a href="https://github.com/flashhez777/comfyui-latent-nodes"><img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&logo=github" alt="ComfyUI Latent Nodes stars"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">🌐</td>
+    <td valign="top">
+      <a href="https://github.com/flashhez777/discord-api-trace"><b>Discord API Trace</b></a> · Networking / Observability<br>
+      Service telemetry, DNS and TLS checks, HTTP and WebSocket diagnostics, latency observations, and public API-change tracking.<br>
+      <a href="https://github.com/flashhez777/discord-api-trace"><img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&logo=github" alt="Discord API Trace stars"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">💬</td>
+    <td valign="top">
+      <a href="https://github.com/flashhez777/BadgeMaxxer"><b>BadgeMaxxer</b></a> · Python / Discord tooling<br>
+      A terminal-oriented project with cross-platform installation guidance and companion activity workflows. Read its current disclaimer and account-risk notes before use.<br>
+      <a href="https://github.com/flashhez777/BadgeMaxxer"><img src="https://img.shields.io/github/stars/flashhez777/BadgeMaxxer?style=flat-square&logo=github" alt="BadgeMaxxer stars"></a>
+      · <a href="https://discord.gg/DTEBqvv9fb">BadgeMaxxer Inc. Discord community</a>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -174,6 +242,14 @@ Windows is one of my main areas of interest. I explore the relationships between
 
 I am especially interested in creating practical Windows tools, scripts, and utilities that make configuration and maintenance easier to understand.
 
+### Kernel and platform internals
+
+I am also building a deeper, evidence-driven understanding of Windows internals. My study areas include the NT architecture and the user-mode/kernel-mode boundary; process and thread scheduling; dispatcher behavior; interrupts, ISR/DPC execution, and IRQL; virtual memory, page faults, working sets, and kernel pools; the I/O manager and IRP flow; Plug and Play; device stacks; driver frameworks; and the Windows power-management architecture.
+
+For processor and platform behavior, I am interested in ACPI, processor power management, P-states and C-states, CPPC, PEP, PoFx, firmware interaction, core parking, and the relationship between Windows policy and hardware capabilities. I want to distinguish documented interfaces from observed implementation details and reverse-engineered behavior.
+
+The goal is not to apply undocumented tweaks indiscriminately. It is to understand what a setting controls, which platform supports it, what the measurable effect is, and how to restore the previous state.
+
 ## 4.3 Python, C#, and automation
 
 I use and study scripting and application-development approaches suited to the problem.
@@ -314,6 +390,51 @@ BadgeMaxxer represents my interest in Python automation, terminal interfaces, in
 The repository includes platform-specific installation guidance and documents its operating model.
 
 **Important:** Its own README warns that some methods use Discord account activity and credentials in ways that may violate Discord's Terms of Service and can result in account enforcement. Anyone reviewing the project should read the current disclaimer and understand the account risks. This profile does not endorse violating platform rules.
+
+### BadgeMaxxer community & contributors
+
+<p align="center">
+  <a href="https://discord.gg/DTEBqvv9fb">
+    <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=Join%20BadgeMaxxer%20Inc.&color=5865F2" alt="Join the BadgeMaxxer Inc. Discord server" />
+  </a>
+</p>
+
+The BadgeMaxxer community invite is **[discord.gg/DTEBqvv9fb](https://discord.gg/DTEBqvv9fb)**. The contributor links below connect each displayed name to a GitHub profile and, where available from the project contributor listing, a Discord profile. The portrait for wept deliberately uses GitHub's public profile-avatar endpoint.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="150" valign="top">
+        <a href="https://github.com/ItzMeShadow999">
+          <img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=512" width="104" height="104" alt="literally.shadow profile picture" />
+        </a><br />
+        <sub><b><a href="https://github.com/ItzMeShadow999">literally.shadow</a></b></sub><br />
+        <sub><a href="https://github.com/ItzMeShadow999">GitHub</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a></sub>
+      </td>
+      <td align="center" width="150" valign="top">
+        <a href="https://github.com/wept">
+          <img src="https://github.com/wept.png?size=256" width="104" height="104" alt="wept GitHub profile picture" />
+        </a><br />
+        <sub><b><a href="https://github.com/wept">wept</a></b></sub><br />
+        <sub><a href="https://github.com/wept">GitHub</a> · <a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
+      </td>
+      <td align="center" width="150" valign="top">
+        <a href="https://github.com/Rockykln">
+          <img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=512" width="104" height="104" alt="rockykln profile picture" />
+        </a><br />
+        <sub><b><a href="https://github.com/Rockykln">rockykln</a></b></sub><br />
+        <sub><a href="https://github.com/Rockykln">GitHub</a> · <a href="https://discord.com/users/722068753617125466">Discord</a></sub>
+      </td>
+      <td align="center" width="150" valign="top">
+        <a href="https://github.com/flashhez777">
+          <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="104" height="104" alt="flash GitHub profile picture" />
+        </a><br />
+        <sub><b><a href="https://github.com/flashhez777">flash</a></b></sub><br />
+        <sub><a href="https://github.com/flashhez777">GitHub</a></sub>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ## 5.5 Flash Media Player and media application engineering
 
@@ -510,6 +631,22 @@ A meaningful performance comparison should document:
 Windows is a major practical focus in my work.
 
 I am interested in the layers between user applications and the operating-system kernel:
+
+### Windows NT and kernel study map
+
+| Area | Subjects I study |
+|---|---|
+| **NT architecture** | User/kernel transitions, system calls, executive components, object manager, handles, security tokens, and synchronization primitives. |
+| **Scheduling** | Threads, dispatcher state, context switches, processor groups, affinity, CPU sets, priority, QoS, and heterogeneous-core scheduling. |
+| **Interrupts and latency** | IRQL, interrupt service routines, DPCs, timers, deferred work, interrupt moderation, and latency diagnosis. |
+| **Memory manager** | Virtual address spaces, VADs, page tables, page faults, working sets, memory-mapped sections, pools, and file cache. |
+| **I/O and drivers** | IRPs, device objects, driver stacks, I/O completion, WDM, KMDF, UMDF, and device interfaces. |
+| **Device and power** | Plug and Play, ACPI, power IRPs, PEP, PoFx, processor idle/performance states, and platform firmware. |
+| **Diagnostics** | ETW, WPR, WPA, Event Viewer, performance counters, WinDbg, debugger symbols, and reproducible traces. |
+
+These are continuing study and engineering areas, not a claim that I have implemented every kernel component. I aim to ground explanations and changes in Microsoft documentation, WDK material, source code where available, controlled measurements, and clearly labeled reverse-engineering evidence.
+
+For Windows performance work, I particularly care about keeping platform defaults intact unless measurements justify a change. Processor boost policy, autonomous CPPC behavior, parking policy, timer behavior, and power-plan settings are hardware- and firmware-dependent; a universal registry tweak is rarely a sound substitute for platform-aware testing.
 
 - User-mode applications and services.
 - Win32 and documented Windows APIs.
