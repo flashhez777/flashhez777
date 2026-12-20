@@ -426,11 +426,11 @@ The BadgeMaxxer community invite is **[discord.gg/DTEBqvv9fb](https://discord.gg
         <sub><a href="https://github.com/ItzMeShadow999">GitHub</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a></sub>
       </td>
       <td align="center" width="150" valign="top">
-        <a href="https://github.com/wept">
-          <img src="https://github.com/wept.png?size=256" width="104" height="104" alt="wept GitHub profile picture" />
+        <a href="https://github.com/wingednasa">
+          <img src="https://github.com/wingednasa.png?size=256" width="104" height="104" alt="wept GitHub profile picture" />
         </a><br />
-        <sub><b><a href="https://github.com/wept">wept</a></b></sub><br />
-        <sub><a href="https://github.com/wept">GitHub</a> · <a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
+        <sub><b><a href="https://github.com/wingednasa">wept</a></b></sub><br />
+        <sub><a href="https://github.com/wingednasa">GitHub</a> · <a href="https://discord.com/users/1003968507517607976">Discord</a></sub>
       </td>
       <td align="center" width="150" valign="top">
         <a href="https://github.com/Rockykln">
