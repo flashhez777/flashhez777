@@ -23,9 +23,9 @@
   </p>
 
   <p>
-    <a href="#-featured-public-projects">Featured projects</a> ·
-    <a href="#-engineering-focus">Engineering focus</a> ·
-    <a href="#-badgemaxxer-community--contributors">Contributors</a>
+    <a href="#featured-public-projects">Featured projects</a> ·
+    <a href="#engineering-focus">Engineering focus</a> ·
+    <a href="#badgemaxxer-community-contributors">Contributors</a>
   </p>
 
 </div>
@@ -40,7 +40,8 @@ My approach is hands-on, curious, ambitious, and iterative. I like starting with
 
 This README is an evolving developer profile and a personal engineering overview. It brings together my interests, working style, public projects, technical direction, and approach to AI-assisted development. It distinguishes demonstrated repository work from subjects I am still researching and goals I intend to pursue.
 
-## ✦ Featured public projects
+<a id="featured-public-projects"></a>
+## Featured public projects
 
 <table>
   <tr>
@@ -77,6 +78,18 @@ This README is an evolving developer profile and a personal engineering overview
     </td>
   </tr>
 </table>
+
+<a id="engineering-focus"></a>
+## Engineering focus
+
+| Area | Technical direction |
+|---|---|
+| **Windows & NT internals** | Kernel architecture, scheduler and thread behavior, IRQL/ISR/DPC, memory management, I/O, drivers, Plug and Play, and power management. |
+| **Performance engineering** | CPU/GPU behavior, memory pressure, latency, processor power policy, profiling, telemetry, and repeatable before/after measurements. |
+| **Desktop & native software** | Windows APIs, C#/.NET, Python, PowerShell, application lifecycle, packaging, installers, diagnostics, and recovery. |
+| **AI & visual computing** | ComfyUI, PyTorch, latent-space operations, image/video processing, neural rendering, model inference, and VRAM-aware workflows. |
+| **Networking & APIs** | DNS, TCP/IP, TLS, HTTP, WebSockets, service monitoring, API contracts, and observability. |
+| **Research & automation** | Reverse engineering, source-level investigation, reproducible experiments, build automation, documentation, and continuous learning. |
 
 ---
 
@@ -391,6 +404,7 @@ The repository includes platform-specific installation guidance and documents it
 
 **Important:** Its own README warns that some methods use Discord account activity and credentials in ways that may violate Discord's Terms of Service and can result in account enforcement. Anyone reviewing the project should read the current disclaimer and understand the account risks. This profile does not endorse violating platform rules.
 
+<a id="badgemaxxer-community-contributors"></a>
 ### BadgeMaxxer community & contributors
 
 <p align="center">
