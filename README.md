@@ -191,7 +191,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/gothic-divider.svg" width="72%" alt="" /></p>
 
 <a id="badgemaxxer-community-contributors"></a>
-#### BadgeMaxxer community & contributors
+## / 05　COMMUNITY & CONTRIBUTORS
 
 <p align="center">
   <a href="https://discord.gg/DTEBqvv9fb">
