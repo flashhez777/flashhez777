@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+  <title id="title">FLASH — Systems, Software and Visual Computing</title>
+  <desc id="desc">A dark navy and violet gradient banner with luminous cyan accents, abstract orbital curves and a modern technical grid.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d1b"/>
+      <stop offset=".52" stop-color="#11162d"/>
+      <stop offset="1" stop-color="#20143a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ee7f9"/>
+      <stop offset=".48" stop-color="#8b9bff"/>
+      <stop offset="1" stop-color="#d18cff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="82%" cy="28%" r="62%">
+      <stop offset="0" stop-color="#7355d8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#7355d8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="12%" cy="100%" r="60%">
+      <stop offset="0" stop-color="#087eaa" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#087eaa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#b8c5ff" stroke-opacity=".075" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ee7f9" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#8ea3ff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#d18cff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1440" height="420" rx="28" fill="url(#glowA)"/>
+  <rect width="1440" height="420" rx="28" fill="url(#glowB)"/>
+  <rect width="1440" height="420" rx="28" fill="url(#grid)"/>
+  <g fill="none" stroke="url(#accent)" opacity=".32">
+    <circle cx="1195" cy="210" r="152" stroke-width="1.5"/>
+    <circle cx="1195" cy="210" r="186" stroke-width="1"/>
+    <circle cx="1195" cy="210" r="222" stroke-width="1" stroke-dasharray="3 12"/>
+    <path d="M935 360C1040 235 1080 70 1270 42S1450 105 1490 155" stroke-width="2"/>
+    <path d="M930 390C1040 278 1100 130 1270 104S1420 145 1480 205" stroke-width="1"/>
+    <path d="M1040 0C1120 95 1205 300 1390 420" stroke-width="1"/>
+  </g>
+  <g fill="#9deeff">
+    <circle cx="1040" cy="118" r="3" opacity=".8"/>
+    <circle cx="1326" cy="94" r="4" opacity=".8"/>
+    <circle cx="1250" cy="334" r="3" opacity=".65"/>
+    <circle cx="1420" cy="250" r="2.5" opacity=".7"/>
+  </g>
+  <path d="M72 318H850" stroke="url(#line)" stroke-width="2"/>
+  <path d="M72 325H510" stroke="#8da7ff" stroke-opacity=".22" stroke-width="1"/>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="78" y="106" fill="#9daaf3" font-size="16" font-weight="700" letter-spacing="5">INDEPENDENT DEVELOPER PROFILE</text>
+    <text x="70" y="220" fill="#f3f5ff" font-size="112" font-weight="800" letter-spacing="-5">FLASH</text>
+    <text x="80" y="270" fill="#c6d0f7" font-size="23" font-weight="500" letter-spacing="1.5">SYSTEMS  /  SOFTWARE  /  VISUAL COMPUTING</text>
+    <text x="80" y="370" fill="#a9b5d8" font-size="15" font-weight="600" letter-spacing="3">BUILD  ·  INSPECT  ·  MEASURE  ·  REFINE</text>
+    <text x="1360" y="370" fill="#a9b5d8" font-size="14" text-anchor="end" letter-spacing="2">FLASHHEZ777</text>
+  </g>
+</svg>
