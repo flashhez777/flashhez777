@@ -21,7 +21,10 @@
     <a href="#technology-stack">TOOLCHAIN</a>　·　
     <a href="#github-activity">ACTIVITY</a>　·　
     <a href="#badgemaxxer-community-contributors">PEOPLE</a>　·　
-    <a href="#the-developer-dossier">THE DOSSIER</a>
+    <a href="#the-developer-dossier">THE DOSSIER</a>　·　
+    <a href="#what-i-code-and-build">CODE</a>　·　
+    <a href="#research-and-learning-agenda">RESEARCH</a>　·　
+    <a href="#claude-and-ai-collaboration">AI PARTNERS</a>
   </p>
 
   <sub>EST. IN CURIOSITY　/　BUILT THROUGH ITERATION　/　DOCUMENTED IN PUBLIC</sub>
@@ -40,6 +43,8 @@
       I build under the <strong>FLASH / flashhez777</strong> identity. My work is project-driven and focused on practical software, Windows engineering, systems research, hardware-aware performance, and AI-powered visual workflows.
       <br /><br />
       I like to understand what happens beneath the visible layer: how an operating system schedules work, how applications manage memory, how APIs behave, how CPUs and GPUs execute workloads, and why software fails under real-world conditions.
+      <br /><br />
+      My most visible public coding work spans <strong>Python</strong>, <strong>PowerShell</strong> and <strong>Windows Batch</strong>, with <strong>JavaScript/Node.js</strong> in companion tooling. I also work with or study C#/.NET, PyTorch, JSON, registry files, HTML, SVG, GitHub Actions, packaging and release automation.
     </td>
     <td width="42%" valign="top">
       <sub>02　—　THE WORKBENCH</sub>
@@ -241,7 +246,7 @@ The BadgeMaxxer community invite is **[discord.gg/DTEBqvv9fb](https://discord.gg
 <a id="the-developer-dossier"></a>
 ## / THE DEVELOPER DOSSIER
 
-<sub>TWENTY-ONE CHAPTERS　·　EXPAND A CHAPTER TO READ THE FULL PROFILE</sub>
+<sub>TWENTY-FOUR CHAPTERS　·　EXPAND A CHAPTER TO READ THE FULL PROFILE</sub>
 
 | THE PERSON | THE CRAFT | THE PRACTICE |
 |---|---|---|
@@ -252,6 +257,7 @@ The BadgeMaxxer community invite is **[discord.gg/DTEBqvv9fb](https://discord.gg
 | [05　Portfolio](#5-public-project-portfolio) | [12　Security &amp; reliability](#12-security-reliability-and-user-control) | [19　Long-term direction](#19-long-term-developer-direction) |
 | [06　Wider interests](#6-my-wider-technical-interests) | [13　Workflow](#13-my-development-workflow) | [20　Principles](#20-my-engineering-principles) |
 | [07　Technology](#7-languages-platforms-and-technologies) | [14　Debugging](#14-debugging-and-learning-from-mistakes) | [21　Live profile](#21-live-profile-public-projects-and-research-journal) |
+| [22　Code I write](#what-i-code-and-build) | [23　Research agenda](#research-and-learning-agenda) | [24　Claude &amp; AI](#claude-and-ai-collaboration) |
 
 <p align="center"><img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/gothic-divider.svg" width="72%" alt="" /></p>
 
@@ -1311,6 +1317,392 @@ Profile data refreshed: **2026-12-21 11:46 UTC**.
 GitHub Actions refreshes this generated section daily and when profile data or the generator changes. It discovers public repository metadata; it does not read private conversations, local files, or private repositories. Research notes are added only when a public-safe summary and source are deliberately recorded in `profile/updates.json`.
 
 <!-- FLASH_PROFILE_AUTO_END -->
+
+</details>
+
+
+<p align="center"><img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/gothic-divider.svg" width="72%" alt="" /></p>
+
+<a id="what-i-code-and-build"></a>
+<details>
+<summary><strong>22　/　WHAT I CODE &amp; BUILD</strong><br /><sub>Languages, file types, project architecture, and practical engineering output</sub></summary>
+
+### 22. What I code and build
+
+My work spans practical Windows utilities, automation systems, custom nodes, diagnostic applications, packaging workflows, desktop software components, and engineering documentation. I choose a language according to the operating-system interface, runtime, hardware, deployment target, and maintenance requirements.
+
+The most visible code in my public projects is **Python, PowerShell, Windows Batch, and JavaScript/Node.js**. C#/.NET, HTML, SVG, JSON, registry files, YAML, Markdown, and shell tooling support application integration, configuration, interfaces, testing, and delivery.
+
+#### 22.1 — Languages and their roles
+
+| Language / format | What I write or work on | Concrete examples |
+|---|---|---|
+| **Python** | Application logic, command-line tools, automation, REST/OpenAPI clients, diagnostics, data processing, tests, and ComfyUI custom nodes. | Discord API Trace, ComfyUI Latent Nodes, BadgeMaxxer components, profile automation, and setup/build helpers. |
+| **PowerShell** | Windows configuration engines, registry operations, service and scheduled-task management, firewall rules, system inspection, installers, backups, rollback, and verification. | Windows Update policy engines, FLASH Noir, Windows configuration utilities, VAIN registry workflows, and recovery scripts. |
+| **Windows Batch (.bat / .cmd)** | User-facing launchers, administrator elevation, environment checks, command orchestration, setup wrappers, and simple Windows utilities. | Windows Tools launchers, maintenance utilities, adapter configuration helpers, and PowerShell-engine entry points. |
+| **JavaScript / Node.js** | Companion processes, streaming tools, mobile-oriented helpers, process orchestration, and integration with native command-line dependencies. | BadgeMaxxer streaming and mobile stand-in components. |
+| **C# / .NET** | Windows desktop and system integration, runtime behavior, native interop, and small helper executables. | .NET Framework tooling and helper-program integration; also a continuing application-engineering study area. |
+| **HTML / SVG** | Documentation interfaces, README presentation, vector icons, visual separators, diagrams, and lightweight web surfaces. | Profile assets, project marks, and web-facing dashboard/documentation work. |
+| **JSON / YAML / TOML / REG** | Application state, typed configuration, workflow metadata, CI configuration, package metadata, and Windows registry settings. | Profile automation data, project configuration, Windows policy imports, and test fixtures. |
+| **Markdown / shell / build files** | Developer documentation, installation guides, reproducible commands, test instructions, and release workflows. | Repository READMEs, Python packaging, GitHub Actions, installers, checksums, and maintenance documentation. |
+
+I distinguish a language used in a public implementation from one I am actively studying. This list describes the technologies present in my workflow; it does not claim equal expertise in every language or runtime.
+
+#### 22.2 — FLASH Windows Tools: Windows scripting and system configuration
+
+**Repository:** [flashhez777/windows-tools](https://github.com/flashhez777/windows-tools)
+
+This project is centered on Windows 10/11 configuration and automation. Its scripts combine Batch launchers, PowerShell engines, registry files, backup data, system checks, and restore paths.
+
+The technical work includes:
+
+- **Windows Update configuration:** separate enablement and restriction profiles, update source selection, Microsoft Update settings, policy values, and explicit restore procedures.
+- **Service and task management:** inspecting installed services, startup modes, service state, scheduled-task folders, and the difference between an operation Windows accepts and one it protects or reverses.
+- **Firewall and network configuration:** service-scoped outbound rules, adapter settings, DNS/DHCP-related administration, and read-back verification.
+- **Registry engineering:** capturing the original value, type, hive, and key-existence state before making a change, then restoring the recorded state rather than guessing defaults.
+- **Elevation and execution context:** administrator/UAC launchers, user-context operations, and careful handling of machine or protected settings. SYSTEM or TrustedInstaller-level operations are privileged boundaries, not substitutes for checking whether a change is appropriate.
+- **Recovery design:** snapshots, manifests, ownership checks, idempotent cleanup, rollback, meaningful exit codes, and logs that expose partial failures.
+- **Windows appearance:** FLASH Noir is a reversible, pitch-black Windows shell preset for Windows 10/11, using black and white rather than gray accent shades.
+- **Display and desktop utilities:** an experimental per-user 70% DPI registry override with restore support, plus utilities for sound-scheme and pointer-scheme cleanup. The 70% override is below Microsoft's documented supported custom system-scaling range and is a best-effort experiment, not a guaranteed Windows mode.
+- **Install and maintenance helpers:** dependency installers, package setup, configuration restoration, and checks for platform-specific behavior.
+
+The Windows Update enablement and shutdown profiles are separate configurations with different consequences. The restriction profile can suspend normal security-update delivery while active; it is not a harmless performance tweak.
+
+The repository also keeps the VAIN OEM Apply and Revert registry pair for a separately maintained AME Wizard .apbx package. Those registry files are retained for integration; the Windows Tools repository does not itself build or execute that .apbx package.
+
+#### 22.3 — Flash ComfyUI Latent &amp; Neural Rendering Nodes
+
+**Repository:** [flashhez777/comfyui-latent-nodes](https://github.com/flashhez777/comfyui-latent-nodes)
+
+This is Python code built around ComfyUI's node API and PyTorch tensor operations. Its core concern is making node behavior compatible with the host application's data contracts, tensor dimensions, metadata, device placement, and available runtime.
+
+The documented node work includes:
+
+- **Latent transforms:** scale, resize, target-resolution rescale, blend, masked blend, noise, RMS normalization, sharpening, and tensor statistics.
+- **Shape-aware processing:** image latents in [B,C,H,W], video latents in [B,C,T,H,W], batch alignment, mask alignment, VAE-aware scaling, and explicit handling of unsupported layouts.
+- **Typed data boundaries:** LATENT sockets remain typed as LATENT; generic connector nodes are intended for non-LATENT values rather than silently treating every input as the same structure.
+- **Neural-render preparation and composition:** optional depth, normals, albedo, motion vectors and region masks; restoring output dimensions; protecting unedited regions; and reintroducing source detail.
+- **Temporal and video processing:** temporal stabilization, video diffusion windows, motion-guided reconstruction, depth-discontinuity rejection, and scene-cut handling.
+- **Tiled processing:** chunk and tile sizing, overlap, merging, bounded-memory video paths, and avoiding unnecessary full-frame allocations where a streaming route is available.
+- **Runtime diagnostics:** model/device inspection, memory reporting, backend availability, optional-package inspection, and clear fallback decisions.
+- **Attention work:** PyTorch SDPA, SageAttention, Triton, FlashAttention and xFormers diagnostics; model-scoped patching; and fallback to the supported PyTorch path when optional acceleration is unavailable.
+- **Optional NVIDIA integration:** locally configured NGX/DLSS-related bridges, runtime preflight, neural-rendering experiments, and frame-interpolation workflows. These paths have hardware, driver, runtime, and user-supplied binary requirements; they are not universal GPU features.
+
+The automatic memory planner uses detected RAM/VRAM information to recommend tile, overlap, micro-batch, temporal-window, and visual-token budgets. The current documented 50% RAM/VRAM ceilings are **planning limits**, not OS-level memory locks, allocator reservations, or guarantees that an out-of-memory error cannot occur. Actual allocation and model offload remain the responsibility of ComfyUI and PyTorch.
+
+The MiniMax H3 work is model-specific. Its token/VRAM coordination, streamed QKV/MLP activation budgeting, and attention integration must follow H3's packed sequence and temporal geometry. It should not be generalized to unrelated image-diffusion models.
+
+#### 22.4 — Discord API Trace: Python application, API observatory, and network diagnostics
+
+**Repository:** [flashhez777/discord-api-trace](https://github.com/flashhez777/discord-api-trace)
+
+Discord API Trace is a cross-platform Python monitoring and diagnostics application with a desktop dashboard, interactive CLI, public API catalog, and optional web-facing PWA surface.
+
+Its code covers:
+
+- **Service telemetry:** local observations of Discord service health, Gateway availability, component status, latency, and incident history.
+- **REST and Gateway research:** stable and preview OpenAPI definitions, reusable schemas, documented Gateway events, intents, opcodes, and developer-documentation indexing.
+- **Bounded API observation:** the public API catalogue is metadata, not permission to execute every documented operation. The active probe surface is deliberately restricted to the documented parameter-free public Gateway observation described in the project's README.
+- **Network diagnostics:** DNS over UDP/TCP, DNS over TLS, DNS over HTTPS, DNS over QUIC and HTTP/3-based DNS; IPv4/IPv6 TCP and TLS; HTTP/1.1, HTTP/2 and HTTP/3; QUIC, WSS, STUN, ICMP, TCP fallback, route tracing, and Happy Eyeballs behavior.
+- **Observability:** structured JSON output, local history, HTTP request spans, correlation identifiers, Prometheus exposition, and remote multi-vantage measurements.
+- **Persistence and reliability:** local state, bounded data retention, merge-safe writes, cross-process locking, timeout handling, rate-limit interpretation, and versioned state migration.
+- **Delivery and testing:** Python virtual environments, platform-specific installers, CLI and desktop workflows, pytest, linting, and packaging checks.
+
+I am especially interested in the distinction between a documented API operation, a safe observation, a local network measurement, and an actual service-wide outage. They are different kinds of evidence and should not be conflated.
+
+#### 22.5 — BadgeMaxxer: Python, JavaScript, and cross-platform packaging
+
+**Repository:** [flashhez777/BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer)
+
+BadgeMaxxer is a project repository under this account for Discord activity and badge-related workflows. Its documented implementation spans more than one runtime:
+
+- Python terminal application and menu-driven workflows.
+- Python installation and account/session management components.
+- Separate game-time and catalog-processing helpers.
+- JavaScript/Node.js streaming and mobile-oriented components.
+- WebSocket and UDP-related watcher processes, with DAVE-related integration documented by the project.
+- OS-specific installers and launch behavior for Windows, Linux, macOS, and Android/Termux.
+- Dependency discovery, version checks, release pinning, SHA-256 verification, logs, and server-mode support.
+- Token-handling safeguards such as Windows DPAPI integration and Linux desktop keyring support where available.
+
+The project has important platform and account-policy caveats. Its own README explains the relevant requirements and account risks; readers should review that documentation before using it. Repository ownership does not imply that every upstream component or technique originated with me, and upstream credits and licences remain part of the project.
+
+#### 22.6 — Current development threads beyond the published project descriptions
+
+Some of my current work is still in development or troubleshooting and should not be presented as a completed public release:
+
+- **Discord Phoenix:** Python desktop-application setup and packaging work involving Qt Essentials, a dedicated Python environment, interpreter discovery, dependency checks, and PyInstaller distribution. The build/bootstrap path is being hardened; this profile does not claim a verified release.
+- **Flash Adaptive Power Framework:** Windows power-scheme engineering around a retained, customized **Balanced Power Plan**, safe duplication/activation/removal of generated schemes, build/signing tools, and Modern Standby constraints.
+- **Intel UHD ComfyUI work:** installer and runtime compatibility research for Intel graphics, including separating CUDA-specific dependency checks from checks appropriate to a non-CUDA device/backend. Support depends on the actual driver, PyTorch build, backend and model.
+- **VAIN script conversion:** Windows configuration and packaging work, with particular attention to keeping the OEM registry apply/revert pair separate from the external AME Wizard package boundary.
+- **Adapter and desktop automation:** DNS/DHCP configuration, interface selection, administrator elevation, network-adapter restart, sound-scheme cleanup, pointer-scheme cleanup, and reversible Windows appearance settings.
+- **Flash Media Player direction:** playback architecture, codecs, hardware acceleration, seeking/buffering, memory use, synchronization, responsive UI, and recovery from playback faults. This is an engineering direction, not a claim that every listed feature is already shipped.
+
+#### 22.7 — Tests, packaging, and release engineering
+
+I care about the entire path from source code to a usable artifact:
+
+- Python environment discovery, virtual environments, interpreter-version selection, and dependency verification.
+- Qt application dependencies and PyInstaller packaging.
+- Batch/PowerShell bootstrap scripts that capture native process output and exit codes instead of assuming that a command succeeded.
+- Version-pinned dependencies, checksums, release manifests, installer smoke tests, and clean failure messages.
+- Unit and contract tests with pytest or Python's unittest framework, plus static documentation and compatibility checks.
+- GitHub Actions workflows, repository metadata automation, and reproducible release steps.
+- Restore paths and uninstall behavior for Windows utilities that change machine or user configuration.
+
+A setup process is part of the product. It should fail with a useful diagnostic, preserve the user's environment where possible, and never report a successful installation merely because a child process was launched.
+
+#### 22.8 — Original work, forks, and technical references
+
+My GitHub account contains a mixture of original project work, maintained forks, upstream-derived repositories, SDK/reference material, and technical research mirrors. I do not treat every repository under the account as code written from scratch by me.
+
+The wider repository set includes areas such as:
+
+- Windows source and operating-system research references.
+- Driver, device, timer, and hardware-access projects.
+- Desktop composition and Windows customization.
+- Discord API documentation and open-source discovery.
+- NVIDIA DLSS and Image Scaling, NVIDIA Streamline, OptiScaler, AMD FidelityFX FSR2, Intel XeSS, and PhysX-related ecosystems.
+
+Each repository's own source history, licence, notices, README, and upstream attribution determine what is original, modified, mirrored, or simply held as a reference.
+
+</details>
+
+<p align="center"><img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/gothic-divider.svg" width="72%" alt="" /></p>
+
+<a id="research-and-learning-agenda"></a>
+<details>
+<summary><strong>23　/　RESEARCH &amp; LEARNING AGENDA</strong><br /><sub>What I investigate, what I am learning, and how I turn research into skills</sub></summary>
+
+### 23. Research and learning agenda
+
+My learning interests are broad, but I want them organized into named technical tracks. The aim is to move from curiosity to accurate understanding, then to a small implementation, experiment, or documented result.
+
+#### 23.1 — Windows internals and operating-system architecture
+
+I study how Windows works beneath the desktop interface:
+
+- Windows NT architecture, user mode and kernel mode, system calls, executive components, handles, security tokens, and synchronization.
+- Process/thread scheduling, dispatcher behavior, priorities, processor groups, affinity, CPU sets, hybrid-core scheduling, and context switching.
+- Interrupt requests, IRQL, ISR/DPC execution, timers, deferred work, interrupt moderation, and latency diagnosis.
+- Virtual memory, page tables, page faults, working sets, memory-mapped sections, kernel pools, and file caching.
+- I/O manager, IRPs, device objects, device stacks, WDM/KMDF/UMDF, Plug and Play, and driver interfaces.
+- ACPI, processor P-states and C-states, CPPC, PEP, PoFx, firmware interaction, core parking, and Windows power policy.
+- Windows servicing, update orchestration, security boundaries, elevation, service protection, Task Scheduler, and policy precedence.
+
+The tools and evidence I want to understand include ETW, Windows Performance Recorder/Analyzer, Event Viewer, performance counters, WinDbg, debugger symbols, WDK documentation, and controlled before/after tests. I distinguish documented interfaces from observed behavior and reverse-engineering hypotheses.
+
+#### 23.2 — Windows automation and reversible configuration
+
+A practical research area is the engineering of reliable Windows scripts:
+
+- How HKCU, HKLM, HKEY_USERS\\.DEFAULT and machine/user policy scopes differ.
+- UAC, administrator tokens, SYSTEM, TrustedInstaller, ACLs, ownership, and protected registry/service components.
+- State snapshots that preserve the original value, type, existence state, registry hive, service start mode, and scheduled-task state.
+- Safe apply/restore design, idempotency, ownership checks, rollback, native process exit-code handling, and accurate logs.
+- Windows Update and servicing behavior, firewall rules, networking adapters, DNS/DHCP, power schemes, audio, pointer schemes, DPI, shell appearance, and sign-in surfaces.
+
+The goal is not to force every system setting. It is to know the scope of a change, detect when Windows refuses it, preserve recovery options, and distinguish a successful write from a verified effect.
+
+#### 23.3 — CPU, GPU, memory, and platform engineering
+
+I continue studying heterogeneous computing and hardware-aware software:
+
+- x86-64 and ARM architecture, instruction sets, caches, memory hierarchy, scheduling, and performance counters.
+- Intel, AMD, NVIDIA, Qualcomm, and ARM ecosystems, including their different driver/runtime and software interfaces.
+- CPU/GPU/NPU and other accelerator roles, device discovery, driver stacks, firmware, power limits, thermals, and platform constraints.
+- VRAM/RAM accounting, allocator behavior, fragmentation, model residency, asynchronous offload, pinned memory, batching, tiling, and chunk size.
+- CUDA, ROCm, DirectML and other backend distinctions, including what a particular build and device actually support.
+- Latency, throughput, utilization, power, temperature, memory consumption, and stability as separate measurements.
+
+I do not assume that a GPU name proves that a specific framework, model, attention kernel, or proprietary runtime will work on that device.
+
+#### 23.4 — AI models, ComfyUI, and inference engineering
+
+My AI study links model behavior to the systems executing it:
+
+- Model families, architectures, tokenization, conditioning, VAE paths, sampling, attention, quantization, precision, and inference memory.
+- PyTorch tensor operations, device movement, batch semantics, masks, metadata preservation, tensor layouts, and numerical behavior.
+- ComfyUI node API contracts, custom-node registration, model patchers, runtime compatibility, and integration testing against the host application's real interfaces.
+- FlashAttention, PyTorch SDPA, SageAttention, Triton, xFormers, and how to verify whether an optional backend is installed, loadable, and actually active.
+- Video diffusion, temporal windows, motion vectors, depth guidance, temporal consistency, frame interpolation, and streaming output.
+- Model-specific execution paths such as MiniMax H3, including token geometry, attention memory, chunking, and activation budgets.
+
+A central design principle is to retain a valid portable path when an optional accelerator is unavailable, rather than silently forcing an incompatible backend.
+
+#### 23.5 — Neural rendering, image quality, and graphics technology
+
+I research the connection between neural image processing and real-time graphics:
+
+- NVIDIA DLSS, DLSS Frame Generation, DLSS Neural Rendering/NGX, NVIDIA Image Scaling, and Streamline.
+- AMD FidelityFX Super Resolution and frame-generation-related technologies.
+- Intel XeSS and other vendor-specific upscaling ecosystems.
+- Super-resolution, reconstruction, motion estimation, depth guidance, temporal history, anti-ghosting, detail recovery, and frame interpolation.
+- GPU capability checks, SDK/runtime compatibility, DLL loading, x64 interfaces, and the separation between a documented API and an experimental bridge.
+- Rendering pipelines, game engines, physics, image/video codecs, and media playback.
+
+These areas include both practical integration and technical study. An experimental wrapper, SDK mirror, or model node should not be presented as proof of official vendor certification or universal hardware support.
+
+#### 23.6 — Networking, APIs, and distributed diagnostics
+
+I study the complete path between an application and a remote service:
+
+- DNS over UDP/TCP, DNS over TLS, DNS over HTTPS, DNS over QUIC, and HTTP/3-based DNS.
+- IPv4/IPv6, TCP connection behavior, TLS handshakes, certificate validation, HTTP/1.1, HTTP/2, HTTP/3, QUIC, WebSockets, and STUN.
+- Discord REST and Gateway documentation, stable versus preview OpenAPI surfaces, schemas, rate limits, retries, status feeds, and API change tracking.
+- Service monitoring, local versus remote vantage points, latency distributions, route tracing, Prometheus metrics, structured telemetry, event history, and local state consistency.
+
+I want diagnostics to label the transport used and report exactly what was measured. A TCP connection test is not ICMP ping; a local observation is not a global outage; an OpenAPI definition is not permission to execute an operation.
+
+#### 23.7 — AI agents, developer tools, and memory systems
+
+I also study the broader AI engineering ecosystem:
+
+- Modern AI model families and variants, coding agents, agent frameworks, tool-use patterns, orchestration, and evaluation.
+- MCP servers, APIs, SDKs, command-line integration, local tools, permissions, and human approval gates.
+- Context engineering, retrieval, knowledge graphs, memory persistence, memory evaluation, provenance, source tracking, privacy, and reliable recall.
+- Agentic coding workflows, repository inspection, task decomposition, patch review, build/test automation, and reproducible evidence.
+- Model comparison, benchmarks, prompt/conditioning strategies, and the limits of claims based on vendor descriptions alone.
+
+My aim is to make AI-assisted work more continuous and verifiable without assuming that two providers share private context, memory, model weights, or tool permissions.
+
+#### 23.8 — Visual design, drawing, history, and speculative subjects
+
+My interests also include the visual and historical side of technology:
+
+- UI composition, typography, design systems, monochrome/Gothic visual language, icons, SVG, layout, and documentation design.
+- Graphite drawing, line, value, proportion, material rendering, lighting, reflections, texture, and image-composition analysis.
+- Photorealistic image-generation workflows: model choice, prompting, conditioning, anatomy and proportions, lighting, materials, resolution, upscaling, and artifact evaluation.
+- The history of computing, operating systems, programming languages, industrial design, graphics, art, and major technology transitions.
+- World history, places, environments, and the relationship between technology and visual culture.
+- Speculative or fictional science and alien-technology concepts, kept clearly separate from established scientific evidence.
+
+#### 23.9 — How I learn
+
+I prefer an evidence-led study cycle:
+
+1. Select one bounded primary practical skill or technical question.
+2. Start with current primary documentation, specifications, original source, and release history.
+3. Build a small reproducible exercise, test, or implementation.
+4. Record the exact versions, environment, commands, results, limitations, and source references.
+5. Correct the understanding when new evidence contradicts an earlier assumption.
+6. Retain the useful lesson and select a distinct next skill for a later cycle.
+
+The goal is not to collect an endless list of technologies. It is to steadily convert research into demonstrated engineering ability.
+
+</details>
+
+<p align="center"><img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/gothic-divider.svg" width="72%" alt="" /></p>
+
+<a id="claude-and-ai-collaboration"></a>
+<details>
+<summary><strong>24　/　CLAUDE, ANTHROPIC &amp; AI COLLABORATION</strong><br /><sub>The AI engineering partnership, roles, boundaries, and tools in the FLASH workflow</sub></summary>
+
+### 24. Claude, Anthropic, and AI collaboration
+
+AI assistants are part of the way I research, plan, develop, debug, review, and document software. I treat them as technical tools and collaborators—not replacements for the developer who owns the project and verifies the result.
+
+<table>
+  <tr>
+    <td align="center" width="128" valign="middle" bgcolor="#FAF9F5">
+      <a href="https://www.anthropic.com">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Anthropic_logo.svg" width="104" alt="Anthropic company wordmark" />
+      </a>
+    </td>
+    <td valign="middle">
+      <sub>COMPANY / AI RESEARCH</sub>
+      <h3><a href="https://www.anthropic.com">ANTHROPIC</a></h3>
+      Anthropic is the company behind Claude. The company mark and Claude's product mark are separate identities.
+    </td>
+    <td align="center" width="92" valign="middle" bgcolor="#FAF9F5">
+      <a href="https://claude.ai">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Claude_AI_symbol.svg" width="62" height="62" alt="Claude product symbol" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+#### 24.1 — Claude: the Anthropic AI assistant
+
+**Claude** is an AI assistant developed by Anthropic. In the FLASH engineering workflow, Claude is documented as a separate AI collaborator that can be used for technical research, codebase analysis, software design, implementation assistance, debugging, review, and documentation.
+
+The kinds of work I want an assistant such as Claude to help with include:
+
+- **Codebase understanding:** map modules, entry points, dependencies, data flow, build scripts, and project boundaries before making changes.
+- **Software architecture:** compare implementation approaches, define interfaces, identify failure modes, and keep designs proportional to the actual requirements.
+- **Programming assistance:** draft or revise Python, PowerShell, Batch, JavaScript/Node.js, C#/.NET, configuration, tests, and documentation when the task and connected context support it.
+- **Debugging:** read complete error output, trace the responsible component, identify root causes, and produce regression checks instead of hiding warnings.
+- **Windows engineering:** reason about registry scope, services, tasks, permissions, drivers, power policy, environment setup, installers, and rollback.
+- **AI and GPU engineering:** review tensor shapes, ComfyUI node contracts, PyTorch operations, optional acceleration paths, VRAM/RAM estimates, tiling, chunking, and model compatibility.
+- **Networking and API research:** compare primary API documentation, OpenAPI schemas, protocol behavior, status feeds, and reproducible network measurements.
+- **Technical writing:** maintain clear project READMEs, architecture notes, installation instructions, changelogs, test records, and release documentation.
+- **Long-running project continuity:** use explicitly provided repositories, project notes, and connected tools to reconstruct the decisions and verified state that are relevant to the current task.
+
+Claude's outputs still need review. A generated patch is not a verified build; a static code explanation is not a runtime test; and an installation command is not evidence that the program works on the target hardware.
+
+#### 24.2 — Claude Code and agentic development
+
+I am also interested in agentic coding workflows such as **Claude Code**, including terminal-based repository exploration and multi-step software tasks. My account includes a [Claude Code repository](https://github.com/flashhez777/claude-code) in the wider tool/reference ecosystem.
+
+The engineering topics I want to understand include:
+
+- How an agent reads and navigates a repository.
+- How it builds a plan from an issue or feature request.
+- How tool permissions and user approval affect its actions.
+- How it edits multiple files while preserving existing architecture.
+- How it runs tests, interprets failures, and reviews its own patch.
+- How it handles Git status, branches, commits, and release workflows.
+- How project instructions, context files, and memory notes affect repeated work.
+- How to measure agent quality through correctness, reproducibility, regression rate, and human review.
+
+I want automation to be useful and auditable. Agentic execution must be bounded by explicit permissions, project scope, and verification.
+
+#### 24.3 — The human developer remains the project owner
+
+The owner of the FLASH projects is **FLASH / flashhez777**. I decide what should be built, which requirements matter, what trade-offs are acceptable, and whether a change is ready to publish.
+
+An AI assistant can propose, research, write, inspect, test, or help maintain a project when the relevant tools and permissions are available. It must not claim access to repositories, private files, devices, accounts, or conversations that were not actually provided or connected.
+
+The expected workflow is:
+
+**FLASH defines the goal → the assistant investigates → we agree on the implementation → code is changed → tests and real behavior are checked → FLASH accepts and maintains the result.**
+
+The final authority is the source code, actual test output, supported runtime behavior, and the developer's review—not an assistant's confidence.
+
+#### 24.4 — Claude and ChatGPT are different assistants
+
+Claude and ChatGPT must be identified accurately:
+
+| Assistant | Provider | Identity in this profile |
+|---|---|---|
+| **Claude** | Anthropic | A separate AI assistant and coding/research tool, represented with Claude's product mark and Anthropic's company wordmark above. |
+| **ChatGPT** | OpenAI | A separate AI assistant from a different provider. The ChatGPT assistant used to make this particular README revision is not Claude. |
+
+The distinction matters. These products do not automatically share private conversation history, model weights, context windows, memory, or tool permissions. Access depends on the specific account, application, files, connectors, and authorization available in a given session.
+
+For accuracy: this README update is being performed through **ChatGPT by OpenAI**, not through a Claude session. The Claude section describes Claude as a distinct AI collaborator in the development workflow; it does not claim that Claude made this commit or that ChatGPT is an Anthropic model.
+
+#### 24.5 — What a good AI engineering partner should be
+
+I want an assistant to be:
+
+- **Technically exact:** distinguish documented behavior, observed results, hypotheses, and unknowns.
+- **Project-aware:** inspect the actual source and preserve established constraints.
+- **Complete when asked:** deliver the full requested file or implementation, not a disconnected fragment.
+- **Careful with system changes:** understand permissions, scope, user impact, backups, and recovery.
+- **Test-oriented:** run available checks and report what was actually executed.
+- **Current:** verify changing APIs, dependencies, runtimes, hardware support, and official documentation.
+- **Transparent:** state tool and environment limitations rather than inventing actions or results.
+- **Consistent:** retain durable project decisions and corrections in documentation that can be inspected later.
+- **Collaborative:** explain trade-offs, respond to corrections, and help improve the project without taking ownership away from its developer.
+
+The purpose of AI collaboration is to make my engineering work more capable, better researched, easier to maintain, and more reliable—not to replace authorship or responsibility.
+
+#### 24.6 — Logo attribution and affiliation
+
+The Anthropic company wordmark and Claude product symbol are shown separately for identification. The images link to their Wikimedia Commons source pages: [Anthropic logo](https://commons.wikimedia.org/wiki/File:Anthropic_logo.svg) and [Claude symbol](https://commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg). The Claude symbol source is marked CC0 on Wikimedia Commons.
+
+Anthropic, Claude, and their marks belong to their respective owner. Their appearance here is descriptive and does **not** imply sponsorship, endorsement, employment, partnership, or official affiliation with Anthropic. See [Anthropic's trademark guidelines](https://assets.claude.com/f7874b435aabdaee5f836e888b4439b9b56a934b.pdf).
 
 </details>
 
