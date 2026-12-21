@@ -1,87 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="banner-title banner-desc">
-  <title id="banner-title">FLASH — Systems, Software and Visual Computing</title>
-  <desc id="banner-desc">A modern midnight-navy developer banner with cyan, periwinkle, violet and lavender accents, fine grid lines and an abstract systems diagram.</desc>
+  <title id="banner-title">FLASH — Gothic Systems and Software</title>
+  <desc id="banner-desc">A dark Gothic developer banner in pitch black, charcoal, graphite, silver and white, with a moonlit cathedral arch, fine ornamental geometry and monochrome typography.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#080D1B"/>
-      <stop offset=".56" stop-color="#11162D"/>
-      <stop offset="1" stop-color="#20143A"/>
+      <stop offset="0" stop-color="#030303"/>
+      <stop offset=".58" stop-color="#0B0B0B"/>
+      <stop offset="1" stop-color="#191919"/>
     </linearGradient>
-    <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#6EE7F9"/>
-      <stop offset=".48" stop-color="#8B9BFF"/>
-      <stop offset="1" stop-color="#D18CFF"/>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#707070"/>
+      <stop offset=".48" stop-color="#F2F2F2"/>
+      <stop offset="1" stop-color="#777777"/>
     </linearGradient>
-    <radialGradient id="violetGlow" cx="83%" cy="35%" r="66%">
-      <stop offset="0" stop-color="#7355D8" stop-opacity=".34"/>
-      <stop offset="1" stop-color="#7355D8" stop-opacity="0"/>
+    <radialGradient id="moonGlow" cx="78%" cy="28%" r="46%">
+      <stop offset="0" stop-color="#D8D8D8" stop-opacity=".20"/>
+      <stop offset=".42" stop-color="#8A8A8A" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#050505" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="cyanGlow" cx="9%" cy="100%" r="58%">
-      <stop offset="0" stop-color="#6EE7F9" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#6EE7F9" stop-opacity="0"/>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset=".55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".64"/>
     </radialGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#6EE7F9" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#8B9BFF" stop-opacity=".78"/>
-      <stop offset="1" stop-color="#D18CFF" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#C6D0F7" stroke-opacity=".065" stroke-width="1"/>
+    <pattern id="stoneGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#D0D0D0" stroke-opacity=".035" stroke-width="1"/>
     </pattern>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
   </defs>
 
-  <rect width="1600" height="460" rx="30" fill="url(#background)"/>
-  <rect width="1600" height="460" rx="30" fill="url(#violetGlow)"/>
-  <rect width="1600" height="460" rx="30" fill="url(#cyanGlow)"/>
-  <rect width="1600" height="460" rx="30" fill="url(#grid)"/>
+  <rect width="1600" height="460" rx="26" fill="url(#background)"/>
+  <rect width="1600" height="460" rx="26" fill="url(#moonGlow)"/>
+  <rect width="1600" height="460" rx="26" fill="url(#stoneGrid)"/>
 
-  <g fill="none" stroke="url(#spectrum)" opacity=".34">
-    <circle cx="1285" cy="222" r="118" stroke-width="1.5"/>
-    <circle cx="1285" cy="222" r="160" stroke-width="1"/>
-    <circle cx="1285" cy="222" r="205" stroke-width="1" stroke-dasharray="3 11"/>
-    <path d="M1060 70C1150 115 1180 24 1308 40S1512 137 1570 88" stroke-width="1.5"/>
-    <path d="M1010 366C1120 275 1130 165 1285 160S1498 266 1584 210" stroke-width="1.2"/>
-    <path d="M1155 0C1215 116 1300 324 1465 460" stroke-width="1"/>
+  <g fill="none" stroke="#888888" stroke-opacity=".42">
+    <rect x="18" y="18" width="1564" height="424" rx="18" stroke-width="1"/>
+    <path d="M44 76V44H76M1524 44H1556V76M44 384V416H76M1524 416H1556V384" stroke="#C8C8C8" stroke-opacity=".64" stroke-width="1.5"/>
+    <path d="M78 370H890" stroke="url(#silver)" stroke-width="1.4" stroke-opacity=".75"/>
   </g>
 
-  <g fill="#6EE7F9">
-    <circle cx="1128" cy="104" r="3" opacity=".8"/>
-    <circle cx="1408" cy="88" r="4" opacity=".78"/>
-    <circle cx="1340" cy="360" r="3" opacity=".72"/>
-    <circle cx="1530" cy="292" r="2.5" opacity=".8"/>
+  <!-- Moonlit Gothic lancet arches -->
+  <g fill="none" stroke="url(#silver)" stroke-linecap="round">
+    <path d="M1040 390V235Q1040 177 1188 77Q1336 177 1336 235V390" stroke-width="2.2" stroke-opacity=".62"/>
+    <path d="M1080 390V244Q1080 202 1188 128Q1296 202 1296 244V390" stroke-width="1.4" stroke-opacity=".44"/>
+    <path d="M1130 390V259Q1130 229 1188 189Q1246 229 1246 259V390" stroke-width="1.2" stroke-opacity=".36"/>
+    <path d="M1188 76V48M1175 62H1201M1188 48L1180 58M1188 48L1196 58" stroke-width="1.5" stroke-opacity=".72"/>
+    <path d="M1040 235H1336M1080 244H1296" stroke-width="1" stroke-opacity=".20"/>
   </g>
 
-  <g>
-    <rect x="1018" y="106" width="378" height="222" rx="18" fill="#080D1B" fill-opacity=".54" stroke="#8B9BFF" stroke-opacity=".3"/>
-    <path d="M1018 148H1396" stroke="#8B9BFF" stroke-opacity=".28"/>
-    <circle cx="1044" cy="127" r="4" fill="#D18CFF" fill-opacity=".8"/>
-    <circle cx="1061" cy="127" r="4" fill="#8B9BFF" fill-opacity=".8"/>
-    <circle cx="1078" cy="127" r="4" fill="#6EE7F9" fill-opacity=".8"/>
-    <g fill="none" stroke-linecap="round" stroke-width="3">
-      <path d="M1050 184H1120" stroke="#6EE7F9" stroke-opacity=".9"/>
-      <path d="M1138 184H1210" stroke="#8B9BFF" stroke-opacity=".8"/>
-      <path d="M1228 184H1310" stroke="#D18CFF" stroke-opacity=".75"/>
-      <path d="M1070 218H1165" stroke="#8B9BFF" stroke-opacity=".6"/>
-      <path d="M1184 218H1280" stroke="#6EE7F9" stroke-opacity=".7"/>
-      <path d="M1050 252H1110" stroke="#D18CFF" stroke-opacity=".7"/>
-      <path d="M1128 252H1268" stroke="#8B9BFF" stroke-opacity=".52"/>
-      <path d="M1288 252H1358" stroke="#6EE7F9" stroke-opacity=".76"/>
-    </g>
-    <g fill="#C6D0F7" fill-opacity=".82" font-family="Consolas,monospace" font-size="12">
-      <text x="1050" y="292">KERNEL</text>
-      <text x="1160" y="292">GPU</text>
-      <text x="1238" y="292">AI / MEDIA</text>
-    </g>
+  <circle cx="1408" cy="126" r="52" fill="#D9D9D9" opacity=".12" filter="url(#softGlow)"/>
+  <circle cx="1408" cy="126" r="39" fill="none" stroke="#D8D8D8" stroke-width="1.4" stroke-opacity=".62"/>
+  <path d="M1421 91A39 39 0 1 0 1443 151A34 34 0 0 1 1421 91Z" fill="#E8E8E8" fill-opacity=".72"/>
+  <g fill="none" stroke="#B8B8B8" stroke-opacity=".34">
+    <circle cx="1408" cy="126" r="65" stroke-dasharray="1 9"/>
+    <path d="M1408 47V34M1408 218V205M1329 126H1316M1500 126H1487"/>
   </g>
 
-  <path d="M78 350H880" stroke="url(#beam)" stroke-width="2"/>
-  <path d="M78 359H520" stroke="#8B9BFF" stroke-opacity=".24" stroke-width="1"/>
-
-  <g font-family="Inter,Segoe UI,Arial,sans-serif">
-    <text x="82" y="108" fill="#9DAAF3" font-size="16" font-weight="700" letter-spacing="5">INDEPENDENT DEVELOPER PROFILE</text>
-    <text x="72" y="236" fill="#F3F5FF" font-size="122" font-weight="800" letter-spacing="-6">FLASH</text>
-    <text x="84" y="288" fill="#C6D0F7" font-size="22" font-weight="600" letter-spacing="2">SYSTEMS  /  SOFTWARE  /  VISUAL COMPUTING</text>
-    <text x="84" y="405" fill="#A9B5D8" font-size="15" font-weight="700" letter-spacing="3">BUILD  ·  INSPECT  ·  MEASURE  ·  REFINE</text>
-    <text x="1518" y="405" fill="#A9B5D8" font-size="14" font-weight="600" text-anchor="end" letter-spacing="2">FLASHHEZ777</text>
+  <!-- Distant cathedral silhouette -->
+  <g fill="#050505" stroke="#6F6F6F" stroke-opacity=".30" stroke-width="1">
+    <path d="M1000 390V340H1021V321L1037 340V390Z"/>
+    <path d="M1339 390V326H1360V299L1378 326V390Z"/>
+    <path d="M1382 390V346H1402V325L1418 346V390Z"/>
+    <path d="M1454 390V319H1477V290L1495 319V390Z"/>
+    <path d="M1510 390V348H1528V330L1544 348V390Z"/>
   </g>
+  <g fill="none" stroke="#A0A0A0" stroke-opacity=".38">
+    <path d="M1037 321V306M1029 313H1045M1378 299V282M1369 290H1387M1495 290V270M1485 280H1505"/>
+  </g>
+
+  <!-- Small nocturnal silhouettes -->
+  <g fill="#D0D0D0" fill-opacity=".60">
+    <path d="M1490 96C1478 85 1469 86 1462 94C1473 92 1479 101 1482 108C1487 102 1494 102 1499 108C1503 100 1510 92 1521 94C1513 85 1503 85 1490 96Z"/>
+    <path d="M960 166C952 159 946 160 941 165C948 164 953 170 955 175C958 171 963 171 966 175C969 169 974 164 981 165C976 159 969 159 960 166Z" opacity=".36"/>
+  </g>
+
+  <g font-family="Georgia,'Times New Roman',serif">
+    <text x="92" y="112" fill="#AFAFAF" font-size="16" font-weight="700" letter-spacing="5">INDEPENDENT DEVELOPER</text>
+    <text x="78" y="260" fill="#F2F2F2" font-size="126" font-weight="700" letter-spacing="4">FLASH</text>
+    <text x="94" y="314" fill="#C5C5C5" font-family="Georgia,'Times New Roman',serif" font-size="21" letter-spacing="3">SYSTEMS  ·  SOFTWARE  ·  VISUAL COMPUTING</text>
+    <text x="94" y="414" fill="#858585" font-family="Consolas,monospace" font-size="13" font-weight="700" letter-spacing="4">BUILD  /  INSPECT  /  MEASURE  /  REFINE</text>
+    <text x="1514" y="414" fill="#858585" font-family="Consolas,monospace" font-size="12" text-anchor="end" letter-spacing="3">FLASHHEZ777</text>
+  </g>
+
+  <path d="M78 348H890" stroke="url(#silver)" stroke-width="1.6" stroke-opacity=".66"/>
+  <path d="M78 356H540" stroke="#777777" stroke-width="1" stroke-opacity=".32"/>
+  <rect width="1600" height="460" rx="26" fill="url(#vignette)"/>
 </svg>
