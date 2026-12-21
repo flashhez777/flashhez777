@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Windows</title>
+  <desc id="desc">Four periwinkle panes forming the Windows logo.</desc>
+  <g fill="#8B9BFF">
+    <path d="M5 11.5 29 8v22H5z"/>
+    <path d="M33 7.4 59 3.5V30H33z"/>
+    <path d="M5 34h24v22L5 52.5z"/>
+    <path d="M33 34h26v26.5L33 56.7z"/>
+  </g>
+</svg>
