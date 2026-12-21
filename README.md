@@ -1,80 +1,108 @@
 <div align="center">
 
-  <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="124" height="124" alt="FLASH GitHub profile picture" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/profile-banner.svg" width="100%" alt="FLASH — Systems, Software and Visual Computing" />
 
-  <h1>FLASH <sup><sub>@flashhez777</sub></sup></h1>
+  <br />
 
-  <p><strong>Software Development · Windows Engineering · Systems Research · AI &amp; Graphics</strong></p>
-  <p><em>Building practical software. Studying systems deeply. Measuring performance. Improving continuously.</em></p>
+  <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="104" height="104" alt="FLASH GitHub profile picture" />
+
+  <h2>FLASH <sup><sub>@flashhez777</sub></sup></h2>
+  <p><strong>Software Engineering · Windows Internals · Performance · AI &amp; Visual Computing</strong></p>
+  <p><em>Understand the system. Build the solution. Measure the result. Keep improving.</em></p>
 
   <p>
     <a href="https://github.com/flashhez777">
-      <img src="https://img.shields.io/badge/GitHub-flashhez777-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: flashhez777" />
+      <img src="https://img.shields.io/badge/GitHub-View%20profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" />
     </a>
-    <a href="https://github.com/flashhez777/windows-tools">
-      <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=for-the-badge&logo=github&label=Windows%20Tools&color=0078D4" alt="Windows Tools stars" />
-    </a>
-    <a href="https://github.com/flashhez777/comfyui-latent-nodes">
-      <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=for-the-badge&logo=github&label=ComfyUI%20Nodes&color=8A2BE2" alt="ComfyUI nodes stars" />
+    <a href="https://github.dev/flashhez777/flashhez777">
+      <img src="https://img.shields.io/badge/OPEN%20IN-github.dev-238636?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Open this repository in github.dev" />
     </a>
     <a href="https://discord.gg/DTEBqvv9fb">
-      <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=BadgeMaxxer%20Inc.&color=5865F2" alt="Join BadgeMaxxer Inc. on Discord" />
+      <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=BadgeMaxxer%20Inc.&color=5865F2" alt="BadgeMaxxer Discord community" />
     </a>
   </p>
 
   <p>
-    <a href="#featured-public-projects">Featured projects</a> ·
-    <a href="#engineering-focus">Engineering focus</a> ·
-    <a href="#badgemaxxer-community-contributors">Contributors</a>
+    <a href="#featured-public-projects">PROJECTS</a> &nbsp;·&nbsp;
+    <a href="#engineering-focus">ENGINEERING</a> &nbsp;·&nbsp;
+    <a href="#technology-stack">TECH STACK</a> &nbsp;·&nbsp;
+    <a href="#badgemaxxer-community-contributors">CONTRIBUTORS</a>
   </p>
+
+  <sub>Independent developer profile · Public projects · Research-led engineering</sub>
 
 </div>
 
 ---
 
-I build under the **FLASH / flashhez777** identity. I am a project-driven developer and technology enthusiast with a strong interest in the way software, operating systems, hardware, networks, graphics, and artificial intelligence fit together.
+I build under the **FLASH / flashhez777** identity. I am a project-driven developer focused on practical software, Windows engineering, systems research, hardware-aware performance, and AI-powered visual workflows.
 
-I enjoy more than writing code that makes a screen change or a command complete. I want to understand what happens underneath: which API is called, which process owns the work, how memory is allocated, what the operating system permits, how the CPU and GPU execute the workload, how data moves through a network, and what happens when something fails.
+I enjoy understanding technology beyond its visible interface: how operating systems schedule work, how applications manage memory, how APIs and network protocols behave, how CPUs and GPUs execute workloads, and why software fails under real-world conditions. My approach combines hands-on development with source-level investigation, careful experimentation, and iterative refinement.
 
-My approach is hands-on, curious, ambitious, and iterative. I like starting with a clear outcome, building a practical implementation, testing it, finding what can be improved, and continuing until the result is substantially closer to the intended goal. I want software to be useful on real machines, not merely impressive in a description.
-
-This README is an evolving developer profile and a personal engineering overview. It brings together my interests, working style, public projects, technical direction, and approach to AI-assisted development. It distinguishes demonstrated repository work from subjects I am still researching and goals I intend to pursue.
+I work across application development, automation, Windows configuration, ComfyUI extensions, networking diagnostics, and technical research. Some areas represent shipped public projects; others are ongoing study and development goals. I distinguish implemented features from planned work and topics I am still learning.
 
 <a id="featured-public-projects"></a>
 ## Featured public projects
 
 <table>
   <tr>
-    <td width="76" align="center" valign="top">🪟</td>
-    <td valign="top">
-      <a href="https://github.com/flashhez777/windows-tools"><b>FLASH Windows Tools</b></a> · Windows 10 / Windows 11<br>
-      Windows configuration and maintenance utilities, operational profiles, backups, recovery helpers, and documentation.<br>
-      <a href="https://github.com/flashhez777/windows-tools"><img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&logo=github" alt="Windows Tools stars"></a>
+    <td width="76" align="center" valign="middle">
+      <img src="https://cdn.simpleicons.org/microsoftwindows/0078D4" width="46" height="46" alt="Windows" />
+    </td>
+    <td valign="middle">
+      <strong><a href="https://github.com/flashhez777/windows-tools">FLASH Windows Tools</a></strong> <sub> / WINDOWS</sub><br>
+      Practical Windows configuration, maintenance profiles, diagnostics, backup, and recovery tooling.<br>
+      <sub>
+        <img src="https://img.shields.io/badge/Windows-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Windows" />
+        <img src="https://img.shields.io/github/languages/top/flashhez777/windows-tools?style=flat-square&color=0078D4" alt="Primary language" />
+        <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&logo=github" alt="Stars" />
+        <a href="https://github.com/flashhez777/windows-tools">Source ↗</a>
+      </sub>
     </td>
   </tr>
   <tr>
-    <td align="center" valign="top">🧠</td>
-    <td valign="top">
-      <a href="https://github.com/flashhez777/comfyui-latent-nodes"><b>Flash ComfyUI Latent Nodes</b></a> · Python / PyTorch / ComfyUI<br>
-      Custom workflow nodes for latent operations, image and video processing, tensor-aware transformations, tiling, and GPU-conscious inference.<br>
-      <a href="https://github.com/flashhez777/comfyui-latent-nodes"><img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&logo=github" alt="ComfyUI Latent Nodes stars"></a>
+    <td align="center" valign="middle">
+      <img src="https://cdn.simpleicons.org/pytorch/EE4C2C" width="46" height="46" alt="PyTorch" />
+    </td>
+    <td valign="middle">
+      <strong><a href="https://github.com/flashhez777/comfyui-latent-nodes">Flash ComfyUI Latent Nodes</a></strong> <sub> / AI &amp; VISUAL COMPUTING</sub><br>
+      Custom nodes for latent operations, image/video processing, tensor-aware transformations, tiling, and GPU-conscious inference.<br>
+      <sub>
+        <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+        <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
+        <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&logo=github" alt="Stars" />
+        <a href="https://github.com/flashhez777/comfyui-latent-nodes">Source ↗</a>
+      </sub>
     </td>
   </tr>
   <tr>
-    <td align="center" valign="top">🌐</td>
-    <td valign="top">
-      <a href="https://github.com/flashhez777/discord-api-trace"><b>Discord API Trace</b></a> · Networking / Observability<br>
-      Service telemetry, DNS and TLS checks, HTTP and WebSocket diagnostics, latency observations, and public API-change tracking.<br>
-      <a href="https://github.com/flashhez777/discord-api-trace"><img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&logo=github" alt="Discord API Trace stars"></a>
+    <td align="center" valign="middle">
+      <img src="https://cdn.simpleicons.org/wireshark/1679A7" width="46" height="46" alt="Network diagnostics" />
+    </td>
+    <td valign="middle">
+      <strong><a href="https://github.com/flashhez777/discord-api-trace">Discord API Trace</a></strong> <sub> / NETWORKING &amp; OBSERVABILITY</sub><br>
+      Service telemetry, DNS/TLS checks, HTTP and WebSocket diagnostics, latency observations, and public API-change tracking.<br>
+      <sub>
+        <img src="https://img.shields.io/badge/Networking-1679A7?style=flat-square&logo=wireshark&logoColor=white" alt="Networking" />
+        <img src="https://img.shields.io/github/languages/top/flashhez777/discord-api-trace?style=flat-square&color=1679A7" alt="Primary language" />
+        <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&logo=github" alt="Stars" />
+        <a href="https://github.com/flashhez777/discord-api-trace">Source ↗</a>
+      </sub>
     </td>
   </tr>
   <tr>
-    <td align="center" valign="top">💬</td>
-    <td valign="top">
-      <a href="https://github.com/flashhez777/BadgeMaxxer"><b>BadgeMaxxer</b></a> · Python / Discord tooling<br>
-      A terminal-oriented project with cross-platform installation guidance and companion activity workflows. Read its current disclaimer and account-risk notes before use.<br>
-      <a href="https://github.com/flashhez777/BadgeMaxxer"><img src="https://img.shields.io/github/stars/flashhez777/BadgeMaxxer?style=flat-square&logo=github" alt="BadgeMaxxer stars"></a>
-      · <a href="https://discord.gg/DTEBqvv9fb">BadgeMaxxer Inc. Discord community</a>
+    <td align="center" valign="middle">
+      <img src="https://cdn.simpleicons.org/discord/5865F2" width="46" height="46" alt="Discord" />
+    </td>
+    <td valign="middle">
+      <strong><a href="https://github.com/flashhez777/BadgeMaxxer">BadgeMaxxer</a></strong> <sub> / PYTHON &amp; DISCORD TOOLING</sub><br>
+      Terminal-oriented project with cross-platform installation guidance and companion activity workflows. Review its disclaimer and account-risk notes before use.<br>
+      <sub>
+        <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+        <img src="https://img.shields.io/github/stars/flashhez777/BadgeMaxxer?style=flat-square&logo=github" alt="Stars" />
+        <a href="https://discord.gg/DTEBqvv9fb">Community ↗</a>
+        <a href="https://github.com/flashhez777/BadgeMaxxer">Source ↗</a>
+      </sub>
     </td>
   </tr>
 </table>
@@ -93,7 +121,38 @@ This README is an evolving developer profile and a personal engineering overview
 
 ---
 
+<a id="technology-stack"></a>
+## Technology stack & ecosystem
+
+The badges below represent technologies I work with, integrate, or actively study. They are not intended as a claim of equal expertise across every tool.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/C%23-68217A?style=for-the-badge&logo=csharp&logoColor=white" alt="C sharp" />
+  <img src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET" />
+  <img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell" />
+  <img src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/ComfyUI-20232A?style=for-the-badge&logo=github&logoColor=white" alt="ComfyUI" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
+</p>
+
+<p align="center">
+  <a href="https://github.dev/flashhez777/flashhez777"><strong>✦ Open this profile repository in github.dev</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/flashhez777/flashhez777">View on GitHub</a>
+</p>
+
+---
+
 ## Contents
+
+- [Featured public projects](#featured-public-projects)
+- [Engineering focus](#engineering-focus)
+- [Technology stack & ecosystem](#technology-stack)
+- [BadgeMaxxer community & contributors](#badgemaxxer-community-contributors)
+- [Detailed developer profile](#1-who-i-am-as-a-developer)
 
 - [1. Who I am as a developer](#1-who-i-am-as-a-developer)
 - [2. My developer personality and working style](#2-my-developer-personality-and-working-style)
@@ -115,7 +174,7 @@ This README is an evolving developer profile and a personal engineering overview
 - [18. Collaboration and communication](#18-collaboration-and-communication)
 - [19. Long-term developer direction](#19-long-term-developer-direction)
 - [20. My engineering principles](#20-my-engineering-principles)
-- [21. Find my work](#21-find-my-work)
+- [21. Live profile, public projects, and research journal](#21-live-profile-public-projects-and-research-journal)
 
 ---
 
