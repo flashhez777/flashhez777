@@ -6,19 +6,19 @@
 
   <img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="96" height="96" alt="FLASH GitHub profile picture" />
 
-  <h2>FLASH <sup><sub>@flashhez777</sub></sup></h2>
+  <h2>† FLASH † <sup><sub>@flashhez777</sub></sup></h2>
   <p><strong>SOFTWARE ENGINEERING &nbsp;·&nbsp; WINDOWS INTERNALS &nbsp;·&nbsp; AI &amp; VISUAL COMPUTING</strong></p>
   <p><em>Understand the system. Build the solution. Measure the result. Keep improving.</em></p>
 
   <p>
     <a href="https://github.com/flashhez777">
-      <img src="https://img.shields.io/badge/GitHub-PROFILE-080D1B?style=for-the-badge&amp;logo=github&amp;logoColor=6EE7F9" alt="GitHub profile" />
+      <img src="https://img.shields.io/badge/GitHub-PROFILE-050505?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F2" alt="GitHub profile" />
     </a>
     <a href="https://github.dev/flashhez777/flashhez777">
-      <img src="https://img.shields.io/badge/EDIT-github.dev-7355D8?style=for-the-badge&amp;logo=visualstudiocode&amp;logoColor=F3F5FF" alt="Edit this profile repository in github.dev" />
+      <img src="https://img.shields.io/badge/EDIT-github.dev-4B4B4B?style=for-the-badge&amp;logo=visualstudiocode&amp;logoColor=FFFFFF" alt="Edit this profile repository in github.dev" />
     </a>
     <a href="https://discord.gg/DTEBqvv9fb">
-      <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=F3F5FF&amp;label=BADGEMAXXER%20INC.&amp;color=7355D8" alt="BadgeMaxxer Inc. Discord community" />
+      <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=050505&amp;labelColor=171717&amp;label=BADGEMAXXER%20INC.&amp;color=B8B8B8" alt="BadgeMaxxer Inc. Discord community" />
     </a>
   </p>
 
@@ -30,7 +30,7 @@
     <a href="#badgemaxxer-community-contributors">CONTRIBUTORS</a>
   </p>
 
-  <sub>Independent developer profile &nbsp;·&nbsp; Public projects &nbsp;·&nbsp; Research-led engineering</sub>
+  <sub>INDEPENDENT DEVELOPER &nbsp;·&nbsp; SYSTEMS ENGINEERING &nbsp;·&nbsp; GOTHIC MONOCHROME</sub>
 
 </div>
 
@@ -54,53 +54,53 @@ I work across application development, automation, Windows configuration, ComfyU
       <strong><a href="https://github.com/flashhez777/windows-tools">FLASH Windows Tools</a></strong> <sub>WINDOWS ENGINEERING</sub><br>
       Configuration utilities, maintenance profiles, backups, diagnostics, and recovery tooling.<br>
       <sub>
-        <img src="https://img.shields.io/badge/WINDOWS-8B9BFF?style=flat-square&amp;logo=windows11&amp;logoColor=080D1B" alt="Windows" />
-        <img src="https://img.shields.io/github/languages/top/flashhez777/windows-tools?style=flat-square&amp;labelColor=11162D&amp;color=7355D8" alt="Primary language" />
-        <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&amp;logo=github&amp;logoColor=6EE7F9&amp;color=7355D8" alt="GitHub stars" />
+        <img src="https://img.shields.io/badge/WINDOWS-B8B8B8?style=flat-square&amp;logo=windows11&amp;logoColor=050505" alt="Windows" />
+        <img src="https://img.shields.io/github/languages/top/flashhez777/windows-tools?style=flat-square&amp;labelColor=171717&amp;color=4B4B4B" alt="Primary language" />
+        <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&amp;logo=github&amp;logoColor=F2F2F2&amp;color=4B4B4B" alt="GitHub stars" />
         <a href="https://github.com/flashhez777/windows-tools">SOURCE ↗</a>
       </sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="middle">
-      <img src="https://cdn.simpleicons.org/pytorch/8B9BFF" width="42" height="42" alt="PyTorch" />
+      <img src="https://cdn.simpleicons.org/pytorch/B8B8B8" width="42" height="42" alt="PyTorch" />
     </td>
     <td valign="middle">
       <strong><a href="https://github.com/flashhez777/comfyui-latent-nodes">Flash ComfyUI Latent Nodes</a></strong> <sub>AI &amp; VISUAL COMPUTING</sub><br>
       Custom nodes for latent operations, image/video processing, tensor-aware transformations, tiling, and GPU-conscious inference.<br>
       <sub>
-        <img src="https://img.shields.io/badge/PYTHON-8B9BFF?style=flat-square&amp;logo=python&amp;logoColor=080D1B" alt="Python" />
-        <img src="https://img.shields.io/badge/PYTORCH-8B9BFF?style=flat-square&amp;logo=pytorch&amp;logoColor=080D1B" alt="PyTorch" />
-        <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&amp;logo=github&amp;logoColor=6EE7F9&amp;color=7355D8" alt="GitHub stars" />
+        <img src="https://img.shields.io/badge/PYTHON-B8B8B8?style=flat-square&amp;logo=python&amp;logoColor=050505" alt="Python" />
+        <img src="https://img.shields.io/badge/PYTORCH-B8B8B8?style=flat-square&amp;logo=pytorch&amp;logoColor=050505" alt="PyTorch" />
+        <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&amp;logo=github&amp;logoColor=F2F2F2&amp;color=4B4B4B" alt="GitHub stars" />
         <a href="https://github.com/flashhez777/comfyui-latent-nodes">SOURCE ↗</a>
       </sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="middle">
-      <img src="https://cdn.simpleicons.org/wireshark/8B9BFF" width="42" height="42" alt="Network diagnostics" />
+      <img src="https://cdn.simpleicons.org/wireshark/B8B8B8" width="42" height="42" alt="Network diagnostics" />
     </td>
     <td valign="middle">
       <strong><a href="https://github.com/flashhez777/discord-api-trace">Discord API Trace</a></strong> <sub>NETWORKING &amp; OBSERVABILITY</sub><br>
       Service telemetry, DNS/TLS checks, HTTP and WebSocket diagnostics, latency observations, and public API-change tracking.<br>
       <sub>
-        <img src="https://img.shields.io/badge/NETWORKING-8B9BFF?style=flat-square&amp;logo=wireshark&amp;logoColor=080D1B" alt="Networking" />
-        <img src="https://img.shields.io/github/languages/top/flashhez777/discord-api-trace?style=flat-square&amp;labelColor=11162D&amp;color=7355D8" alt="Primary language" />
-        <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&amp;logo=github&amp;logoColor=6EE7F9&amp;color=7355D8" alt="GitHub stars" />
+        <img src="https://img.shields.io/badge/NETWORKING-B8B8B8?style=flat-square&amp;logo=wireshark&amp;logoColor=050505" alt="Networking" />
+        <img src="https://img.shields.io/github/languages/top/flashhez777/discord-api-trace?style=flat-square&amp;labelColor=171717&amp;color=4B4B4B" alt="Primary language" />
+        <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&amp;logo=github&amp;logoColor=F2F2F2&amp;color=4B4B4B" alt="GitHub stars" />
         <a href="https://github.com/flashhez777/discord-api-trace">SOURCE ↗</a>
       </sub>
     </td>
   </tr>
   <tr>
     <td align="center" valign="middle">
-      <img src="https://cdn.simpleicons.org/discord/8B9BFF" width="42" height="42" alt="Discord" />
+      <img src="https://cdn.simpleicons.org/discord/B8B8B8" width="42" height="42" alt="Discord" />
     </td>
     <td valign="middle">
       <strong><a href="https://github.com/flashhez777/BadgeMaxxer">BadgeMaxxer</a></strong> <sub>PYTHON &amp; DISCORD TOOLING</sub><br>
       Terminal-oriented project with cross-platform installation guidance and companion activity workflows. Review its disclaimer and account-risk notes before use.<br>
       <sub>
-        <img src="https://img.shields.io/badge/PYTHON-8B9BFF?style=flat-square&amp;logo=python&amp;logoColor=080D1B" alt="Python" />
-        <img src="https://img.shields.io/github/stars/flashhez777/BadgeMaxxer?style=flat-square&amp;logo=github&amp;logoColor=6EE7F9&amp;color=7355D8" alt="GitHub stars" />
+        <img src="https://img.shields.io/badge/PYTHON-B8B8B8?style=flat-square&amp;logo=python&amp;logoColor=050505" alt="Python" />
+        <img src="https://img.shields.io/github/stars/flashhez777/BadgeMaxxer?style=flat-square&amp;logo=github&amp;logoColor=F2F2F2&amp;color=4B4B4B" alt="GitHub stars" />
         <a href="https://discord.gg/DTEBqvv9fb">COMMUNITY ↗</a>
         <a href="https://github.com/flashhez777/BadgeMaxxer">SOURCE ↗</a>
       </sub>
@@ -128,39 +128,39 @@ I work across application development, automation, Windows configuration, ComfyU
 The badges below represent technologies I work with, integrate, or actively study. They are not intended as a claim of equal expertise across every tool.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PYTHON-10172A?style=for-the-badge&amp;logo=python&amp;logoColor=6EE7F9" alt="Python" />
-  <img src="https://img.shields.io/badge/C%23-10172A?style=for-the-badge&amp;logo=csharp&amp;logoColor=8B9BFF" alt="C sharp" />
-  <img src="https://img.shields.io/badge/.NET-10172A?style=for-the-badge&amp;logo=dotnet&amp;logoColor=D18CFF" alt=".NET" />
-  <img src="https://img.shields.io/badge/POWERSHELL-10172A?style=for-the-badge&amp;logo=powershell&amp;logoColor=8B9BFF" alt="PowerShell" />
-  <img src="https://img.shields.io/badge/WINDOWS-10172A?style=for-the-badge&amp;logo=windows11&amp;logoColor=6EE7F9" alt="Windows" />
-  <img src="https://img.shields.io/badge/PYTORCH-10172A?style=for-the-badge&amp;logo=pytorch&amp;logoColor=FF9A8B" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/COMFYUI-10172A?style=for-the-badge&amp;logo=github&amp;logoColor=8B9BFF" alt="ComfyUI" />
-  <img src="https://img.shields.io/badge/GIT-10172A?style=for-the-badge&amp;logo=git&amp;logoColor=D18CFF" alt="Git" />
-  <img src="https://img.shields.io/badge/LINUX-10172A?style=for-the-badge&amp;logo=linux&amp;logoColor=6EE7F9" alt="Linux" />
+  <img src="https://img.shields.io/badge/PYTHON-111111?style=for-the-badge&amp;logo=python&amp;logoColor=F2F2F2" alt="Python" />
+  <img src="https://img.shields.io/badge/C%23-111111?style=for-the-badge&amp;logo=csharp&amp;logoColor=B8B8B8" alt="C sharp" />
+  <img src="https://img.shields.io/badge/.NET-111111?style=for-the-badge&amp;logo=dotnet&amp;logoColor=FFFFFF" alt=".NET" />
+  <img src="https://img.shields.io/badge/POWERSHELL-111111?style=for-the-badge&amp;logo=powershell&amp;logoColor=B8B8B8" alt="PowerShell" />
+  <img src="https://img.shields.io/badge/WINDOWS-111111?style=for-the-badge&amp;logo=windows11&amp;logoColor=F2F2F2" alt="Windows" />
+  <img src="https://img.shields.io/badge/PYTORCH-111111?style=for-the-badge&amp;logo=pytorch&amp;logoColor=D0D0D0" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/COMFYUI-111111?style=for-the-badge&amp;logo=github&amp;logoColor=B8B8B8" alt="ComfyUI" />
+  <img src="https://img.shields.io/badge/GIT-111111?style=for-the-badge&amp;logo=git&amp;logoColor=FFFFFF" alt="Git" />
+  <img src="https://img.shields.io/badge/LINUX-111111?style=for-the-badge&amp;logo=linux&amp;logoColor=F2F2F2" alt="Linux" />
 </p>
 
-### Profile color system
+### Gothic monochrome color system
 
-A single palette ties the banner, badges, cards, and statistics together.
+A restrained monochrome palette ties the obsidian banner, silver badges, project marks, and activity panels together.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/MIDNIGHT-080D1B?style=flat-square&amp;labelColor=11162D" alt="Midnight navy #080D1B" />
-  <img src="https://img.shields.io/badge/INDIGO-8B9BFF?style=flat-square&amp;labelColor=11162D" alt="Periwinkle indigo #8B9BFF" />
-  <img src="https://img.shields.io/badge/CYAN-6EE7F9?style=flat-square&amp;labelColor=11162D" alt="Cyan #6EE7F9" />
-  <img src="https://img.shields.io/badge/VIOLET-7355D8?style=flat-square&amp;labelColor=11162D" alt="Violet #7355D8" />
-  <img src="https://img.shields.io/badge/LAVENDER-D18CFF?style=flat-square&amp;labelColor=11162D" alt="Lavender #D18CFF" />
+  <img src="https://img.shields.io/badge/OBSIDIAN-050505?style=flat-square&amp;labelColor=171717" alt="Obsidian black #050505" />
+  <img src="https://img.shields.io/badge/CHARCOAL-171717?style=flat-square&amp;labelColor=050505" alt="Charcoal #171717" />
+  <img src="https://img.shields.io/badge/GRAPHITE-4B4B4B?style=flat-square&amp;labelColor=171717" alt="Graphite grey #4B4B4B" />
+  <img src="https://img.shields.io/badge/SILVER-B8B8B8?style=flat-square&amp;labelColor=171717" alt="Silver #B8B8B8" />
+  <img src="https://img.shields.io/badge/IVORY-F2F2F2?style=flat-square&amp;labelColor=171717" alt="Soft white #F2F2F2" />
 </p>
 
 <a id="github-activity"></a>
 ## GitHub activity
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=flashhez777&amp;show_icons=true&amp;hide_border=true&amp;bg_color=080D1B&amp;title_color=8B9BFF&amp;text_color=C6D0F7&amp;icon_color=6EE7F9&amp;rank_icon=github" alt="GitHub profile statistics for flashhez777" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=flashhez777&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=080D1B&amp;title_color=8B9BFF&amp;text_color=C6D0F7" alt="Most used programming languages on public repositories" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=flashhez777&amp;show_icons=true&amp;hide_border=true&amp;bg_color=050505&amp;title_color=B8B8B8&amp;text_color=C8C8C8&amp;icon_color=F2F2F2&amp;rank_icon=github" alt="GitHub profile statistics for flashhez777" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=flashhez777&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=050505&amp;title_color=B8B8B8&amp;text_color=C8C8C8" alt="Most used programming languages on public repositories" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=flashhez777&amp;hide_border=true&amp;background=080D1B&amp;ring=8B9BFF&amp;fire=6EE7F9&amp;currStreakLabel=8B9BFF&amp;sideLabels=C6D0F7&amp;currStreakNum=F3F5FF&amp;sideNums=C6D0F7&amp;dates=A9B5D8" alt="GitHub contribution streak for flashhez777" />
+  <img src="https://streak-stats.demolab.com?user=flashhez777&amp;hide_border=true&amp;background=050505&amp;ring=B8B8B8&amp;fire=F2F2F2&amp;currStreakLabel=B8B8B8&amp;sideLabels=C8C8C8&amp;currStreakNum=FFFFFF&amp;sideNums=C8C8C8&amp;dates=909090" alt="GitHub contribution streak for flashhez777" />
 </p>
 
 <sub>Statistics are rendered by external badge services and reflect the public GitHub data available to those services. Their availability and caching are independent of this repository.</sub>
@@ -496,7 +496,7 @@ The repository includes platform-specific installation guidance and documents it
 
 <p align="center">
   <a href="https://discord.gg/DTEBqvv9fb">
-    <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=F3F5FF&amp;label=Join%20BadgeMaxxer%20Inc.&amp;color=7355D8" alt="Join the BadgeMaxxer Inc. Discord server" />
+    <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=050505&amp;labelColor=171717&amp;label=Join%20BadgeMaxxer%20Inc.&amp;color=B8B8B8" alt="Join the BadgeMaxxer Inc. Discord server" />
   </a>
 </p>
 
