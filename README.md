@@ -496,7 +496,7 @@ The repository includes platform-specific installation guidance and documents it
 
 <p align="center">
   <a href="https://discord.gg/DTEBqvv9fb">
-    <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=Join%20BadgeMaxxer%20Inc.&color=5865F2" alt="Join the BadgeMaxxer Inc. Discord server" />
+    <img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=F3F5FF&amp;label=Join%20BadgeMaxxer%20Inc.&amp;color=7355D8" alt="Join the BadgeMaxxer Inc. Discord server" />
   </a>
 </p>
 
