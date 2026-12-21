@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/profile-banner.svg" width="100%" alt="FLASH — Systems, Software and Visual Computing" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/profile-banner.svg" width="100%" alt="FLASH — Gothic monochrome systems and software banner" />
 
   <br />
 
