@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">Windows</title>
-  <desc id="desc">Four periwinkle panes forming the Windows logo.</desc>
-  <g fill="#8B9BFF">
+  <desc id="desc">Four silver-grey panes forming a monochrome Windows mark.</desc>
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2F2F2"/>
+      <stop offset="1" stop-color="#8A8A8A"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#silver)" stroke="#050505" stroke-opacity=".48" stroke-width=".7">
     <path d="M5 11.5 29 8v22H5z"/>
     <path d="M33 7.4 59 3.5V30H33z"/>
     <path d="M5 34h24v22L5 52.5z"/>
