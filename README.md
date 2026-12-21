@@ -48,7 +48,7 @@ I work across application development, automation, Windows configuration, ComfyU
 <table>
   <tr>
     <td width="72" align="center" valign="middle">
-      <img src="https://cdn.simpleicons.org/windows/8B9BFF" width="42" height="42" alt="Windows" />
+      <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/icons/windows.svg" width="42" height="42" alt="Windows" />
     </td>
     <td valign="middle">
       <strong><a href="https://github.com/flashhez777/windows-tools">FLASH Windows Tools</a></strong> <sub>WINDOWS ENGINEERING</sub><br>
