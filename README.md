@@ -20,7 +20,8 @@
     <a href="#research-and-learning">RESEARCH</a>　·　
     <a href="#engineering-method">METHOD</a>　·　
     <a href="#ai-collaboration">AI COLLABORATION</a>　·　
-    <a href="#community">COMMUNITY</a>
+    <a href="#community">COMMUNITY</a>　·　
+    <a href="https://flashhez777.github.io/flashhez777/dossier/">THE 100-CHAPTER CODEX</a>
   </p>
 
   <sub>BLACK / CHARCOAL / GRAPHITE / SILVER / WHITE　·　FALLEN ANGEL / ANGELCORE / GOTHIC-CORE</sub>
@@ -441,6 +442,27 @@ GitHub Actions refreshes this generated section daily and when profile data or t
 </p>
 <p align="center"><sub>EXTERNAL STATISTICS SERVICES · PUBLIC GITHUB DATA · CACHE AND AVAILABILITY ARE OUTSIDE THIS REPOSITORY</sub></p>
 
+## / THE 100-CHAPTER CODEX
+
+**[Open the full FLASH Codex →](https://flashhez777.github.io/flashhez777/dossier/)**
+
+The portfolio now has a long-form, book-style developer archive: **100 chapters arranged into ten volumes**. It expands the short profile into a deeper technical portrait without pretending every interest is a completed project or every source repository is original authorship.
+
+| Volume | Subject |
+|---|---|
+| I | The person behind the handle — curiosity, motivation, principles and ownership |
+| II | Languages, code and tools — Python, PowerShell, Batch, JavaScript and C#/.NET |
+| III | Windows, NT and system engineering — registry, APIs, ThreadTool, VAIN and recovery |
+| IV | Power, processors and performance — CPPC/PEP, power policy, memory and measurement |
+| V | AI, ComfyUI and visual computing — latent tensors, FLUX, WAN, MiniMax and OpenVINO |
+| VI | Networking, APIs and connected systems — DNS, DHCP, HTTP, WebSockets and cloud-gaming architecture |
+| VII | Graphics, media and game technology — DLSS, FSR, XeSS, PhysX and media pipelines |
+| VIII | Engineering workflow — testing, build systems, installers, rollback and release discipline |
+| IX | Learning and research — documentation, source analysis, experiments and knowledge building |
+| X | Creative direction and AI collaboration — Angelcore identity, motion design, Claude, ChatGPT and future concepts |
+
+Each chapter distinguishes practical project work from research interests, reference material and architectural concepts. It is an evolving archive rather than a formal qualification or a claim that every idea has shipped.
+
 ## / THE PORTFOLIO WEBSITE
 
 **Website:** [https://flashhez777.github.io/flashhez777/](https://flashhez777.github.io/flashhez777/)
@@ -453,7 +475,7 @@ This repository now includes a standalone responsive website:
 - **Fallen Angel banner:** [assets/angelcore-banner.svg](assets/angelcore-banner.svg)
 - **Sigil and favicon:** [assets/angelcore-mark.svg](assets/angelcore-mark.svg)
 
-The site uses a unified palette of obsidian black, charcoal, graphite, silver and soft white. Its motion includes a living halo, feathered wing ornament, scroll reveals, active navigation, expandable research entries and a reading-progress indicator. Motion is reduced when the visitor enables the operating-system reduced-motion preference.
+The site uses a unified palette of obsidian black, charcoal, graphite, silver and soft white. Its motion system now includes a living halo, drifting ambient particles, linked star points, feathered wing motion, subtle scroll parallax, pointer lighting, tilt-responsive cards, animated section reveals, active navigation, expandable research entries and a reading-progress indicator. Continuous effects pause when the document is hidden and are disabled when the visitor requests reduced motion. The complete 100-chapter archive uses the same design system.
 
 The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
 
