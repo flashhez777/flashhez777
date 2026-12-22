@@ -21,11 +21,12 @@
     <a href="#engineering-method">METHOD</a>　·　
     <a href="#ai-collaboration">AI COLLABORATION</a>　·　
     <a href="#community">COMMUNITY</a>　·　
+    <a href="#github-activity">GITHUB ACTIVITY</a>　·　
     <a href="#the-100-chapter-book">THE 100-CHAPTER BOOK</a>　·　
     <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX</a>
   </p>
 
-  <sub>BLACK / CHARCOAL / GRAPHITE / SILVER / WHITE　·　FALLEN ANGEL / ANGELCORE / GOTHIC-CORE</sub>
+  <sub>PITCH BLACK / BLACK / CHARCOAL / GRAPHITE / SILVER / WHITE　·　FALLEN ANGEL / ANGELCORE / GOTHIC-CORE</sub>
 
 </div>
 
