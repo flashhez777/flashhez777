@@ -1,10 +1,10 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/angelcore-banner.svg" width="100%" alt="FLASH Fallen Angel Systems — monochrome Gothic cathedral, halo and silver wings" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/angelcore-banner.svg" width="100%" alt="FLASH Fallen Angel Systems — 2027 monochrome editorial identity, halo and wing geometry" />
 
   <h1>†　F L A S H　†</h1>
   <p><strong>@FLASHHEZ777</strong></p>
-  <p><sub>INDEPENDENT DEVELOPER　·　WINDOWS SYSTEMS　·　SOFTWARE ENGINEERING　·　VISUAL COMPUTING</sub></p>
+  <p><sub>INDEPENDENT DEVELOPER　·　WINDOWS SYSTEMS　·　SOFTWARE ENGINEERING　·　VISUAL COMPUTING　·　FIELD NOTES / 2027</sub></p>
 
   <p><em>I build practical tools, investigate how systems behave, and turn technical questions into testable work.</em></p>
 
@@ -328,32 +328,12 @@ The BadgeMaxxer community and project contributors are part of the wider develop
   <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=JOIN%20BADGEMAXXER&amp;color=C5C5CC" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
 </p>
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="150" valign="top">
-        <a href="https://github.com/ItzMeShadow999"><img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="88" height="88" alt="literally.shadow profile avatar" /></a><br />
-        <strong><a href="https://github.com/ItzMeShadow999">literally.shadow</a></strong><br />
-        <sub><a href="https://discord.com/users/1065604516399026176">DISCORD ↗</a></sub>
-      </td>
-      <td align="center" width="150" valign="top">
-        <a href="https://github.com/wingednasa"><img src="https://github.com/wingednasa.png?size=256" width="88" height="88" alt="wept GitHub profile avatar" /></a><br />
-        <strong><a href="https://github.com/wingednasa">wept</a></strong><br />
-        <sub><a href="https://discord.com/users/1003968507517607976">DISCORD ↗</a></sub>
-      </td>
-      <td align="center" width="150" valign="top">
-        <a href="https://github.com/Rockykln"><img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="88" height="88" alt="rockykln profile avatar" /></a><br />
-        <strong><a href="https://github.com/Rockykln">rockykln</a></strong><br />
-        <sub><a href="https://discord.com/users/722068753617125466">DISCORD ↗</a></sub>
-      </td>
-      <td align="center" width="150" valign="top">
-        <a href="https://github.com/flashhez777"><img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="88" height="88" alt="flash GitHub profile avatar" /></a><br />
-        <strong><a href="https://github.com/flashhez777">flash</a></strong><br />
-        <sub>PROFILE OWNER</sub>
-      </td>
-    </tr>
-  </table>
-</div>
+| Community member | Public profile |
+|---|---|
+| literally.shadow | [GitHub](https://github.com/ItzMeShadow999) · [Discord](https://discord.com/users/1065604516399026176) |
+| wept | [GitHub](https://github.com/wingednasa) · [Discord](https://discord.com/users/1003968507517607976) |
+| rockykln | [GitHub](https://github.com/Rockykln) · [Discord](https://discord.com/users/722068753617125466) |
+| flash | [GitHub](https://github.com/flashhez777) · Profile owner |
 
 ## / LIVE PUBLIC REPOSITORY INDEX
 
@@ -1231,7 +1211,7 @@ This repository now includes a standalone responsive website:
 - **Fallen Angel banner:** [assets/angelcore-banner.svg](assets/angelcore-banner.svg)
 - **Sigil and favicon:** [assets/angelcore-mark.svg](assets/angelcore-mark.svg)
 
-The site uses a unified palette of obsidian black, charcoal, graphite, silver and soft white. Its motion system now includes a living halo, drifting ambient particles, linked star points, feathered wing motion, subtle scroll parallax, pointer lighting, tilt-responsive cards, animated section reveals, active navigation, expandable research entries and a reading-progress indicator. Continuous effects pause when the document is hidden and are disabled when the visitor requests reduced motion. The complete 100-chapter archive uses the same design system.
+The 2027 redesign uses an editorial systems-design language: oversized Space Grotesk display typography, deliberate asymmetry, bento-style project layouts, carefully spaced information surfaces, hairline borders and a pitch-black / charcoal / graphite / silver palette. The portfolio and Codex share the same tokens, navigation behavior, responsive grid, typography and interaction rules. The visual system retains the Fallen Angel / Angelcore signature through a refined halo, wing geometry and silver sigil rather than relying on decorative clutter. The site includes a responsive editorial hero, project and research surfaces, the 100-chapter Codex, a live public GitHub telemetry dashboard, a redesigned 404 page and a unified footer. Motion is restrained and functional: the ambient field is capped at 30 frames per second and pauses when the hero leaves view or the tab is hidden; dashboard data refreshes independently. Keyboard dismissal, touch targets, focus visibility and reduced-motion preferences are included.
 
 The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
 
