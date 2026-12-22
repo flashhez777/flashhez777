@@ -381,6 +381,8 @@ The site uses a unified palette of obsidian black, charcoal, graphite, silver an
 
 The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
 
+To publish the website, open this repository's **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, and save. The workflow at `.github/workflows/deploy-portfolio.yml` then publishes the static site after relevant pushes to `main` and can also be started manually from the Actions tab. GitHub Pages requires this one-time publishing-source selection for a new site.
+
 ## / PROFILE MAINTENANCE
 
 The profile automation refreshes public repository metadata on a schedule and when its source data changes. Curated biography and research descriptions remain under manual control.
