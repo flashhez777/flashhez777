@@ -92,7 +92,7 @@ def main() -> int:
             check(local.is_file(), f"{label} references a missing local asset: {asset}", failures)
 
     chapters = codex.count('<details class="codex-entry reveal"')
-    check(len(chapters) == 100, f"Codex must contain exactly 100 chapter entries; found {len(chapters)}", failures)
+    check(chapters == 100, f"Codex must contain exactly 100 chapter entries; found {chapters}", failures)
     check(readme.count("<!-- FLASH_PROFILE_AUTO_START -->") == 1, "README generated-section start marker must appear once", failures)
     check(readme.count("<!-- FLASH_PROFILE_AUTO_END -->") == 1, "README generated-section end marker must appear once", failures)
     check("https://flashhez777.github.io/flashhez777/dossier/" in readme, "README must link to the public codex URL", failures)
