@@ -46,6 +46,7 @@
         <a href="#research">RESEARCH</a>
         <a href="#method">METHOD</a>
         <a href="#codex">THE CODEX</a>
+        <a href="#activity">LIVE ACTIVITY</a>
         <a href="#community">COMMUNITY</a>
         <a class="nav-github" href="https://github.com/flashhez777" target="_blank" rel="noreferrer">GITHUB ↗</a>
       </nav>
@@ -292,14 +293,85 @@
       </div>
     </section>
 
-    <section class="activity-section section-wrap" id="activity">
-      <div class="section-index"><span>09</span><b>PUBLIC ACTIVITY</b></div>
-      <div class="section-heading reveal"><p class="kicker">GITHUB / OPEN SOURCE</p><h2>The work stays <em>visible.</em></h2><p>Public repository activity and language summaries are supplied by external GitHub statistics services and may be cached or temporarily unavailable.</p></div>
-      <div class="stats-grid reveal">
-        <img src="https://github-readme-stats.vercel.app/api?username=flashhez777&amp;show_icons=true&amp;hide_border=true&amp;bg_color=080809&amp;title_color=dadade&amp;text_color=b5b5bc&amp;icon_color=f0f0f2&amp;rank_icon=github" alt="GitHub statistics for flashhez777">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=flashhez777&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=080809&amp;title_color=dadade&amp;text_color=b5b5bc" alt="Most used languages in public repositories">
+    <section class="activity-section section-wrap" id="activity" aria-labelledby="activity-title">
+      <div class="section-index"><span>09</span><b>PUBLIC ACTIVITY / LIVE TELEMETRY</b></div>
+      <div class="section-heading reveal">
+        <p class="kicker">GITHUB / OPEN SOURCE / PUBLIC DATA</p>
+        <h2 id="activity-title">A living record of <em>the work.</em></h2>
+        <p>Public repository metrics, recent account activity and a rolling fourteen-day activity trace. The dashboard reads a published telemetry snapshot; it never exposes a GitHub token in the browser.</p>
       </div>
-      <div class="stats-streak reveal"><img src="https://streak-stats.demolab.com?user=flashhez777&amp;hide_border=true&amp;background=080809&amp;ring=c9c9d0&amp;fire=f0f0f2&amp;currStreakLabel=dadade&amp;sideLabels=b5b5bc&amp;currStreakNum=ffffff&amp;sideNums=b5b5bc&amp;dates=85858e" alt="GitHub contribution streak for flashhez777"></div>
+
+      <div class="activity-toolbar reveal">
+        <div class="activity-status">
+          <span class="activity-status-dot" aria-hidden="true"></span>
+          <span id="activity-status" role="status" aria-live="polite">CONNECTING TO PUBLIC GITHUB TELEMETRY</span>
+        </div>
+        <div class="activity-toolbar-meta">
+          <span id="activity-updated">WAITING FOR FIRST SNAPSHOT</span>
+          <span class="activity-refresh-target">SYNC TARGET / 5 MIN</span>
+          <button class="activity-refresh" id="activity-refresh" type="button">REFRESH VIEW <b aria-hidden="true">↻</b></button>
+        </div>
+      </div>
+
+      <div class="activity-metrics reveal" aria-label="Public GitHub metrics">
+        <article class="activity-metric"><span>PUBLIC REPOSITORIES</span><strong data-activity-value="public_repositories">—</strong><small>OWNED PUBLIC PROJECTS</small></article>
+        <article class="activity-metric"><span>STARS</span><strong data-activity-value="stars">—</strong><small>ACROSS PUBLIC REPOSITORIES</small></article>
+        <article class="activity-metric"><span>FORKS</span><strong data-activity-value="forks">—</strong><small>PUBLIC REPOSITORY FORKS</small></article>
+        <article class="activity-metric"><span>FOLLOWERS</span><strong data-activity-value="followers">—</strong><small>PUBLIC PROFILE COUNT</small></article>
+        <article class="activity-metric"><span>COMMITS / 30D</span><strong data-activity-value="commits_30d">—</strong><small>FROM THE PUBLIC EVENT WINDOW</small></article>
+        <article class="activity-metric"><span>EVENTS / 14D</span><strong data-activity-value="events_14d">—</strong><small>VISIBLE PUBLIC ACCOUNT EVENTS</small></article>
+      </div>
+
+      <div class="activity-dashboard-grid">
+        <section class="activity-panel activity-chart-panel reveal" aria-labelledby="activity-chart-heading">
+          <div class="activity-panel-heading">
+            <div><p class="kicker">SIGNAL / 014 DAYS</p><h3 id="activity-chart-heading">Activity trace</h3></div>
+            <span class="activity-panel-index">01 / TIMELINE</span>
+          </div>
+          <div class="activity-chart-wrap">
+            <svg id="activity-chart" viewBox="0 0 720 240" role="img" aria-label="Public GitHub events over the last fourteen days">
+              <title>Public GitHub activity over fourteen days</title>
+              <desc>Animated line chart, populated from the latest public activity snapshot.</desc>
+            </svg>
+          </div>
+          <div class="activity-chart-labels" id="activity-chart-labels"><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+          <p class="activity-panel-footnote">DAILY EVENT COUNT · PUBLIC EVENTS API · ROLLING WINDOW</p>
+        </section>
+
+        <section class="activity-panel activity-feed-panel reveal" aria-labelledby="activity-feed-heading">
+          <div class="activity-panel-heading">
+            <div><p class="kicker">STREAM / LATEST</p><h3 id="activity-feed-heading">Recent activity</h3></div>
+            <span class="activity-panel-index">02 / FEED</span>
+          </div>
+          <ol class="activity-feed" id="activity-feed" aria-live="polite">
+            <li class="activity-empty">Waiting for the first public activity snapshot…</li>
+          </ol>
+          <p class="activity-panel-footnote">RECENT EVENTS · PUBLIC REPOSITORIES ONLY</p>
+        </section>
+
+        <section class="activity-panel activity-language-panel reveal" aria-labelledby="activity-language-heading">
+          <div class="activity-panel-heading">
+            <div><p class="kicker">STACK / REPOSITORIES</p><h3 id="activity-language-heading">Language footprint</h3></div>
+            <span class="activity-panel-index">03 / LANGUAGES</span>
+          </div>
+          <div class="activity-languages" id="activity-languages"><p class="activity-empty">Waiting for repository metadata…</p></div>
+          <p class="activity-panel-footnote">PRIMARY REPOSITORY LANGUAGE · REPOSITORY COUNT, NOT CODE-BYTE SHARE</p>
+        </section>
+
+        <section class="activity-panel activity-repository-panel reveal" aria-labelledby="activity-repository-heading">
+          <div class="activity-panel-heading">
+            <div><p class="kicker">REPOSITORY / SIGNAL</p><h3 id="activity-repository-heading">Public projects</h3></div>
+            <span class="activity-panel-index">04 / PROJECTS</span>
+          </div>
+          <div class="activity-repositories" id="activity-repositories"><p class="activity-empty">Waiting for public repository metadata…</p></div>
+          <p class="activity-panel-footnote">MOST-STARRED PUBLIC REPOSITORIES IN THIS PROFILE</p>
+        </section>
+      </div>
+
+      <div class="activity-disclosure reveal">
+        <span class="activity-disclosure-mark" aria-hidden="true">†</span>
+        <p><strong>Public-data scope and freshness.</strong> The telemetry is generated by GitHub Actions and refreshed on a five-minute schedule, with additional event-driven refreshes for activity in this profile repository. GitHub's public Events API is not a real-time feed: event visibility can be delayed by 30 seconds to 6 hours and its timeline is limited to up to 300 events from the past 30 days. This dashboard is near-real-time, not second-by-second, not a complete contribution graph, and does not include private repositories or private activity. <a href="https://docs.github.com/en/rest/activity/events" target="_blank" rel="noreferrer">GitHub Events API documentation ↗</a></p>
+      </div>
     </section>
   </main>
 
