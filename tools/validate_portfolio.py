@@ -91,7 +91,7 @@ def main() -> int:
             local = (base / asset.split("?", 1)[0].split("#", 1)[0]).resolve()
             check(local.is_file(), f"{label} references a missing local asset: {asset}", failures)
 
-    chapters = re.findall(r'<details class="codex-entry\\s+reveal"?', codex)
+    chapters = codex.count('<details class="codex-entry reveal"')
     check(len(chapters) == 100, f"Codex must contain exactly 100 chapter entries; found {len(chapters)}", failures)
     check(readme.count("<!-- FLASH_PROFILE_AUTO_START -->") == 1, "README generated-section start marker must appear once", failures)
     check(readme.count("<!-- FLASH_PROFILE_AUTO_END -->") == 1, "README generated-section end marker must appear once", failures)
