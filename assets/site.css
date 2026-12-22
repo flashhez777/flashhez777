@@ -1076,6 +1076,7 @@ button{color:inherit}
 .footer-meta{font:7px var(--font-mono);letter-spacing:.05em;color:#666670;line-height:1.8}
 
 /* Codex — one book, one shared visual language */
+.site-codex{isolation:isolate}
 .codex-page{position:relative;z-index:1}
 .codex-hero{
   position:relative;
