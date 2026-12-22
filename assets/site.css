@@ -1380,3 +1380,48 @@ button{color:inherit}
   .activity-chart-line{stroke-dasharray:none;stroke-dashoffset:0}
   .motion-card,.motion-card.is-tilting{transform:none!important;will-change:auto}
 }
+
+ 
+/* Error state / archive boundary */
+.not-found-home{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:0 15px;
+  border:1px solid var(--line-strong);
+  border-radius:3px;
+  color:#d5d5dc;
+  font:8px var(--font-mono);
+  letter-spacing:.12em;
+  transition:background var(--motion-fast),border-color var(--motion-fast);
+}
+.not-found-home:hover{background:rgba(255,255,255,.06);border-color:#b4b4bd}
+.not-found{
+  width:min(var(--content),calc(100% - var(--gutter)*2));
+  min-height:min(730px,calc(100svh - 160px));
+  margin:0 auto;
+  padding:clamp(70px,9vw,120px) 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.not-found-code{padding-bottom:17px;border-bottom:1px solid var(--line);color:#aaaab4;font:8px var(--font-mono);letter-spacing:.16em}
+.not-found-code span{color:var(--muted)}
+.not-found-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.55fr);align-items:center;gap:50px;padding:clamp(55px,7vw,85px) 0}
+.not-found h1{margin:17px 0 20px;color:var(--white);font:700 clamp(62px,9vw,116px)/.86 var(--font-display);letter-spacing:-.08em}
+.not-found h1 em{color:#aaaab4;font:600 .92em var(--font-accent);letter-spacing:-.04em}
+.not-found-copy{max-width:560px;color:#a0a0aa;font-size:13px;line-height:1.9}
+.not-found-mark{min-height:290px;display:grid;place-items:center;position:relative;border:1px solid var(--line);border-radius:var(--radius-lg);background:radial-gradient(circle,rgba(210,210,220,.08),transparent 65%),#070709}
+.not-found-mark:before,.not-found-mark:after{content:"";position:absolute;inset:30px;border:1px solid rgba(255,255,255,.07);border-radius:50%}
+.not-found-mark:after{inset:55px}
+.not-found-mark img{position:relative;z-index:1;opacity:.82}
+.not-found-mark span{position:absolute;right:17px;bottom:15px;color:#777781;font:7px var(--font-mono);letter-spacing:.14em}
+.hero-content{transform:none!important}
+@media(max-width:680px){
+  .not-found{min-height:calc(100svh - 140px);padding:58px 0}
+  .not-found-layout{grid-template-columns:1fr;gap:28px;padding:48px 0}
+  .not-found-mark{min-height:210px}
+  .not-found .hero-actions{align-items:stretch;flex-direction:column}
+  .not-found .hero-actions .button{width:100%}
+}
