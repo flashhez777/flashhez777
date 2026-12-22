@@ -31,7 +31,7 @@ class NormalizeEventTests(unittest.TestCase):
         self.assertIn("3 commits", event["summary"])
         self.assertEqual(event["url"], "https://github.com/flashhez777/windows-tools")
 
-    def test_non_public_or_unowned_events_are_excluded(self) -> None:
+    def test_private_events_are_excluded_but_public_events_in_foreign_repos_are_tracked(self) -> None:
         private = {
             "id": "evt-private",
             "type": "PushEvent",
@@ -40,15 +40,19 @@ class NormalizeEventTests(unittest.TestCase):
             "repo": {"name": "flashhez777/private-repo"},
             "payload": {"size": 1},
         }
-        foreign = {
+        foreign_public = {
             **private,
             "id": "evt-foreign",
             "public": True,
-            "repo": {"name": "someone-else/public-repo"},
+            "repo": {"name": "upstream-owner/public-project"},
         }
 
         self.assertIsNone(normalize_event(private))
-        self.assertIsNone(normalize_event(foreign))
+        event = normalize_event(foreign_public)
+        self.assertIsNotNone(event)
+        assert event is not None
+        self.assertEqual(event["repository"], "upstream-owner/public-project")
+        self.assertEqual(event["url"], "https://github.com/upstream-owner/public-project")
 
     def test_pull_request_link_is_only_kept_for_github(self) -> None:
         raw = {
