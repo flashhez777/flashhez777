@@ -281,3 +281,98 @@ img{max-width:100%;display:block}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ── Expanded motion system ───────────────────────────────────────────── */
+.site-header,main,.site-footer{position:relative;z-index:1}
+#ambient-canvas{
+  position:fixed;inset:0;width:100%;height:100%;z-index:0;
+  pointer-events:none;opacity:.52;mix-blend-mode:screen;
+}
+.pointer-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:radial-gradient(460px circle at var(--pointer-x,50%) var(--pointer-y,35%),rgba(224,224,235,.075),transparent 72%);
+  transition:opacity .45s ease;
+}
+.pointer-glow.is-active{opacity:1}
+body:before{animation:ambientFog 28s ease-in-out infinite alternate}
+.hero-cathedral{translate:0 var(--parallax-y,0px);animation:cathedralPulse 14s ease-in-out infinite alternate}
+.hero-wings{translate:0 var(--parallax-y,0px)}
+.hero-noise{animation:starDrift 24s linear infinite alternate}
+.hero-orbit{will-change:transform,opacity}
+.hero-content{transform:translate3d(0,var(--hero-shift,0px),0);will-change:transform}
+.section-index:after{
+  background:linear-gradient(90deg,var(--line-strong),rgba(240,240,245,.5),transparent);
+  background-size:220% 100%;animation:lineGlide 8s linear infinite;
+}
+.project-card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(300px circle at var(--glow-x,50%) var(--glow-y,50%),rgba(255,255,255,.075),transparent 72%);
+  transition:opacity .3s ease;
+}
+.project-card:hover:after,.project-card.is-tilting:after{opacity:1}
+.motion-card{transform-style:preserve-3d;will-change:transform}
+.motion-card.is-tilting{
+  transform:perspective(1100px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-4px);
+  transition:transform .12s ease-out,border-color .3s ease,background .3s ease;
+}
+.project-card.is-tilting{border-color:rgba(230,230,238,.36)}
+.craft-item,.collab-card,.person-card,.identity-panel,.research-entry{
+  transition:transform .3s ease,border-color .3s ease,background .3s ease;
+}
+.craft-item.is-tilting,.collab-card.is-tilting,.person-card.is-tilting,.identity-panel.is-tilting,.research-entry.is-tilting{
+  border-color:rgba(230,230,238,.32);
+}
+.project-symbol,.provider-mark,.panel-seal img{animation:artifactFloat 7s ease-in-out infinite}
+.project-card:nth-child(2) .project-symbol{animation-delay:-1.6s}
+.project-card:nth-child(3) .project-symbol{animation-delay:-3.2s}
+.project-card:nth-child(4) .project-symbol{animation-delay:-4.8s}
+.project-link{position:relative;transition:color .25s,border-color .25s,letter-spacing .25s}
+.project-link:hover{letter-spacing:.18em;color:#fff;border-color:#fff}
+.person-card img{transition:filter .4s ease,transform .4s ease}
+.person-card:hover img{filter:grayscale(0%);transform:scale(1.04)}
+.button-light{position:relative;overflow:hidden}
+.button-light:before{
+  content:"";position:absolute;inset:-1px auto -1px -40%;width:30%;
+  transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:buttonShine 7s ease-in-out infinite;
+}
+.button-light>*{position:relative}
+.research-entry summary,.codex-entry summary{transition:padding .25s ease,color .25s ease}
+.research-entry:hover summary,.codex-entry:hover summary{padding-left:14px}
+.research-entry[open] .research-content,.codex-entry[open] .codex-entry-body{transform-origin:top;animation:openDown .38s cubic-bezier(.2,.7,.2,1)}
+.codex-promo{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;
+  padding:42px;border:1px solid var(--line-strong);
+  background:radial-gradient(ellipse at 82% 50%,rgba(226,226,235,.09),transparent 45%),linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+}
+.codex-promo:after{
+  content:"†";position:absolute;right:9%;top:50%;transform:translateY(-56%);
+  font:300 230px/1 var(--serif);color:rgba(240,240,245,.045);pointer-events:none;
+}
+.codex-promo h2{font:500 clamp(40px,6vw,68px)/.95 var(--serif);margin:0 0 15px}
+.codex-promo h2 em{color:#aaaab4}
+.codex-promo p{max-width:680px;color:var(--mist);font-size:13px}
+.codex-promo .button{position:relative;z-index:1;white-space:nowrap}
+.codex-volume-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.codex-volume-chips span{font:8px var(--mono);letter-spacing:.08em;padding:7px 9px;border:1px solid var(--line);color:#b6b6bf;background:rgba(0,0,0,.2)}
+.hero-foot span{transition:color .3s ease}
+.hero-foot span:hover{color:#fff}
+.scroll-cue span{animation:scrollCue 1.8s ease-in-out infinite}
+.footer-top img{animation:sealBreath 8s ease-in-out infinite}
+@keyframes ambientFog{0%{background-position:0 0,0 0,0 0,0 0}100%{background-position:8% 7%, -5% 10%, 3% -7%,0 0}}
+@keyframes cathedralPulse{0%{opacity:.72;scale:1}100%{opacity:1;scale:1.025}}
+@keyframes starDrift{0%{transform:translate3d(-5px,0,0)}100%{transform:translate3d(8px,-13px,0)}}
+@keyframes lineGlide{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@keyframes artifactFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes buttonShine{0%,72%,100%{left:-45%}88%{left:135%}}
+@keyframes scrollCue{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(5px);opacity:1}}
+@keyframes sealBreath{0%,100%{filter:drop-shadow(0 0 8px rgba(255,255,255,.12))}50%{filter:drop-shadow(0 0 20px rgba(255,255,255,.32))}}
+@media(max-width:760px){.codex-promo{grid-template-columns:1fr;gap:20px;padding:27px}.codex-promo .button{justify-self:start}}
+@media(prefers-reduced-motion:reduce){
+  #ambient-canvas,.pointer-glow{display:none!important}
+  body:before,.hero-cathedral,.hero-noise,.hero-orbit,.hero-wings,.hero-content,
+  .project-symbol,.provider-mark,.panel-seal img,.button-light:before,.footer-top img,
+  .section-index:after,.scroll-cue span{animation:none!important;transition:none!important}
+  .motion-card,.motion-card.is-tilting{transform:none!important;will-change:auto}
+  .codex-promo:after{display:none}
+}
