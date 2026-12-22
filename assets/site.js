@@ -275,7 +275,7 @@
       const end = Math.max(0, Number(target) || 0);
       const start = Number(node.dataset.lastValue || 0);
       node.dataset.lastValue = String(end);
-      if (reducedMotion || !hasActivitySnapshot) {
+      if (reducedMotion) {
         node.textContent = formatNumber(end);
         return;
       }
