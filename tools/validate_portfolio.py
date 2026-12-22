@@ -138,8 +138,8 @@ def main() -> int:
     except (OSError, json.JSONDecodeError) as exc:
         state = {}
         failures.append(f"Activity ETag state must be valid JSON: {exc}")
-    check(state.get("schema_version") == 1 and isinstance(state.get("pages"), dict),
-          "Activity ETag state must use schema_version 1 and a pages object", failures)
+    check(state.get("schema_version") == 2 and isinstance(state.get("pages"), dict),
+          "Activity ETag state must use schema_version 2 and a pages object", failures)
 
     check("If-None-Match" in sync_script and "ETag" in sync_script,
           "Activity collector must use GitHub ETag conditional requests", failures)
@@ -151,7 +151,7 @@ def main() -> int:
     check('      - "**"' in deploy, "Any push to main should trigger a public activity refresh", failures)
     check("python tools/sync_github_activity.py" in deploy and "actions/deploy-pages@v4" in deploy,
           "Deployment must build telemetry and publish the Pages artifact", failures)
-    check("actions/cache@v4" in deploy and "flash-activity-state-v1-" in deploy,
+    check("actions/cache@v4" in deploy and "flash-activity-state-v2-" in deploy,
           "Deployment must retain the public-event ETag state in Actions cache", failures)
     check("contents: read" in deploy and "git push origin HEAD:main" not in deploy,
           "Telemetry deployment must not write cache commits to the source repository", failures)
