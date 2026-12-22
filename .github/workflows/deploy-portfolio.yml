@@ -12,6 +12,7 @@ on:
       - "assets/angelcore-mark.svg"
       - "assets/site.css"
       - "assets/site.js"
+      - "dossier/**"
       - ".github/workflows/deploy-portfolio.yml"
   workflow_dispatch:
 
@@ -42,8 +43,9 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf _site
-          mkdir -p _site/assets
+          mkdir -p _site/assets _site/dossier
           cp index.html 404.html site.webmanifest _site/
+          cp -R dossier/. _site/dossier/
           cp assets/angelcore-banner.svg assets/angelcore-mark.svg assets/site.css assets/site.js _site/assets/
 
       - name: Upload Pages artifact
