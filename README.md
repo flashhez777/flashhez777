@@ -67,6 +67,7 @@ type Developer = {
 };
 ~~~
 
+<a id="selected-projects"></a>
 ## / SELECTED PROJECTS
 
 A project-first overview, with the problem and technical area stated directly. Each linked repository remains the source of truth for supported features, setup instructions and current status.
@@ -128,6 +129,7 @@ A project-first overview, with the problem and technical area stated directly. E
 
 These names describe work threads and engineering interests. They are not a claim that every component is already released as a finished product.
 
+<a id="what-i-code"></a>
 ## / WHAT I CODE
 
 ### Python — automation, applications and AI tooling
@@ -173,6 +175,7 @@ Desktop application engineering, .NET, Windows APIs and native platform integrat
 
 I also work with JSON, YAML, Git, GitHub Actions and repository automation. Relevant work includes validating PowerShell syntax, checking JavaScript tooling, running Python unit tests, verifying downloadable assets and reviewing complete CI results before treating a change as finished.
 
+<a id="research-and-learning"></a>
 ## / RESEARCH AND LEARNING
 
 My research interests connect application development with operating-system behavior and hardware execution. The subjects below describe what I investigate and want to understand more deeply.
@@ -274,6 +277,7 @@ My public account contains a mixture of original tools, experiments, forks, mirr
 
 Other public repositories include [discord-api-docs](https://github.com/flashhez777/discord-api-docs), [discord-open-source](https://github.com/flashhez777/discord-open-source), [github-mcp-server](https://github.com/flashhez777/github-mcp-server) and [claude-code](https://github.com/flashhez777/claude-code). Their presence represents a source, documentation or tooling interest and should not be read as a claim of authorship of the upstream projects.
 
+<a id="engineering-method"></a>
 ## / ENGINEERING METHOD
 
 The standard I want across my projects is straightforward:
@@ -287,6 +291,7 @@ The standard I want across my projects is straightforward:
 - **Report evidence honestly.** A code edit is not a runtime test. A passing parser is not proof of correct device behavior. A successful CI run is evidence only for the checks it actually executed.
 - **Keep documentation aligned.** Describe what is implemented, what is experimental, what is upstream, and what remains uncertain.
 
+<a id="ai-collaboration"></a>
 ## / AI COLLABORATION
 
 AI tools can assist with research, planning, coding, debugging, review and documentation. They do not own my projects, replace developer responsibility or make unverified code correct.
@@ -311,6 +316,7 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
 - The developer remains the project owner and decides requirements, scope, trade-offs and release acceptance.
 - Product names and logos are displayed for identification only. Their appearance does not imply sponsorship, endorsement, employment or official affiliation with Anthropic or OpenAI.
 
+<a id="community"></a>
 ## / COMMUNITY
 
 The BadgeMaxxer community and project contributors are part of the wider development environment.
