@@ -9,10 +9,6 @@ on:
       - main
     paths:
       - "**"
-  pull_request:
-    types: [opened, edited, closed, reopened, synchronize, ready_for_review]
-  pull_request_review:
-    types: [submitted, edited, dismissed]
       - "404.html"
       - "site.webmanifest"
       - "assets/angelcore-banner.svg"
