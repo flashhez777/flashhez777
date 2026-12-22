@@ -11,6 +11,10 @@ on:
       - "assets/site.js"
       - "README.md"
       - "tools/validate_portfolio.py"
+      - "tools/sync_github_activity.py"
+      - "tests/**"
+      - "data/activity-state.json"
+      - ".github/workflows/deploy-portfolio.yml"
       - ".github/workflows/validate-portfolio.yml"
   pull_request:
     paths:
@@ -32,6 +36,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+
+      - name: Run telemetry unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Validate JavaScript syntax
         run: node --check assets/site.js
