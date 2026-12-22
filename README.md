@@ -9,9 +9,9 @@
   <p><em>I build practical tools, investigate how systems behave, and turn technical questions into testable work.</em></p>
 
   <p>
-    <a href="https://flashhez777.github.io/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-080809?style=for-the-badge&logo=github&logoColor=F2F2F4" alt="Open the FLASH portfolio website" /></a>
-    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-242429?style=for-the-badge&logo=github&logoColor=F2F2F4" alt="GitHub profile" /></a>
-    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=111113&labelColor=242429&label=BADGEMAXXER&color=C5C5CC" alt="BadgeMaxxer Inc. Discord community" /></a>
+    <a href="https://flashhez777.github.io/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-080809?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F4" alt="Open the FLASH portfolio website" /></a>
+    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-242429?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F4" alt="GitHub profile" /></a>
+    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=BADGEMAXXER&amp;color=C5C5CC" alt="BadgeMaxxer Inc. Discord community" /></a>
   </p>
 
   <p>
@@ -78,9 +78,9 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/windows-tools">FLASH Windows Tools</a></strong> · Windows / PowerShell<br />
       Practical Windows configuration, maintenance and recovery tooling. Work includes power-plan management, registry and policy changes, privacy and update configuration, network settings, adapter handling, diagnostics, elevation and rollback behavior.
       <br />
-      <img src="https://img.shields.io/badge/POWERSHELL-111113?style=flat-square&logo=powershell&logoColor=F2F2F4" alt="PowerShell" />
-      <img src="https://img.shields.io/badge/WINDOWS-111113?style=flat-square&logo=windows11&logoColor=F2F2F4" alt="Windows" />
-      <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&label=STARS&labelColor=242429&color=C5C5CC" alt="Windows Tools GitHub stars" />
+      <img src="https://img.shields.io/badge/POWERSHELL-111113?style=flat-square&amp;logo=powershell&amp;logoColor=F2F2F4" alt="PowerShell" />
+      <img src="https://img.shields.io/badge/WINDOWS-111113?style=flat-square&amp;logo=windows11&amp;logoColor=F2F2F4" alt="Windows" />
+      <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&amp;label=STARS&amp;labelColor=242429&amp;color=C5C5CC" alt="Windows Tools GitHub stars" />
     </td>
   </tr>
   <tr>
@@ -89,9 +89,9 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/comfyui-latent-nodes">Flash ComfyUI Latent Nodes</a></strong> · AI / Python / PyTorch<br />
       Custom-node development and experiments around latent-space operations, tensor-aware processing, tiling, image and video workflows, inference memory, and GPU-conscious execution. Current investigation includes integrated-graphics runtime setup and OpenVINO compatibility.
       <br />
-      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&logo=python&logoColor=F2F2F4" alt="Python" />
-      <img src="https://img.shields.io/badge/PYTORCH-111113?style=flat-square&logo=pytorch&logoColor=F2F2F4" alt="PyTorch" />
-      <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&label=STARS&labelColor=242429&color=C5C5CC" alt="ComfyUI Latent Nodes GitHub stars" />
+      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&amp;logo=python&amp;logoColor=F2F2F4" alt="Python" />
+      <img src="https://img.shields.io/badge/PYTORCH-111113?style=flat-square&amp;logo=pytorch&amp;logoColor=F2F2F4" alt="PyTorch" />
+      <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&amp;label=STARS&amp;labelColor=242429&amp;color=C5C5CC" alt="ComfyUI Latent Nodes GitHub stars" />
     </td>
   </tr>
   <tr>
@@ -100,9 +100,9 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/discord-api-trace">Discord API Trace</a></strong> · Networking / Observability<br />
       Diagnostics and observation for Discord-related APIs and services: DNS and TLS checks, HTTP and WebSocket behavior, latency, service availability and API-change tracking.
       <br />
-      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&logo=python&logoColor=F2F2F4" alt="Python" />
-      <img src="https://img.shields.io/badge/NETWORKING-111113?style=flat-square&logo=wireshark&logoColor=F2F2F4" alt="Networking" />
-      <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&label=STARS&labelColor=242429&color=C5C5CC" alt="Discord API Trace GitHub stars" />
+      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&amp;logo=python&amp;logoColor=F2F2F4" alt="Python" />
+      <img src="https://img.shields.io/badge/NETWORKING-111113?style=flat-square&amp;logo=wireshark&amp;logoColor=F2F2F4" alt="Networking" />
+      <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&amp;label=STARS&amp;labelColor=242429&amp;color=C5C5CC" alt="Discord API Trace GitHub stars" />
     </td>
   </tr>
   <tr>
@@ -111,8 +111,8 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/BadgeMaxxer">BadgeMaxxer</a></strong> · Python / Discord tooling<br />
       A desktop-oriented community project with Python automation and cross-platform setup workflows. Review its own documentation, disclaimer and account-risk notes before using features that interact with third-party services.
       <br />
-      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&logo=python&logoColor=F2F2F4" alt="Python" />
-      <img src="https://img.shields.io/badge/DISCORD-111113?style=flat-square&logo=discord&logoColor=F2F2F4" alt="Discord" />
+      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&amp;logo=python&amp;logoColor=F2F2F4" alt="Python" />
+      <img src="https://img.shields.io/badge/DISCORD-111113?style=flat-square&amp;logo=discord&amp;logoColor=F2F2F4" alt="Discord" />
       <a href="https://discord.gg/DTEBqvv9fb">COMMUNITY ↗</a>
     </td>
   </tr>
@@ -292,8 +292,8 @@ The standard I want across my projects is straightforward:
 AI tools can assist with research, planning, coding, debugging, review and documentation. They do not own my projects, replace developer responsibility or make unverified code correct.
 
 <div align="center">
-  <a href="https://www.anthropic.com/claude"><img src="https://img.shields.io/badge/CLAUDE-ANTHROPIC-111113?style=for-the-badge&logo=anthropic&logoColor=F2F2F4" alt="Claude by Anthropic" /></a>
-  <a href="https://chatgpt.com/"><img src="https://img.shields.io/badge/CHATGPT-OPENAI-111113?style=for-the-badge&logo=openai&logoColor=F2F2F4" alt="ChatGPT by OpenAI" /></a>
+  <a href="https://www.anthropic.com/claude"><img src="https://img.shields.io/badge/CLAUDE-ANTHROPIC-111113?style=for-the-badge&amp;logo=anthropic&amp;logoColor=F2F2F4" alt="Claude by Anthropic" /></a>
+  <a href="https://chatgpt.com/"><img src="https://img.shields.io/badge/CHATGPT-OPENAI-111113?style=for-the-badge&amp;logo=openai&amp;logoColor=F2F2F4" alt="ChatGPT by OpenAI" /></a>
 </div>
 
 ### Claude — Anthropic
@@ -316,7 +316,7 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
 The BadgeMaxxer community and project contributors are part of the wider development environment.
 
 <p align="center">
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=111113&labelColor=242429&label=JOIN%20BADGEMAXXER&color=C5C5CC" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=JOIN%20BADGEMAXXER&amp;color=C5C5CC" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
 </p>
 
 <div align="center">
@@ -359,11 +359,11 @@ _The daily profile workflow will populate the public repository index here._
 ## / GITHUB ACTIVITY
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=flashhez777&show_icons=true&hide_border=true&bg_color=080809&title_color=D0D0D6&text_color=B8B8C0&icon_color=F2F2F4&rank_icon=github" alt="GitHub statistics for flashhez777" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=flashhez777&layout=compact&langs_count=8&hide_border=true&bg_color=080809&title_color=D0D0D6&text_color=B8B8C0" alt="Most used languages in public repositories" />
+  <img src="https://github-readme-stats.vercel.app/api?username=flashhez777&amp;show_icons=true&amp;hide_border=true&amp;bg_color=080809&amp;title_color=D0D0D6&amp;text_color=B8B8C0&amp;icon_color=F2F2F4&amp;rank_icon=github" alt="GitHub statistics for flashhez777" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=flashhez777&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=080809&amp;title_color=D0D0D6&amp;text_color=B8B8C0" alt="Most used languages in public repositories" />
 </p>
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=flashhez777&hide_border=true&background=080809&ring=C5C5CC&fire=F2F2F4&currStreakLabel=D0D0D6&sideLabels=B8B8C0&currStreakNum=FFFFFF&sideNums=B8B8C0&dates=85858E" alt="GitHub contribution streak for flashhez777" />
+  <img src="https://streak-stats.demolab.com?user=flashhez777&amp;hide_border=true&amp;background=080809&amp;ring=C5C5CC&amp;fire=F2F2F4&amp;currStreakLabel=D0D0D6&amp;sideLabels=B8B8C0&amp;currStreakNum=FFFFFF&amp;sideNums=B8B8C0&amp;dates=85858E" alt="GitHub contribution streak for flashhez777" />
 </p>
 <p align="center"><sub>EXTERNAL STATISTICS SERVICES · PUBLIC GITHUB DATA · CACHE AND AVAILABILITY ARE OUTSIDE THIS REPOSITORY</sub></p>
 
