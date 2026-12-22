@@ -1,6 +1,9 @@
-name: Deploy FLASH portfolio
+name: Deploy FLASH portfolio and sync GitHub telemetry
 
 on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -13,11 +16,24 @@ on:
       - "assets/site.css"
       - "assets/site.js"
       - "dossier/**"
+      - "README.md"
+      - "tools/sync_github_activity.py"
+      - "tests/**"
       - ".github/workflows/deploy-portfolio.yml"
-  workflow_dispatch:
+  issues:
+    types: [opened, edited, closed, reopened]
+  issue_comment:
+    types: [created]
+  release:
+    types: [published]
+  create:
+  delete:
+  watch:
+    types: [started]
+  fork:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -32,27 +48,58 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
+      - name: Check out the main branch
         uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Test telemetry normalization and aggregation
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Collect public GitHub activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/sync_github_activity.py --output _build/data/activity.json --state data/activity-state.json
+
+      - name: Persist ETag cache only when public activity changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/activity-state.json
+          if git diff --cached --quiet; then
+            echo "Public activity cache is unchanged."
+          else
+            git commit -m "Refresh public GitHub activity cache [skip ci]"
+            git push origin HEAD:main
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Assemble static website
+      - name: Assemble static website and telemetry snapshot
         shell: bash
         run: |
           set -euo pipefail
           rm -rf _site
-          mkdir -p _site/assets _site/dossier
+          mkdir -p _site/assets _site/dossier _site/data
           cp index.html 404.html site.webmanifest _site/
           cp -R dossier/. _site/dossier/
           cp assets/angelcore-banner.svg assets/angelcore-mark.svg assets/site.css assets/site.js _site/assets/
+          cp _build/data/activity.json _site/data/activity.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy portfolio and live activity dashboard
         id: deployment
         uses: actions/deploy-pages@v4
