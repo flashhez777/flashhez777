@@ -64,7 +64,7 @@ def main() -> int:
     for path in (home_path, codex_path, css_path, js_path, readme_path):
         check(path.is_file(), f"Required file is missing: {path.relative_to(ROOT)}", failures)
     if failures:
-        print("\\n".join(failures), file=sys.stderr)
+        print("\n".join(failures), file=sys.stderr)
         return 1
 
     home, home_doc = parse(home_path)
@@ -96,7 +96,7 @@ def main() -> int:
     check(readme.count("<!-- FLASH_PROFILE_AUTO_START -->") == 1, "README generated-section start marker must appear once", failures)
     check(readme.count("<!-- FLASH_PROFILE_AUTO_END -->") == 1, "README generated-section end marker must appear once", failures)
     check("https://flashhez777.github.io/flashhez777/dossier/" in readme, "README must link to the public codex URL", failures)
-    check("prefers-reduced-motion: reduce" in css, "CSS must honor reduced-motion preferences", failures)
+    check(re.search(r"prefers-reduced-motion\\s*:\\s*reduce", css) is not None, "CSS must honor reduced-motion preferences", failures)
     check("@keyframes" in css, "CSS must provide animation keyframes", failures)
     check("requestAnimationFrame" in js and "ambient-canvas" in js, "JavaScript must include the ambient animation loop", failures)
     check("IntersectionObserver" in js, "JavaScript must include scroll-reveal observation", failures)
@@ -105,7 +105,7 @@ def main() -> int:
 
     if failures:
         print("Portfolio validation failed:", file=sys.stderr)
-        print("\\n".join(f"- {failure}" for failure in failures), file=sys.stderr)
+        print("\n".join(f"- {failure}" for failure in failures), file=sys.stderr)
         return 1
 
     print(f"Portfolio validation passed: {home_doc.image_count} home images, {codex_doc.image_count} codex images, {len(chapters)} chapters.")
