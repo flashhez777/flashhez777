@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070708">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The FLASH developer codex: 100 chapters on software, Windows systems, research, performance, AI, creativity and engineering practice.">
+  <link rel="canonical" href="https://flashhez777.github.io/flashhez777/dossier/">
+  <meta property="og:url" content="https://flashhez777.github.io/flashhez777/dossier/">
+  <meta property="og:title" content="The FLASH Codex — 100 Chapters">
+  <meta property="og:description" content="A long-form technical portrait of the developer behind flashhez777.">
+  <meta property="og:image" content="https://flashhez777.github.io/flashhez777/assets/angelcore-banner.svg">
+  <title>The FLASH Codex — 100 Chapters</title>
+  <link rel="icon" href="../assets/angelcore-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .codex-page{position:relative;z-index:1}
+    .codex-hero{min-height:580px;display:grid;place-items:center;text-align:center;padding:100px 24px 92px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 30%,rgba(226,226,235,.10),transparent 52%),linear-gradient(180deg,rgba(8,8,10,.1),rgba(8,8,10,.92))}
+    .codex-hero:before{content:"";position:absolute;inset:24px 8%;border:1px solid rgba(220,220,230,.12);border-bottom:0;border-radius:48% 48% 0 0;pointer-events:none}
+    .codex-hero-content{max-width:900px;position:relative}
+    .codex-hero h1{font:500 clamp(62px,11vw,126px)/.9 var(--serif);letter-spacing:.08em;margin:28px 0;color:#f0f0f3;text-shadow:0 0 36px rgba(255,255,255,.13)}
+    .codex-hero h1 em{display:block;color:#a8a8b2;font-size:.44em;font-style:normal;letter-spacing:.22em;margin-top:22px}
+    .codex-hero p{max-width:700px;color:#a0a0aa;margin:0 auto}
+    .codex-hero .button{margin-top:30px}
+    .codex-intro{max-width:900px;margin:0 auto;padding:85px 28px 35px}
+    .codex-intro h2{font:500 clamp(38px,6vw,66px)/1 var(--serif);margin:0 0 22px}
+    .codex-intro h2 em{color:#aaaab4}
+    .codex-intro p{color:var(--mist)}
+    .codex-warning{border-left:1px solid #bdbdc5;padding:16px 20px;margin-top:24px;background:rgba(255,255,255,.025);font-size:12px;color:#9999a3}
+    .codex-toc{max-width:1120px;padding:25px 28px;margin:22px auto 80px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .codex-toc a{padding:14px 13px;border:1px solid var(--line);background:rgba(255,255,255,.022);transition:transform .25s,border-color .25s,color .25s}
+    .codex-toc a:hover{transform:translateY(-3px);border-color:#9c9ca5;color:#fff}
+    .codex-toc span{display:block;font:9px var(--mono);letter-spacing:.14em;color:#81818b;margin-bottom:7px}
+    .codex-toc strong{font:600 19px/1.1 var(--serif)}
+    .codex-volume{max-width:1120px;margin:0 auto;padding:70px 28px;border-top:1px solid var(--line);scroll-margin-top:88px}
+    .codex-volume-head{max-width:700px;margin-bottom:36px}
+    .codex-label{font:10px var(--mono);letter-spacing:.18em;color:#b5b5be}
+    .codex-volume-head h2{font:600 clamp(38px,5.5vw,62px)/1 var(--serif);margin:12px 0}
+    .codex-volume-head>p:last-child{font-size:13px;color:var(--mist)}
+    .codex-volume-list{border-top:1px solid var(--line)}
+    .codex-entry{border-bottom:1px solid var(--line);scroll-margin-top:100px}
+    .codex-entry summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto 24px;align-items:center;gap:14px;padding:18px 8px;cursor:pointer}
+    .codex-entry summary::-webkit-details-marker{display:none}
+    .codex-chapter{font:10px var(--mono);color:#898994}
+    .codex-entry-title{font:600 22px/1.1 var(--serif);color:#e4e4e9}
+    .codex-status{font:8px var(--mono);letter-spacing:.1em;color:#83838e;border:1px solid var(--line);padding:5px 7px}
+    .codex-plus{font:20px var(--sans);font-weight:300;color:#8f8f99;transition:transform .3s,color .3s}
+    .codex-entry[open] .codex-plus{transform:rotate(45deg);color:#fff}
+    .codex-entry-body{padding:0 48px 24px 74px;animation:openDown .35s ease}
+    .codex-entry-body p{max-width:790px;color:#a2a2ac;font-size:13px;line-height:1.9;margin:0 0 14px}
+    .codex-back{font:8px var(--mono);letter-spacing:.12em;color:#8f8f99;border-bottom:1px solid var(--line);padding-bottom:4px}
+    .codex-end{max-width:1120px;margin:0 auto;padding:60px 28px 100px;text-align:center}
+    .codex-end h2{font:500 clamp(37px,5vw,60px)/1 var(--serif);margin:0 0 16px}
+    .codex-end p{color:var(--mist);max-width:680px;margin:0 auto 24px}
+    .codex-nav{display:flex;align-items:center;justify-content:space-between;gap:22px;max-width:1120px;padding:20px 28px;margin:0 auto;border-bottom:1px solid var(--line)}
+    .codex-nav a{font:9px var(--mono);letter-spacing:.12em;color:#aaaab4}
+    .codex-nav a:hover{color:#fff}
+    @media(max-width:850px){.codex-toc{grid-template-columns:repeat(2,1fr);margin-bottom:45px}.codex-entry summary{grid-template-columns:38px minmax(0,1fr) 22px}.codex-status{display:none}.codex-entry-body{padding-left:52px}}
+    @media(max-width:520px){.codex-hero{min-height:500px}.codex-toc{grid-template-columns:1fr;padding:20px}.codex-volume{padding:55px 20px}.codex-entry summary{gap:9px;padding:15px 0}.codex-entry-title{font-size:19px}.codex-entry-body{padding:0 0 20px 47px}.codex-nav{padding:18px 20px}}
+    @media(prefers-reduced-motion:reduce){.codex-entry-body{animation:none}}
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#codex-content">Skip to codex</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="FLASH home">
+        <img src="../assets/angelcore-mark.svg" width="42" height="42" alt="" aria-hidden="true">
+        <span><strong>FLASH</strong><small>FALLEN ANGEL SYSTEMS</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Codex navigation">
+        <a href="../#about">ABOUT</a>
+        <a href="../#work">PROJECTS</a>
+        <a href="../#research">RESEARCH</a>
+        <a href="./" class="active">THE CODEX</a>
+        <a class="nav-github" href="https://github.com/flashhez777" target="_blank" rel="noreferrer">GITHUB ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="codex-page" id="codex-content">
+    <section class="codex-hero">
+      <div class="codex-hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A LONG-FORM TECHNICAL PORTRAIT <span class="eyebrow-line"></span></p>
+        <h1>THE FLASH CODEX<em>100 CHAPTERS / 10 VOLUMES</em></h1>
+        <p>A book-like archive about the developer behind flashhez777: the code, systems, research questions, working methods, visual direction and ideas that shape the work.</p>
+        <a class="button button-light" href="#volume-01">OPEN THE ARCHIVE <span>↘</span></a>
+      </div>
+    </section>
+
+    <section class="codex-intro">
+      <p class="kicker">PROLOGUE / HOW TO READ THIS</p>
+      <h2>One evolving developer.<br><em>Many connected systems.</em></h2>
+      <p>This codex is intentionally expansive. It turns the recurring subjects in my public projects and development discussions into a structured technical portrait. It covers what I build, what I maintain, what I study, what I want to understand next and how I approach the work.</p>
+      <p>It is not a claim of formal qualifications, a complete record of my private life or proof that every idea has been implemented. Project status, source ownership and current behavior must be checked in the linked repositories. Research topics are labeled as interests or ongoing investigations rather than finished expertise.</p>
+      <div class="codex-warning"><strong>Reading note:</strong> “I build” refers to project work represented in my public software and development history. “I study” or “I am interested in” describes active learning and research. “Concept” means an architectural direction, not a released product.</div>
+    </section>
+
+    <nav class="codex-toc" aria-label="Ten codex volumes">
+      <a href="#volume-01"><span>VOLUME 01</span><strong>The person behind the handle</strong></a>
+<a href="#volume-02"><span>VOLUME 02</span><strong>Languages, code and tools</strong></a>
+<a href="#volume-03"><span>VOLUME 03</span><strong>Windows, NT and system engineering</strong></a>
+<a href="#volume-04"><span>VOLUME 04</span><strong>Power, processors and performance</strong></a>
+<a href="#volume-05"><span>VOLUME 05</span><strong>AI, ComfyUI and visual computing</strong></a>
+<a href="#volume-06"><span>VOLUME 06</span><strong>Networking, APIs and connected systems</strong></a>
+<a href="#volume-07"><span>VOLUME 07</span><strong>Graphics, media and game technology</strong></a>
+<a href="#volume-08"><span>VOLUME 08</span><strong>Engineering workflow, reliability and release discipline</strong></a>
+<a href="#volume-09"><span>VOLUME 09</span><strong>Learning, research and knowledge building</strong></a>
+<a href="#volume-10"><span>VOLUME 10</span><strong>Creative direction, AI collaboration and the road ahead</strong></a>
+    </nav>
+
+    <section class="codex-volume" id="volume-01">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 01 / TEN</p><h2>The person behind the handle</h2><p>Identity, curiosity, motivation and the way projects take shape.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" open id="book-001">
+      <summary><span class="codex-chapter">001</span><span class="codex-entry-title">A developer defined by building</span><span class="codex-status">IDENTITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I present myself through the tools I work on, the systems I investigate and the questions I keep returning to. The handle is flashhez777; the work is a changing collection of software, experiments, documentation and research interests.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-002">
+      <summary><span class="codex-chapter">002</span><span class="codex-entry-title">Curiosity below the interface</span><span class="codex-status">MINDSET</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I am interested in what makes software behave as it does. I do not want to stop at the visible button or setting; I want to understand the application, the operating system, the runtime, the hardware and the service behind it.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-003">
+      <summary><span class="codex-chapter">003</span><span class="codex-entry-title">Connected disciplines</span><span class="codex-status">MINDSET</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Windows engineering, Python automation, networking, graphics and AI may look like separate subjects. In practice they meet inside real applications: a media tool needs codecs, a model needs memory, and a desktop utility depends on operating-system behavior.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-004">
+      <summary><span class="codex-chapter">004</span><span class="codex-entry-title">A practical point of view</span><span class="codex-status">PRINCIPLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I value ideas that can be investigated and turned into something concrete. A useful script, a reproducible test, a documented failure or a clearer configuration process can be more valuable than a long list of fashionable technology names.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-005">
+      <summary><span class="codex-chapter">005</span><span class="codex-entry-title">The project-first habit</span><span class="codex-status">WORKING STYLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>My requests often begin with a desired outcome and become more precise through implementation. I like to turn a broad idea into files, commands, user flows, requirements and testable acceptance criteria.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-006">
+      <summary><span class="codex-chapter">006</span><span class="codex-entry-title">Ambition with boundaries</span><span class="codex-status">PRINCIPLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I enjoy ambitious, multi-component projects. I also want the result to distinguish what exists, what is planned, what is experimental and what depends on hardware, permissions, external services or future work.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-007">
+      <summary><span class="codex-chapter">007</span><span class="codex-entry-title">Iteration is part of the craft</span><span class="codex-status">WORKING STYLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A first version is a starting point. I frequently refine interfaces, scripts, installers, diagnostics and repository presentation after seeing how a result behaves or identifying what is still missing.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-008">
+      <summary><span class="codex-chapter">008</span><span class="codex-entry-title">Direct requirements</span><span class="codex-status">WORKING STYLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I care about concrete details: the exact file, path, command, target runtime, feature or repository. A good implementation should respect the requested scope and should not quietly replace a specific requirement with a different idea.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-009">
+      <summary><span class="codex-chapter">009</span><span class="codex-entry-title">Evidence over titles</span><span class="codex-status">PRINCIPLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The profile is not intended to claim credentials or equal expertise in every listed field. Public source code, project history, tests, release notes and documented experiments are better evidence than an inflated skill chart.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-010">
+      <summary><span class="codex-chapter">010</span><span class="codex-entry-title">The developer owns the result</span><span class="codex-status">OWNERSHIP</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>AI assistants and automation can help research, draft and implement. The developer still decides what should exist, reviews the changes, accepts trade-offs and remains responsible for the project.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-02">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 02 / TEN</p><h2>Languages, code and tools</h2><p>What I write, how I use each language and the engineering around it.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-011">
+      <summary><span class="codex-chapter">011</span><span class="codex-entry-title">Python as a workhorse</span><span class="codex-status">PYTHON</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Python appears across my automation, API tooling, diagnostics, ComfyUI experiments and testing. I use it when the task benefits from fast iteration, ecosystem libraries, cross-platform behavior or a clear command-line interface.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-012">
+      <summary><span class="codex-chapter">012</span><span class="codex-entry-title">Python command-line tools</span><span class="codex-status">PYTHON</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A useful CLI should communicate what it is doing, validate its inputs, return meaningful exit codes and explain failures. I am interested in tools that can be installed and used without requiring the reader to reverse-engineer the source first.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-013">
+      <summary><span class="codex-chapter">013</span><span class="codex-entry-title">Automation and environment checks</span><span class="codex-status">PYTHON</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Automation often fails at the boundary between the script and the machine: missing runtimes, a wrong executable, permissions, paths or incompatible dependency versions. I want setup logic to inspect those conditions before it starts changing the system.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-014">
+      <summary><span class="codex-chapter">014</span><span class="codex-entry-title">APIs and structured data</span><span class="codex-status">PYTHON / API</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Python is useful for making HTTP requests, processing JSON, comparing service responses and turning external behavior into observable data. I care about timeouts, response validation, rate limits and errors that remain understandable.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-015">
+      <summary><span class="codex-chapter">015</span><span class="codex-entry-title">Tests as part of implementation</span><span class="codex-status">TESTING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Unit tests and regression tests help protect behavior while a project grows. My project work includes Python test suites and CI checks; the intended standard is to test observable outcomes instead of merely checking that a function was called.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-016">
+      <summary><span class="codex-chapter">016</span><span class="codex-entry-title">PowerShell for Windows</span><span class="codex-status">POWERSHELL</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>PowerShell is central to my Windows scripting work. It gives access to registry providers, CIM/WMI, .NET, system tools and Windows administration interfaces, making it suitable for configuration, diagnostics and recovery-oriented utilities.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-017">
+      <summary><span class="codex-chapter">017</span><span class="codex-entry-title">Windows PowerShell 5.1 compatibility</span><span class="codex-status">POWERSHELL</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I pay attention to the behavior of the Windows-inbox PowerShell 5.1 runtime as well as newer PowerShell versions. Syntax, .NET APIs, native command output, quoting, array behavior and error handling can differ in ways that matter to a script.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-018">
+      <summary><span class="codex-chapter">018</span><span class="codex-entry-title">Batch as a small entry layer</span><span class="codex-status">BATCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Batch and CMD are useful for launchers, wrappers, argument forwarding, elevation entry points and coordinating other tools. I prefer keeping complex logic in a language with better structure while making the launcher reliable and clear.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-019">
+      <summary><span class="codex-chapter">019</span><span class="codex-entry-title">JavaScript and Node.js</span><span class="codex-status">JAVASCRIPT</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>JavaScript and Node.js support companion tooling, API integration, repository automation and web interfaces. I also use the web platform—HTML, CSS and SVG—to build a visual layer around technical projects.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-020">
+      <summary><span class="codex-chapter">020</span><span class="codex-entry-title">C# and .NET application work</span><span class="codex-status">C# / .NET</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>C#/.NET is part of my desktop software and Windows-platform development interests. One concrete project thread is ThreadTool, which targets .NET Framework 4.7.2 x64 and needs careful assembly identity, build and installer discipline.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-03">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 03 / TEN</p><h2>Windows, NT and system engineering</h2><p>Configuration, process behavior, services, drivers, power and recovery.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-021">
+      <summary><span class="codex-chapter">021</span><span class="codex-entry-title">Windows as an engineering platform</span><span class="codex-status">WINDOWS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Windows is a recurring focus because applications depend on much more than their own source. Registry policy, services, devices, drivers, scheduling, power policy and system components all influence the behavior users experience.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-022">
+      <summary><span class="codex-chapter">022</span><span class="codex-entry-title">Registry and configuration</span><span class="codex-status">WINDOWS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I work with registry-backed configuration and Windows policy settings. A robust change needs to identify the correct key and value, account for operating-system differences, preserve a baseline where possible and explain how the state can be restored.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-023">
+      <summary><span class="codex-chapter">023</span><span class="codex-entry-title">Services and scheduled tasks</span><span class="codex-status">WINDOWS / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Services and scheduled tasks are part of the operating environment, not disposable optimization targets. I am interested in understanding their purpose, dependencies, start behavior and supported controls before changing configuration.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-024">
+      <summary><span class="codex-chapter">024</span><span class="codex-entry-title">Processes and threads</span><span class="codex-status">NT / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Process and thread behavior is a natural bridge between desktop applications and operating-system internals. I am interested in scheduling, priorities, processor placement, thread lifecycle, synchronization and the diagnostics that reveal what a program is doing.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-025">
+      <summary><span class="codex-chapter">025</span><span class="codex-entry-title">Windows APIs and runtime boundaries</span><span class="codex-status">WINDOWS / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>An application may cross Win32, .NET, COM, WinRT, WMI/CIM and native system interfaces. Understanding which layer owns a feature helps avoid brittle assumptions and makes compatibility failures easier to trace.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-026">
+      <summary><span class="codex-chapter">026</span><span class="codex-entry-title">ThreadTool and CLR identity</span><span class="codex-status">THREADTOOL</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>ThreadTool is a Windows process/thread control-center project targeting .NET Framework 4.7.2 x64. A confirmed startup failure came from an assembly identity collision between the executable and backend; the backend identity must remain ThreadTool.Core.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-027">
+      <summary><span class="codex-chapter">027</span><span class="codex-entry-title">ThreadTool build discipline</span><span class="codex-status">THREADTOOL</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The project uses pinned Roslyn and Windows SDK BuildTools packages. SignTool must come from the pinned SDK package rather than PATH, and the build, tests, diagnostics and installer all need to preserve the same runtime assembly identities.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-028">
+      <summary><span class="codex-chapter">028</span><span class="codex-entry-title">ThreadTool diagnostics</span><span class="codex-status">THREADTOOL</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The startup diagnostic path is intentionally specific: log to the user&#39;s local application data directory, inspect loader exceptions for ReflectionTypeLoadException and verify the backend&#39;s exact resolved path. The objective is a useful root cause, not a generic error dialog.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-029">
+      <summary><span class="codex-chapter">029</span><span class="codex-entry-title">VAIN and power-plan state</span><span class="codex-status">VAIN / WINDOWS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>My VAIN-related work includes inspecting powercfg output, identifying the active scheme and using it as a rollback baseline when available. It is important to distinguish a failed query from a genuinely missing active-plan marker.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-030">
+      <summary><span class="codex-chapter">030</span><span class="codex-entry-title">Recovery is a feature</span><span class="codex-status">RELIABILITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A system-configuration tool should think about the previous state. Backups, snapshots, rollback targets, validation and explicit error reporting matter as much as the setting being applied.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-04">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 04 / TEN</p><h2>Power, processors and performance</h2><p>Hardware-aware behavior, measurements and the difference between tuning and guessing.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-031">
+      <summary><span class="codex-chapter">031</span><span class="codex-entry-title">Performance is a system property</span><span class="codex-status">PERFORMANCE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Responsiveness is affected by the operating system, application workload, processor, memory, graphics device, drivers, thermals and network. I am interested in the whole path rather than assuming one registry value explains every performance issue.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-032">
+      <summary><span class="codex-chapter">032</span><span class="codex-entry-title">Processor power policy</span><span class="codex-status">CPU / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Windows processor power management involves more than a single performance slider. Policies interact with processor capabilities, firmware, platform power management and the behavior of the active workload.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-033">
+      <summary><span class="codex-chapter">033</span><span class="codex-entry-title">CPPC and PEP behavior</span><span class="codex-status">CPU / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I pay attention to platform-specific behavior in autonomous and non-autonomous CPPC/PEP paths. A value that changes meaning across implementations should not be applied as a universal optimization without measurements.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-034">
+      <summary><span class="codex-chapter">034</span><span class="codex-entry-title">PERFBOOSTMODE nuance</span><span class="codex-status">FLASH POWER</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>In the Flash Adaptive Power context, PERFBOOSTMODE index 1 represents Enabled and index 2 Aggressive for non-autonomous CPPC/PEP; autonomous handling treats them alike. The baseline should remain Balanced unless platform-specific evidence supports an override.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-035">
+      <summary><span class="codex-chapter">035</span><span class="codex-entry-title">Balanced before aggressive</span><span class="codex-status">PERFORMANCE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A stronger setting is not automatically a faster or better setting. Power, heat, noise, battery use, sustained clocks and workload performance all matter, so I prefer measured, gated overrides instead of forcing aggressive policy globally.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-036">
+      <summary><span class="codex-chapter">036</span><span class="codex-entry-title">Core parking and scheduling</span><span class="codex-status">CPU / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Core parking and scheduling policy can affect latency and power behavior, but the result depends on the processor and workload. I want to compare real measurements and understand the OS&#39;s policy before treating a tweak as universally beneficial.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-037">
+      <summary><span class="codex-chapter">037</span><span class="codex-entry-title">Memory pressure</span><span class="codex-status">MEMORY / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Memory use affects much more than available RAM. Paging, working sets, shared GPU memory, cache behavior and allocation patterns can influence latency and whether a workload fits at all.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-038">
+      <summary><span class="codex-chapter">038</span><span class="codex-entry-title">Integrated graphics constraints</span><span class="codex-status">INTEL UHD</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Intel UHD and other integrated graphics platforms share system resources and have runtime-specific limits. AI inference and media pipelines therefore need realistic memory budgets, compatible backends and fallback behavior.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-039">
+      <summary><span class="codex-chapter">039</span><span class="codex-entry-title">Latency versus throughput</span><span class="codex-status">PERFORMANCE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A network or graphics workload can have good average throughput yet still feel slow due to latency spikes, queueing or inconsistent frame pacing. I am interested in measuring the user-visible result rather than relying on one headline number.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-040">
+      <summary><span class="codex-chapter">040</span><span class="codex-entry-title">Repeatable performance research</span><span class="codex-status">MEASUREMENT</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A useful comparison records the environment, workload, configuration, baseline and result. Without those details, an optimization can be impossible to reproduce or may only work on the machine where it was first tried.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-05">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 05 / TEN</p><h2>AI, ComfyUI and visual computing</h2><p>Node graphs, tensor operations, model execution, inference constraints and AI systems.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-041">
+      <summary><span class="codex-chapter">041</span><span class="codex-entry-title">AI as an engineering workflow</span><span class="codex-status">AI / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I am interested in both the creative output of generative models and the software systems required to run them: model files, node graphs, execution backends, memory planning, dependencies and error handling.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-042">
+      <summary><span class="codex-chapter">042</span><span class="codex-entry-title">ComfyUI custom nodes</span><span class="codex-status">COMFYUI</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>My ComfyUI Latent Nodes repository is a practical development area for custom graph nodes and processing experiments. A node should have a clear contract: input types, output types, shape behavior, device handling and failure modes.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-043">
+      <summary><span class="codex-chapter">043</span><span class="codex-entry-title">Latent-space operations</span><span class="codex-status">LATENTS / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Latent tensors are not ordinary images. Their channel layout, spatial dimensions, dtype, device and model-specific meaning matter. I am interested in operations that preserve those contracts and make transformations predictable.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-044">
+      <summary><span class="codex-chapter">044</span><span class="codex-entry-title">Tensor shapes and data types</span><span class="codex-status">PYTORCH / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A shape mismatch or dtype conversion can be a correctness problem, a memory problem or both. Tensor-aware code should validate dimensions, avoid unnecessary copies and make its device assumptions explicit.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-045">
+      <summary><span class="codex-chapter">045</span><span class="codex-entry-title">Tiling and high-resolution workflows</span><span class="codex-status">IMAGE PROCESSING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Tiling can help process larger images under limited memory, but it introduces boundaries, overlap choices and possible seams. I am interested in techniques that balance memory constraints and visual consistency.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-046">
+      <summary><span class="codex-chapter">046</span><span class="codex-entry-title">Model ecosystems</span><span class="codex-status">MODELS / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>My ComfyUI interests include different model families and workflows such as FLUX, WAN and MiniMax. Support for a model family is not just a label: node behavior, conditioning, latent format, sampling and model-specific components need to match.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-047">
+      <summary><span class="codex-chapter">047</span><span class="codex-entry-title">OpenVINO and Intel graphics</span><span class="codex-status">OPENVINO</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>An ongoing investigation is how to make local AI workflows operate reliably on Intel UHD-class hardware using compatible runtimes such as OpenVINO. Environment discovery and backend compatibility are prerequisites, not afterthoughts.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-048">
+      <summary><span class="codex-chapter">048</span><span class="codex-entry-title">Checkpoint and path validation</span><span class="codex-status">COMFYUI / DEBUGGING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A missing checkpoint should produce a specific, actionable diagnostic. The ComfyUI troubleshooting work includes checking the expected model directory and exact file path instead of assuming that a model has downloaded successfully.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-049">
+      <summary><span class="codex-chapter">049</span><span class="codex-entry-title">Inference memory planning</span><span class="codex-status">INFERENCE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Model weights, intermediate activations, attention, temporary buffers and output tensors all contribute to memory use. I want workflows to expose those costs and degrade gracefully when the device cannot hold the full workload.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-050">
+      <summary><span class="codex-chapter">050</span><span class="codex-entry-title">Node libraries as reusable systems</span><span class="codex-status">COMFYUI / DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A large custom-node collection should be organized around consistent interfaces, shared utilities, model-family compatibility and tests. Quantity alone is not quality; a node is useful when it works predictably in the graph.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-06">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 06 / TEN</p><h2>Networking, APIs and connected systems</h2><p>Diagnostics, service behavior, connectivity and distributed-system ideas.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-051">
+      <summary><span class="codex-chapter">051</span><span class="codex-entry-title">Networking as observable behavior</span><span class="codex-status">NETWORKING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A connection problem can originate at the device, local router, ISP, DNS resolver, route, remote service or application. I am interested in diagnosing each layer instead of changing random settings.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-052">
+      <summary><span class="codex-chapter">052</span><span class="codex-entry-title">DNS is not a queue bypass</span><span class="codex-status">NETWORKING / PRINCIPLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>DNS can affect name resolution and sometimes which endpoint a client reaches. It cannot guarantee a shorter GeForce NOW queue or create additional capacity in a remote service. This distinction matters when separating connection optimization from server-side waiting.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-053">
+      <summary><span class="codex-chapter">053</span><span class="codex-entry-title">DHCP and adapter configuration</span><span class="codex-status">WINDOWS NETWORKING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>My Windows networking scripts include automatic DHCP configuration, adapter restart behavior and handling for multiple network interfaces. A script needs to identify the correct interface and verify the resulting state rather than assume a command succeeded.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-054">
+      <summary><span class="codex-chapter">054</span><span class="codex-entry-title">Wi-Fi and Ethernet together</span><span class="codex-status">NETWORKING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Multiple connected interfaces create route selection and metric questions. A client may use one path for a particular connection even when both adapters report connected; routing tables and interface metrics provide better evidence than the status labels alone.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-055">
+      <summary><span class="codex-chapter">055</span><span class="codex-entry-title">HTTP and API contracts</span><span class="codex-status">API ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>API tools should make the request, response, authentication requirements, error status and rate-limit behavior explicit. Observability becomes much more useful when raw responses can be compared with the expected contract.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-056">
+      <summary><span class="codex-chapter">056</span><span class="codex-entry-title">WebSockets and live services</span><span class="codex-status">NETWORKING / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>WebSockets add a persistent bidirectional channel to the usual request/response model. I am interested in connection lifecycle, reconnect behavior, heartbeats, latency and how a client distinguishes a transport failure from an application-level error.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-057">
+      <summary><span class="codex-chapter">057</span><span class="codex-entry-title">Discord API Trace</span><span class="codex-status">PROJECT</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Discord API Trace is a public project focused on API and network observation. The relevant engineering subjects include service availability, DNS/TLS checks, HTTP and WebSocket diagnostics, latency and changes in public API behavior.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-058">
+      <summary><span class="codex-chapter">058</span><span class="codex-entry-title">Telemetry and diagnostics</span><span class="codex-status">OBSERVABILITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Telemetry should answer a specific question. Useful diagnostics capture enough context to explain an event while avoiding unnecessary collection of private data or secrets.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-059">
+      <summary><span class="codex-chapter">059</span><span class="codex-entry-title">Remote cloud gaming architecture</span><span class="codex-status">ARCHITECTURE / CONCEPT</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A cloud-gaming concept I have explored includes remote workers, game installation and storage, NVENC encoding, audio streaming, TURN relays, multi-region routing and multi-user coordination. These components describe an architecture direction, not a finished production service.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-060">
+      <summary><span class="codex-chapter">060</span><span class="codex-entry-title">Gamepad input and HID</span><span class="codex-status">HID / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Gamepad compatibility on Windows involves input discovery, device identity, mapping, latency and the path between a client and the remote game. HID behavior is an area of technical interest within the broader cloud-gaming concept.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-07">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 07 / TEN</p><h2>Graphics, media and game technology</h2><p>Image quality, reconstruction, playback, rendering and creative presentation.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-061">
+      <summary><span class="codex-chapter">061</span><span class="codex-entry-title">Graphics as a complete pipeline</span><span class="codex-status">GRAPHICS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Visual output depends on the application, renderer, driver, runtime, display and post-processing path. I am interested in understanding how each stage contributes to image quality and performance.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-062">
+      <summary><span class="codex-chapter">062</span><span class="codex-entry-title">DLSS and reconstruction</span><span class="codex-status">DLSS / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>DLSS is a family of NVIDIA technologies that I study as part of image reconstruction and performance research. Relevant questions include input resolution, temporal information, motion vectors, ghosting, sharpening and compatibility.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-063">
+      <summary><span class="codex-chapter">063</span><span class="codex-entry-title">FSR and vendor-independent ideas</span><span class="codex-status">FSR / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>AMD FidelityFX Super Resolution provides another point of comparison for upscaling approaches. I am interested in how different methods trade implementation requirements, image stability, sharpness and hardware coverage.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-064">
+      <summary><span class="codex-chapter">064</span><span class="codex-entry-title">XeSS and Intel graphics</span><span class="codex-status">XESS / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Intel XeSS is relevant to both my graphics research and my interest in Intel hardware. Understanding its execution paths and the constraints of different graphics architectures helps frame realistic performance expectations.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-065">
+      <summary><span class="codex-chapter">065</span><span class="codex-entry-title">Streamline and integration layers</span><span class="codex-status">STREAMLINE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>NVIDIA Streamline and related integration projects show how applications can expose reconstruction or enhancement technologies through common integration layers. The interfaces and compatibility boundaries are as interesting as the algorithms.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-066">
+      <summary><span class="codex-chapter">066</span><span class="codex-entry-title">PhysX and simulation</span><span class="codex-status">PHYSX / REFERENCE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>PhysX is part of my source/reference shelf for exploring physics and simulation technology. Its presence in my repositories is not a claim that I authored the upstream engine.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-067">
+      <summary><span class="codex-chapter">067</span><span class="codex-entry-title">Image scaling and display quality</span><span class="codex-status">IMAGE QUALITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Image scaling changes the relationship between rendered resolution and displayed detail. I am interested in sharpness, ringing, aliasing, temporal stability, aspect ratio and how scaling interacts with a panel&#39;s native resolution.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-068">
+      <summary><span class="codex-chapter">068</span><span class="codex-entry-title">Media playback systems</span><span class="codex-status">MEDIA / DIRECTION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A media player joins container parsing, codecs, hardware acceleration, audio output, subtitles, playback controls and operating-system integration. Flash Media Player represents an application-development direction around this wider systems problem.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-069">
+      <summary><span class="codex-chapter">069</span><span class="codex-entry-title">Audio and video streaming</span><span class="codex-status">MEDIA / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Real-time media is constrained by buffering, synchronization, codec support, network jitter and device capability. These factors connect desktop media engineering to the networking and cloud-gaming research threads.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-070">
+      <summary><span class="codex-chapter">070</span><span class="codex-entry-title">Visual presentation as part of software</span><span class="codex-status">DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I care about the way a tool presents itself. Typography, contrast, spacing, iconography, motion, feedback and accessible controls are functional parts of an interface, not just decoration.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-08">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 08 / TEN</p><h2>Engineering workflow, reliability and release discipline</h2><p>From source inspection to packaging, tests, version control and maintenance.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-071">
+      <summary><span class="codex-chapter">071</span><span class="codex-entry-title">Inspect before changing</span><span class="codex-status">WORKFLOW</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I prefer to understand a repository before editing it. Existing behavior, project architecture, dependency pins, build scripts and tests often contain constraints that are invisible in a brief feature request.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-072">
+      <summary><span class="codex-chapter">072</span><span class="codex-entry-title">Preserve architecture</span><span class="codex-status">WORKFLOW</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A requested feature should fit the existing project unless there is a concrete reason to change its architecture. Unrelated rewrites increase regression risk and make it harder to understand which change caused a failure.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-073">
+      <summary><span class="codex-chapter">073</span><span class="codex-entry-title">Debug the root cause</span><span class="codex-status">DEBUGGING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A useful fix explains why the observed failure happened. Suppressing an exception, hiding a diagnostic or adding a workaround without understanding the failure can make later problems harder to detect.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-074">
+      <summary><span class="codex-chapter">074</span><span class="codex-entry-title">Regression thinking</span><span class="codex-status">TESTING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A fix should be evaluated against the original problem and nearby behaviors. I value test coverage for paths such as startup, installation, rollback, error handling and compatibility because they often break when a project evolves.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-075">
+      <summary><span class="codex-chapter">075</span><span class="codex-entry-title">Pinned build dependencies</span><span class="codex-status">BUILD SYSTEMS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Reproducible builds depend on knowing which compiler, SDK and tools are used. ThreadTool&#39;s pinned Roslyn and Windows SDK package workflow is an example of why build tooling should not silently fall back to arbitrary PATH executables.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-076">
+      <summary><span class="codex-chapter">076</span><span class="codex-entry-title">Installer consistency</span><span class="codex-status">RELEASE ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The installer must ship the same runtime architecture and assembly identities that the application expects. A build that works from a developer folder but fails after installation is not a complete delivery.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-077">
+      <summary><span class="codex-chapter">077</span><span class="codex-entry-title">Exit codes and failure paths</span><span class="codex-status">SCRIPTING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Launchers and scripts need to propagate failure accurately. A command that prints an error but returns success can mislead callers and make a larger automation workflow continue in an invalid state.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-078">
+      <summary><span class="codex-chapter">078</span><span class="codex-entry-title">Backups and reversible changes</span><span class="codex-status">RELIABILITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>When code alters Windows configuration, restoration should be designed in advance. A clear snapshot, known baseline and carefully scoped rollback provide a more trustworthy experience than promising that every action is automatically reversible.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-079">
+      <summary><span class="codex-chapter">079</span><span class="codex-entry-title">CI as evidence</span><span class="codex-status">CI / TESTING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Continuous integration can validate parsers, scripts, dependency hashes, unit tests and packaging assumptions. A green run is meaningful only when the checks are understood and correspond to the code that changed.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-080">
+      <summary><span class="codex-chapter">080</span><span class="codex-entry-title">Release notes and honest status</span><span class="codex-status">DOCUMENTATION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A project description should separate implemented features, partially completed work, future plans and target-device tests that have not yet been run. Documentation should never imply verification that did not happen.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-09">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 09 / TEN</p><h2>Learning, research and knowledge building</h2><p>How I approach new topics and turn curiosity into technical understanding.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-081">
+      <summary><span class="codex-chapter">081</span><span class="codex-entry-title">Start with a precise question</span><span class="codex-status">LEARNING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A broad subject becomes easier to study when it is converted into a question that can be investigated. I try to identify the expected behavior, the unknowns and the evidence that would change my conclusion.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-082">
+      <summary><span class="codex-chapter">082</span><span class="codex-entry-title">Official documentation first</span><span class="codex-status">RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Documentation provides the supported contract for APIs, operating systems, runtimes and services. It is not always the whole story, but it is a useful baseline before relying on forum posts or assumptions.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-083">
+      <summary><span class="codex-chapter">083</span><span class="codex-entry-title">Source code as evidence</span><span class="codex-status">SOURCE RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Reading source can explain implementation details and reveal differences between versions. I treat source repositories according to their origin and license, distinguishing upstream work from my own modifications or integrations.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-084">
+      <summary><span class="codex-chapter">084</span><span class="codex-entry-title">Experiments should be repeatable</span><span class="codex-status">EXPERIMENTS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A useful experiment records its setup, inputs, version, device and result. Without that context, a result can be difficult to reproduce or may only reflect a hidden property of one machine.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-085">
+      <summary><span class="codex-chapter">085</span><span class="codex-entry-title">Separate fact and hypothesis</span><span class="codex-status">EVIDENCE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I want a clear boundary between documented behavior, observed behavior, inferred explanations and speculation. This is particularly important for undocumented Windows settings, driver behavior and performance tuning.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-086">
+      <summary><span class="codex-chapter">086</span><span class="codex-entry-title">One main learning focus at a time</span><span class="codex-status">LEARNING METHOD</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A learning cycle is more effective when it has one bounded primary practical skill. Wider research can continue around it, but a small deliverable makes progress observable.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-087">
+      <summary><span class="codex-chapter">087</span><span class="codex-entry-title">Learning by building</span><span class="codex-status">PRACTICE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A small program, script, ComfyUI node or diagnostic tool forces abstract concepts to meet real interfaces and errors. Implementation exposes gaps that passive reading can leave hidden.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-088">
+      <summary><span class="codex-chapter">088</span><span class="codex-entry-title">Learn from failed attempts</span><span class="codex-status">DEBUGGING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A failed build or runtime error can be valuable when it is captured precisely. Stack traces, logs, version data and reproduction steps turn frustration into material for the next investigation.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-089">
+      <summary><span class="codex-chapter">089</span><span class="codex-entry-title">Compare competing approaches</span><span class="codex-status">EVALUATION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>When several APIs, models, runtimes or optimization methods exist, I want to compare their assumptions, supported hardware, failure modes and measurable outcomes rather than choose by popularity alone.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-090">
+      <summary><span class="codex-chapter">090</span><span class="codex-entry-title">Keep knowledge usable</span><span class="codex-status">KNOWLEDGE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Research notes should preserve the question, context, evidence, conclusion and unresolved issues. A note that can guide the next implementation is more useful than an unstructured collection of links.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+<section class="codex-volume" id="volume-10">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 10 / TEN</p><h2>Creative direction, AI collaboration and the road ahead</h2><p>Aesthetic identity, human-directed AI work and the projects still taking shape.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-091">
+      <summary><span class="codex-chapter">091</span><span class="codex-entry-title">A monochrome visual identity</span><span class="codex-status">VISUAL IDENTITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>My chosen visual direction is black, charcoal, graphite, silver and white. It creates a consistent palette across the portfolio, badges, icons, interface surfaces and technical diagrams.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-092">
+      <summary><span class="codex-chapter">092</span><span class="codex-entry-title">Fallen angel and Gothic references</span><span class="codex-status">ART DIRECTION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The portfolio uses fallen-angel, angelcore and Gothic imagery as an art direction: arches, halos, feather forms, symmetry, ornamental linework and restrained contrast. It is a visual theme, not a claim about personal beliefs.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-093">
+      <summary><span class="codex-chapter">093</span><span class="codex-entry-title">Modern motion with restraint</span><span class="codex-status">INTERACTION DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Animation should add depth and feedback without making the interface tiring or inaccessible. I want subtle movement, scroll transitions and interactive surfaces while preserving reduced-motion preferences and usable navigation.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-094">
+      <summary><span class="codex-chapter">094</span><span class="codex-entry-title">OLED-aware contrast</span><span class="codex-status">INTERFACE DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Dark interfaces need more than turning every pixel black. Text contrast, panel separation, glow intensity and focus states all matter, particularly on OLED displays where deep blacks and bright highlights are visually prominent.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-095">
+      <summary><span class="codex-chapter">095</span><span class="codex-entry-title">Claude as a separate assistant</span><span class="codex-status">AI COLLABORATION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Claude is an Anthropic AI assistant that can be used as a separate coding and research tool. It should be identified accurately as Claude, with its own provider and product identity.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-096">
+      <summary><span class="codex-chapter">096</span><span class="codex-entry-title">ChatGPT as a separate assistant</span><span class="codex-status">AI COLLABORATION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>ChatGPT is an OpenAI assistant. It can help with research, code, documentation and repository tasks when appropriate tools are connected, but it is not Claude and does not share every provider&#39;s private context.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-097">
+      <summary><span class="codex-chapter">097</span><span class="codex-entry-title">AI tools are collaborators, not owners</span><span class="codex-status">AGENTIC WORK</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I am interested in agentic workflows that can inspect a repository, plan work, edit files and run tests. Permissions, scope, user control and evidence should remain clear throughout that process.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-098">
+      <summary><span class="codex-chapter">098</span><span class="codex-entry-title">A research-aware developer environment</span><span class="codex-status">DEVELOPER TOOLS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I am interested in developer tools that combine source browsing, documentation, model-assisted analysis, testing and durable project notes. The goal is to reduce repeated setup while keeping important decisions inspectable.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-099">
+      <summary><span class="codex-chapter">099</span><span class="codex-entry-title">Ideas that are still architecture</span><span class="codex-status">FUTURE DIRECTIONS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Some ideas—such as multi-user cloud gaming, remote workers, storage, hardware encoding, relayed media and HID input—are system-design subjects until an implementation and target-environment test prove otherwise.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-100">
+      <summary><span class="codex-chapter">100</span><span class="codex-entry-title">An evolving body of work</span><span class="codex-status">CONTINUITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>This archive is a snapshot of interests, work threads and engineering practices at a particular point in time. Public repositories and verified releases should be used to judge current implementation; the learning path will continue to change.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+
+    <section class="codex-end">
+      <img src="../assets/angelcore-mark.svg" width="68" height="68" alt="" aria-hidden="true" style="margin:0 auto 22px">
+      <h2>The archive keeps evolving.</h2>
+      <p>This is a snapshot of a developer journey, not a final biography. The code, experiments, failed attempts, documentation and future questions will keep changing.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="../">BACK TO THE PORTFOLIO ↗</a>
+        <a class="button button-quiet" href="https://github.com/flashhez777/flashhez777">SOURCE REPOSITORY ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top"><img src="../assets/angelcore-mark.svg" alt="" aria-hidden="true" width="54" height="54"><div><strong>FLASH</strong><small>FALLEN ANGEL SYSTEMS</small></div></div>
+    <p class="footer-line">Build with purpose. Understand the system. Measure what matters. Verify the result.</p>
+    <div class="footer-links"><a href="../">PORTFOLIO ↗</a><a href="https://github.com/flashhez777">GITHUB ↗</a><a href="https://discord.gg/DTEBqvv9fb">DISCORD ↗</a></div>
+    <p class="footer-meta">© 2026 FLASH / flashhez777 · A public technical profile, not a credential list.</p>
+  </footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
