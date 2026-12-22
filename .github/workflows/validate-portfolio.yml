@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "index.html"
+      - "404.html"
       - "dossier/**"
       - "assets/site.css"
       - "assets/site.js"
@@ -19,11 +20,15 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "404.html"
       - "dossier/**"
       - "assets/site.css"
       - "assets/site.js"
       - "README.md"
       - "tools/validate_portfolio.py"
+      - "tools/sync_github_activity.py"
+      - "tests/**"
+      - ".github/workflows/deploy-portfolio.yml"
       - ".github/workflows/validate-portfolio.yml"
   workflow_dispatch:
 
