@@ -108,7 +108,7 @@ def main() -> int:
         print("\n".join(f"- {failure}" for failure in failures), file=sys.stderr)
         return 1
 
-    print(f"Portfolio validation passed: {home_doc.image_count} home images, {codex_doc.image_count} codex images, {len(chapters)} chapters.")
+    print(f"Portfolio validation passed: {home_doc.image_count} home images, {codex_doc.image_count} codex images, {chapters} chapters.")
     return 0
 
 
