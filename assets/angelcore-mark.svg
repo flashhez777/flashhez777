@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
-<title id="title">FLASH angel sigil</title>
-<defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#bfc0c7"/><stop offset="1" stop-color="#55555f"/></linearGradient></defs>
-<circle cx="128" cy="61" r="29" fill="none" stroke="url(#s)" stroke-width="5"/>
-<circle cx="128" cy="61" r="39" fill="none" stroke="#aaaab2" stroke-opacity=".28" stroke-width="1"/>
-<path d="M120 111C95 93 61 85 31 98 50 106 64 122 73 144 48 137 30 142 12 157 52 153 85 168 111 195L128 151 145 195C171 168 204 153 244 157 226 142 208 137 183 144 192 122 206 106 225 98 195 85 161 93 136 111L128 127Z" fill="none" stroke="url(#s)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M128 120V224M107 203L128 224 149 203" fill="none" stroke="#ededf0" stroke-opacity=".85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M43 111L102 168M213 111L154 168M26 156L91 176M230 156L165 176" stroke="#bfc0c7" stroke-opacity=".48" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">FLASH / Angel Sigil</title>
+<desc id="desc">A precise silver halo above an abstract winged F symbol on a transparent background.</desc>
+<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#f6f6f8"/><stop offset=".48" stop-color="#bfc0c8"/><stop offset="1" stop-color="#686872"/>
+  </linearGradient>
+</defs>
+<circle cx="128" cy="59" r="31" fill="none" stroke="url(#metal)" stroke-width="5"/>
+<circle cx="128" cy="59" r="42" fill="none" stroke="#bfc0c8" stroke-opacity=".22" stroke-width="1"/>
+<path d="M128 13V4M128 114V103" stroke="#e9e9ed" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+<path d="M122 116C92 95 59 91 24 105 48 118 68 139 78 165 51 151 29 155 9 173 58 170 91 192 113 220L128 177 143 220C165 192 198 170 247 173 227 155 205 151 178 165 188 139 208 118 232 105 197 91 164 95 134 116L128 137Z" fill="none" stroke="url(#metal)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 121V226M106 204L128 226 150 204" fill="none" stroke="#ededf1" stroke-opacity=".86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 119L100 174M221 119L156 174M19 169L91 184M237 169L165 184" stroke="#bfc0c8" stroke-opacity=".5" stroke-width="1.7" stroke-linecap="round"/>
 </svg>
