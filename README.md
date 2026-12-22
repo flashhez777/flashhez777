@@ -432,6 +432,7 @@ GitHub Actions refreshes this generated section daily and when profile data or t
 
 <!-- FLASH_PROFILE_AUTO_END -->
 
+<a id="github-activity"></a>
 ## / GITHUB ACTIVITY — PUBLIC TELEMETRY
 
 <p align="center">
