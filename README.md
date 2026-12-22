@@ -432,18 +432,20 @@ GitHub Actions refreshes this generated section daily and when profile data or t
 
 <!-- FLASH_PROFILE_AUTO_END -->
 
-## / GITHUB ACTIVITY
+## / GITHUB ACTIVITY — PUBLIC TELEMETRY
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=flashhez777&amp;show_icons=true&amp;hide_border=true&amp;bg_color=080809&amp;title_color=D0D0D6&amp;text_color=B8B8C0&amp;icon_color=F2F2F4&amp;rank_icon=github" alt="GitHub statistics for flashhez777" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=flashhez777&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=080809&amp;title_color=D0D0D6&amp;text_color=B8B8C0" alt="Most used languages in public repositories" />
+  <a href="https://flashhez777.github.io/flashhez777/#activity"><strong>OPEN THE LIVE GITHUB ACTIVITY DASHBOARD ↗</strong></a>
 </p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=flashhez777&amp;hide_border=true&amp;background=080809&amp;ring=C5C5CC&amp;fire=F2F2F4&amp;currStreakLabel=D0D0D6&amp;sideLabels=B8B8C0&amp;currStreakNum=FFFFFF&amp;sideNums=B8B8C0&amp;dates=85858E" alt="GitHub contribution streak for flashhez777" />
-</p>
-<p align="center"><sub>EXTERNAL STATISTICS SERVICES · PUBLIC GITHUB DATA · CACHE AND AVAILABILITY ARE OUTSIDE THIS REPOSITORY</sub></p>
 
-<a id="the-100-chapter-book"></a>
+The portfolio website now contains a first-party activity dashboard for the public `flashhez777` GitHub profile. It presents public repository, star, fork and follower totals; recent public activity; a rolling fourteen-day activity chart; primary-language counts; and leading public repositories.
+
+**Synchronization design:** GitHub Actions refreshes the snapshot on a five-minute schedule and on supported events in this profile repository. The website checks the published snapshot every 90 seconds while the page is visible. The event collector uses GitHub's ETag and `X-Poll-Interval` mechanisms, keeps its event cache between runs, and does not create a commit on every scheduled refresh.
+
+**Data boundary:** this dashboard uses public GitHub profile, repository and public-event data only. It does not read private repositories, private events, private conversations, browser credentials or personal access tokens. GitHub documents that public Events API visibility can lag by 30 seconds to 6 hours and that its event timeline contains up to 300 events from the past 30 days. It is therefore a near-real-time public activity view, not second-by-second tracking or a complete private contribution record. See the [GitHub Events API documentation](https://docs.github.com/en/rest/activity/events).
+
+**Visual system:** the dashboard uses the same pitch-black, black, charcoal, graphite, silver and soft-white palette as the rest of the FLASH portfolio and interactive Codex. Counters, activity traces, data bars and the event feed animate in monochrome; reduced-motion preferences are respected.
+
 ## / THE FLASH BOOK — A 100-CHAPTER DEVELOPER PORTRAIT
 
 **A long-form record of the systems I build, the technologies I investigate, the methods I value, and the ideas I am still working toward.**
