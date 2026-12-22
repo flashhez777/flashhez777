@@ -148,6 +148,7 @@ def main() -> int:
     check("MAX_EVENT_PAGES = 3" in sync_script and "MAX_EVENT_PAGES * 100" in sync_script or "[:300]" in sync_script,
           "Activity collector must cap the event window at 300 events", failures)
     check('cron: "*/5 * * * *"' in deploy, "Portfolio deployment must schedule five-minute telemetry refreshes", failures)
+    check('      - "**"' in deploy, "Any push to main should trigger a public activity refresh", failures)
     check("python tools/sync_github_activity.py" in deploy and "actions/deploy-pages@v4" in deploy,
           "Deployment must build telemetry and publish the Pages artifact", failures)
     check("GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}" in deploy,
