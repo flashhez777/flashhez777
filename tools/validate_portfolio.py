@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Static structural checks for the FLASH portfolio and its 100-chapter codex."""
+"""Static structural checks for the FLASH portfolio, Codex and GitHub telemetry."""
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -60,8 +61,15 @@ def main() -> int:
     css_path = ROOT / "assets" / "site.css"
     js_path = ROOT / "assets" / "site.js"
     readme_path = ROOT / "README.md"
+    sync_path = ROOT / "tools" / "sync_github_activity.py"
+    state_path = ROOT / "data" / "activity-state.json"
+    test_path = ROOT / "tests" / "test_sync_github_activity.py"
+    deploy_path = ROOT / ".github" / "workflows" / "deploy-portfolio.yml"
 
-    for path in (home_path, codex_path, css_path, js_path, readme_path):
+    for path in (
+        home_path, codex_path, css_path, js_path, readme_path,
+        sync_path, state_path, test_path, deploy_path,
+    ):
         check(path.is_file(), f"Required file is missing: {path.relative_to(ROOT)}", failures)
     if failures:
         print("\n".join(failures), file=sys.stderr)
@@ -72,6 +80,8 @@ def main() -> int:
     css = css_path.read_text(encoding="utf-8")
     js = js_path.read_text(encoding="utf-8")
     readme = readme_path.read_text(encoding="utf-8")
+    sync_script = sync_path.read_text(encoding="utf-8")
+    deploy = deploy_path.read_text(encoding="utf-8")
 
     for label, source, document, base in (
         ("index.html", home, home_doc, home_path.parent),
@@ -96,6 +106,9 @@ def main() -> int:
     check(readme.count("<!-- FLASH_PROFILE_AUTO_START -->") == 1, "README generated-section start marker must appear once", failures)
     check(readme.count("<!-- FLASH_PROFILE_AUTO_END -->") == 1, "README generated-section end marker must appear once", failures)
     check("https://flashhez777.github.io/flashhez777/dossier/" in readme, "README must link to the public codex URL", failures)
+    check('<a id="github-activity"></a>' in readme, "README must expose its live activity section anchor", failures)
+    check("https://flashhez777.github.io/flashhez777/#activity" in readme, "README must link to the live activity dashboard", failures)
+    check("github-readme-stats.vercel.app" not in readme, "README should not depend on third-party stat-card images", failures)
     check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex, "Codex must include accessible mobile navigation", failures)
     check("prefers-reduced-motion:reduce" in css, "CSS must honor reduced-motion preferences", failures)
     check("@keyframes" in css, "CSS must provide animation keyframes", failures)
@@ -104,12 +117,52 @@ def main() -> int:
     check("reducedMotion" in js, "JavaScript must disable continuous motion when reduced motion is requested", failures)
     check("pointer-glow" in css and "pointer-glow" in js, "Pointer lighting should be implemented in both CSS and JS", failures)
 
+    required_activity_ids = {
+        "activity", "activity-status", "activity-updated", "activity-refresh",
+        "activity-chart", "activity-chart-labels", "activity-feed",
+        "activity-languages", "activity-repositories",
+    }
+    missing_activity_ids = sorted(required_activity_ids - set(home_doc.ids))
+    check(not missing_activity_ids, f"Live activity dashboard is missing IDs: {missing_activity_ids}", failures)
+    check(home.count("data-activity-value=") == 6, "Activity dashboard must expose six public metric counters", failures)
+    check('href="#activity"' in home, "Primary navigation must link to live activity", failures)
+    check("img{filter:grayscale(100%)}" in css, "All website imagery must use the monochrome filter", failures)
+    check("--void:#000000" in css, "Theme must use a pitch-black base token", failures)
+    check("activity-chart-line" in css and "activityPulse" in css, "Activity charts and status indicators must be animated", failures)
+    check("new URL('data/activity.json'" in js, "Browser must read the published activity snapshot", failures)
+    check("refreshDelay = 90000" in js, "Browser polling should be bounded to a 90-second snapshot check", failures)
+    check("safeGithubLink" in js and "textContent" in js, "Activity rendering must validate links and render API text safely", failures)
+
+    try:
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        state = {}
+        failures.append(f"Activity ETag state must be valid JSON: {exc}")
+    check(state.get("schema_version") == 1 and isinstance(state.get("pages"), dict),
+          "Activity ETag state must use schema_version 1 and a pages object", failures)
+
+    check("If-None-Match" in sync_script and "ETag" in sync_script,
+          "Activity collector must use GitHub ETag conditional requests", failures)
+    check("X-Poll-Interval" in sync_script and "public_only" in sync_script,
+          "Activity collector must honor poll guidance and public-only scope", failures)
+    check("MAX_EVENT_PAGES = 3" in sync_script and "MAX_EVENT_PAGES * 100" in sync_script or "[:300]" in sync_script,
+          "Activity collector must cap the event window at 300 events", failures)
+    check('cron: "*/5 * * * *"' in deploy, "Portfolio deployment must schedule five-minute telemetry refreshes", failures)
+    check("python tools/sync_github_activity.py" in deploy and "actions/deploy-pages@v4" in deploy,
+          "Deployment must build telemetry and publish the Pages artifact", failures)
+    check("GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}" in deploy,
+          "Telemetry workflow must use the scoped Actions token instead of a browser token", failures)
+
     if failures:
         print("Portfolio validation failed:", file=sys.stderr)
         print("\n".join(f"- {failure}" for failure in failures), file=sys.stderr)
         return 1
 
-    print(f"Portfolio validation passed: {home_doc.image_count} home images, {codex_doc.image_count} codex images, {chapters} chapters.")
+    print(
+        f"Portfolio validation passed: {home_doc.image_count} home images, "
+        f"{codex_doc.image_count} codex images, {chapters} chapters, "
+        "six live activity metrics, ETag-backed public telemetry."
+    )
     return 0
 
 
