@@ -58,6 +58,8 @@ def main() -> int:
     failures: list[str] = []
     home_path = ROOT / "index.html"
     codex_path = ROOT / "dossier" / "index.html"
+    not_found_path = ROOT / "404.html"
+    design_test_path = ROOT / "tests" / "test_2027_design_contract.py"
     css_path = ROOT / "assets" / "site.css"
     js_path = ROOT / "assets" / "site.js"
     readme_path = ROOT / "README.md"
@@ -67,8 +69,8 @@ def main() -> int:
     deploy_path = ROOT / ".github" / "workflows" / "deploy-portfolio.yml"
 
     for path in (
-        home_path, codex_path, css_path, js_path, readme_path,
-        sync_path, state_path, test_path, deploy_path,
+        home_path, codex_path, not_found_path, css_path, js_path, readme_path,
+        sync_path, state_path, test_path, design_test_path, deploy_path,
     ):
         check(path.is_file(), f"Required file is missing: {path.relative_to(ROOT)}", failures)
     if failures:
@@ -77,6 +79,7 @@ def main() -> int:
 
     home, home_doc = parse(home_path)
     codex, codex_doc = parse(codex_path)
+    not_found, not_found_doc = parse(not_found_path)
     css = css_path.read_text(encoding="utf-8")
     js = js_path.read_text(encoding="utf-8")
     readme = readme_path.read_text(encoding="utf-8")
@@ -86,6 +89,7 @@ def main() -> int:
     for label, source, document, base in (
         ("index.html", home, home_doc, home_path.parent),
         ("dossier/index.html", codex, codex_doc, codex_path.parent),
+        ("404.html", not_found, not_found_doc, not_found_path.parent),
     ):
         duplicates = sorted({item for item in document.ids if document.ids.count(item) > 1})
         check(not duplicates, f"{label} has duplicate IDs: {duplicates}", failures)
@@ -98,7 +102,13 @@ def main() -> int:
             parsed = urlparse(asset)
             if parsed.scheme or asset.startswith(("data:", "mailto:", "tel:", "#")):
                 continue
-            local = (base / asset.split("?", 1)[0].split("#", 1)[0]).resolve()
+            clean_asset = asset.split("?", 1)[0].split("#", 1)[0]
+            if clean_asset.startswith("/flashhez777/"):
+                local = (ROOT / clean_asset.removeprefix("/flashhez777/")).resolve()
+            elif clean_asset.startswith("/"):
+                local = (ROOT / clean_asset.lstrip("/")).resolve()
+            else:
+                local = (base / clean_asset).resolve()
             check(local.is_file(), f"{label} references a missing local asset: {asset}", failures)
 
     chapters = codex.count('<details class="codex-entry reveal"')
@@ -110,6 +120,14 @@ def main() -> int:
     check("https://flashhez777.github.io/flashhez777/#activity" in readme, "README must link to the live activity dashboard", failures)
     check("github-readme-stats.vercel.app" not in readme, "README should not depend on third-party stat-card images", failures)
     check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex, "Codex must include accessible mobile navigation", failures)
+    check('class="hero-layout"' in home and 'class="hero-identity-card"' in home, "Homepage must use the 2027 editorial hero layout", failures)
+    check("FIELD NOTES / 2027" in home and "family=Space+Grotesk" in home and "family=Space+Grotesk" in codex, "Homepage and Codex must share the 2027 typography system", failures)
+    check('class="site-page site-codex"' in codex and ".site-codex" in css, "Codex must use the shared design-system scope", failures)
+    check('class="site-page site-not-found"' in not_found and "noindex" in not_found, "404 page must use the shared design system and noindex metadata", failures)
+    check("event.key === \'Escape\'" in js, "Mobile navigation must close on Escape", failures)
+    check("frameInterval = 1000 / 30" in js and "ambientObserver" in js, "Ambient canvas must be throttled and suspended off-hero", failures)
+    check("min-height:44px" in css and "@media(hover:hover)" in css, "Design system must provide touch-sized controls and hover-only enhancements", failures)
+    check("@container" in css, "Responsive components must include container-query behavior", failures)
     check("prefers-reduced-motion:reduce" in css, "CSS must honor reduced-motion preferences", failures)
     check("@keyframes" in css, "CSS must provide animation keyframes", failures)
     check("requestAnimationFrame" in js and "ambient-canvas" in js, "JavaScript must include the ambient animation loop", failures)
@@ -165,8 +183,9 @@ def main() -> int:
 
     print(
         f"Portfolio validation passed: {home_doc.image_count} home images, "
-        f"{codex_doc.image_count} codex images, {chapters} chapters, "
-        "six live activity metrics, ETag-backed public telemetry."
+        f"{codex_doc.image_count} codex images, {not_found_doc.image_count} error-page images, "
+        f"{chapters} chapters, six live activity metrics, ETag-backed public telemetry, "
+        "2027 design contracts."
     )
     return 0
 
