@@ -366,60 +366,66 @@ The section below is maintained by this repository's profile automation. It list
 
 This list is refreshed from public GitHub repository metadata. Private repositories are excluded. The profile text above remains curated separately.
 
+- [comfyui\-latent\-nodes](https://github.com/flashhez777/comfyui-latent-nodes) — ComfyUI Latent Nodes  
+  `Python` · 1 stars · last pushed 2026-12-22
+- [rea](https://github.com/flashhez777/rea) — Reverse engineer anything, Reimagine everything\. RE anything from app behavior down to native binaries\. Discord: https://discord\.gg/reatools  
+  `Not specified` · 1 stars · last pushed 2026-12-22
+- [github\-mcp\-server](https://github.com/flashhez777/github-mcp-server) — GitHub's official MCP Server  
+  `Not specified` · 0 stars · last pushed 2026-12-22
 - [windows\-tools](https://github.com/flashhez777/windows-tools) — useful things for windows  
   `Batchfile` · 1 stars · last pushed 2026-12-22
-- [BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer) — Discord badge leveling tool, fabricates game time, game variety and Go Live stream activity\!  
-  `Python` · 1 stars · last pushed 2026-12-21
-- [comfyui\-latent\-nodes](https://github.com/flashhez777/comfyui-latent-nodes) — ComfyUI Latent Nodes  
-  `Python` · 1 stars · last pushed 2026-12-20
-- [rea](https://github.com/flashhez777/rea) — Reverse engineer anything, Reimagine everything\. RE anything from app behavior down to native binaries\. Discord: https://discord\.gg/reatools  
-  `Not specified` · 1 stars · last pushed 2026-12-20
-- [github\-mcp\-server](https://github.com/flashhez777/github-mcp-server) — GitHub's official MCP Server  
-  `Not specified` · 0 stars · last pushed 2026-12-20
-- [OptiScaler](https://github.com/flashhez777/OptiScaler) — OptiScaler bridges upscaling/frame gen across GPUs\. Supports DLSS2\+/XeSS/FSR2\+ inputs, replaces native upscalers, enables FSR\-FG/XeFG on non\-FG titles\. Supports Nukem mod for DLSSG\-to\-FSR3 FG\.  
-  `Not specified` · 0 stars · last pushed 2026-12-20
-- [claude\-code](https://github.com/flashhez777/claude-code) — Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows \- all through natura  
-  `Not specified` · 0 stars · last pushed 2026-12-19
-- [discord\-api\-docs](https://github.com/flashhez777/discord-api-docs) — Official Discord Developer Docs  
-  `Not specified` · 1 stars · last pushed 2026-12-18
 - [discord\-api\-trace](https://github.com/flashhez777/discord-api-trace) — \.discord\-api\-trace  
-  `Python` · 1 stars · last pushed 2026-12-18
-- [DLSS](https://github.com/flashhez777/DLSS) — NVIDIA DLSS is a new and improved deep learning neural network that boosts frame rates and generates beautiful, sharp images for your games  
-  `Not specified` · 0 stars · last pushed 2026-10-16
+  `Python` · 1 stars · last pushed 2026-12-22
+- [claude\-code](https://github.com/flashhez777/claude-code) — Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows \- all through natura  
+  `Not specified` · 0 stars · last pushed 2026-12-22
 - [Streamline](https://github.com/flashhez777/Streamline) — Streamline Integration Framework  
-  `Not specified` · 0 stars · last pushed 2026-10-16
-- [PawnIO\.Modules](https://github.com/flashhez777/PawnIO.Modules) — Modules for use with PawnIO  
-  `Not specified` · 1 stars · last pushed 2026-09-20
-- [xess](https://github.com/flashhez777/xess) — Intel XeSS SDK  
-  `Not specified` · 0 stars · last pushed 2026-09-09
-- [DLSS\-Enabler](https://github.com/flashhez777/DLSS-Enabler) — Simulate DLSS Upscaler and DLSS\-G Frame Generation features on any DirectX 12 compatible GPU in any DirectX 12 game that supports DLSS2 and DLSS3 natively\.  
-  `Not specified` · 0 stars · last pushed 2026-07-19
-- [Win11Src](https://github.com/flashhez777/Win11Src) — Microsoft Windows 11 Source Code \(Incomplete\)  
-  `Not specified` · 1 stars · last pushed 2026-03-17
-- [chiptool](https://github.com/flashhez777/chiptool) — low\-level modification tool  
-  `Not specified` · 0 stars · last pushed 2025-11-02
-- [ZwTimerResolution](https://github.com/flashhez777/ZwTimerResolution) — one more tool to change the timer resolution in the context of the calling process  
-  `Not specified` · 0 stars · last pushed 2025-07-15
-- [dwm\-basic](https://github.com/flashhez777/dwm-basic) — the lightest and most complete basic themer  
-  `Not specified` · 0 stars · last pushed 2025-04-05
-- [discord\-open\-source](https://github.com/flashhez777/discord-open-source) — List of open source communities living on Discord  
-  `Not specified` · 0 stars · last pushed 2024-06-20
-- [WinRing0](https://github.com/flashhez777/WinRing0) — WinRing0 is a hardware access library for Windows\.  
-  `Not specified` · 1 stars · last pushed 2024-01-17
-- [PhysX](https://github.com/flashhez777/PhysX) — NVIDIA PhysX SDK  
-  `Not specified` · 0 stars · last pushed 2023-09-05
-- [FidelityFX\-FSR2](https://github.com/flashhez777/FidelityFX-FSR2) — FidelityFX Super Resolution 2  
-  `Not specified` · 0 stars · last pushed 2023-08-26
-- [windows\-nt5](https://github.com/flashhez777/windows-nt5) — It is the leaked source code of Windows NT 5 \(Windows XP / Windows Server 2003\) operating systems\.  
-  `Not specified` · 1 stars · last pushed 2023-02-19
+  `Not specified` · 0 stars · last pushed 2026-12-22
 - [NVIDIAImageScaling](https://github.com/flashhez777/NVIDIAImageScaling) — NVIDIA Image Scaling SDK  
-  `Not specified` · 0 stars · last pushed 2022-08-22
-- [InpOut32](https://github.com/flashhez777/InpOut32) — This is a mirror\. InpOut32 is a windows DLL and Driver to give direct access to hardware ports \(for example the parallel and serial port from user level programs\.  
-  `Not specified` · 1 stars · last pushed 2022-02-23
-- [winio](https://github.com/flashhez777/winio) — A fork of WinIo which developed by Yariv Kaplan from http://www\.internals\.com  
-  `Not specified` · 1 stars · last pushed 2018-11-19
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [dwm\-basic](https://github.com/flashhez777/dwm-basic) — the lightest and most complete basic themer  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [xess](https://github.com/flashhez777/xess) — Intel XeSS SDK  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [DLSS](https://github.com/flashhez777/DLSS) — NVIDIA DLSS is a new and improved deep learning neural network that boosts frame rates and generates beautiful, sharp images for your games  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [discord\-open\-source](https://github.com/flashhez777/discord-open-source) — List of open source communities living on Discord  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [OptiScaler](https://github.com/flashhez777/OptiScaler) — OptiScaler bridges upscaling/frame gen across GPUs\. Supports DLSS2\+/XeSS/FSR2\+ inputs, replaces native upscalers, enables FSR\-FG/XeFG on non\-FG titles\. Supports Nukem mod for DLSSG\-to\-FSR3 FG\.  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [ZwTimerResolution](https://github.com/flashhez777/ZwTimerResolution) — one more tool to change the timer resolution in the context of the calling process  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [discord\-api\-docs](https://github.com/flashhez777/discord-api-docs) — Official Discord Developer Docs  
+  `Not specified` · 1 stars · last pushed 2026-12-22
+- [FidelityFX\-FSR2](https://github.com/flashhez777/FidelityFX-FSR2) — FidelityFX Super Resolution 2  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [chiptool](https://github.com/flashhez777/chiptool) — low\-level modification tool  
+  `Not specified` · 0 stars · last pushed 2026-12-22
 - [Windows\-Research\-Kernel\-WRK\-](https://github.com/flashhez777/Windows-Research-Kernel-WRK-) — Windows Research Kernel Source Code  
-  `Not specified` · 0 stars · last pushed 2017-03-26
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [DLSS\-Enabler](https://github.com/flashhez777/DLSS-Enabler) — Simulate DLSS Upscaler and DLSS\-G Frame Generation features on any DirectX 12 compatible GPU in any DirectX 12 game that supports DLSS2 and DLSS3 natively\.  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [PhysX](https://github.com/flashhez777/PhysX) — NVIDIA PhysX SDK  
+  `Not specified` · 0 stars · last pushed 2026-12-22
+- [WinRing0](https://github.com/flashhez777/WinRing0) — WinRing0 is a hardware access library for Windows\.  
+  `Not specified` · 1 stars · last pushed 2026-12-22
+- [windows\-nt5](https://github.com/flashhez777/windows-nt5) — It is the leaked source code of Windows NT 5 \(Windows XP / Windows Server 2003\) operating systems\.  
+  `C\+\+` · 1 stars · last pushed 2026-12-22
+- [Win11Src](https://github.com/flashhez777/Win11Src) — Microsoft Windows 11 Source Code \(Incomplete\)  
+  `Not specified` · 1 stars · last pushed 2026-12-22
+- [winio](https://github.com/flashhez777/winio) — A fork of WinIo which developed by Yariv Kaplan from http://www\.internals\.com  
+  `Not specified` · 1 stars · last pushed 2026-12-22
+- [InpOut32](https://github.com/flashhez777/InpOut32) — This is a mirror\. InpOut32 is a windows DLL and Driver to give direct access to hardware ports \(for example the parallel and serial port from user level programs\.  
+  `Not specified` · 1 stars · last pushed 2026-12-22
+- [PawnIO\.Modules](https://github.com/flashhez777/PawnIO.Modules) — Modules for use with PawnIO  
+  `Not specified` · 1 stars · last pushed 2026-12-22
+- [BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer) — Discord badge leveling tool, fabricates game time, game variety and Go Live stream activity\!  
+  `Python` · 1 stars · last pushed 2026-12-22
+- [MathLib](https://github.com/flashhez777/MathLib) — Cross\-platform SSE/AVX/NEON\-accelerated math library, coming with a common library to be used in HLSL/C\+\+ code  
+  `Not specified` · 0 stars · last pushed 2026-11-23
+- [NVIGI\-Plugins](https://github.com/flashhez777/NVIGI-Plugins) — Plugins repo for NVIDIA In\-Game Inference SDK  
+  `Not specified` · 0 stars · last pushed 2026-11-18
+- [RTXDI](https://github.com/flashhez777/RTXDI)  
+  `Not specified` · 0 stars · last pushed 2026-11-13
 
 #### Research and development notes
 
@@ -427,7 +433,7 @@ No public research notes have been added yet. New public-safe discoveries, compl
 
 #### Synchronization status
 
-Profile data refreshed: **2026-12-22 11:33 UTC**.
+Profile data refreshed: **2026-12-22 20:14 UTC**.
 
 GitHub Actions refreshes this generated section daily and when profile data or the generator changes. It discovers public repository metadata; it does not read private conversations, local files, or private repositories. Research notes are added only when a public-safe summary and source are deliberately recorded in `profile/updates.json`.
 
