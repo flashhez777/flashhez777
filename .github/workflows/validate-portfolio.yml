@@ -1,0 +1,40 @@
+name: Validate FLASH portfolio
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "dossier/**"
+      - "assets/site.css"
+      - "assets/site.js"
+      - "README.md"
+      - "tools/validate_portfolio.py"
+      - ".github/workflows/validate-portfolio.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "dossier/**"
+      - "assets/site.css"
+      - "assets/site.js"
+      - "README.md"
+      - "tools/validate_portfolio.py"
+      - ".github/workflows/validate-portfolio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Validate JavaScript syntax
+        run: node --check assets/site.js
+
+      - name: Validate portfolio structure and local assets
+        run: python tools/validate_portfolio.py
