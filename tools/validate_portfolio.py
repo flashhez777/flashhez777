@@ -96,6 +96,7 @@ def main() -> int:
     check(readme.count("<!-- FLASH_PROFILE_AUTO_START -->") == 1, "README generated-section start marker must appear once", failures)
     check(readme.count("<!-- FLASH_PROFILE_AUTO_END -->") == 1, "README generated-section end marker must appear once", failures)
     check("https://flashhez777.github.io/flashhez777/dossier/" in readme, "README must link to the public codex URL", failures)
+    check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex, "Codex must include accessible mobile navigation", failures)
     check("prefers-reduced-motion:reduce" in css, "CSS must honor reduced-motion preferences", failures)
     check("@keyframes" in css, "CSS must provide animation keyframes", failures)
     check("requestAnimationFrame" in js and "ambient-canvas" in js, "JavaScript must include the ambient animation loop", failures)
