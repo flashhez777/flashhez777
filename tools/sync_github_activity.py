@@ -211,6 +211,7 @@ def fetch_public_events(
         last_checked = parse_timestamp(previous.get("last_checked_at"))
         previous_interval = int(previous.get("poll_interval_seconds") or 60)
         cached_events = previous.get("events") if isinstance(previous.get("events"), list) else []
+        cached_page_count = int(previous.get("page_count") or len(cached_events))
 
         # GitHub can raise X-Poll-Interval during load. Preserve cached events
         # and avoid a request until the advertised interval has elapsed.
@@ -222,7 +223,7 @@ def fetch_public_events(
             next_pages[key] = previous
             all_events.extend(cached_events)
             poll_intervals.append(previous_interval)
-            if len(cached_events) < 100:
+            if cached_page_count < 100:
                 break
             continue
 
@@ -240,12 +241,15 @@ def fetch_public_events(
 
         if status == 304:
             events = cached_events
+            page_count = cached_page_count
         else:
             events = _normalise_page(payload)
+            page_count = len(payload) if isinstance(payload, list) else 0
 
         page_state: dict[str, Any] = {
             "etag": headers.get("ETag") or previous.get("etag") or "",
             "events": events,
+            "page_count": page_count,
             "poll_interval_seconds": interval,
         }
         if interval > SCHEDULE_SECONDS:
@@ -253,7 +257,7 @@ def fetch_public_events(
         next_pages[key] = page_state
         all_events.extend(events)
 
-        if len(events) < 100:
+        if page_count < 100:
             break
 
     # Deduplicate across pages, then restore newest-first ordering.
@@ -279,7 +283,8 @@ def fetch_public_repositories(token: str | None) -> list[dict[str, Any]]:
                 continue
             if item.get("private") is True or item.get("visibility") == "private":
                 continue
-            if str(item.get("owner", {}).get("login", "")).casefold() != USERNAME.casefold():
+            owner = item.get("owner") if isinstance(item.get("owner"), dict) else {}
+            if str(owner.get("login", "")).casefold() != USERNAME.casefold():
                 continue
             full_name = str(item.get("full_name") or "")
             if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", full_name):
@@ -432,7 +437,7 @@ def run(output_path: Path, state_path: Path) -> dict[str, Any]:
     state = read_state(state_path)
     profile_url = f"{API_ROOT}/users/{USERNAME}"
     profile, _, _ = _api_request(profile_url, token)
-    if not isinstance(profile, dict) or profile.get("login", "").casefold() != USERNAME.casefold():
+    if not isinstance(profile, dict) or str(profile.get("login") or "").casefold() != USERNAME.casefold():
         raise SyncError("GitHub profile endpoint returned an unexpected account")
     repositories = fetch_public_repositories(token)
     events, next_state, poll_interval = fetch_public_events(token, state, utc_now())
