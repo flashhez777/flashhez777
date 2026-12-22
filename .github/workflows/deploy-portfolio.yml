@@ -9,17 +9,6 @@ on:
       - main
     paths:
       - "**"
-      - "404.html"
-      - "site.webmanifest"
-      - "assets/angelcore-banner.svg"
-      - "assets/angelcore-mark.svg"
-      - "assets/site.css"
-      - "assets/site.js"
-      - "dossier/**"
-      - "README.md"
-      - "tools/sync_github_activity.py"
-      - "tests/**"
-      - ".github/workflows/deploy-portfolio.yml"
   issues:
     types: [opened, edited, closed, reopened]
   issue_comment:
