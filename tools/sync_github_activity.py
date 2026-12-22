@@ -86,14 +86,16 @@ def _safe_github_url(value: Any, fallback: str) -> str:
 
 
 def normalize_event(raw: Any, username: str = USERNAME) -> dict[str, Any] | None:
-    """Reduce one public GitHub event to safe, display-ready fields."""
+    """Reduce one public event performed by this account to display-ready fields."""
     if not isinstance(raw, dict) or raw.get("public") is not True:
         return None
 
     repo = raw.get("repo") if isinstance(raw.get("repo"), dict) else {}
     repo_name = str(repo.get("name") or "")
-    prefix = username.casefold() + "/"
-    if not repo_name.casefold().startswith(prefix):
+    # The account events endpoint already scopes events to this user. Include
+    # public actions across any public repository, not only repositories owned
+    # by the account, while validating the repository slug before making a link.
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo_name):
         return None
 
     created = parse_timestamp(raw.get("created_at"))
