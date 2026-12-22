@@ -15,19 +15,36 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   if (menuButton && nav) {
-    menuButton.addEventListener('click', () => {
-      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+    const setMenuOpen = (open, returnFocus) => {
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       nav.classList.toggle('is-open', open);
+      if (!open && returnFocus) menuButton.focus();
+    };
+
+    menuButton.addEventListener('click', () => {
+      setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true', false);
     });
+
     nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation');
-      });
+      link.addEventListener('click', () => setMenuOpen(false, false));
     });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false, true);
+      }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+      if (nav.contains(event.target) || menuButton.contains(event.target)) return;
+      setMenuOpen(false, false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.matchMedia('(min-width: 921px)').matches) setMenuOpen(false, false);
+    }, { passive: true });
   }
 
   let scrollFrame = 0;
@@ -137,13 +154,16 @@
       let particles = [];
       let animationFrame = 0;
       let running = false;
+      let heroVisible = !hero;
+      let lastFrameTime = 0;
+      const frameInterval = 1000 / 30;
       const pointer = { x: -1000, y: -1000 };
-      const count = () => Math.min(76, Math.max(26, Math.round(width / 19)));
+      const count = () => Math.min(64, Math.max(22, Math.round(width / 24)));
 
       const resize = () => {
         width = window.innerWidth;
         height = window.innerHeight;
-        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.35);
         canvas.width = Math.round(width * pixelRatio);
         canvas.height = Math.round(height * pixelRatio);
         canvas.style.width = width + 'px';
@@ -153,11 +173,11 @@
         particles = Array.from({ length: needed }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.11,
-          vy: (Math.random() - 0.5) * 0.11,
-          radius: Math.random() * 1.25 + 0.35,
+          vx: (Math.random() - 0.5) * 0.095,
+          vy: (Math.random() - 0.5) * 0.095,
+          radius: Math.random() * 1.15 + 0.3,
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.006 + 0.002
+          speed: Math.random() * 0.005 + 0.0015
         }));
       };
 
@@ -173,7 +193,7 @@
           if (p.y < -5) p.y = height + 5;
           if (p.y > height + 5) p.y = -5;
 
-          const alpha = 0.24 + (Math.sin(p.phase) + 1) * 0.17;
+          const alpha = 0.2 + (Math.sin(p.phase) + 1) * 0.13;
           context.beginPath();
           context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           context.fillStyle = 'rgba(230,230,238,' + alpha.toFixed(3) + ')';
@@ -182,12 +202,12 @@
           const dxPointer = p.x - pointer.x;
           const dyPointer = p.y - pointer.y;
           const pointerDistance = Math.hypot(dxPointer, dyPointer);
-          if (pointerDistance < 150) {
+          if (pointerDistance < 142) {
             context.beginPath();
             context.moveTo(p.x, p.y);
             context.lineTo(pointer.x, pointer.y);
-            context.strokeStyle = 'rgba(205,205,216,' + ((1 - pointerDistance / 150) * 0.1).toFixed(3) + ')';
-            context.lineWidth = 0.6;
+            context.strokeStyle = 'rgba(205,205,216,' + ((1 - pointerDistance / 142) * 0.075).toFixed(3) + ')';
+            context.lineWidth = 0.55;
             context.stroke();
           }
 
@@ -196,26 +216,31 @@
             const dx = p.x - q.x;
             const dy = p.y - q.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance < 112) {
+            if (distance < 106) {
               context.beginPath();
               context.moveTo(p.x, p.y);
               context.lineTo(q.x, q.y);
-              context.strokeStyle = 'rgba(190,190,202,' + ((1 - distance / 112) * 0.075).toFixed(3) + ')';
-              context.lineWidth = 0.5;
+              context.strokeStyle = 'rgba(190,190,202,' + ((1 - distance / 106) * 0.058).toFixed(3) + ')';
+              context.lineWidth = 0.45;
               context.stroke();
             }
           }
         }
       };
 
-      const loop = () => {
+      const canRun = () => !document.hidden && heroVisible;
+      const loop = (timestamp) => {
         if (!running) return;
-        draw();
+        if (timestamp - lastFrameTime >= frameInterval) {
+          lastFrameTime = timestamp;
+          draw();
+        }
         animationFrame = window.requestAnimationFrame(loop);
       };
       const start = () => {
-        if (running || document.hidden) return;
+        if (running || !canRun()) return;
         running = true;
+        lastFrameTime = 0;
         animationFrame = window.requestAnimationFrame(loop);
       };
       const stop = () => {
@@ -225,7 +250,18 @@
       };
 
       resize();
-      start();
+      if (hero && 'IntersectionObserver' in window) {
+        const ambientObserver = new IntersectionObserver((entries) => {
+          heroVisible = entries.some((entry) => entry.isIntersecting);
+          if (heroVisible) start();
+          else stop();
+        }, { threshold: 0.02 });
+        ambientObserver.observe(hero);
+      } else {
+        heroVisible = true;
+        start();
+      }
+
       window.addEventListener('resize', resize, { passive: true });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();
