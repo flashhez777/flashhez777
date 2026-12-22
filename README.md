@@ -9,7 +9,7 @@
   <p><em>I build practical tools, investigate how systems behave, and turn technical questions into testable work.</em></p>
 
   <p>
-    <a href="https://flashhez777.github.io/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-080809?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F4" alt="Open the FLASH portfolio website" /></a>
+    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-080809?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F4" alt="Open the FLASH portfolio website" /></a>
     <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-242429?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F4" alt="GitHub profile" /></a>
     <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=BADGEMAXXER&amp;color=C5C5CC" alt="BadgeMaxxer Inc. Discord community" /></a>
   </p>
@@ -442,6 +442,8 @@ GitHub Actions refreshes this generated section daily and when profile data or t
 <p align="center"><sub>EXTERNAL STATISTICS SERVICES · PUBLIC GITHUB DATA · CACHE AND AVAILABILITY ARE OUTSIDE THIS REPOSITORY</sub></p>
 
 ## / THE PORTFOLIO WEBSITE
+
+**Website:** [https://flashhez777.github.io/flashhez777/](https://flashhez777.github.io/flashhez777/)
 
 This repository now includes a standalone responsive website:
 
