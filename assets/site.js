@@ -237,4 +237,322 @@
       }, { passive: true });
     }
   }
+
+  // ── Public GitHub activity dashboard ──────────────────────────────────
+  const activityRoot = document.getElementById('activity');
+  if (activityRoot) {
+    const activityStatus = document.getElementById('activity-status');
+    const activityUpdated = document.getElementById('activity-updated');
+    const activityRefresh = document.getElementById('activity-refresh');
+    const activityFeed = document.getElementById('activity-feed');
+    const activityChart = document.getElementById('activity-chart');
+    const activityChartLabels = document.getElementById('activity-chart-labels');
+    const activityLanguages = document.getElementById('activity-languages');
+    const activityRepositories = document.getElementById('activity-repositories');
+    const metricNodes = Array.from(activityRoot.querySelectorAll('[data-activity-value]'));
+    const snapshotUrl = new URL('data/activity.json', document.baseURI).toString();
+    const refreshDelay = 90000;
+    let loadingActivity = false;
+    let activityTimer = 0;
+    let hasActivitySnapshot = false;
+
+    const setActivityStatus = (message, state) => {
+      if (!activityStatus) return;
+      activityStatus.textContent = message;
+      activityStatus.dataset.state = state || 'neutral';
+    };
+
+    const formatNumber = (value) => new Intl.NumberFormat().format(Number(value) || 0);
+    const formatDate = (value, options) => {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return 'DATE UNAVAILABLE';
+      return new Intl.DateTimeFormat(undefined, options || {
+        year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      }).format(date);
+    };
+
+    const animateMetric = (node, target) => {
+      const end = Math.max(0, Number(target) || 0);
+      const start = Number(node.dataset.lastValue || 0);
+      node.dataset.lastValue = String(end);
+      if (reducedMotion || !hasActivitySnapshot) {
+        node.textContent = formatNumber(end);
+        return;
+      }
+      const duration = 720;
+      const started = performance.now();
+      const frame = (now) => {
+        const progressValue = Math.min(1, (now - started) / duration);
+        const eased = 1 - Math.pow(1 - progressValue, 3);
+        node.textContent = formatNumber(Math.round(start + (end - start) * eased));
+        if (progressValue < 1) window.requestAnimationFrame(frame);
+      };
+      window.requestAnimationFrame(frame);
+    };
+
+    const appendSvgNode = (parent, tag, attributes) => {
+      const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attributes || {}).forEach(([key, value]) => element.setAttribute(key, String(value)));
+      parent.appendChild(element);
+      return element;
+    };
+
+    const renderActivityChart = (days) => {
+      if (!activityChart) return;
+      activityChart.replaceChildren();
+      const values = Array.isArray(days) ? days.slice(-14) : [];
+      if (!values.length) {
+        appendSvgNode(activityChart, 'text', {
+          x: 360, y: 120, 'text-anchor': 'middle', class: 'activity-chart-empty'
+        }).textContent = 'NO PUBLIC EVENTS IN THIS WINDOW';
+        return;
+      }
+
+      const width = 720;
+      const left = 34;
+      const right = 690;
+      const top = 30;
+      const bottom = 194;
+      const maximum = Math.max(1, ...values.map((item) => Number(item.events) || 0));
+      const points = values.map((item, index) => {
+        const x = left + (values.length === 1 ? 0 : (right - left) * index / (values.length - 1));
+        const count = Number(item.events) || 0;
+        const y = bottom - (count / maximum) * (bottom - top);
+        return { x, y, count, date: item.date };
+      });
+
+      [0, 0.5, 1].forEach((ratio) => {
+        const y = bottom - ratio * (bottom - top);
+        appendSvgNode(activityChart, 'line', {
+          x1: left, y1: y, x2: right, y2: y, class: 'activity-chart-gridline'
+        });
+      });
+
+      const defs = appendSvgNode(activityChart, 'defs', {});
+      const gradient = appendSvgNode(defs, 'linearGradient', {
+        id: 'activity-area-gradient', x1: '0', y1: '0', x2: '0', y2: '1'
+      });
+      appendSvgNode(gradient, 'stop', { offset: '0%', 'stop-color': '#d7d7de', 'stop-opacity': '.24' });
+      appendSvgNode(gradient, 'stop', { offset: '100%', 'stop-color': '#d7d7de', 'stop-opacity': '0' });
+
+      const linePath = points.map((point, index) => (index ? 'L' : 'M') + point.x.toFixed(2) + ' ' + point.y.toFixed(2)).join(' ');
+      const areaPath = linePath + ' L ' + points[points.length - 1].x.toFixed(2) + ' ' + bottom + ' L ' + points[0].x.toFixed(2) + ' ' + bottom + ' Z';
+      appendSvgNode(activityChart, 'path', { d: areaPath, class: 'activity-chart-area' });
+      appendSvgNode(activityChart, 'path', { d: linePath, class: 'activity-chart-line' });
+
+      points.forEach((point, index) => {
+        const circle = appendSvgNode(activityChart, 'circle', {
+          cx: point.x, cy: point.y, r: index === points.length - 1 ? 5 : 2.8,
+          class: index === points.length - 1 ? 'activity-chart-point is-latest' : 'activity-chart-point'
+        });
+        const title = appendSvgNode(circle, 'title', {});
+        title.textContent = formatDate(point.date, { month: 'short', day: 'numeric' }) + ': ' + point.count + ' public events';
+      });
+
+      if (activityChartLabels) {
+        activityChartLabels.replaceChildren();
+        [0, 3, 6, 9, values.length - 1].forEach((index) => {
+          const item = values[Math.min(index, values.length - 1)];
+          const label = document.createElement('span');
+          label.textContent = formatDate(item.date, { month: 'short', day: 'numeric' }).toUpperCase();
+          activityChartLabels.appendChild(label);
+        });
+      }
+      activityChart.setAttribute('aria-label', 'Public GitHub events over fourteen days. ' +
+        values.map((item) => item.date + ': ' + (Number(item.events) || 0)).join('; '));
+    };
+
+    const safeGithubLink = (candidate, fallback) => {
+      try {
+        const url = new URL(candidate || fallback);
+        if (url.protocol === 'https:' && url.hostname === 'github.com') return url.href;
+      } catch (_) {
+        // Use the repository URL when a malformed or untrusted link is supplied.
+      }
+      return fallback;
+    };
+
+    const renderActivityFeed = (events) => {
+      if (!activityFeed) return;
+      activityFeed.replaceChildren();
+      const list = Array.isArray(events) ? events.slice(0, 16) : [];
+      if (!list.length) {
+        const empty = document.createElement('li');
+        empty.className = 'activity-empty';
+        empty.textContent = 'No public events were returned in the current window.';
+        activityFeed.appendChild(empty);
+        return;
+      }
+      list.forEach((event) => {
+        const item = document.createElement('li');
+        item.className = 'activity-feed-item';
+        const marker = document.createElement('span');
+        marker.className = 'activity-feed-marker';
+        marker.setAttribute('aria-hidden', 'true');
+        const body = document.createElement('div');
+        body.className = 'activity-feed-body';
+        const summary = document.createElement('p');
+        summary.className = 'activity-feed-summary';
+        summary.textContent = String(event.summary || event.kind || 'Public activity');
+        const meta = document.createElement('div');
+        meta.className = 'activity-feed-meta';
+        const repo = document.createElement('span');
+        repo.textContent = String(event.repository || 'GitHub');
+        const time = document.createElement('time');
+        time.dateTime = String(event.created_at || '');
+        time.textContent = formatDate(event.created_at, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        meta.append(repo, time);
+        const fallback = 'https://github.com/' + String(event.repository || 'flashhez777');
+        const link = document.createElement('a');
+        link.className = 'activity-feed-link';
+        link.href = safeGithubLink(event.url, fallback);
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.setAttribute('aria-label', 'Open ' + String(event.repository || 'GitHub') + ' on GitHub');
+        link.textContent = '↗';
+        body.append(summary, meta);
+        item.append(marker, body, link);
+        activityFeed.appendChild(item);
+      });
+    };
+
+    const renderLanguages = (languages) => {
+      if (!activityLanguages) return;
+      activityLanguages.replaceChildren();
+      const entries = Array.isArray(languages) ? languages.slice(0, 8) : [];
+      const maximum = Math.max(1, ...entries.map((item) => Number(item.repositories) || 0));
+      if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'activity-empty';
+        empty.textContent = 'No language metadata is available yet.';
+        activityLanguages.appendChild(empty);
+        return;
+      }
+      entries.forEach((entry) => {
+        const row = document.createElement('div');
+        row.className = 'activity-language-row';
+        const label = document.createElement('div');
+        label.className = 'activity-language-label';
+        const name = document.createElement('span');
+        name.textContent = String(entry.name || 'Unknown');
+        const count = document.createElement('b');
+        count.textContent = formatNumber(entry.repositories);
+        label.append(name, count);
+        const track = document.createElement('div');
+        track.className = 'activity-language-track';
+        const bar = document.createElement('span');
+        bar.style.width = Math.max(3, (Number(entry.repositories) || 0) / maximum * 100) + '%';
+        track.appendChild(bar);
+        row.append(label, track);
+        activityLanguages.appendChild(row);
+      });
+    };
+
+    const renderRepositories = (repositories) => {
+      if (!activityRepositories) return;
+      activityRepositories.replaceChildren();
+      const entries = Array.isArray(repositories) ? repositories.slice(0, 8) : [];
+      if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'activity-empty';
+        empty.textContent = 'No public repository metadata is available yet.';
+        activityRepositories.appendChild(empty);
+        return;
+      }
+      entries.forEach((repo) => {
+        const row = document.createElement('article');
+        row.className = 'activity-repository-row';
+        const main = document.createElement('div');
+        main.className = 'activity-repository-main';
+        const link = document.createElement('a');
+        link.href = safeGithubLink(repo.url, 'https://github.com/flashhez777');
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.textContent = String(repo.name || repo.full_name || 'Repository');
+        const description = document.createElement('p');
+        description.textContent = String(repo.description || repo.language || 'Public repository');
+        main.append(link, description);
+        const stats = document.createElement('span');
+        stats.className = 'activity-repository-stars';
+        stats.textContent = '★ ' + formatNumber(repo.stars);
+        row.append(main, stats);
+        activityRepositories.appendChild(row);
+      });
+    };
+
+    const renderActivity = (snapshot) => {
+      if (!snapshot || snapshot.schema_version !== 1 || snapshot.visibility !== 'public_only') {
+        throw new Error('The activity snapshot has an unsupported schema or visibility scope.');
+      }
+      const metrics = snapshot.metrics || {};
+      metricNodes.forEach((node) => animateMetric(node, metrics[node.dataset.activityValue]));
+      renderActivityChart(snapshot.daily_activity);
+      renderActivityFeed(snapshot.recent_events);
+      renderLanguages(snapshot.language_repositories);
+      renderRepositories(snapshot.top_repositories);
+
+      const generated = new Date(snapshot.generated_at);
+      const age = Number.isNaN(generated.getTime()) ? Infinity : Math.max(0, Date.now() - generated.getTime());
+      const stale = age > 10 * 60 * 1000;
+      const generatedText = Number.isFinite(age) ? formatDate(snapshot.generated_at) : 'TIME UNAVAILABLE';
+      if (activityUpdated) activityUpdated.textContent = 'SNAPSHOT / ' + generatedText.toUpperCase();
+      setActivityStatus(stale ? 'SNAPSHOT DELAYED / LAST PUBLISHED DATA' : 'PUBLIC TELEMETRY SYNCED', stale ? 'stale' : 'live');
+      hasActivitySnapshot = true;
+    };
+
+    const loadActivity = async (manual) => {
+      if (loadingActivity) return;
+      loadingActivity = true;
+      if (activityRefresh) activityRefresh.disabled = true;
+      try {
+        const response = await fetch(snapshotUrl + (snapshotUrl.includes('?') ? '&' : '?') + 'v=' + Date.now(), {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error('Snapshot request returned HTTP ' + response.status);
+        const snapshot = await response.json();
+        renderActivity(snapshot);
+      } catch (error) {
+        setActivityStatus(hasActivitySnapshot ? 'SYNC UNAVAILABLE / SHOWING LAST SNAPSHOT' : 'PUBLIC TELEMETRY UNAVAILABLE', 'error');
+        if (!hasActivitySnapshot && activityFeed) {
+          const empty = document.createElement('li');
+          empty.className = 'activity-empty';
+          empty.textContent = 'The public activity snapshot is not available yet. The dashboard will retry automatically.';
+          activityFeed.replaceChildren(empty);
+        }
+        if (manual) console.warn('FLASH activity refresh failed:', error);
+      } finally {
+        loadingActivity = false;
+        if (activityRefresh) activityRefresh.disabled = false;
+      }
+    };
+
+    const scheduleActivityRefresh = () => {
+      window.clearTimeout(activityTimer);
+      if (document.hidden) return;
+      activityTimer = window.setTimeout(async () => {
+        await loadActivity(false);
+        scheduleActivityRefresh();
+      }, refreshDelay);
+    };
+
+    if (activityRefresh) {
+      activityRefresh.addEventListener('click', async () => {
+        await loadActivity(true);
+        scheduleActivityRefresh();
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        window.clearTimeout(activityTimer);
+      } else {
+        loadActivity(false);
+        scheduleActivityRefresh();
+      }
+    });
+    window.addEventListener('online', () => loadActivity(false), { passive: true });
+    loadActivity(false);
+    scheduleActivityRefresh();
+  }
+
 })();
