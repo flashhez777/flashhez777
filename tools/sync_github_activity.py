@@ -267,7 +267,7 @@ def fetch_public_events(
     for event in all_events:
         unique[event["id"]] = event
     ordered = sorted(unique.values(), key=lambda item: item["created_at"], reverse=True)
-    return ordered[:300], {"schema_version": 1, "pages": next_pages}, max(poll_intervals or [60])
+    return ordered[:300], {"schema_version": 2, "pages": next_pages}, max(poll_intervals or [60])
 
 
 def fetch_public_repositories(token: str | None) -> list[dict[str, Any]]:
@@ -408,12 +408,12 @@ def build_snapshot(
 
 def read_state(path: Path) -> dict[str, Any]:
     if not path.exists():
-        return {"schema_version": 1, "pages": {}}
+        return {"schema_version": 2, "pages": {}}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise SyncError(f"Could not read activity state {path}: {exc}") from exc
-    if not isinstance(data, dict) or data.get("schema_version") != 1:
+    if not isinstance(data, dict) or data.get("schema_version") != 2:
         raise SyncError(f"Activity state {path} has an unsupported schema")
     return data
 
