@@ -1,0 +1,17 @@
+{
+  "name": "FLASH — Fallen Angel Systems",
+  "short_name": "FLASH",
+  "description": "Independent developer portfolio: Windows systems, software, automation and visual computing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "icons": [
+    {
+      "src": "assets/angelcore-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
