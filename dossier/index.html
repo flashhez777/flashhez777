@@ -15,56 +15,10 @@
   <link rel="icon" href="../assets/angelcore-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
-  <style>
-    .codex-page{position:relative;z-index:1}
-    .codex-hero{min-height:580px;display:grid;place-items:center;text-align:center;padding:100px 24px 92px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 30%,rgba(226,226,235,.10),transparent 52%),linear-gradient(180deg,rgba(8,8,10,.1),rgba(8,8,10,.92))}
-    .codex-hero:before{content:"";position:absolute;inset:24px 8%;border:1px solid rgba(220,220,230,.12);border-bottom:0;border-radius:48% 48% 0 0;pointer-events:none}
-    .codex-hero-content{max-width:900px;position:relative}
-    .codex-hero h1{font:500 clamp(62px,11vw,126px)/.9 var(--serif);letter-spacing:.08em;margin:28px 0;color:#f0f0f3;text-shadow:0 0 36px rgba(255,255,255,.13)}
-    .codex-hero h1 em{display:block;color:#a8a8b2;font-size:.44em;font-style:normal;letter-spacing:.22em;margin-top:22px}
-    .codex-hero p{max-width:700px;color:#a0a0aa;margin:0 auto}
-    .codex-hero .button{margin-top:30px}
-    .codex-intro{max-width:900px;margin:0 auto;padding:85px 28px 35px}
-    .codex-intro h2{font:500 clamp(38px,6vw,66px)/1 var(--serif);margin:0 0 22px}
-    .codex-intro h2 em{color:#aaaab4}
-    .codex-intro p{color:var(--mist)}
-    .codex-warning{border-left:1px solid #bdbdc5;padding:16px 20px;margin-top:24px;background:rgba(255,255,255,.025);font-size:12px;color:#9999a3}
-    .codex-toc{max-width:1120px;padding:25px 28px;margin:22px auto 80px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-    .codex-toc a{padding:14px 13px;border:1px solid var(--line);background:rgba(255,255,255,.022);transition:transform .25s,border-color .25s,color .25s}
-    .codex-toc a:hover{transform:translateY(-3px);border-color:#9c9ca5;color:#fff}
-    .codex-toc span{display:block;font:9px var(--mono);letter-spacing:.14em;color:#81818b;margin-bottom:7px}
-    .codex-toc strong{font:600 19px/1.1 var(--serif)}
-    .codex-volume{max-width:1120px;margin:0 auto;padding:70px 28px;border-top:1px solid var(--line);scroll-margin-top:88px}
-    .codex-volume-head{max-width:700px;margin-bottom:36px}
-    .codex-label{font:10px var(--mono);letter-spacing:.18em;color:#b5b5be}
-    .codex-volume-head h2{font:600 clamp(38px,5.5vw,62px)/1 var(--serif);margin:12px 0}
-    .codex-volume-head>p:last-child{font-size:13px;color:var(--mist)}
-    .codex-volume-list{border-top:1px solid var(--line)}
-    .codex-entry{border-bottom:1px solid var(--line);scroll-margin-top:100px}
-    .codex-entry summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto 24px;align-items:center;gap:14px;padding:18px 8px;cursor:pointer}
-    .codex-entry summary::-webkit-details-marker{display:none}
-    .codex-chapter{font:10px var(--mono);color:#898994}
-    .codex-entry-title{font:600 22px/1.1 var(--serif);color:#e4e4e9}
-    .codex-status{font:8px var(--mono);letter-spacing:.1em;color:#83838e;border:1px solid var(--line);padding:5px 7px}
-    .codex-plus{font:20px var(--sans);font-weight:300;color:#8f8f99;transition:transform .3s,color .3s}
-    .codex-entry[open] .codex-plus{transform:rotate(45deg);color:#fff}
-    .codex-entry-body{padding:0 48px 24px 74px;animation:openDown .35s ease}
-    .codex-entry-body p{max-width:790px;color:#a2a2ac;font-size:13px;line-height:1.9;margin:0 0 14px}
-    .codex-back{font:8px var(--mono);letter-spacing:.12em;color:#8f8f99;border-bottom:1px solid var(--line);padding-bottom:4px}
-    .codex-end{max-width:1120px;margin:0 auto;padding:60px 28px 100px;text-align:center}
-    .codex-end h2{font:500 clamp(37px,5vw,60px)/1 var(--serif);margin:0 0 16px}
-    .codex-end p{color:var(--mist);max-width:680px;margin:0 auto 24px}
-    .codex-nav{display:flex;align-items:center;justify-content:space-between;gap:22px;max-width:1120px;padding:20px 28px;margin:0 auto;border-bottom:1px solid var(--line)}
-    .codex-nav a{font:9px var(--mono);letter-spacing:.12em;color:#aaaab4}
-    .codex-nav a:hover{color:#fff}
-    @media(max-width:850px){.codex-toc{grid-template-columns:repeat(2,1fr);margin-bottom:45px}.codex-entry summary{grid-template-columns:38px minmax(0,1fr) 22px}.codex-status{display:none}.codex-entry-body{padding-left:52px}}
-    @media(max-width:520px){.codex-hero{min-height:500px}.codex-toc{grid-template-columns:1fr;padding:20px}.codex-volume{padding:55px 20px}.codex-entry summary{gap:9px;padding:15px 0}.codex-entry-title{font-size:19px}.codex-entry-body{padding:0 0 20px 47px}.codex-nav{padding:18px 20px}}
-    @media(prefers-reduced-motion:reduce){.codex-entry-body{animation:none}}
-  </style>
 </head>
-<body>
+<body class="site-page site-codex">
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <div class="pointer-glow" aria-hidden="true"></div>
@@ -90,12 +44,26 @@
   </header>
 
   <main class="codex-page" id="codex-content">
-    <section class="codex-hero">
-      <div class="codex-hero-content">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A LONG-FORM TECHNICAL PORTRAIT <span class="eyebrow-line"></span></p>
-        <h1>THE FLASH CODEX<em>100 CHAPTERS / 10 VOLUMES</em></h1>
-        <p>A book-like archive about the developer behind flashhez777: the code, systems, research questions, working methods, visual direction and ideas that shape the work.</p>
-        <a class="button button-light" href="#volume-01">OPEN THE ARCHIVE <span>↘</span></a>
+    <section class="codex-hero codex-hero--editorial" aria-labelledby="codex-title">
+      <div class="codex-hero-layout">
+        <div class="codex-hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LONG-FORM TECHNICAL PORTRAIT <span class="hero-year">ARCHIVE / 2027</span></p>
+          <h1 id="codex-title">THE FLASH <em>CODEX / 001</em></h1>
+          <p>A hundred chapters on the developer behind flashhez777: the code, systems, research questions, working methods, visual direction and ideas that shape the work.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#volume-01">OPEN THE ARCHIVE <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="../">BACK TO PORTFOLIO <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="codex-hero-aside" aria-label="Codex overview">
+          <div class="codex-count">100<span>CHAPTERS</span></div>
+          <div class="codex-meta-grid">
+            <div><strong>10</strong><span>VOLUMES</span></div>
+            <div><strong>05</strong><span>CORE DOMAINS</span></div>
+            <div><strong>01</strong><span>EVOLVING ARCHIVE</span></div>
+          </div>
+          <p>PROJECTS / SYSTEMS / RESEARCH / METHOD / DIRECTION</p>
+        </aside>
       </div>
     </section>
 
@@ -552,7 +520,7 @@
   </section>
 
     <section class="codex-end">
-      <img src="../assets/angelcore-mark.svg" width="68" height="68" alt="" aria-hidden="true" style="margin:0 auto 22px">
+      <img src="../assets/angelcore-mark.svg" width="68" height="68" alt="" aria-hidden="true" class="codex-end-mark">
       <h2>The archive keeps evolving.</h2>
       <p>This is a snapshot of a developer journey, not a final biography. The code, experiments, failed attempts, documentation and future questions will keep changing.</p>
       <div class="hero-actions">
