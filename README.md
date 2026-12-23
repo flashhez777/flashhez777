@@ -348,10 +348,10 @@ This list is refreshed from public GitHub repository metadata. Private repositor
 
 - [windows\-tools](https://github.com/flashhez777/windows-tools) — useful things for windows  
   `Batchfile` · 1 stars · last pushed 2026-12-23
-- [claude\-code](https://github.com/flashhez777/claude-code) — Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows \- all through natura  
-  `TypeScript` · 0 stars · last pushed 2026-12-23
 - [OptiScaler](https://github.com/flashhez777/OptiScaler) — OptiScaler bridges upscaling/frame gen across GPUs\. Supports DLSS2\+/XeSS/FSR2\+ inputs, replaces native upscalers, enables FSR\-FG/XeFG on non\-FG titles\. Supports Nukem mod for DLSSG\-to\-FSR3 FG\.  
   `C\+\+` · 0 stars · last pushed 2026-12-23
+- [claude\-code](https://github.com/flashhez777/claude-code) — Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows \- all through natura  
+  `TypeScript` · 0 stars · last pushed 2026-12-23
 - [BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer) — Discord badge leveling tool, fabricates game time, game variety and Go Live stream activity\!  
   `Python` · 1 stars · last pushed 2026-12-22
 - [comfyui\-latent\-nodes](https://github.com/flashhez777/comfyui-latent-nodes) — ComfyUI Latent Nodes  
@@ -413,7 +413,7 @@ No public research notes have been added yet. New public-safe discoveries, compl
 
 #### Synchronization status
 
-Profile data refreshed: **2026-12-23 10:13 UTC**.
+Profile data refreshed: **2026-12-23 11:27 UTC**.
 
 GitHub Actions refreshes this generated section daily and when profile data or the generator changes. It discovers public repository metadata; it does not read private conversations, local files, or private repositories. Research notes are added only when a public-safe summary and source are deliberately recorded in `profile/updates.json`.
 
