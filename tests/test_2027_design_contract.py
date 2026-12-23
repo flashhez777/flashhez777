@@ -84,8 +84,8 @@ class ModernDesignContractTests(unittest.TestCase):
 
     def test_mr_robot_quotes_have_episode_attribution(self) -> None:
         self.assertIn('id="mr-quote-text"', self.home)
-        self.assertIn("eps1.0_hellofriend.mov", self.js)
-        self.assertIn("h4ndshake", self.js)
+        self.assertIn("eps1.0_hellofriend.mov", self.js.lower())
+        self.assertIn("h4ndshake", self.js.lower())
         self.assertIn("data-quote-index", self.home)
 
     def test_profile_readme_describes_linux_first_workstation(self) -> None:

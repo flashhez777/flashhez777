@@ -1,7 +1,7 @@
 {
-  "name": "FLASH — Fallen Angel Systems",
+  "name": "FLASH — root@kali / fsociety workstation",
   "short_name": "FLASH",
-  "description": "Independent developer portfolio: Windows systems, software, automation and visual computing.",
+  "description": "Linux-first developer workstation, Kali-inspired terminal portfolio, software systems, automation and visual computing.",
   "start_url": "/flashhez777/",
   "scope": "/flashhez777/",
   "display": "standalone",

@@ -28,6 +28,9 @@
       help: 'Available: help, whoami, uname, date, about, projects, research, codex, activity, quotes, clear. These commands only navigate this portfolio.',
       whoami: 'flash / independent developer / root is a visual prompt only',
       uname: 'Kali-inspired desktop mockup · browser environment · no operating-system access',
+      pwd: '/home/flash',
+      ls: 'Desktop  Documents  Downloads  payloads  projects  wordlists',
+      neofetch: 'OS: Kali-inspired browser desktop\\nKernel: simulated / browser runtime\\nShell: safe portfolio console\\nFont: Hack 12px\\nUser: flash',
       date: () => new Date().toString(),
       about: () => { window.location.hash = 'about'; return 'Opening /about'; },
       projects: () => { window.location.hash = 'work'; return 'Opening /work'; },
@@ -78,9 +81,9 @@
   // Three short, episode-attributed lines. Auto-rotation stops for reduced motion.
   if (quoteText && quoteCredit) {
     const quotes = [
-      { text: 'Hello, friend.', credit: 'ELLIOT ALDERSON / S01E01 · HELLOFRIEND.MOV' },
-      { text: 'Is any of it real?', credit: 'MR. ROBOT / S01E10 · SHUTDOWN-R' },
-      { text: 'Control can sometimes be an illusion.', credit: 'ELLIOT ALDERSON / S02E07 · H4NDSHAKE' }
+      { text: 'Hello, friend.', credit: 'ELLIOT ALDERSON / S01E01 · eps1.0_hellofriend.mov' },
+      { text: 'Is any of it real?', credit: 'MR. ROBOT / S01E10 · eps1.9_zer0-day.avi' },
+      { text: 'Control can sometimes be an illusion.', credit: 'ELLIOT ALDERSON / S02E07 · eps2.5_h4ndshake.sme' }
     ];
     const quoteButtons = Array.from(document.querySelectorAll('[data-quote-index]'));
     let activeQuote = 0;

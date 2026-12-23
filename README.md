@@ -11,7 +11,7 @@
   <p>
     <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-304A60?style=for-the-badge&amp;logo=linux&amp;logoColor=E0E7ED" alt="Open the FLASH portfolio website" /></a>
     <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-172635?style=for-the-badge&amp;logo=github&amp;logoColor=DCE4EB" alt="GitHub profile" /></a>
-    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=BADGEMAXXER&amp;color=8CA8BF" alt="BadgeMaxxer Inc. Discord community" /></a>
+    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111b25&amp;labelColor=2b4358&amp;label=BADGEMAXXER&amp;color=8CA8BF" alt="BadgeMaxxer Inc. Discord community" /></a>
   </p>
 
   <p>
@@ -100,9 +100,9 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/windows-tools">FLASH Windows Tools</a></strong> · Windows / PowerShell<br />
       Practical Windows configuration, maintenance and recovery tooling. Work includes power-plan management, registry and policy changes, privacy and update configuration, network settings, adapter handling, diagnostics, elevation and rollback behavior.
       <br />
-      <img src="https://img.shields.io/badge/POWERSHELL-111113?style=flat-square&amp;logo=powershell&amp;logoColor=F2F2F4" alt="PowerShell" />
-      <img src="https://img.shields.io/badge/WINDOWS-111113?style=flat-square&amp;logo=windows11&amp;logoColor=F2F2F4" alt="Windows" />
-      <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&amp;label=STARS&amp;labelColor=242429&amp;color=C5C5CC" alt="Windows Tools GitHub stars" />
+      <img src="https://img.shields.io/badge/POWERSHELL-111b25?style=flat-square&amp;logo=powershell&amp;logoColor=DCE4EB" alt="PowerShell" />
+      <img src="https://img.shields.io/badge/WINDOWS-111b25?style=flat-square&amp;logo=windows11&amp;logoColor=DCE4EB" alt="Windows" />
+      <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&amp;label=STARS&amp;labelColor=2b4358&amp;color=8CA8BF" alt="Windows Tools GitHub stars" />
     </td>
   </tr>
   <tr>
@@ -111,9 +111,9 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/comfyui-latent-nodes">Flash ComfyUI Latent Nodes</a></strong> · AI / Python / PyTorch<br />
       Custom-node development and experiments around latent-space operations, tensor-aware processing, tiling, image and video workflows, inference memory, and GPU-conscious execution. Current investigation includes integrated-graphics runtime setup and OpenVINO compatibility.
       <br />
-      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&amp;logo=python&amp;logoColor=F2F2F4" alt="Python" />
-      <img src="https://img.shields.io/badge/PYTORCH-111113?style=flat-square&amp;logo=pytorch&amp;logoColor=F2F2F4" alt="PyTorch" />
-      <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&amp;label=STARS&amp;labelColor=242429&amp;color=C5C5CC" alt="ComfyUI Latent Nodes GitHub stars" />
+      <img src="https://img.shields.io/badge/PYTHON-111b25?style=flat-square&amp;logo=python&amp;logoColor=DCE4EB" alt="Python" />
+      <img src="https://img.shields.io/badge/PYTORCH-111b25?style=flat-square&amp;logo=pytorch&amp;logoColor=DCE4EB" alt="PyTorch" />
+      <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&amp;label=STARS&amp;labelColor=2b4358&amp;color=8CA8BF" alt="ComfyUI Latent Nodes GitHub stars" />
     </td>
   </tr>
   <tr>
@@ -122,9 +122,9 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/discord-api-trace">Discord API Trace</a></strong> · Networking / Observability<br />
       Diagnostics and observation for Discord-related APIs and services: DNS and TLS checks, HTTP and WebSocket behavior, latency, service availability and API-change tracking.
       <br />
-      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&amp;logo=python&amp;logoColor=F2F2F4" alt="Python" />
-      <img src="https://img.shields.io/badge/NETWORKING-111113?style=flat-square&amp;logo=wireshark&amp;logoColor=F2F2F4" alt="Networking" />
-      <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&amp;label=STARS&amp;labelColor=242429&amp;color=C5C5CC" alt="Discord API Trace GitHub stars" />
+      <img src="https://img.shields.io/badge/PYTHON-111b25?style=flat-square&amp;logo=python&amp;logoColor=DCE4EB" alt="Python" />
+      <img src="https://img.shields.io/badge/NETWORKING-111b25?style=flat-square&amp;logo=wireshark&amp;logoColor=DCE4EB" alt="Networking" />
+      <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&amp;label=STARS&amp;labelColor=2b4358&amp;color=8CA8BF" alt="Discord API Trace GitHub stars" />
     </td>
   </tr>
   <tr>
@@ -133,8 +133,8 @@ A project-first overview, with the problem and technical area stated directly. E
       <strong><a href="https://github.com/flashhez777/BadgeMaxxer">BadgeMaxxer</a></strong> · Python / Discord tooling<br />
       A desktop-oriented community project with Python automation and cross-platform setup workflows. Review its own documentation, disclaimer and account-risk notes before using features that interact with third-party services.
       <br />
-      <img src="https://img.shields.io/badge/PYTHON-111113?style=flat-square&amp;logo=python&amp;logoColor=F2F2F4" alt="Python" />
-      <img src="https://img.shields.io/badge/DISCORD-111113?style=flat-square&amp;logo=discord&amp;logoColor=F2F2F4" alt="Discord" />
+      <img src="https://img.shields.io/badge/PYTHON-111b25?style=flat-square&amp;logo=python&amp;logoColor=DCE4EB" alt="Python" />
+      <img src="https://img.shields.io/badge/DISCORD-111b25?style=flat-square&amp;logo=discord&amp;logoColor=DCE4EB" alt="Discord" />
       <a href="https://discord.gg/DTEBqvv9fb">COMMUNITY ↗</a>
     </td>
   </tr>
@@ -318,8 +318,8 @@ The standard I want across my projects is straightforward:
 AI tools can assist with research, planning, coding, debugging, review and documentation. They do not own my projects, replace developer responsibility or make unverified code correct.
 
 <div align="center">
-  <a href="https://www.anthropic.com/claude"><img src="https://img.shields.io/badge/CLAUDE-ANTHROPIC-111113?style=for-the-badge&amp;logo=anthropic&amp;logoColor=F2F2F4" alt="Claude by Anthropic" /></a>
-  <a href="https://chatgpt.com/"><img src="https://img.shields.io/badge/CHATGPT-OPENAI-111113?style=for-the-badge&amp;logo=openai&amp;logoColor=F2F2F4" alt="ChatGPT by OpenAI" /></a>
+  <a href="https://www.anthropic.com/claude"><img src="https://img.shields.io/badge/CLAUDE-ANTHROPIC-111b25?style=for-the-badge&amp;logo=anthropic&amp;logoColor=DCE4EB" alt="Claude by Anthropic" /></a>
+  <a href="https://chatgpt.com/"><img src="https://img.shields.io/badge/CHATGPT-OPENAI-111b25?style=for-the-badge&amp;logo=openai&amp;logoColor=DCE4EB" alt="ChatGPT by OpenAI" /></a>
 </div>
 
 ### Claude — Anthropic
@@ -343,7 +343,7 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
 The BadgeMaxxer community and project contributors are part of the wider development environment.
 
 <p align="center">
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=JOIN%20BADGEMAXXER&amp;color=8CA8BF" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111b25&amp;labelColor=2b4358&amp;label=JOIN%20BADGEMAXXER&amp;color=8CA8BF" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
 </p>
 
 | Community member | Public profile |
