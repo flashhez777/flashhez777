@@ -2082,3 +2082,197 @@ body.site-page.mr-robot-kali-theme .not-found-mark{background:radial-gradient(ci
   .mr-desktop-icon{opacity:1;transform:none}
   .mr-terminal-caret{animation:none!important}
 }
+
+
+/* -------------------------------------------------------------------------
+   FSOCIETY / KALI DESKTOP PASS
+   Deep navy workstation chrome, Kali-blue signal accents and terminal-first
+   typography. The interface remains readable and honors reduced motion.
+   ------------------------------------------------------------------------- */
+:root{
+  --void:#06090f;--ink:#080e17;--panel:#0d1521;--panel-2:#121e2c;--panel-3:#1a293a;
+  --line:rgba(83,147,214,.18);--line-strong:rgba(87,158,232,.42);
+  --white:#e2ebf5;--silver:#bac9d8;--mist:#8698ab;--muted:#6d8094;--dim:#40546a;
+  --serif:'Space Grotesk',Arial,sans-serif;--sans:'Space Grotesk',Arial,sans-serif;
+  --mono:'Hack','DM Mono',Consolas,monospace;
+}
+html{background:#06090f}
+body.site-page.mr-robot-kali-theme{background:#06090f;color:#dce7f2;font-family:'Space Grotesk',Arial,sans-serif;font-size:14px}
+body.site-page.mr-robot-kali-theme:before{
+  z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(27,78,132,.25),transparent 42%),radial-gradient(ellipse at 7% 46%,rgba(17,48,82,.18),transparent 34%),radial-gradient(ellipse at 95% 73%,rgba(19,54,93,.13),transparent 32%),linear-gradient(180deg,#0a1019 0%,#06090f 54%,#080d15 100%)
+}
+body.site-page.mr-robot-kali-theme:after{opacity:.075;mix-blend-mode:screen}
+body.site-page.mr-robot-kali-theme .scroll-progress{background:rgba(91,156,225,.09)}
+body.site-page.mr-robot-kali-theme .scroll-progress span{background:linear-gradient(90deg,#174a7e,#54a5f2,#9cc8f3);box-shadow:0 0 15px rgba(65,151,232,.55)}
+body.site-page.mr-robot-kali-theme .site-header{background:rgba(7,12,20,.93);border-bottom:1px solid rgba(80,145,211,.25);box-shadow:0 8px 30px rgba(0,0,0,.24)}
+body.site-page.mr-robot-kali-theme .header-inner{height:68px}
+body.site-page.mr-robot-kali-theme .brand strong,body.site-page.mr-robot-kali-theme .footer-top strong{color:#e7f1fc;font-family:'Hack',monospace;font-size:17px;letter-spacing:.16em}
+body.site-page.mr-robot-kali-theme .brand small,body.site-page.mr-robot-kali-theme .footer-top small{color:#6f94b8;font-family:'Hack',monospace;letter-spacing:.1em}
+body.site-page.mr-robot-kali-theme .primary-nav a{color:#8ca2b8;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .primary-nav a:hover,body.site-page.mr-robot-kali-theme .primary-nav a.active{color:#8ac2fa}
+body.site-page.mr-robot-kali-theme .primary-nav .nav-github{color:#c8e3ff;border-color:rgba(73,151,229,.48);background:rgba(19,58,98,.24)}
+body.site-page.mr-robot-kali-theme .hero{min-height:780px;background:linear-gradient(90deg,transparent 49.9%,rgba(88,157,225,.045) 50%,transparent 50.1%),radial-gradient(ellipse at 76% 34%,rgba(21,70,119,.14),transparent 38%);border-bottom-color:rgba(74,137,202,.24)}
+body.site-page.mr-robot-kali-theme .hero:before{background:radial-gradient(ellipse 52% 42% at 73% 42%,rgba(34,99,160,.2),transparent 72%),linear-gradient(180deg,rgba(5,11,19,.1),#070b12 93%)}
+body.site-page.mr-robot-kali-theme .hero:after{opacity:.7;background:repeating-linear-gradient(90deg,transparent 0,transparent 79px,rgba(103,164,222,.055) 80px),repeating-linear-gradient(0deg,transparent 0,transparent 79px,rgba(103,164,222,.04) 80px)}
+body.site-page.mr-robot-kali-theme .hero-content{text-align:left}
+body.site-page.mr-robot-kali-theme .eyebrow{justify-content:flex-start;color:#8aa7c3;font-family:'Hack',monospace;font-size:9px;letter-spacing:.16em}
+body.site-page.mr-robot-kali-theme .eyebrow-line{background:linear-gradient(90deg,transparent,#4c9de5)}
+body.site-page.mr-robot-kali-theme .hero h1{color:#e6eff9;font-family:'Hack',monospace;font-size:clamp(72px,11vw,142px);letter-spacing:.035em;font-weight:700;text-shadow:0 0 36px rgba(65,149,226,.2)}
+body.site-page.mr-robot-kali-theme .hero h1 span{color:#67aef0}
+body.site-page.mr-robot-kali-theme .hero-subtitle{margin-left:0;color:#d2e0ed;font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(21px,2.4vw,30px)}
+body.site-page.mr-robot-kali-theme .hero-subtitle em,body.site-page.mr-robot-kali-theme .section-heading h2 em,body.site-page.mr-robot-kali-theme .intro-main h2 em,body.site-page.mr-robot-kali-theme .method-heading h2 em,body.site-page.mr-robot-kali-theme .community-heading h2 em{color:#72b6f3;font-family:'Space Grotesk',Arial,sans-serif;font-style:normal}
+body.site-page.mr-robot-kali-theme .hero-copy{margin-left:0;color:#8498ad;max-width:620px}
+body.site-page.mr-robot-kali-theme .hero-actions{justify-content:flex-start}
+body.site-page.mr-robot-kali-theme .button-light{color:#e5f2ff;background:linear-gradient(135deg,#174a7c,#0d2b49);border:1px solid rgba(92,169,240,.55);box-shadow:0 0 22px rgba(25,92,155,.16)}
+body.site-page.mr-robot-kali-theme .button-light:hover{background:linear-gradient(135deg,#24649f,#123a61);border-color:#80c1fb}
+body.site-page.mr-robot-kali-theme .button-quiet{color:#9cb7d1;border-color:rgba(105,157,207,.32);background:rgba(10,21,34,.5)}
+body.site-page.mr-robot-kali-theme .hero-foot{color:#6e8aa5;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .hero-foot i{background:#315c83}
+body.site-page.mr-robot-kali-theme .scroll-cue{color:#7693ad}
+body.site-page.mr-robot-kali-theme .scroll-cue span{background:#4b98dc}
+body.site-page.mr-robot-kali-theme .mr-desktop{background:#0b1521;border:1px solid rgba(86,155,221,.4);box-shadow:0 32px 100px rgba(0,0,0,.6),0 0 45px rgba(34,105,173,.14)}
+body.site-page.mr-robot-kali-theme .mr-desktop-panel,body.site-page.mr-robot-kali-theme .mr-desktop-taskbar{background:linear-gradient(180deg,#26394e,#17283c);color:#c5d8eb;border-color:rgba(116,173,226,.27);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .mr-panel-active{color:#e4f3ff;background:rgba(48,116,181,.25)}
+body.site-page.mr-robot-kali-theme .mr-desktop-wallpaper{background:radial-gradient(ellipse at 75% 15%,rgba(35,91,143,.25),transparent 42%),linear-gradient(135deg,#0b1420 0%,#101d2d 52%,#080e17 100%)}
+body.site-page.mr-robot-kali-theme .mr-desktop-wallpaper:after{background:repeating-linear-gradient(0deg,rgba(110,163,210,.035) 0,rgba(110,163,210,.035) 1px,transparent 1px,transparent 4px)}
+body.site-page.mr-robot-kali-theme .mr-folder-glyph{color:#5d9bd0}
+body.site-page.mr-robot-kali-theme .mr-window{border-color:rgba(89,159,222,.42);box-shadow:0 16px 55px rgba(0,0,0,.48),0 0 24px rgba(40,112,178,.1)}
+body.site-page.mr-robot-kali-theme .mr-window-titlebar{color:#cfe2f3;background:linear-gradient(180deg,#263d55,#182b40);border-bottom-color:rgba(112,173,228,.26);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .mr-window-controls i{background:#6e8eaa}
+body.site-page.mr-robot-kali-theme .mr-terminal-screen{color:#b8cbdc;background:#050a10;font-family:'Hack',monospace;font-size:12px;text-shadow:0 0 10px rgba(77,154,220,.13)}
+body.site-page.mr-robot-kali-theme .mr-terminal-output{color:#8cb7dc}
+body.site-page.mr-robot-kali-theme .mr-prompt-top,body.site-page.mr-robot-kali-theme .mr-terminal-form label{color:#66a9e8}
+body.site-page.mr-robot-kali-theme .mr-terminal-form{color:#67a9e8;background:#060d16;border-top-color:rgba(78,145,210,.2)}
+body.site-page.mr-robot-kali-theme .mr-terminal-form input{color:#d9e8f5;font-family:'Hack',monospace;font-size:12px}
+body.site-page.mr-robot-kali-theme .mr-terminal-form button{color:#8fc6f7;border-color:rgba(70,144,210,.32);background:#10253a}
+body.site-page.mr-robot-kali-theme .mr-terminal-foot,body.site-page.mr-robot-kali-theme .mr-wallpaper-caption{color:#6485a4;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .mr-quotes-section{border-top-color:rgba(85,145,201,.2)}
+body.site-page.mr-robot-kali-theme .mr-quote-console{background:linear-gradient(145deg,#101d2b,#080e17);border-color:rgba(83,151,215,.27);box-shadow:0 18px 55px rgba(0,0,0,.25)}
+body.site-page.mr-robot-kali-theme .mr-quote-top,body.site-page.mr-robot-kali-theme .mr-quote-controls{color:#7d9bb8}
+body.site-page.mr-robot-kali-theme .mr-quote p{color:#d9e8f6}
+body.site-page.mr-robot-kali-theme .mr-quote footer{color:#6596c1}
+body.site-page.mr-robot-kali-theme .mr-quote-controls button[aria-pressed=true]{color:#d8edff;border-color:#4c95d4;background:#143456}
+body.site-page.mr-robot-kali-theme .section-index{color:#6f9bc1;border-bottom-color:rgba(83,148,207,.22);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .section-index b,body.site-page.mr-robot-kali-theme .kicker{color:#6d9fc9;font-family:'Hack',monospace;letter-spacing:.12em}
+body.site-page.mr-robot-kali-theme .section-heading h2,body.site-page.mr-robot-kali-theme .intro-main h2,body.site-page.mr-robot-kali-theme .method-heading h2,body.site-page.mr-robot-kali-theme .community-heading h2,body.site-page.mr-robot-kali-theme .codex-promo h2{color:#dce8f4;font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.035em}
+body.site-page.mr-robot-kali-theme .intro-main p,body.site-page.mr-robot-kali-theme .section-heading>p:last-child{color:#8ea0b3}
+body.site-page.mr-robot-kali-theme .identity-panel,body.site-page.mr-robot-kali-theme .project-card,body.site-page.mr-robot-kali-theme .craft-item,body.site-page.mr-robot-kali-theme .research-entry,body.site-page.mr-robot-kali-theme .collab-card,body.site-page.mr-robot-kali-theme .codex-promo{background:linear-gradient(145deg,rgba(17,31,47,.97),rgba(8,15,24,.98));border-color:rgba(77,143,204,.24);box-shadow:0 14px 36px rgba(0,0,0,.2)}
+body.site-page.mr-robot-kali-theme .identity-panel .panel-top,body.site-page.mr-robot-kali-theme .project-top,body.site-page.mr-robot-kali-theme .activity-panel-heading,body.site-page.mr-robot-kali-theme .codex-volume-head{border-color:rgba(84,150,210,.22)}
+body.site-page.mr-robot-kali-theme .project-card h3,body.site-page.mr-robot-kali-theme .craft-item h3,body.site-page.mr-robot-kali-theme .research-entry summary strong{color:#dceafa;font-family:'Space Grotesk',Arial,sans-serif}
+body.site-page.mr-robot-kali-theme .project-card .project-problem{color:#bfd2e4}
+body.site-page.mr-robot-kali-theme .project-tag,body.site-page.mr-robot-kali-theme .project-number,body.site-page.mr-robot-kali-theme .craft-no,body.site-page.mr-robot-kali-theme .research-entry summary>span:first-child{color:#71b4ef;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .project-card-linux{border-color:rgba(83,157,226,.52);box-shadow:0 20px 55px rgba(0,0,0,.3),inset 0 0 36px rgba(31,99,160,.07)}
+body.site-page.mr-robot-kali-theme .symbol-linux{display:grid;place-items:center;width:58px;height:58px;color:#8bc9ff;background:linear-gradient(145deg,#132f4c,#0a1828);border:1px solid rgba(81,159,228,.38);font:700 19px 'Hack',monospace;letter-spacing:-.08em;box-shadow:inset 0 0 20px rgba(52,137,206,.12),0 0 24px rgba(35,104,165,.12)}
+body.site-page.mr-robot-kali-theme .project-stack span,body.site-page.mr-robot-kali-theme .mini-tags span,body.site-page.mr-robot-kali-theme .research-tags span{color:#a9c5df;background:#0e2032;border-color:rgba(76,144,207,.26);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .project-link,body.site-page.mr-robot-kali-theme .shelf-links a{color:#9ec8ed;border-color:rgba(78,148,213,.28);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .project-link:hover,body.site-page.mr-robot-kali-theme .shelf-links a:hover{color:#e4f3ff;border-color:#62a8e7;background:rgba(30,84,132,.2)}
+body.site-page.mr-robot-kali-theme .project-note,body.site-page.mr-robot-kali-theme .method-quote,body.site-page.mr-robot-kali-theme .activity-disclosure,body.site-page.mr-robot-kali-theme .codex-warning{background:#0c1724;border-color:rgba(81,144,204,.22)}
+body.site-page.mr-robot-kali-theme .activity-metric,body.site-page.mr-robot-kali-theme .activity-panel{background:linear-gradient(145deg,#101e2d,#080f19);border-color:rgba(76,145,210,.25)}
+body.site-page.mr-robot-kali-theme .activity-metric strong,body.site-page.mr-robot-kali-theme .activity-panel-heading h3{color:#d8e8f7}
+body.site-page.mr-robot-kali-theme .activity-language-track{background:#243d56}
+body.site-page.mr-robot-kali-theme .activity-language-track span{background:linear-gradient(90deg,#1c568e,#5eb0f4)}
+body.site-page.mr-robot-kali-theme .site-footer{background:linear-gradient(180deg,#0b1420,#06090f 82%);border-top:1px solid rgba(81,146,209,.24)}
+body.site-page.mr-robot-kali-theme .footer-links a{color:#8eafd0;border-color:rgba(75,144,209,.24)}
+body.site-page.mr-robot-kali-theme .footer-links a:hover{color:#e4f3ff;border-color:#5ba4e8}
+body.site-page.mr-robot-kali-theme :focus-visible{outline-color:#69b5fa;box-shadow:0 0 0 4px rgba(67,151,224,.13)}
+body.site-page.mr-robot-kali-theme .pointer-glow{background:radial-gradient(circle,rgba(62,142,218,.19),rgba(35,91,145,.055) 34%,transparent 70%)}
+body.site-page.mr-robot-kali-theme .mr-terminal-caret{background:#70b9fa}
+@media(max-width:680px){body.site-page.mr-robot-kali-theme .hero-content{text-align:left}body.site-page.mr-robot-kali-theme .hero-actions{justify-content:flex-start}body.site-page.mr-robot-kali-theme .eyebrow{justify-content:flex-start;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){body.site-page.mr-robot-kali-theme .hero h1,body.site-page.mr-robot-kali-theme .mr-desktop,body.site-page.mr-robot-kali-theme .mr-desktop-icon,body.site-page.mr-robot-kali-theme .mr-quote p{animation:none!important}}
+
+
+/* -------------------------------------------------------------------------
+   FSOCIETY / KALI DESKTOP PASS
+   Deep navy workstation chrome, Kali-blue signal accents and terminal-first
+   typography. The interface remains readable and honors reduced motion.
+   ------------------------------------------------------------------------- */
+:root{
+  --void:#06090f;--ink:#080e17;--panel:#0d1521;--panel-2:#121e2c;--panel-3:#1a293a;
+  --line:rgba(83,147,214,.18);--line-strong:rgba(87,158,232,.42);
+  --white:#e2ebf5;--silver:#bac9d8;--mist:#8698ab;--muted:#6d8094;--dim:#40546a;
+  --serif:'Space Grotesk',Arial,sans-serif;--sans:'Space Grotesk',Arial,sans-serif;
+  --mono:'Hack','DM Mono',Consolas,monospace;
+}
+html{background:#06090f}
+body.site-page.mr-robot-kali-theme{background:#06090f;color:#dce7f2;font-family:'Space Grotesk',Arial,sans-serif;font-size:14px}
+body.site-page.mr-robot-kali-theme:before{
+  z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(27,78,132,.25),transparent 42%),radial-gradient(ellipse at 7% 46%,rgba(17,48,82,.18),transparent 34%),radial-gradient(ellipse at 95% 73%,rgba(19,54,93,.13),transparent 32%),linear-gradient(180deg,#0a1019 0%,#06090f 54%,#080d15 100%)
+}
+body.site-page.mr-robot-kali-theme:after{opacity:.075;mix-blend-mode:screen}
+body.site-page.mr-robot-kali-theme .scroll-progress{background:rgba(91,156,225,.09)}
+body.site-page.mr-robot-kali-theme .scroll-progress span{background:linear-gradient(90deg,#174a7e,#54a5f2,#9cc8f3);box-shadow:0 0 15px rgba(65,151,232,.55)}
+body.site-page.mr-robot-kali-theme .site-header{background:rgba(7,12,20,.93);border-bottom:1px solid rgba(80,145,211,.25);box-shadow:0 8px 30px rgba(0,0,0,.24)}
+body.site-page.mr-robot-kali-theme .header-inner{height:68px}
+body.site-page.mr-robot-kali-theme .brand strong,body.site-page.mr-robot-kali-theme .footer-top strong{color:#e7f1fc;font-family:'Hack',monospace;font-size:17px;letter-spacing:.16em}
+body.site-page.mr-robot-kali-theme .brand small,body.site-page.mr-robot-kali-theme .footer-top small{color:#6f94b8;font-family:'Hack',monospace;letter-spacing:.1em}
+body.site-page.mr-robot-kali-theme .primary-nav a{color:#8ca2b8;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .primary-nav a:hover,body.site-page.mr-robot-kali-theme .primary-nav a.active{color:#8ac2fa}
+body.site-page.mr-robot-kali-theme .primary-nav .nav-github{color:#c8e3ff;border-color:rgba(73,151,229,.48);background:rgba(19,58,98,.24)}
+body.site-page.mr-robot-kali-theme .hero{min-height:780px;background:linear-gradient(90deg,transparent 49.9%,rgba(88,157,225,.045) 50%,transparent 50.1%),radial-gradient(ellipse at 76% 34%,rgba(21,70,119,.14),transparent 38%);border-bottom-color:rgba(74,137,202,.24)}
+body.site-page.mr-robot-kali-theme .hero:before{background:radial-gradient(ellipse 52% 42% at 73% 42%,rgba(34,99,160,.2),transparent 72%),linear-gradient(180deg,rgba(5,11,19,.1),#070b12 93%)}
+body.site-page.mr-robot-kali-theme .hero:after{opacity:.7;background:repeating-linear-gradient(90deg,transparent 0,transparent 79px,rgba(103,164,222,.055) 80px),repeating-linear-gradient(0deg,transparent 0,transparent 79px,rgba(103,164,222,.04) 80px)}
+body.site-page.mr-robot-kali-theme .hero-content{text-align:left}
+body.site-page.mr-robot-kali-theme .eyebrow{justify-content:flex-start;color:#8aa7c3;font-family:'Hack',monospace;font-size:9px;letter-spacing:.16em}
+body.site-page.mr-robot-kali-theme .eyebrow-line{background:linear-gradient(90deg,transparent,#4c9de5)}
+body.site-page.mr-robot-kali-theme .hero h1{color:#e6eff9;font-family:'Hack',monospace;font-size:clamp(72px,11vw,142px);letter-spacing:.035em;font-weight:700;text-shadow:0 0 36px rgba(65,149,226,.2)}
+body.site-page.mr-robot-kali-theme .hero h1 span{color:#67aef0}
+body.site-page.mr-robot-kali-theme .hero-subtitle{margin-left:0;color:#d2e0ed;font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(21px,2.4vw,30px)}
+body.site-page.mr-robot-kali-theme .hero-subtitle em,body.site-page.mr-robot-kali-theme .section-heading h2 em,body.site-page.mr-robot-kali-theme .intro-main h2 em,body.site-page.mr-robot-kali-theme .method-heading h2 em,body.site-page.mr-robot-kali-theme .community-heading h2 em{color:#72b6f3;font-family:'Space Grotesk',Arial,sans-serif;font-style:normal}
+body.site-page.mr-robot-kali-theme .hero-copy{margin-left:0;color:#8498ad;max-width:620px}
+body.site-page.mr-robot-kali-theme .hero-actions{justify-content:flex-start}
+body.site-page.mr-robot-kali-theme .button-light{color:#e5f2ff;background:linear-gradient(135deg,#174a7c,#0d2b49);border:1px solid rgba(92,169,240,.55);box-shadow:0 0 22px rgba(25,92,155,.16)}
+body.site-page.mr-robot-kali-theme .button-light:hover{background:linear-gradient(135deg,#24649f,#123a61);border-color:#80c1fb}
+body.site-page.mr-robot-kali-theme .button-quiet{color:#9cb7d1;border-color:rgba(105,157,207,.32);background:rgba(10,21,34,.5)}
+body.site-page.mr-robot-kali-theme .hero-foot{color:#6e8aa5;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .hero-foot i{background:#315c83}
+body.site-page.mr-robot-kali-theme .scroll-cue{color:#7693ad}
+body.site-page.mr-robot-kali-theme .scroll-cue span{background:#4b98dc}
+body.site-page.mr-robot-kali-theme .mr-desktop{background:#0b1521;border:1px solid rgba(86,155,221,.4);box-shadow:0 32px 100px rgba(0,0,0,.6),0 0 45px rgba(34,105,173,.14)}
+body.site-page.mr-robot-kali-theme .mr-desktop-panel,body.site-page.mr-robot-kali-theme .mr-desktop-taskbar{background:linear-gradient(180deg,#26394e,#17283c);color:#c5d8eb;border-color:rgba(116,173,226,.27);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .mr-panel-active{color:#e4f3ff;background:rgba(48,116,181,.25)}
+body.site-page.mr-robot-kali-theme .mr-desktop-wallpaper{background:radial-gradient(ellipse at 75% 15%,rgba(35,91,143,.25),transparent 42%),linear-gradient(135deg,#0b1420 0%,#101d2d 52%,#080e17 100%)}
+body.site-page.mr-robot-kali-theme .mr-desktop-wallpaper:after{background:repeating-linear-gradient(0deg,rgba(110,163,210,.035) 0,rgba(110,163,210,.035) 1px,transparent 1px,transparent 4px)}
+body.site-page.mr-robot-kali-theme .mr-folder-glyph{color:#5d9bd0}
+body.site-page.mr-robot-kali-theme .mr-window{border-color:rgba(89,159,222,.42);box-shadow:0 16px 55px rgba(0,0,0,.48),0 0 24px rgba(40,112,178,.1)}
+body.site-page.mr-robot-kali-theme .mr-window-titlebar{color:#cfe2f3;background:linear-gradient(180deg,#263d55,#182b40);border-bottom-color:rgba(112,173,228,.26);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .mr-window-controls i{background:#6e8eaa}
+body.site-page.mr-robot-kali-theme .mr-terminal-screen{color:#b8cbdc;background:#050a10;font-family:'Hack',monospace;font-size:12px;text-shadow:0 0 10px rgba(77,154,220,.13)}
+body.site-page.mr-robot-kali-theme .mr-terminal-output{color:#8cb7dc}
+body.site-page.mr-robot-kali-theme .mr-prompt-top,body.site-page.mr-robot-kali-theme .mr-terminal-form label{color:#66a9e8}
+body.site-page.mr-robot-kali-theme .mr-terminal-form{color:#67a9e8;background:#060d16;border-top-color:rgba(78,145,210,.2)}
+body.site-page.mr-robot-kali-theme .mr-terminal-form input{color:#d9e8f5;font-family:'Hack',monospace;font-size:12px}
+body.site-page.mr-robot-kali-theme .mr-terminal-form button{color:#8fc6f7;border-color:rgba(70,144,210,.32);background:#10253a}
+body.site-page.mr-robot-kali-theme .mr-terminal-foot,body.site-page.mr-robot-kali-theme .mr-wallpaper-caption{color:#6485a4;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .mr-quotes-section{border-top-color:rgba(85,145,201,.2)}
+body.site-page.mr-robot-kali-theme .mr-quote-console{background:linear-gradient(145deg,#101d2b,#080e17);border-color:rgba(83,151,215,.27);box-shadow:0 18px 55px rgba(0,0,0,.25)}
+body.site-page.mr-robot-kali-theme .mr-quote-top,body.site-page.mr-robot-kali-theme .mr-quote-controls{color:#7d9bb8}
+body.site-page.mr-robot-kali-theme .mr-quote p{color:#d9e8f6}
+body.site-page.mr-robot-kali-theme .mr-quote footer{color:#6596c1}
+body.site-page.mr-robot-kali-theme .mr-quote-controls button[aria-pressed=true]{color:#d8edff;border-color:#4c95d4;background:#143456}
+body.site-page.mr-robot-kali-theme .section-index{color:#6f9bc1;border-bottom-color:rgba(83,148,207,.22);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .section-index b,body.site-page.mr-robot-kali-theme .kicker{color:#6d9fc9;font-family:'Hack',monospace;letter-spacing:.12em}
+body.site-page.mr-robot-kali-theme .section-heading h2,body.site-page.mr-robot-kali-theme .intro-main h2,body.site-page.mr-robot-kali-theme .method-heading h2,body.site-page.mr-robot-kali-theme .community-heading h2,body.site-page.mr-robot-kali-theme .codex-promo h2{color:#dce8f4;font-family:'Space Grotesk',Arial,sans-serif;letter-spacing:-.035em}
+body.site-page.mr-robot-kali-theme .intro-main p,body.site-page.mr-robot-kali-theme .section-heading>p:last-child{color:#8ea0b3}
+body.site-page.mr-robot-kali-theme .identity-panel,body.site-page.mr-robot-kali-theme .project-card,body.site-page.mr-robot-kali-theme .craft-item,body.site-page.mr-robot-kali-theme .research-entry,body.site-page.mr-robot-kali-theme .collab-card,body.site-page.mr-robot-kali-theme .codex-promo{background:linear-gradient(145deg,rgba(17,31,47,.97),rgba(8,15,24,.98));border-color:rgba(77,143,204,.24);box-shadow:0 14px 36px rgba(0,0,0,.2)}
+body.site-page.mr-robot-kali-theme .identity-panel .panel-top,body.site-page.mr-robot-kali-theme .project-top,body.site-page.mr-robot-kali-theme .activity-panel-heading,body.site-page.mr-robot-kali-theme .codex-volume-head{border-color:rgba(84,150,210,.22)}
+body.site-page.mr-robot-kali-theme .project-card h3,body.site-page.mr-robot-kali-theme .craft-item h3,body.site-page.mr-robot-kali-theme .research-entry summary strong{color:#dceafa;font-family:'Space Grotesk',Arial,sans-serif}
+body.site-page.mr-robot-kali-theme .project-card .project-problem{color:#bfd2e4}
+body.site-page.mr-robot-kali-theme .project-tag,body.site-page.mr-robot-kali-theme .project-number,body.site-page.mr-robot-kali-theme .craft-no,body.site-page.mr-robot-kali-theme .research-entry summary>span:first-child{color:#71b4ef;font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .project-card-linux{border-color:rgba(83,157,226,.52);box-shadow:0 20px 55px rgba(0,0,0,.3),inset 0 0 36px rgba(31,99,160,.07)}
+body.site-page.mr-robot-kali-theme .symbol-linux{display:grid;place-items:center;width:58px;height:58px;color:#8bc9ff;background:linear-gradient(145deg,#132f4c,#0a1828);border:1px solid rgba(81,159,228,.38);font:700 19px 'Hack',monospace;letter-spacing:-.08em;box-shadow:inset 0 0 20px rgba(52,137,206,.12),0 0 24px rgba(35,104,165,.12)}
+body.site-page.mr-robot-kali-theme .project-stack span,body.site-page.mr-robot-kali-theme .mini-tags span,body.site-page.mr-robot-kali-theme .research-tags span{color:#a9c5df;background:#0e2032;border-color:rgba(76,144,207,.26);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .project-link,body.site-page.mr-robot-kali-theme .shelf-links a{color:#9ec8ed;border-color:rgba(78,148,213,.28);font-family:'Hack',monospace}
+body.site-page.mr-robot-kali-theme .project-link:hover,body.site-page.mr-robot-kali-theme .shelf-links a:hover{color:#e4f3ff;border-color:#62a8e7;background:rgba(30,84,132,.2)}
+body.site-page.mr-robot-kali-theme .project-note,body.site-page.mr-robot-kali-theme .method-quote,body.site-page.mr-robot-kali-theme .activity-disclosure,body.site-page.mr-robot-kali-theme .codex-warning{background:#0c1724;border-color:rgba(81,144,204,.22)}
+body.site-page.mr-robot-kali-theme .activity-metric,body.site-page.mr-robot-kali-theme .activity-panel{background:linear-gradient(145deg,#101e2d,#080f19);border-color:rgba(76,145,210,.25)}
+body.site-page.mr-robot-kali-theme .activity-metric strong,body.site-page.mr-robot-kali-theme .activity-panel-heading h3{color:#d8e8f7}
+body.site-page.mr-robot-kali-theme .activity-language-track{background:#243d56}
+body.site-page.mr-robot-kali-theme .activity-language-track span{background:linear-gradient(90deg,#1c568e,#5eb0f4)}
+body.site-page.mr-robot-kali-theme .site-footer{background:linear-gradient(180deg,#0b1420,#06090f 82%);border-top:1px solid rgba(81,146,209,.24)}
+body.site-page.mr-robot-kali-theme .footer-links a{color:#8eafd0;border-color:rgba(75,144,209,.24)}
+body.site-page.mr-robot-kali-theme .footer-links a:hover{color:#e4f3ff;border-color:#5ba4e8}
+body.site-page.mr-robot-kali-theme :focus-visible{outline-color:#69b5fa;box-shadow:0 0 0 4px rgba(67,151,224,.13)}
+body.site-page.mr-robot-kali-theme .pointer-glow{background:radial-gradient(circle,rgba(62,142,218,.19),rgba(35,91,145,.055) 34%,transparent 70%)}
+body.site-page.mr-robot-kali-theme .mr-terminal-caret{background:#70b9fa}
+@media(max-width:680px){body.site-page.mr-robot-kali-theme .hero-content{text-align:left}body.site-page.mr-robot-kali-theme .hero-actions{justify-content:flex-start}body.site-page.mr-robot-kali-theme .eyebrow{justify-content:flex-start;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){body.site-page.mr-robot-kali-theme .hero h1,body.site-page.mr-robot-kali-theme .mr-desktop,body.site-page.mr-robot-kali-theme .mr-desktop-icon,body.site-page.mr-robot-kali-theme .mr-quote p{animation:none!important}}
