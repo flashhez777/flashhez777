@@ -1,17 +1,17 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/angelcore-banner.svg" width="100%" alt="FLASH Fallen Angel Systems — 2027 monochrome editorial identity, halo and wing geometry" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/angelcore-banner.svg" width="100%" alt="FLASH — Kali Linux workstation and Mr. Robot-inspired terminal visual identity" />
 
   <h1>†　F L A S H　†</h1>
   <p><strong>@FLASHHEZ777</strong></p>
-  <p><sub>INDEPENDENT DEVELOPER　·　WINDOWS SYSTEMS　·　SOFTWARE ENGINEERING　·　VISUAL COMPUTING　·　FIELD NOTES / 2027</sub></p>
+  <p><sub>LINUX-FIRST WORKSTATION　·　SYSTEMS ENGINEERING　·　SOFTWARE　·　VISUAL COMPUTING　·　FIELD NOTES / 2027</sub></p>
 
-  <p><em>I build practical tools, investigate how systems behave, and turn technical questions into testable work.</em></p>
+  <p><em>My workstation is Linux-first. I build practical tools, investigate systems, and verify what actually happens.</em></p>
 
   <p>
-    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-080809?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F4" alt="Open the FLASH portfolio website" /></a>
-    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-242429?style=for-the-badge&amp;logo=github&amp;logoColor=F2F2F4" alt="GitHub profile" /></a>
-    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=BADGEMAXXER&amp;color=C5C5CC" alt="BadgeMaxxer Inc. Discord community" /></a>
+    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-304A60?style=for-the-badge&amp;logo=linux&amp;logoColor=E0E7ED" alt="Open the FLASH portfolio website" /></a>
+    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-172635?style=for-the-badge&amp;logo=github&amp;logoColor=DCE4EB" alt="GitHub profile" /></a>
+    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=BADGEMAXXER&amp;color=8CA8BF" alt="BadgeMaxxer Inc. Discord community" /></a>
   </p>
 
   <p>
@@ -26,7 +26,7 @@
     <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX</a>
   </p>
 
-  <sub>PORCELAIN / PAPER / SILVER / GRAPHITE / INK / WHITE　·　FALLEN ANGEL / ANGELCORE / GOTHIC-CORE</sub>
+  <sub>MIDNIGHT / SLATE / STEEL BLUE / TERMINAL GREY　·　KALI LINUX / MR. ROBOT / FSOCIETY-INSPIRED</sub>
 
 </div>
 
@@ -34,9 +34,9 @@
 
 ## / THE DEVELOPER
 
-I am a project-driven developer interested in the full path from an application interface down to the operating system, APIs, memory, hardware and runtime that make it work.
+My current workstation is **Linux-first**. I am shaping my daily development environment around the Linux desktop, the command line, shell scripting, Python, Git, package management, networking and system diagnostics.
 
-My public work focuses on **Windows tools and system configuration, Python automation, software diagnostics, API and network observability, AI-assisted visual computing, and hardware-aware performance research**.
+My existing public work also includes **Windows system tools and configuration, Python automation, software diagnostics, API and network observability, AI-assisted visual computing, and hardware-aware performance research**. Windows repositories remain existing projects; I do not describe an unimplemented Linux port as complete.
 
 I enjoy understanding why something behaves the way it does. When a script fails, a device behaves unexpectedly, a model runs out of memory, or a service becomes unreliable, I want to inspect the actual cause, form a testable explanation and verify the fix rather than hide the symptom.
 
@@ -46,7 +46,7 @@ I do not present every topic below as equal expertise. Some are technologies I a
   <table>
     <tr>
       <td align="center" width="25%"><sub>PRIMARY WORK</sub><br /><strong>Software & tools</strong></td>
-      <td align="center" width="25%"><sub>PLATFORM</sub><br /><strong>Windows / NT</strong></td>
+      <td align="center" width="25%"><sub>WORKSTATION</sub><br /><strong>Linux / Kali-style desktop</strong></td>
       <td align="center" width="25%"><sub>COMPUTE</sub><br /><strong>CPU / GPU / AI</strong></td>
       <td align="center" width="25%"><sub>METHOD</sub><br /><strong>Inspect → Verify</strong></td>
     </tr>
@@ -59,16 +59,34 @@ I do not present every topic below as equal expertise. Some are technologies I a
 type Developer = {
   handle: "flashhez777";
   focus: [
-    "Windows and operating-system engineering",
-    "Python, PowerShell and application tooling",
-    "Networking, APIs and diagnostics",
-    "CPU/GPU performance and visual computing",
-    "AI inference and ComfyUI workflows"
+    "Linux desktop and systems engineering",
+    "Bash, Python, Git and shell automation",
+    "Networking, packages, services and diagnostics",
+    "Windows compatibility and existing tool maintenance",
+    "AI inference, CPU/GPU performance and visual computing"
   ];
   method: "Inspect → Design → Implement → Measure → Verify";
+  workstation: "Linux-first; Kali-inspired visual environment.",
   principle: "Understand the system before changing it.";
 };
 ~~~
+
+<a id="linux-workstation"></a>
+## / LINUX WORKSTATION
+
+My current day-to-day workstation direction is Linux-first. The environment and tooling I am building around includes the Linux desktop, terminal workflow, Bash, Python, Git, package management, SSH, networking, service inspection, logs and system diagnostics.
+
+~~~bash
+┌──(flash㉿kali)-[~]
+└─$ uname -s
+Linux
+
+┌──(flash㉿kali)-[~]
+└─$ printf "%s\\n" "Inspect → Understand → Verify"
+Inspect → Understand → Verify
+~~~
+
+The Kali Linux / *Mr. Robot* visual language used by the portfolio is a desktop-inspired design reference, not a claim that the website is a Kali session, a penetration-testing suite, or an official product of Offensive Security. I will link a dedicated Linux tools repository here when one exists; the connected public repositories do not currently include a repository named `linux-tools`.
 
 <a id="selected-projects"></a>
 ## / SELECTED PROJECTS
@@ -325,7 +343,7 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
 The BadgeMaxxer community and project contributors are part of the wider development environment.
 
 <p align="center">
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=JOIN%20BADGEMAXXER&amp;color=C5C5CC" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111113&amp;labelColor=242429&amp;label=JOIN%20BADGEMAXXER&amp;color=8CA8BF" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
 </p>
 
 | Community member | Public profile |
@@ -1046,29 +1064,29 @@ Knowledge also needs maintenance. A driver or API can change, a model can be sup
 
 # VOLUME X — CREATIVE DIRECTION AND WHAT COMES NEXT
 
-## Chapter 091 — A monochrome visual identity
+## Chapter 091 — Kali Linux workstation language
 
-The visual language of this profile is built around porcelain, warm paper, pale silver, graphite, ink and soft white. The light-only palette creates continuity across the README, website, icons and long-form Codex. Large bright surfaces are balanced with graphite typography, delicate rules, restrained shadows and cool silver accents.
+The portfolio's visual system now references a Kali Linux workstation: a deep midnight desktop, restrained slate-blue panel chrome, dark terminal surfaces, muted grey output and cool steel-blue highlights. The terminal uses Hack at 12 pixels with soft grey text. The goal is the controlled, lived-in atmosphere of a developer workstation rather than a generic neon-green hacker theme.
 
-A light monochrome design still needs hierarchy. Contrast, spacing, typography, line length and emphasis guide the reader. White-on-white decoration is not a substitute for structure: important links and states must remain identifiable, borders need sufficient contrast, and content must stay readable in different lighting conditions. The visual identity is meant to frame the work, not compete with it.
+This is a visual homage. The website is not a Kali desktop, does not execute shell commands, and does not imply affiliation with Offensive Security. The simulated terminal exposes a deliberately small list of safe, local navigation commands.
 
-## Chapter 092 — Fallen angel and Gothic references
+## Chapter 092 — Mr. Robot and fsociety references
 
-The Fallen Angel, Angelcore and Gothic-core direction combines architectural forms, wings, halos, cathedral references and a quiet monochrome palette. These motifs create a recognizable identity for the portfolio. They are visual references and creative choices, not claims about religion, belief or personal identity.
+The Mr. Robot influence comes through the terminal-first composition, quiet blue desktop chrome, folder labels, a command prompt, restrained scanlines, subdued typography and short quote fragments attributed to their episode context. References include Elliot's opening “Hello, friend.” and the show's recurring questions about control and reality.
 
-The design avoids relying on one decorative image. Repeated shapes, typography, iconography and spacing create a coherent system. The banner, sigil and website components share visual cues, while the technical content remains readable. A successful theme is more than an aesthetic overlay: it should support navigation and make the site memorable without making it difficult to use.
+The portfolio is an independent fan-inspired design. It does not use show logos or character likenesses as proof of affiliation, and it is not an official Mr. Robot, USA Network, NBCUniversal, Kali Linux or Offensive Security property.
 
-## Chapter 093 — Modern motion with restraint
+## Chapter 093 — Animated interface and terminal simulation
 
-Motion can give a static portfolio a sense of depth. Ambient particles, subtle parallax, section reveals and interactive card lighting can guide attention and make the site feel responsive. But motion has a cost: it can distract, affect performance and create discomfort for some visitors.
+Motion is used for desktop boot-in, terminal text reveal, scanline drift, soft background movement, quote transitions, card hover depth and section reveals. The ambient particle layer remains capped at 30 FPS and suspends when the page is hidden or the relevant visual region is out of view. Reduced-motion preferences disable continuous animation and quote rotation.
 
-The implementation should therefore treat animation as progressive enhancement. Navigation and content must remain available when JavaScript is unavailable. Continuous effects should pause when the document is hidden, and the site should honor reduced-motion preferences. Interactive effects should not block keyboard use or make links harder to activate. Restraint is part of the design quality.
+The browser terminal is a fixed local simulation. Its commands navigate portfolio sections or show static environment information. It does not spawn a shell, execute arbitrary input, run scans, access files, or invoke system tools. Animation is presentation, not a back door to the visitor's device.
 
-## Chapter 094 — OLED-aware contrast
+## Chapter 094 — Linux-first workflow
 
-The porcelain-and-graphite palette is designed for sustained reading on modern displays. Warm off-white backgrounds reduce the clinical feel of pure white, while graphite text, silver linework and carefully layered neutral surfaces create hierarchy without introducing a dark-mode surface.
+Linux is the primary direction for the current workstation. The practical toolchain includes a Linux desktop, terminal and shell, Python, Git, SSH, package management, service and process inspection, network diagnostics, logs and hardware-aware development. The specific distribution and tool versions are environment details that should be documented against the machine actually used.
 
-Light-theme contrast still requires discipline. Large text, small labels, disabled states, borders and focus indicators need independently checked contrast. Pale surfaces should not be used for essential text, and shadows should reinforce depth rather than replace structural boundaries. The visual result should be deliberate, calm and consistently light.
+Existing Windows tools and Windows-specific research remain part of the public project history. A Linux-first workstation does not silently convert Windows-only scripts into Linux-compatible tools: ports need explicit platform checks, Linux-native implementations, tests and documentation.
 
 ## Chapter 095 — Claude as a separate assistant
 
@@ -1211,7 +1229,7 @@ This repository now includes a standalone responsive website:
 - **Fallen Angel banner:** [assets/angelcore-banner.svg](assets/angelcore-banner.svg)
 - **Sigil and favicon:** [assets/angelcore-mark.svg](assets/angelcore-mark.svg)
 
-The 2027 porcelain redesign uses an editorial systems-design language: oversized Space Grotesk display typography, deliberate asymmetry, bento-style project layouts, softly layered white surfaces, cool silver accents, graphite type and a warm off-white canvas. The portfolio and Codex share the same light-only tokens, navigation behavior, responsive grid, typography and interaction rules. The Fallen Angel / Angelcore signature remains present through halo geometry, animated wing linework and a refined graphite sigil. The site includes a responsive editorial hero, project and research surfaces, the 100-chapter Codex, a live public GitHub telemetry dashboard, a redesigned 404 page and a unified footer. Motion is used throughout: staggered reveals, ambient particles, slow background drift, animated linework, floating identity artwork, card depth, hover lighting and chart transitions. Continuous canvas motion is capped at 30 frames per second and pauses outside the hero or when the tab is hidden; dashboard data refreshes independently. Keyboard dismissal, touch targets, focus visibility and reduced-motion preferences remain supported.
+The 2027 Kali / Mr. Robot-inspired redesign uses a terminal-first Linux desktop language: midnight surfaces, restrained slate-blue XFCE-style panel chrome, Hack monospace terminal text at 12px, muted grey output, scanline texture, animated terminal boot, quote transitions and responsive system panels. The homepage, Codex and 404 page share the same dark Linux workstation palette and visual rules. The page includes the interactive local terminal simulation, short episode-attributed quote fragments, public project cards, the 100-chapter Codex and the live public GitHub telemetry dashboard. Motion includes staggered reveals, slow environmental drift, terminal typing, desktop movement, subtle scanlines, card depth and activity chart transitions. Continuous canvas motion is capped at 30 frames per second; the terminal simulation uses an explicit safe command allowlist and never executes shell input. Keyboard dismissal, touch targets, focus visibility and reduced-motion preferences remain supported.
 
 The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
 

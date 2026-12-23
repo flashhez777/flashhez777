@@ -12,8 +12,111 @@
   const heroContent = document.querySelector('.hero-content');
   const canvas = document.getElementById('ambient-canvas');
   const pointerGlow = document.querySelector('.pointer-glow');
+  const terminalForm = document.getElementById('portfolio-terminal-form');
+  const terminalInput = document.getElementById('portfolio-terminal-input');
+  const terminalOutput = document.getElementById('terminal-output');
+  const quoteText = document.getElementById('mr-quote-text');
+  const quoteCredit = document.getElementById('mr-quote-credit');
+  const desktopClock = document.getElementById('desktop-clock');
+  const loginDate = document.getElementById('terminal-login-date');
 
   if (year) year.textContent = String(new Date().getFullYear());
+
+  // A deliberately limited browser terminal: safe commands, no shell execution.
+  if (terminalForm && terminalInput && terminalOutput) {
+    const commands = {
+      help: 'Available: help, whoami, uname, date, about, projects, research, codex, activity, quotes, clear. These commands only navigate this portfolio.',
+      whoami: 'flash / independent developer / root is a visual prompt only',
+      uname: 'Kali-inspired desktop mockup · browser environment · no operating-system access',
+      date: () => new Date().toString(),
+      about: () => { window.location.hash = 'about'; return 'Opening /about'; },
+      projects: () => { window.location.hash = 'work'; return 'Opening /work'; },
+      research: () => { window.location.hash = 'research'; return 'Opening /research'; },
+      activity: () => { window.location.hash = 'activity'; return 'Opening /activity'; },
+      quotes: () => { window.location.hash = 'quotes'; return 'Opening /quotes'; },
+      codex: () => { window.location.href = 'dossier/'; return 'Opening /dossier/'; },
+      clear: null
+    };
+    const appendTerminalLine = (text, kind) => {
+      const line = document.createElement('p');
+      line.className = kind || 'mr-terminal-output';
+      line.textContent = text;
+      terminalOutput.appendChild(line);
+      while (terminalOutput.children.length > 64) terminalOutput.removeChild(terminalOutput.firstElementChild);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    };
+    terminalForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const raw = terminalInput.value.trim();
+      if (!raw) return;
+      appendTerminalLine('└─# ' + raw, 'mr-terminal-command-line');
+      const command = raw.toLowerCase().split(/\s+/)[0];
+      if (command === 'clear') {
+        terminalOutput.replaceChildren();
+      } else if (Object.prototype.hasOwnProperty.call(commands, command)) {
+        const response = typeof commands[command] === 'function' ? commands[command]() : commands[command];
+        if (response) appendTerminalLine(response, 'mr-terminal-output');
+      } else {
+        appendTerminalLine('command not found: ' + command + ' · type help', 'mr-terminal-error');
+      }
+      terminalInput.value = '';
+      terminalInput.focus();
+    });
+  }
+
+  // Compact local clock in the desktop panel.
+  const updateDesktopClock = () => {
+    const now = new Date();
+    if (desktopClock) desktopClock.textContent = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+    if (loginDate) loginDate.textContent = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: '2-digit' }).format(now);
+  };
+  if (desktopClock || loginDate) {
+    updateDesktopClock();
+    window.setInterval(() => { if (!document.hidden) updateDesktopClock(); }, 30000);
+  }
+
+  // Three short, episode-attributed lines. Auto-rotation stops for reduced motion.
+  if (quoteText && quoteCredit) {
+    const quotes = [
+      { text: 'Hello, friend.', credit: 'ELLIOT ALDERSON / S01E01 · HELLOFRIEND.MOV' },
+      { text: 'Is any of it real?', credit: 'MR. ROBOT / S01E10 · SHUTDOWN-R' },
+      { text: 'Control can sometimes be an illusion.', credit: 'ELLIOT ALDERSON / S02E07 · H4NDSHAKE' }
+    ];
+    const quoteButtons = Array.from(document.querySelectorAll('[data-quote-index]'));
+    let activeQuote = 0;
+    const showQuote = (index) => {
+      activeQuote = (index + quotes.length) % quotes.length;
+      quoteText.textContent = quotes[activeQuote].text;
+      quoteCredit.textContent = quotes[activeQuote].credit;
+      const block = quoteText.closest('.mr-quote');
+      if (block) {
+        block.classList.remove('is-changing');
+        void block.offsetWidth;
+        block.classList.add('is-changing');
+      }
+      quoteButtons.forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === activeQuote)));
+    };
+    quoteButtons.forEach((button) => button.addEventListener('click', () => showQuote(Number(button.dataset.quoteIndex) || 0)));
+    if (!reducedMotion && quotes.length > 1) {
+      window.setInterval(() => {
+        if (!document.hidden) showQuote(activeQuote + 1);
+      }, 9000);
+    }
+  }
+
+  const introTypewriter = document.querySelector('[data-typewriter]');
+  if (!reducedMotion && introTypewriter) {
+    const text = introTypewriter.dataset.typewriter || introTypewriter.textContent;
+    introTypewriter.textContent = '';
+    let index = 0;
+    const typeNext = () => {
+      if (document.hidden) { window.setTimeout(typeNext, 250); return; }
+      introTypewriter.textContent = text.slice(0, index + 1);
+      index += 1;
+      if (index < text.length) window.setTimeout(typeNext, 42);
+    };
+    window.setTimeout(typeNext, 750);
+  }
 
   if (menuButton && nav) {
     const setMenuOpen = (open, returnFocus) => {
@@ -274,6 +377,8 @@
       }, { passive: true });
     }
   }
+
+  // No terminal command is passed to the operating system. This UI is a fixed local demo.
 
   // ── Public GitHub activity dashboard ──────────────────────────────────
   const activityRoot = document.getElementById('activity');

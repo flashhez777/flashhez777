@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f5">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#080b10">
+  <meta name="color-scheme" content="dark">
   <meta name="author" content="FLASH / flashhez777">
   <meta name="description" content="FLASH — independent developer exploring Windows systems, software tooling, Python automation, hardware-aware performance and AI visual computing.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="FLASH — Fallen Angel Systems">
+  <meta property="og:title" content="FLASH — fsociety / Systems">
   <meta property="og:description" content="Software, Windows engineering, performance research and visual computing.">
   <meta name="twitter:title" content="FLASH — Fallen Angel Systems">
   <meta name="twitter:description" content="Software, Windows engineering, performance research and visual computing.">
@@ -23,7 +23,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=Hack:wght@400;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
   {
@@ -48,7 +48,7 @@
   </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="site-page site-home">
+<body class="site-page site-home mr-robot-kali-theme">
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <div class="pointer-glow" aria-hidden="true"></div>
@@ -66,6 +66,8 @@
         <a href="#about">ABOUT</a>
         <a href="#work">WORK</a>
         <a href="#research">RESEARCH</a>
+        <a href="#terminal">TERMINAL</a>
+        <a href="#quotes">QUOTES</a>
         <a href="#codex">CODEX</a>
         <a href="#activity">ACTIVITY</a>
         <a class="nav-github" href="https://github.com/flashhez777" target="_blank" rel="noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
@@ -78,43 +80,83 @@
       <div class="hero-noise" aria-hidden="true"></div>
       <div class="hero-layout">
         <div class="hero-content">
-          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT DEVELOPER <span class="hero-year">FIELD NOTES / 2027</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT DEVELOPER <span class="hero-year">KALI DESKTOP STUDY / 2027</span></p>
           <h1 id="hero-title">FLASH<span>†</span></h1>
-          <p class="hero-subtitle">I build software for the layer <em>beneath the interface.</em></p>
-          <p class="hero-copy">Windows systems, practical tools, AI visual computing and the engineering work that connects them. Curious by default. Evidence over guesswork.</p>
+          <p class="hero-subtitle">A quieter kind of <em>system access.</em></p>
+          <p class="hero-copy">A portfolio staged like Elliot’s workstation: Kali-inspired desktop chrome, a stripped-back terminal, subdued blue window borders and the quiet tension of fsociety. The projects and their evidence remain real; the desktop is a visual homage.</p>
           <div class="hero-actions">
-            <a class="button button-light" href="#work">EXPLORE THE WORK <span aria-hidden="true">↘</span></a>
-            <a class="button button-quiet" href="dossier/">READ THE 100-CHAPTER CODEX <span aria-hidden="true">↗</span></a>
+            <a class="button button-light" href="#work">VIEW PROJECTS <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="dossier/">OPEN THE CODEX <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-foot">
             <span>WINDOWS / SYSTEMS</span><i></i><span>SOFTWARE / AUTOMATION</span><i></i><span>AI / VISUAL COMPUTING</span>
           </div>
         </div>
 
-        <aside class="hero-identity-card" aria-label="FLASH developer focus">
-          <div class="hero-card-top"><span>FIELD NOTES / 2027</span><span>№ 001</span></div>
-          <div class="hero-art-stage" aria-hidden="true">
-            <div class="hero-cathedral"></div>
-            <div class="hero-orbit"><span></span></div>
-            <div class="hero-wings">
-              <svg class="wing wing-left" viewBox="0 0 600 360"><path d="M580 20C420 8 270 42 160 110 90 154 42 240 12 340 115 289 210 260 296 265 218 300 170 332 131 358 273 335 407 287 486 209 533 163 562 89 580 20Z"/><g><path d="M560 36C416 80 265 170 76 312"/><path d="M542 66C410 110 300 184 130 300"/><path d="M515 100C400 151 316 219 187 310"/><path d="M485 137C392 185 330 240 236 319"/><path d="M445 176C372 216 329 259 278 326"/></g></svg>
-              <svg class="wing wing-right" viewBox="0 0 600 360"><path d="M20 20C180 8 330 42 440 110 510 154 558 240 588 340 485 289 390 260 304 265 382 300 430 332 469 358 327 335 193 287 114 209 67 163 38 89 20 20Z"/><g><path d="M40 36C184 80 335 170 524 312"/><path d="M58 66C190 110 300 184 470 300"/><path d="M85 100C200 151 284 219 413 310"/><path d="M115 137C208 185 270 240 364 319"/><path d="M155 176C228 216 271 259 322 326"/></g></svg>
+        <aside class="mr-desktop reveal" id="terminal" aria-labelledby="desktop-title">
+          <div class="mr-desktop-panel">
+            <div class="mr-panel-left"><span class="mr-menu-trigger">Applications</span><span>Places</span><span class="mr-panel-active">Terminal</span></div>
+            <div class="mr-panel-right"><span class="mr-panel-network" aria-hidden="true">◉</span><span>EN</span><time id="desktop-clock">00:00</time><span aria-hidden="true">▰</span></div>
+          </div>
+          <div class="mr-desktop-wallpaper">
+            <div class="mr-desktop-icons" aria-label="Desktop folders">
+              <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>Computer</span></div>
+              <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>payloads</span></div>
+              <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>wordlists</span></div>
+              <div class="mr-desktop-icon"><span class="mr-folder-glyph mr-trash-glyph" aria-hidden="true">▤</span><span>Trash</span></div>
             </div>
-            <img class="hero-sigil" src="assets/angelcore-mark.svg" width="100" height="100" alt="" aria-hidden="true" decoding="async">
-            <span class="hero-art-index">F / 07 — SYSTEMS IN MOTION</span>
+            <div class="mr-window">
+              <div class="mr-window-titlebar">
+                <span class="mr-window-app" aria-hidden="true">⌁</span>
+                <span id="desktop-title">Terminal — root@kali: ~</span>
+                <span class="mr-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+              <div class="mr-terminal-screen" id="terminal-output" aria-live="polite" aria-label="Simulated Kali-style terminal">
+                <p class="mr-terminal-muted">Kali GNU/Linux Rolling · x86_64 · visual desktop simulation</p>
+                <p class="mr-terminal-muted">Last login: <span id="terminal-login-date">today</span> on tty1</p>
+                <p><span class="mr-prompt-top">┌──(</span><b>root㉿kali</b><span class="mr-prompt-top">)-[~]</span></p>
+                <p>└─# <span class="mr-typewriter" data-typewriter="uname -a">uname -a</span></p>
+                <p class="mr-terminal-output">Linux kali 6.12.0-amd64 #1 SMP x86_64 GNU/Linux</p>
+                <p><span class="mr-prompt-top">┌──(</span><b>root㉿kali</b><span class="mr-prompt-top">)-[~]</span></p>
+                <p>└─# <span class="mr-typewriter" data-typewriter="whoami">whoami</span></p>
+                <p class="mr-terminal-output">flash / independent developer</p>
+                <p class="mr-terminal-hint">Browser console ready. Type <strong>help</strong> to list safe commands.</p>
+              </div>
+              <form class="mr-terminal-form" id="portfolio-terminal-form" autocomplete="off">
+                <label for="portfolio-terminal-input"><span>└─#</span></label>
+                <input id="portfolio-terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Enter a safe portfolio terminal command" placeholder="help">
+                <button type="submit" aria-label="Run local terminal command">ENTER</button>
+              </form>
+              <div class="mr-terminal-foot"><span>HACK REGULAR / 12 PX</span><span id="terminal-feedback">LOCAL COMMANDS ONLY</span></div>
+            </div>
+            <div class="mr-wallpaper-caption"><span>FSOCIETY / WORKSTATION 01</span><span>INSPECT · OBSERVE · VERIFY</span></div>
           </div>
-          <div class="hero-card-lines">
-            <div><span>01</span><strong>WINDOWS & SYSTEMS</strong><small>PLATFORM ENGINEERING</small></div>
-            <div><span>02</span><strong>TOOLS & AUTOMATION</strong><small>SOFTWARE THAT SHIPS</small></div>
-            <div><span>03</span><strong>AI & VISUAL COMPUTING</strong><small>MODELS / LATENTS / MEDIA</small></div>
-          </div>
-          <div class="hero-card-bottom"><span>INSPECT → IMPLEMENT → VERIFY</span><span>FLASHHEZ777</span></div>
-        </aside>
+          <div class="mr-desktop-taskbar"><span class="mr-taskbar-dot"></span><span>Terminal</span><span>Files</span><span class="mr-taskbar-spacer"></span><span>root@kali:~</span></div>
+        </aside></aside>
       </div>
       <a class="scroll-cue" href="#about" aria-label="Scroll to about section"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    
+    <section class="mr-quotes-section section-wrap reveal" id="quotes" aria-labelledby="mr-quotes-heading">
+      <div class="section-index"><span>00</span><b>INTERCEPTED DIALOGUE / MR. ROBOT</b></div>
+      <div class="mr-quotes-layout">
+        <div><p class="kicker">THE VOICE IN THE TERMINAL</p><h2 id="mr-quotes-heading">Hello,<br><em>friend.</em></h2><p class="mr-quotes-intro">A small collection of lines from the series, presented as rotating terminal fragments.</p></div>
+        <div class="mr-quote-console">
+          <div class="mr-quote-top"><span>fsociety / quote_buffer.log</span><span>READ ONLY</span></div>
+          <blockquote class="mr-quote" aria-live="polite">
+            <span class="mr-quote-mark" aria-hidden="true">“</span>
+            <p id="mr-quote-text">Hello, friend.</p>
+            <footer id="mr-quote-credit">ELLIOT ALDERSON / S01E01 · HELLOFRIEND.MOV</footer>
+          </blockquote>
+          <div class="mr-quote-controls" aria-label="Select a quote">
+            <button type="button" data-quote-index="0" aria-pressed="true">01</button>
+            <button type="button" data-quote-index="1" aria-pressed="false">02</button>
+            <button type="button" data-quote-index="2" aria-pressed="false">03</button>
+            <span class="mr-quote-auto">AUTO-ROTATE / 09 SEC</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="intro section-wrap" id="about">
       <div class="section-index"><span>01</span><b>THE PERSON BEHIND THE CODE</b></div>
@@ -417,7 +459,7 @@
     <div class="footer-top"><img src="assets/angelcore-mark.svg" alt="" aria-hidden="true" width="54" height="54" loading="lazy" decoding="async"><div><strong>FLASH</strong><small>FALLEN ANGEL SYSTEMS</small></div></div>
     <p class="footer-line">Build with purpose. Understand the system. Measure what matters. Verify the result.</p>
     <div class="footer-links"><a href="https://github.com/flashhez777">GITHUB ↗</a><a href="dossier/">THE CODEX ↗</a><a href="https://github.com/flashhez777/flashhez777/blob/main/README.md">README ↗</a><a href="https://discord.gg/DTEBqvv9fb">DISCORD ↗</a><a href="#top">BACK TO TOP ↑</a></div>
-    <p class="footer-meta">© <span id="year">2026</span> FLASH / flashhez777 · An independent developer portfolio. Third-party names and marks belong to their respective owners.</p>
+    <p class="footer-meta">© <span id="year">2026</span> FLASH / flashhez777 · Mr. Robot / Kali-inspired fan styling. Not affiliated with USA Network, NBCUniversal or Offensive Security. Third-party names and marks belong to their respective owners.</p>
   </footer>
 
   <script src="assets/site.js" defer></script>

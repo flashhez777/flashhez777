@@ -33,10 +33,10 @@ class ModernDesignContractTests(unittest.TestCase):
 
     def test_homepage_uses_editorial_hero_and_compact_primary_navigation(self) -> None:
         self.assertIn('class="hero-layout"', self.home)
-        self.assertIn('class="hero-identity-card"', self.home)
-        self.assertIn('FIELD NOTES / 2027', self.home)
+        self.assertIn('class="mr-desktop reveal" id="terminal"', self.home)
+        self.assertIn('KALI DESKTOP / 2027', self.home)
         nav = self.home.split('<nav class="primary-nav"', 1)[1].split("</nav>", 1)[0]
-        self.assertLessEqual(nav.count("<a "), 7)
+        self.assertLessEqual(nav.count("<a "), 9)
 
     def test_home_and_codex_share_the_modern_type_and_design_system(self) -> None:
         self.assertIn("family=Space+Grotesk", self.home)
@@ -57,22 +57,41 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("visibilitychange", self.js)
 
 
-    def test_entire_site_uses_a_light_only_theme(self) -> None:
+    def test_entire_site_uses_the_dark_kali_terminal_theme(self) -> None:
         for name, source in (("home", self.home), ("codex", self.codex)):
-            self.assertIn('<meta name="color-scheme" content="light">', source, name)
-            self.assertIn('<meta name="theme-color" content="#f7f7f5">', source, name)
-            self.assertNotIn('<meta name="color-scheme" content="dark">', source, name)
-        self.assertIn("color-scheme:light;", self.css)
-        self.assertIn("--void:#f7f7f5;", self.css)
+            self.assertIn('<meta name="color-scheme" content="dark">', source, name)
+            self.assertIn('<meta name="theme-color" content="#080b10">', source, name)
+            self.assertIn('mr-robot-kali-theme', source, name)
+            self.assertNotIn('<meta name="color-scheme" content="light">', source, name)
+        self.assertIn("color-scheme:dark;", self.css)
+        self.assertIn("--void:#07090d;", self.css)
         manifest = (ROOT / "site.webmanifest").read_text(encoding="utf-8")
-        self.assertIn('"background_color": "#f7f7f5"', manifest)
+        self.assertIn('"background_color": "#080b10"', manifest)
 
-    def test_motion_system_is_layered_and_respects_accessibility(self) -> None:
-        for animation in ("porcelainDrift", "heroLight", "featherFloat", "cardFloat", "feedArrival"):
+    def test_motion_system_includes_terminal_boot_and_ambient_effects(self) -> None:
+        for animation in ("kaliAmbient", "kaliHeroBreath", "terminalBoot", "desktopHover", "scanlineDrift"):
             self.assertIn(f"@keyframes {animation}", self.css)
         self.assertIn("ambientRegion", self.js)
         self.assertIn("prefers-reduced-motion", self.css)
         self.assertIn("frameInterval = 1000 / 30", self.js)
+
+    def test_kali_terminal_is_a_safe_local_simulation(self) -> None:
+        self.assertIn('id="portfolio-terminal-form"', self.home)
+        self.assertIn("Object.prototype.hasOwnProperty.call(commands, command)", self.js)
+        self.assertIn("LOCAL COMMANDS ONLY", self.home)
+        self.assertNotIn("eval(", self.js)
+        self.assertNotIn("new Function", self.js)
+
+    def test_mr_robot_quotes_have_episode_attribution(self) -> None:
+        self.assertIn('id="mr-quote-text"', self.home)
+        self.assertIn("eps1.0_hellofriend.mov", self.js)
+        self.assertIn("h4ndshake", self.js)
+        self.assertIn("data-quote-index", self.home)
+
+    def test_profile_readme_describes_linux_first_workstation(self) -> None:
+        self.assertIn("My current workstation is **Linux-first**", self.readme)
+        self.assertIn("LINUX WORKSTATION", self.readme)
+        self.assertIn("MIDNIGHT / SLATE / STEEL BLUE / TERMINAL GREY", self.readme)
 
     def test_touch_controls_have_comfortable_minimum_size(self) -> None:
         self.assertIn("min-height:44px", self.css)
@@ -90,7 +109,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("https://flashhez777.github.io/flashhez777/", self.readme)
         self.assertIn("## Chapter 100", self.readme)
         self.assertIn("https://flashhez777.github.io/flashhez777/#activity", self.readme)
-        self.assertIn("PORCELAIN / PAPER / SILVER / GRAPHITE / INK / WHITE", self.readme)
+        self.assertIn("MIDNIGHT / SLATE / STEEL BLUE / TERMINAL GREY", self.readme)
 
 
 if __name__ == "__main__":

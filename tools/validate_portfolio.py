@@ -120,10 +120,10 @@ def main() -> int:
     check("https://flashhez777.github.io/flashhez777/#activity" in readme, "README must link to the live activity dashboard", failures)
     check("github-readme-stats.vercel.app" not in readme, "README should not depend on third-party stat-card images", failures)
     check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex, "Codex must include accessible mobile navigation", failures)
-    check('class="hero-layout"' in home and 'class="hero-identity-card"' in home, "Homepage must use the 2027 editorial hero layout", failures)
-    check("FIELD NOTES / 2027" in home and "family=Space+Grotesk" in home and "family=Space+Grotesk" in codex, "Homepage and Codex must share the 2027 typography system", failures)
-    check('class="site-page site-codex"' in codex and ".site-codex" in css, "Codex must use the shared design-system scope", failures)
-    check('class="site-page site-not-found"' in not_found and "noindex" in not_found, "404 page must use the shared design system and noindex metadata", failures)
+    check('class="hero-layout"' in home and 'class="mr-desktop reveal" id="terminal"' in home, "Homepage must include the Kali terminal desktop hero", failures)
+    check("KALI DESKTOP / 2027" in home and "family=Space+Grotesk" in home and "family=Space+Grotesk" in codex, "Homepage and Codex must share the 2027 typography system", failures)
+    check('class="site-page site-codex mr-robot-kali-theme"' in codex and ".site-codex" in css, "Codex must use the shared design-system scope", failures)
+    check('class="site-page site-not-found mr-robot-kali-theme"' in not_found and "noindex" in not_found, "404 page must use the shared design system and noindex metadata", failures)
     check("event.key === \'Escape\'" in js, "Mobile navigation must close on Escape", failures)
     check("frameInterval = 1000 / 30" in js and "ambientObserver" in js, "Ambient canvas must be throttled and suspended off-hero", failures)
     check("min-height:44px" in css and "@media(hover:hover)" in css, "Design system must provide touch-sized controls and hover-only enhancements", failures)
@@ -145,16 +145,27 @@ def main() -> int:
     check(home.count("data-activity-value=") == 6, "Activity dashboard must expose six public metric counters", failures)
     check('href="#activity"' in home, "Primary navigation must link to live activity", failures)
     check("img{filter:grayscale(100%)}" in css, "All website imagery must use the monochrome filter", failures)
-    check("--void:#f7f7f5" in css and "color-scheme:light;" in css, "Shared site design system must be light-only", failures)
-    check('content="light"' in home and 'content="light"' in codex and 'content="light"' in not_found,
-          "Homepage, Codex and 404 must all advertise a light color scheme", failures)
-    check('content="dark"' not in home and 'content="dark"' not in codex and 'content="dark"' not in not_found,
-          "No public page may retain dark color-scheme metadata", failures)
-    check("porcelainDrift" in css and "featherFloat" in css and "cardFloat" in css,
-          "Light theme must include layered ambient, artwork and surface motion", failures)
+    check("--void:#07090d" in css and "color-scheme:dark;" in css and "mr-robot-kali-theme" in css,
+          "Shared site design system must use the dark Kali-inspired theme", failures)
+    check('content="dark"' in home and 'content="dark"' in codex and 'content="dark"' in not_found,
+          "Homepage, Codex and 404 must all advertise a dark color scheme", failures)
+    check('content="light"' not in home and 'content="light"' not in codex and 'content="light"' not in not_found,
+          "No public page may retain light color-scheme metadata", failures)
+    check("kaliAmbient" in css and "terminalBoot" in css and "scanlineDrift" in css,
+          "Linux terminal theme must include layered desktop and terminal motion", failures)
     manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
-    check(manifest.get("theme_color") == "#f7f7f5" and manifest.get("background_color") == "#f7f7f5",
-          "Installed web app colors must match the light theme", failures)
+    check(manifest.get("theme_color") == "#080b10" and manifest.get("background_color") == "#080b10",
+          "Installed web app colors must match the dark Linux theme", failures)
+    check('id="portfolio-terminal-form"' in home and "Object.prototype.hasOwnProperty.call(commands, command)" in js,
+          "Portfolio terminal must use a fixed safe command allowlist", failures)
+    check("LOCAL COMMANDS ONLY" in home and "eval(" not in js and "new Function" not in js,
+          "Browser terminal must not evaluate arbitrary commands", failures)
+    check('id="quotes"' in home and 'id="mr-quote-text"' in home and "h4ndshake" in js,
+          "Mr. Robot quote carousel must have an attributed quote set", failures)
+    check("Hack" in css and "font:12px/1.48" in css and "#aaa" in css,
+          "Kali terminal must use Hack 12px and muted grey text", failures)
+    check("Linux-first" in readme and "linux-workstation" in readme and "Kali Linux" in readme,
+          "README must reflect the Linux-first workstation direction", failures)
     check("activity-chart-line" in css and "activityPulse" in css, "Activity charts and status indicators must be animated", failures)
     check("new URL('data/activity.json'" in js, "Browser must read the published activity snapshot", failures)
     check("refreshDelay = 90000" in js, "Browser polling should be bounded to a 90-second snapshot check", failures)

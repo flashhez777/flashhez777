@@ -1,31 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
-<title id="title">FLASH — Fallen Angel Systems / Field Notes 2027</title>
-<desc id="desc">A light porcelain editorial banner with graphite typography, delicate grid lines, a silver halo and abstract wing geometry.</desc>
+<title id="title">FLASH — fsociety / Kali desktop study</title>
+<desc id="desc">A black and dust-blue terminal archive banner with restrained scanlines, technical typography and the FLASH signal sigil.</desc>
 <defs>
-<linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fcfcfa"/><stop offset=".58" stop-color="#f0f2ef"/><stop offset="1" stop-color="#fafaf8"/></linearGradient>
-<linearGradient id="graphite" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#273039"/><stop offset=".45" stop-color="#66727d"/><stop offset="1" stop-color="#a9b1b8"/></linearGradient>
-<radialGradient id="mist"><stop stop-color="#c5ccd2" stop-opacity=".55"/><stop offset="1" stop-color="#e7eaec" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#424c56" stroke-opacity=".065" stroke-width="1"/></pattern>
-<filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080c11"/><stop offset=".55" stop-color="#142637"/><stop offset="1" stop-color="#070a0e"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8e2ea"/><stop offset=".45" stop-color="#8ca8bf"/><stop offset="1" stop-color="#425a70"/></linearGradient>
+<pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#b9cddd" stroke-opacity=".055"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 3H4" stroke="#d5e0e9" stroke-opacity=".035"/></pattern>
+<radialGradient id="glow"><stop stop-color="#7191ac" stop-opacity=".38"/><stop offset="1" stop-color="#7191ac" stop-opacity="0"/></radialGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
 </defs>
-<rect width="1600" height="560" fill="url(#background)"/><rect width="1600" height="560" fill="url(#grid)"/>
-<ellipse cx="1215" cy="275" rx="340" ry="260" fill="url(#mist)" filter="url(#soft)"/>
-<path d="M0 470H1600M800 0V560" stroke="#4a5560" stroke-opacity=".1" stroke-dasharray="2 12"/>
-<g fill="none" stroke="#697580" stroke-opacity=".2"><path d="M890 560V290C890 98 1026 20 1232 20s342 78 342 270v270" stroke-width="1.5"/><path d="M942 560V304C942 154 1046 73 1232 73s290 81 290 231v256"/><path d="M1000 560V324C1000 204 1084 128 1232 128s232 76 232 196v236"/></g>
-<g fill="none" stroke="url(#graphite)" stroke-linecap="round">
-<ellipse cx="1232" cy="150" rx="82" ry="26" stroke-width="2.1"/><ellipse cx="1232" cy="150" rx="101" ry="35" stroke-width="1" stroke-opacity=".34"/>
-<path d="M1232 103V76M1232 222V193" stroke-width="1.2" stroke-opacity=".55"/>
-<path d="M1194 220C1110 176 1022 170 945 198 1017 213 1069 250 1100 298 1036 273 975 278 913 315 1028 318 1109 355 1174 414" stroke-width="2" stroke-opacity=".72"/>
-<path d="M1270 220C1354 176 1442 170 1519 198 1447 213 1395 250 1364 298 1428 273 1489 278 1551 315 1436 318 1355 355 1290 414" stroke-width="2" stroke-opacity=".72"/>
-<path d="M1180 229L1011 243M1163 248L987 282M1148 274L1040 325M1284 229L1453 243M1301 248L1477 282M1316 274L1424 325" stroke-width="1" stroke-opacity=".6"/>
-</g>
-<g fill="#64717d" fill-opacity=".52"><circle cx="1007" cy="83" r="1.6"/><circle cx="1080" cy="52" r="1"/><circle cx="1396" cy="77" r="1.4"/><circle cx="1482" cy="122" r="1"/><circle cx="916" cy="165" r="1"/><circle cx="1544" cy="208" r="1.4"/></g>
-<g transform="translate(104 108)">
-<text x="0" y="0" fill="#75808a" font-family="Arial,sans-serif" font-size="13" letter-spacing="6">INDEPENDENT DEVELOPER / FIELD NOTES 2027</text>
-<text x="-5" y="181" fill="#242b33" font-family="Arial,sans-serif" font-size="174" font-weight="700" letter-spacing="-13">FLASH</text>
-<text x="3" y="232" fill="#66727d" font-family="Arial,sans-serif" font-size="19" letter-spacing="7">SYSTEMS  /  SOFTWARE  /  VISUAL COMPUTING</text>
-<path d="M0 270H640" stroke="#75808a" stroke-opacity=".5"/>
-<text x="0" y="315" fill="#7e8891" font-family="Arial,sans-serif" font-size="12" letter-spacing="5">INSPECT  →  IMPLEMENT  →  MEASURE  →  VERIFY</text>
-</g>
-<text x="1540" y="520" text-anchor="end" fill="#7d8790" font-family="monospace" font-size="10" letter-spacing="3">F / 07 — FALLEN ANGEL SYSTEMS</text>
+<rect width="1600" height="560" fill="url(#bg)"/><rect width="1600" height="560" fill="url(#grid)"/><rect width="1600" height="560" fill="url(#scan)"/>
+<ellipse cx="1240" cy="278" rx="360" ry="260" fill="url(#glow)" filter="url(#blur)"/>
+<g fill="none" stroke="#92aec4" stroke-opacity=".2"><path d="M900 560V275C900 103 1040 22 1245 22s345 81 345 253v285"/><path d="M956 560V302C956 164 1064 78 1245 78s289 86 289 224v258"/><path d="M1010 560V326C1010 218 1094 132 1245 132s235 86 235 194v234"/></g>
+<g fill="none" stroke="url(#blue)" stroke-linecap="round"><ellipse cx="1244" cy="151" rx="86" ry="28" stroke-width="2"/><ellipse cx="1244" cy="151" rx="107" ry="38" stroke-width="1" stroke-opacity=".3"/><path d="M1244 102V75M1244 225V197" stroke-width="1.5"/><path d="M1202 218C1110 176 1020 174 942 202 1026 224 1082 261 1114 309 1034 283 973 288 905 327 1025 328 1111 367 1178 426M1286 218C1378 176 1468 174 1546 202 1462 224 1406 261 1374 309 1454 283 1515 288 1583 327 1463 328 1377 367 1310 426" stroke-width="1.8" stroke-opacity=".7"/></g>
+<g transform="translate(104 108)"><text x="0" y="0" fill="#8499ab" font-family="monospace" font-size="13" letter-spacing="5">INDEPENDENT DEVELOPER / FSOCIETY DESKTOP STUDY</text><text x="-5" y="181" fill="#e1e7ec" font-family="Arial,sans-serif" font-size="174" font-weight="700" letter-spacing="-13">FLASH</text><text x="3" y="232" fill="#91a8ba" font-family="monospace" font-size="17" letter-spacing="5">SYSTEMS  /  SOFTWARE  /  VISUAL COMPUTING</text><path d="M0 270H640" stroke="#8fa9bd" stroke-opacity=".48"/><text x="0" y="315" fill="#748a9d" font-family="monospace" font-size="12" letter-spacing="5">INSPECT  →  OBSERVE  →  VERIFY</text></g>
+<text x="1540" y="520" text-anchor="end" fill="#72889c" font-family="monospace" font-size="10" letter-spacing="3">ROOT@KALI — VISUAL HOMAGE</text>
 </svg>
