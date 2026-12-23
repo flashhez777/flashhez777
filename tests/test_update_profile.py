@@ -21,7 +21,7 @@ class ProfileUpdateTests(unittest.TestCase):
             {"full_name": "flashhez777/older", "name": "older", "visibility": "public", "pushed_at": "2026-12-01T10:00:00Z"},
             {"full_name": "flashhez777/windows-tools", "name": "windows-tools", "visibility": "public"},
             {"full_name": "flashhez777/WinRing0", "name": "WinRing0", "visibility": "public"},
-            {"full_name": "flashhez777/linux-shell-lab", "name": "linux-shell-lab", "visibility": "public"},
+            {"full_name": "flashhez777/linux-shell-lab", "name": "linux-shell-lab", "visibility": "public", "pushed_at": "2026-12-15T10:00:00Z"},
         ]
         result = select_public_repositories(data)
         self.assertEqual(
