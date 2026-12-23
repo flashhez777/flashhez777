@@ -94,6 +94,23 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("MIDNIGHT / SLATE / STEEL BLUE / TERMINAL GREY", self.readme)
         self.assertNotRegex(self.readme, r"(?i)windows|powershell|win32|win64|winnt|threadtool|winring0|inpout32|winio|microsoft|batchfile")
 
+    def test_portfolio_projects_are_linux_first_and_link_to_linux_tools(self) -> None:
+        self.assertIn("FLASH Linux Tools", self.home)
+        self.assertIn("https://github.com/flashhez777/linux-tools", self.home)
+        self.assertNotIn("https://github.com/flashhez777/windows-tools", self.home)
+        for name, source in (("home", self.home), ("codex", self.codex)):
+            self.assertNotRegex(
+                source,
+                r"(?i)windows|powershell|win32|win64|winnt|winrt|wmi|threadtool|winring0|inpout32|batchfile",
+                name,
+            )
+
+    def test_kali_visual_pass_uses_workstation_blue_and_hack_terminal_typography(self) -> None:
+        self.assertIn("FSOCIETY / KALI DESKTOP PASS", self.css)
+        self.assertIn("font-family:'Hack',monospace", self.css)
+        self.assertIn(".project-card-linux", self.css)
+        self.assertIn("KALI LINUX / SYSTEMS", self.home)
+
     def test_touch_controls_have_comfortable_minimum_size(self) -> None:
         self.assertIn("min-height:44px", self.css)
         self.assertIn("@media(hover:hover)", self.css)
