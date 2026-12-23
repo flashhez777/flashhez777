@@ -26,7 +26,7 @@
     <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX</a>
   </p>
 
-  <sub>PITCH BLACK / BLACK / CHARCOAL / GRAPHITE / SILVER / WHITE　·　FALLEN ANGEL / ANGELCORE / GOTHIC-CORE</sub>
+  <sub>PORCELAIN / PAPER / SILVER / GRAPHITE / INK / WHITE　·　FALLEN ANGEL / ANGELCORE / GOTHIC-CORE</sub>
 
 </div>
 
@@ -1048,9 +1048,9 @@ Knowledge also needs maintenance. A driver or API can change, a model can be sup
 
 ## Chapter 091 — A monochrome visual identity
 
-The visual language of this profile is built around black, charcoal, graphite, silver and soft white. The limited palette creates continuity across the README, website, icons and long-form Codex. It also gives technical content a distinct atmosphere without requiring a different color system for every project.
+The visual language of this profile is built around porcelain, warm paper, pale silver, graphite, ink and soft white. The light-only palette creates continuity across the README, website, icons and long-form Codex. Large bright surfaces are balanced with graphite typography, delicate rules, restrained shadows and cool silver accents.
 
-Monochrome design still needs hierarchy. Contrast, spacing, typography, line length and emphasis guide the reader. A restrained palette is not an excuse for low readability. Important links and states must remain identifiable, and the design should work on different displays. The visual identity is meant to frame the work, not compete with it.
+A light monochrome design still needs hierarchy. Contrast, spacing, typography, line length and emphasis guide the reader. White-on-white decoration is not a substitute for structure: important links and states must remain identifiable, borders need sufficient contrast, and content must stay readable in different lighting conditions. The visual identity is meant to frame the work, not compete with it.
 
 ## Chapter 092 — Fallen angel and Gothic references
 
@@ -1066,9 +1066,9 @@ The implementation should therefore treat animation as progressive enhancement. 
 
 ## Chapter 094 — OLED-aware contrast
 
-The black-and-silver palette is designed to feel at home on high-contrast displays, including OLED screens. Deep backgrounds can create a dramatic presentation, while soft whites and greys reduce the harshness of large areas of bright text. The same design still needs to remain readable on ordinary LCD displays and under different ambient lighting.
+The porcelain-and-graphite palette is designed for sustained reading on modern displays. Warm off-white backgrounds reduce the clinical feel of pure white, while graphite text, silver linework and carefully layered neutral surfaces create hierarchy without introducing a dark-mode surface.
 
-OLED-aware design does not mean making every region pure black or every text element white. Subtle charcoal surfaces, border contrast and carefully chosen type weights establish hierarchy. Images should be composed so that important details do not disappear into the background. The visual result should be deliberate, not merely dark.
+Light-theme contrast still requires discipline. Large text, small labels, disabled states, borders and focus indicators need independently checked contrast. Pale surfaces should not be used for essential text, and shadows should reinforce depth rather than replace structural boundaries. The visual result should be deliberate, calm and consistently light.
 
 ## Chapter 095 — Claude as a separate assistant
 
@@ -1211,7 +1211,7 @@ This repository now includes a standalone responsive website:
 - **Fallen Angel banner:** [assets/angelcore-banner.svg](assets/angelcore-banner.svg)
 - **Sigil and favicon:** [assets/angelcore-mark.svg](assets/angelcore-mark.svg)
 
-The 2027 redesign uses an editorial systems-design language: oversized Space Grotesk display typography, deliberate asymmetry, bento-style project layouts, carefully spaced information surfaces, hairline borders and a pitch-black / charcoal / graphite / silver palette. The portfolio and Codex share the same tokens, navigation behavior, responsive grid, typography and interaction rules. The visual system retains the Fallen Angel / Angelcore signature through a refined halo, wing geometry and silver sigil rather than relying on decorative clutter. The site includes a responsive editorial hero, project and research surfaces, the 100-chapter Codex, a live public GitHub telemetry dashboard, a redesigned 404 page and a unified footer. Motion is restrained and functional: the ambient field is capped at 30 frames per second and pauses when the hero leaves view or the tab is hidden; dashboard data refreshes independently. Keyboard dismissal, touch targets, focus visibility and reduced-motion preferences are included.
+The 2027 porcelain redesign uses an editorial systems-design language: oversized Space Grotesk display typography, deliberate asymmetry, bento-style project layouts, softly layered white surfaces, cool silver accents, graphite type and a warm off-white canvas. The portfolio and Codex share the same light-only tokens, navigation behavior, responsive grid, typography and interaction rules. The Fallen Angel / Angelcore signature remains present through halo geometry, animated wing linework and a refined graphite sigil. The site includes a responsive editorial hero, project and research surfaces, the 100-chapter Codex, a live public GitHub telemetry dashboard, a redesigned 404 page and a unified footer. Motion is used throughout: staggered reveals, ambient particles, slow background drift, animated linework, floating identity artwork, card depth, hover lighting and chart transitions. Continuous canvas motion is capped at 30 frames per second and pauses outside the hero or when the tab is hidden; dashboard data refreshes independently. Keyboard dismissal, touch targets, focus visibility and reduced-motion preferences remain supported.
 
 The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
 

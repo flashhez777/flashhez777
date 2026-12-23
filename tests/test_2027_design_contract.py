@@ -56,6 +56,24 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("document.hidden", self.js)
         self.assertIn("visibilitychange", self.js)
 
+
+    def test_entire_site_uses_a_light_only_theme(self) -> None:
+        for name, source in (("home", self.home), ("codex", self.codex)):
+            self.assertIn('<meta name="color-scheme" content="light">', source, name)
+            self.assertIn('<meta name="theme-color" content="#f7f7f5">', source, name)
+            self.assertNotIn('<meta name="color-scheme" content="dark">', source, name)
+        self.assertIn("color-scheme:light;", self.css)
+        self.assertIn("--void:#f7f7f5;", self.css)
+        manifest = (ROOT / "site.webmanifest").read_text(encoding="utf-8")
+        self.assertIn('"background_color": "#f7f7f5"', manifest)
+
+    def test_motion_system_is_layered_and_respects_accessibility(self) -> None:
+        for animation in ("porcelainDrift", "heroLight", "featherFloat", "cardFloat", "feedArrival"):
+            self.assertIn(f"@keyframes {animation}", self.css)
+        self.assertIn("ambientRegion", self.js)
+        self.assertIn("prefers-reduced-motion", self.css)
+        self.assertIn("frameInterval = 1000 / 30", self.js)
+
     def test_touch_controls_have_comfortable_minimum_size(self) -> None:
         self.assertIn("min-height:44px", self.css)
         self.assertIn("@media(hover:hover)", self.css)
@@ -72,7 +90,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("https://flashhez777.github.io/flashhez777/", self.readme)
         self.assertIn("## Chapter 100", self.readme)
         self.assertIn("https://flashhez777.github.io/flashhez777/#activity", self.readme)
-        self.assertIn("PITCH BLACK / BLACK / CHARCOAL / GRAPHITE / SILVER / WHITE", self.readme)
+        self.assertIn("PORCELAIN / PAPER / SILVER / GRAPHITE / INK / WHITE", self.readme)
 
 
 if __name__ == "__main__":

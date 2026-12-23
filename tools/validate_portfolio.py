@@ -145,7 +145,16 @@ def main() -> int:
     check(home.count("data-activity-value=") == 6, "Activity dashboard must expose six public metric counters", failures)
     check('href="#activity"' in home, "Primary navigation must link to live activity", failures)
     check("img{filter:grayscale(100%)}" in css, "All website imagery must use the monochrome filter", failures)
-    check("--void:#000000" in css, "Theme must use a pitch-black base token", failures)
+    check("--void:#f7f7f5" in css and "color-scheme:light;" in css, "Shared site design system must be light-only", failures)
+    check('content="light"' in home and 'content="light"' in codex and 'content="light"' in not_found,
+          "Homepage, Codex and 404 must all advertise a light color scheme", failures)
+    check('content="dark"' not in home and 'content="dark"' not in codex and 'content="dark"' not in not_found,
+          "No public page may retain dark color-scheme metadata", failures)
+    check("porcelainDrift" in css and "featherFloat" in css and "cardFloat" in css,
+          "Light theme must include layered ambient, artwork and surface motion", failures)
+    manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
+    check(manifest.get("theme_color") == "#f7f7f5" and manifest.get("background_color") == "#f7f7f5",
+          "Installed web app colors must match the light theme", failures)
     check("activity-chart-line" in css and "activityPulse" in css, "Activity charts and status indicators must be animated", failures)
     check("new URL('data/activity.json'" in js, "Browser must read the published activity snapshot", failures)
     check("refreshDelay = 90000" in js, "Browser polling should be bounded to a 90-second snapshot check", failures)

@@ -6,6 +6,7 @@
   const nav = document.getElementById('primary-nav');
   const year = document.getElementById('year');
   const hero = document.querySelector('.hero');
+  const ambientRegion = hero || document.querySelector('.codex-hero');
   const cathedral = document.querySelector('.hero-cathedral');
   const wings = document.querySelector('.hero-wings');
   const heroContent = document.querySelector('.hero-content');
@@ -154,7 +155,7 @@
       let particles = [];
       let animationFrame = 0;
       let running = false;
-      let heroVisible = !hero;
+      let heroVisible = !ambientRegion;
       let lastFrameTime = 0;
       const frameInterval = 1000 / 30;
       const pointer = { x: -1000, y: -1000 };
@@ -196,7 +197,7 @@
           const alpha = 0.2 + (Math.sin(p.phase) + 1) * 0.13;
           context.beginPath();
           context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          context.fillStyle = 'rgba(230,230,238,' + alpha.toFixed(3) + ')';
+          context.fillStyle = 'rgba(76,84,96,' + alpha.toFixed(3) + ')';
           context.fill();
 
           const dxPointer = p.x - pointer.x;
@@ -206,7 +207,7 @@
             context.beginPath();
             context.moveTo(p.x, p.y);
             context.lineTo(pointer.x, pointer.y);
-            context.strokeStyle = 'rgba(205,205,216,' + ((1 - pointerDistance / 142) * 0.075).toFixed(3) + ')';
+            context.strokeStyle = 'rgba(92,101,112,' + ((1 - pointerDistance / 142) * 0.075).toFixed(3) + ')';
             context.lineWidth = 0.55;
             context.stroke();
           }
@@ -220,7 +221,7 @@
               context.beginPath();
               context.moveTo(p.x, p.y);
               context.lineTo(q.x, q.y);
-              context.strokeStyle = 'rgba(190,190,202,' + ((1 - distance / 106) * 0.058).toFixed(3) + ')';
+              context.strokeStyle = 'rgba(112,121,132,' + ((1 - distance / 106) * 0.058).toFixed(3) + ')';
               context.lineWidth = 0.45;
               context.stroke();
             }
@@ -250,13 +251,13 @@
       };
 
       resize();
-      if (hero && 'IntersectionObserver' in window) {
+      if (ambientRegion && 'IntersectionObserver' in window) {
         const ambientObserver = new IntersectionObserver((entries) => {
           heroVisible = entries.some((entry) => entry.isIntersecting);
           if (heroVisible) start();
           else stop();
         }, { threshold: 0.02 });
-        ambientObserver.observe(hero);
+        ambientObserver.observe(ambientRegion);
       } else {
         heroVisible = true;
         start();
@@ -368,8 +369,8 @@
       const gradient = appendSvgNode(defs, 'linearGradient', {
         id: 'activity-area-gradient', x1: '0', y1: '0', x2: '0', y2: '1'
       });
-      appendSvgNode(gradient, 'stop', { offset: '0%', 'stop-color': '#d7d7de', 'stop-opacity': '.24' });
-      appendSvgNode(gradient, 'stop', { offset: '100%', 'stop-color': '#d7d7de', 'stop-opacity': '0' });
+      appendSvgNode(gradient, 'stop', { offset: '0%', 'stop-color': '#8d969f', 'stop-opacity': '.24' });
+      appendSvgNode(gradient, 'stop', { offset: '100%', 'stop-color': '#8d969f', 'stop-opacity': '0' });
 
       const linePath = points.map((point, index) => (index ? 'L' : 'M') + point.x.toFixed(2) + ' ' + point.y.toFixed(2)).join(' ');
       const areaPath = linePath + ' L ' + points[points.length - 1].x.toFixed(2) + ' ' + bottom + ' L ' + points[0].x.toFixed(2) + ' ' + bottom + ' Z';

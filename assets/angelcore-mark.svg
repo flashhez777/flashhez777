@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
 <title id="title">FLASH / Angel Sigil</title>
-<desc id="desc">A precise silver halo above an abstract winged F symbol on a transparent background.</desc>
-<defs>
-  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#f6f6f8"/><stop offset=".48" stop-color="#bfc0c8"/><stop offset="1" stop-color="#686872"/>
-  </linearGradient>
-</defs>
+<desc id="desc">A fine graphite halo above a symmetrical abstract winged F symbol on a transparent background.</desc>
+<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#303740"/><stop offset=".48" stop-color="#737d87"/><stop offset="1" stop-color="#aeb6bd"/></linearGradient></defs>
 <circle cx="128" cy="59" r="31" fill="none" stroke="url(#metal)" stroke-width="5"/>
-<circle cx="128" cy="59" r="42" fill="none" stroke="#bfc0c8" stroke-opacity=".22" stroke-width="1"/>
-<path d="M128 13V4M128 114V103" stroke="#e9e9ed" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+<circle cx="128" cy="59" r="42" fill="none" stroke="#78828c" stroke-opacity=".24" stroke-width="1"/>
+<path d="M128 13V4M128 114V103" stroke="#46515c" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
 <path d="M122 116C92 95 59 91 24 105 48 118 68 139 78 165 51 151 29 155 9 173 58 170 91 192 113 220L128 177 143 220C165 192 198 170 247 173 227 155 205 151 178 165 188 139 208 118 232 105 197 91 164 95 134 116L128 137Z" fill="none" stroke="url(#metal)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M128 121V226M106 204L128 226 150 204" fill="none" stroke="#ededf1" stroke-opacity=".86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M35 119L100 174M221 119L156 174M19 169L91 184M237 169L165 184" stroke="#bfc0c8" stroke-opacity=".5" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M128 121V226M106 204L128 226 150 204" fill="none" stroke="#414b55" stroke-opacity=".88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 119L100 174M221 119L156 174M19 169L91 184M237 169L165 184" stroke="#7e8993" stroke-opacity=".7" stroke-width="1.7" stroke-linecap="round"/>
 </svg>
