@@ -36,7 +36,7 @@
 
 My current workstation is **Linux-first**. I am shaping my daily development environment around the Linux desktop, the command line, shell scripting, Python, Git, package management, networking and system diagnostics.
 
-My existing public work also includes **Windows system tools and configuration, Python automation, software diagnostics, API and network observability, AI-assisted visual computing, and hardware-aware performance research**. Windows repositories remain existing projects; I do not describe an unimplemented Linux port as complete.
+My current public direction is **Kali Linux desktop and systems administration, Bash and Python automation, package and service management, networking, diagnostics, AI-assisted visual computing, and hardware-aware performance research**. The project list below is limited to cross-platform and Linux-relevant work.
 
 I enjoy understanding why something behaves the way it does. When a script fails, a device behaves unexpectedly, a model runs out of memory, or a service becomes unreliable, I want to inspect the actual cause, form a testable explanation and verify the fix rather than hide the symptom.
 
@@ -62,7 +62,7 @@ type Developer = {
     "Linux desktop and systems engineering",
     "Bash, Python, Git and shell automation",
     "Networking, packages, services and diagnostics",
-    "Windows compatibility and existing tool maintenance",
+    "Kali Linux desktop configuration and maintenance",
     "AI inference, CPU/GPU performance and visual computing"
   ];
   method: "Inspect → Design → Implement → Measure → Verify";
@@ -94,17 +94,7 @@ The Kali Linux / *Mr. Robot* visual language used by the portfolio is a desktop-
 A project-first overview, with the problem and technical area stated directly. Each linked repository remains the source of truth for supported features, setup instructions and current status.
 
 <table>
-  <tr>
-    <td width="72" align="center" valign="top">◈</td>
-    <td valign="top">
-      <strong><a href="https://github.com/flashhez777/windows-tools">FLASH Windows Tools</a></strong> · Windows / PowerShell<br />
-      Practical Windows configuration, maintenance and recovery tooling. Work includes power-plan management, registry and policy changes, privacy and update configuration, network settings, adapter handling, diagnostics, elevation and rollback behavior.
-      <br />
-      <img src="https://img.shields.io/badge/POWERSHELL-111b25?style=flat-square&amp;logo=powershell&amp;logoColor=DCE4EB" alt="PowerShell" />
-      <img src="https://img.shields.io/badge/WINDOWS-111b25?style=flat-square&amp;logo=windows11&amp;logoColor=DCE4EB" alt="Windows" />
-      <img src="https://img.shields.io/github/stars/flashhez777/windows-tools?style=flat-square&amp;label=STARS&amp;labelColor=2b4358&amp;color=8CA8BF" alt="Windows Tools GitHub stars" />
-    </td>
-  </tr>
+
   <tr>
     <td align="center" valign="top">✧</td>
     <td valign="top">
@@ -142,10 +132,9 @@ A project-first overview, with the problem and technical area stated directly. E
 
 ### Other engineering threads
 
-- **WindowsNoirTheme:** Windows visual configuration, system-color registry values, DWM accents, console palette handling, restoration and Windows PowerShell compatibility.
-- **VAIN / Flash Balanced and Adaptive Power:** power-scheme creation and activation, active-plan detection, processor power-management settings, and safe rollback to the previous scheme.
-- **Windows maintenance and networking:** privacy and telemetry configuration, Windows Update policy handling, DHCP/DNS settings, adapter operations, diagnostics and administrative launch behavior.
-- **Intel UHD / ComfyUI:** troubleshooting Python runtime discovery, OpenVINO environment setup, inference backend compatibility and constrained integrated-GPU workflows.
+- **Kali Linux workstation:** desktop configuration, terminal workflow, Bash scripting, APT package management, service inspection, system logs, SSH and network diagnostics.
+- **Linux developer tooling:** repeatable setup scripts, Python environments, Git workflows, package checks, backup routines and clear diagnostic output. A dedicated linux-tools repository has not yet been published.
+- **Intel graphics / ComfyUI:** Python runtime discovery, OpenVINO environment setup, inference-backend compatibility and constrained integrated-GPU workflows.
 - **Flash Media Player:** an application-development direction around media playback and desktop software design; implementation status belongs to its own project record when published.
 
 These names describe work threads and engineering interests. They are not a claim that every component is already released as a finished product.
@@ -166,49 +155,54 @@ Python is one of the main languages in my public project work. I use it for:
 
 I care about clear error handling, reproducible behavior, useful logging and installers that detect missing dependencies instead of assuming the environment is ready.
 
-### PowerShell — Windows configuration and system tooling
+### Bash — Linux administration and automation
 
-PowerShell is central to my Windows engineering work. The scripts I build or maintain cover:
+Bash is the primary shell direction for the Kali Linux workstation. I use shell scripts for repeatable setup, system inspection, package workflows, service checks, network diagnostics and developer-environment automation.
 
-- Registry values, policy configuration and Windows system settings.
-- Power-plan creation, duplication, activation, inspection and cleanup with rollback considerations.
-- Processor power management and platform-specific power-policy research.
-- Service, feature, device, adapter and network configuration.
-- DNS/DHCP workflows, administrative elevation and process exit-code handling.
-- Windows Update and privacy/telemetry configuration.
-- Installation, restoration, validation and diagnostic output.
+- APT package discovery, installation, upgrades and dependency checks.
+- Process, disk, memory, service and journal inspection.
+- Network interfaces, routes, DNS, SSH and connectivity diagnostics.
+- File operations, backups, environment setup and project launchers.
+- Safe configuration changes with explicit checks, logs and recovery instructions.
 
-I pay attention to **Windows PowerShell 5.1** behavior as well as newer PowerShell versions. That includes pipeline and array semantics, .NET and WinRT interop, registry provider behavior, quoting, native command output and error propagation.
+Scripts should quote variables, validate inputs, handle errors deliberately and avoid destructive defaults. Interactive and unattended modes should be clear about what they will change.
 
-### Batch / CMD — launchers and Windows entry points
+### Linux desktop and terminal integration
 
-I use Batch where it is useful as a small Windows-native entry layer: launchers, wrappers, elevated execution, argument forwarding, installer entry points and coordination with PowerShell scripts. A launcher should preserve the real exit code and make failures understandable.
+The workstation workflow is based around the Linux desktop, terminal, shell profiles, .desktop launchers, user services and command-line utilities. I prefer tools that work cleanly with the package manager and standard filesystem layout.
+
+The terminal style is deliberately quiet: Hack at 12px for the simulated portfolio terminal, muted #AAAAAA output, concise prompts and readable diagnostics. Visual resemblance does not replace correct system behavior.
+
+### Linux launchers and desktop integration
+
+Linux desktop workflows can use shell launchers, .desktop entries, user-level systemd units and application menus. A launcher should use absolute or resolved paths where practical, preserve process exit status, handle spaces safely and show actionable errors instead of silently failing.
 
 ### JavaScript / Node.js, HTML, CSS and SVG
 
 These technologies support companion tools, API and automation workflows, repository interfaces, documentation and visual assets. This profile repository now also includes a standalone responsive portfolio website with its own CSS motion system and accessible JavaScript interactions.
 
-### C# / .NET and native Windows development
+### C# / .NET — cross-platform application development
 
-Desktop application engineering, .NET, Windows APIs and native platform integration are part of my wider development path. I distinguish ongoing study and experimentation from code that is already represented in a public release.
+C# and .NET are part of my wider application-development interests. On Linux, the important engineering concerns include SDK/runtime selection, dependency packaging, filesystem permissions, process lifecycle, desktop integration and reproducible builds. I distinguish ongoing study from code represented in a public release.
 
 ### Configuration, CI and release engineering
 
-I also work with JSON, YAML, Git, GitHub Actions and repository automation. Relevant work includes validating PowerShell syntax, checking JavaScript tooling, running Python unit tests, verifying downloadable assets and reviewing complete CI results before treating a change as finished.
+I also work with JSON, YAML, Git, GitHub Actions and repository automation. Relevant work includes shell linting, JavaScript tooling, Python unit tests, static validation, verifying downloadable assets and reviewing complete CI results before treating a change as finished.
 
 <a id="research-and-learning"></a>
 ## / RESEARCH AND LEARNING
 
 My research interests connect application development with operating-system behavior and hardware execution. The subjects below describe what I investigate and want to understand more deeply.
 
-### 01 — Windows internals and operating-system architecture
+### 01 — Kali Linux, Debian and operating-system architecture
 
-- Windows NT architecture, processes, threads, scheduling and memory management.
-- Kernel/user-mode boundaries, drivers, I/O, Plug and Play, device stacks and system services.
-- Processor Power Management, performance states, core parking and platform-specific power policy.
-- Registry-backed settings, supported policy interfaces, Windows APIs, WMI/CIM and WinRT.
-- Desktop Window Manager, system colors, window composition and desktop behavior.
-- Differences between Windows versions and the compatibility implications of Windows PowerShell 5.1.
+- Linux kernel and userspace boundaries, system calls, processes, threads and scheduling.
+- Filesystem hierarchy, mount points, block devices, permissions, ownership and ACLs.
+- APT and dpkg package management, repositories, package trust and dependency resolution.
+- systemd units, services, timers, boot targets and journal inspection.
+- Networking through interfaces, routes, DNS, DHCP, NetworkManager and standard Linux tools.
+- Kernel modules, device discovery, udev, hardware interfaces and driver/runtime compatibility.
+- Kali Linux's Debian foundation, rolling distribution model, metapackages and documentation.
 
 ### 02 — CPU, GPU, memory and platform performance
 
@@ -251,10 +245,10 @@ My research interests connect application development with operating-system beha
 
 ### 07 — Native software, drivers and low-level source research
 
-- Windows APIs, C#/.NET desktop development and application lifecycle.
-- Native interfaces and the relationship between applications, services and system components.
-- Driver and kernel architecture, hardware access and system-level compatibility.
-- Reading source code and vendor/reference repositories to understand implementation details.
+- Linux system calls, libc boundaries, process APIs and filesystem interfaces.
+- C and C#/.NET application development on Linux and application lifecycle.
+- Kernel modules, udev, device permissions, hardware access and system compatibility.
+- Reading kernel, distribution and vendor source to understand implementation details.
 
 ### 08 — Visual design and creative technology
 
@@ -278,12 +272,15 @@ I prefer a practical research loop:
 
 My public account contains a mixture of original tools, experiments, forks, mirrors and technical source/reference repositories. A repository existing under my account does not automatically mean I wrote every line of its upstream code. Please check the commit history, license, attribution and upstream project before reusing source.
 
-### Windows and system-level references
+### Kali Linux and Linux system references
 
-- [Win11Src](https://github.com/flashhez777/Win11Src) — Windows source research and reference material.
-- [Windows Research Kernel](https://github.com/flashhez777/Windows-Research-Kernel-WRK-) — operating-system source reference.
-- [WinRing0](https://github.com/flashhez777/WinRing0), [InpOut32](https://github.com/flashhez777/InpOut32), [winio](https://github.com/flashhez777/winio) and [PawnIO.Modules](https://github.com/flashhez777/PawnIO.Modules) — hardware-access and low-level Windows ecosystem references.
-- [dwm-basic](https://github.com/flashhez777/dwm-basic), [ZwTimerResolution](https://github.com/flashhez777/ZwTimerResolution) and [chiptool](https://github.com/flashhez777/chiptool) — desktop, timing and hardware investigation.
+- [Kali Linux documentation](https://www.kali.org/docs/) — installation, configuration, desktop, package management and system workflows.
+- [Kali Linux tools](https://www.kali.org/tools/) — official catalogue of security and administration tools.
+- [Debian documentation](https://www.debian.org/doc/) — the distribution foundation, package management and system administration.
+- [Linux kernel documentation](https://docs.kernel.org/) — kernel interfaces, subsystems and driver documentation.
+- [systemd documentation](https://www.freedesktop.org/wiki/Software/systemd/) — service management, boot and system components.
+
+These are upstream documentation references. They are not a claim that I maintain or author those projects.
 
 ### Graphics and GPU technology references
 
@@ -362,10 +359,8 @@ The section below is maintained by this repository's profile automation. It list
 <!-- Generated by tools/update_profile.py. Edit profile/updates.json for research notes. -->
 #### Public GitHub projects
 
-This list is refreshed from public GitHub repository metadata. Private repositories are excluded. The profile text above remains curated separately.
+This list is refreshed from public GitHub repository metadata. Private repositories and platform-specific projects outside this Kali/Linux profile are excluded. The profile text above remains curated separately.
 
-- [windows\-tools](https://github.com/flashhez777/windows-tools) — useful things for windows  
-  `Batchfile` · 1 stars · last pushed 2026-12-23
 - [OptiScaler](https://github.com/flashhez777/OptiScaler) — OptiScaler bridges upscaling/frame gen across GPUs\. Supports DLSS2\+/XeSS/FSR2\+ inputs, replaces native upscalers, enables FSR\-FG/XeFG on non\-FG titles\. Supports Nukem mod for DLSSG\-to\-FSR3 FG\.  
   `C\+\+` · 0 stars · last pushed 2026-12-23
 - [claude\-code](https://github.com/flashhez777/claude-code) — Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows \- all through natura  
@@ -384,40 +379,22 @@ This list is refreshed from public GitHub repository metadata. Private repositor
   `C` · 0 stars · last pushed 2026-12-22
 - [NVIDIAImageScaling](https://github.com/flashhez777/NVIDIAImageScaling) — NVIDIA Image Scaling SDK  
   `C` · 0 stars · last pushed 2026-12-22
-- [dwm\-basic](https://github.com/flashhez777/dwm-basic) — the lightest and most complete basic themer  
-  `C` · 0 stars · last pushed 2026-12-22
 - [xess](https://github.com/flashhez777/xess) — Intel XeSS SDK  
   `C` · 0 stars · last pushed 2026-12-22
 - [DLSS](https://github.com/flashhez777/DLSS) — NVIDIA DLSS is a new and improved deep learning neural network that boosts frame rates and generates beautiful, sharp images for your games  
   `C` · 0 stars · last pushed 2026-12-22
 - [discord\-open\-source](https://github.com/flashhez777/discord-open-source) — List of open source communities living on Discord  
   `JavaScript` · 0 stars · last pushed 2026-12-22
-- [ZwTimerResolution](https://github.com/flashhez777/ZwTimerResolution) — one more tool to change the timer resolution in the context of the calling process  
-  `C\#` · 0 stars · last pushed 2026-12-22
 - [discord\-api\-docs](https://github.com/flashhez777/discord-api-docs) — Official Discord Developer Docs  
   `MDX` · 1 stars · last pushed 2026-12-22
 - [FidelityFX\-FSR2](https://github.com/flashhez777/FidelityFX-FSR2) — FidelityFX Super Resolution 2  
   `C` · 0 stars · last pushed 2026-12-22
 - [chiptool](https://github.com/flashhez777/chiptool) — low\-level modification tool  
   `C\#` · 0 stars · last pushed 2026-12-22
-- [Windows\-Research\-Kernel\-WRK\-](https://github.com/flashhez777/Windows-Research-Kernel-WRK-) — Windows Research Kernel Source Code  
-  `C` · 0 stars · last pushed 2026-12-22
 - [DLSS\-Enabler](https://github.com/flashhez777/DLSS-Enabler) — Simulate DLSS Upscaler and DLSS\-G Frame Generation features on any DirectX 12 compatible GPU in any DirectX 12 game that supports DLSS2 and DLSS3 natively\.  
   `Rich Text Format` · 0 stars · last pushed 2026-12-22
 - [PhysX](https://github.com/flashhez777/PhysX) — NVIDIA PhysX SDK  
   `C\+\+` · 0 stars · last pushed 2026-12-22
-- [WinRing0](https://github.com/flashhez777/WinRing0) — WinRing0 is a hardware access library for Windows\.  
-  `C` · 1 stars · last pushed 2026-12-22
-- [windows\-nt5](https://github.com/flashhez777/windows-nt5) — It is the leaked source code of Windows NT 5 \(Windows XP / Windows Server 2003\) operating systems\.  
-  `C\+\+` · 1 stars · last pushed 2026-12-22
-- [Win11Src](https://github.com/flashhez777/Win11Src) — Microsoft Windows 11 Source Code \(Incomplete\)  
-  `C` · 1 stars · last pushed 2026-12-22
-- [winio](https://github.com/flashhez777/winio) — A fork of WinIo which developed by Yariv Kaplan from http://www\.internals\.com  
-  `C` · 1 stars · last pushed 2026-12-22
-- [InpOut32](https://github.com/flashhez777/InpOut32) — This is a mirror\. InpOut32 is a windows DLL and Driver to give direct access to hardware ports \(for example the parallel and serial port from user level programs\.  
-  `C\+\+` · 1 stars · last pushed 2026-12-22
-- [PawnIO\.Modules](https://github.com/flashhez777/PawnIO.Modules) — Modules for use with PawnIO  
-  `Pawn` · 1 stars · last pushed 2026-12-22
 - [MathLib](https://github.com/flashhez777/MathLib) — Cross\-platform SSE/AVX/NEON\-accelerated math library, coming with a common library to be used in HLSL/C\+\+ code  
   `Not specified` · 0 stars · last pushed 2026-11-23
 - [NVIGI\-Plugins](https://github.com/flashhez777/NVIGI-Plugins) — Plugins repo for NVIDIA In\-Game Inference SDK  
@@ -465,8 +442,8 @@ This edition brings the complete book directly into the profile README. It is in
 | Volume | Chapters | Subject |
 |---|---:|---|
 | I — The developer and the method | 001–010 | Identity, curiosity, principles, ownership and ambition |
-| II — Languages and tools | 011–020 | Python, PowerShell, Batch, JavaScript, C# and automation |
-| III — Windows and system engineering | 021–030 | Windows architecture, configuration, processes, ThreadTool and recovery |
+| II — Languages and tools | 011–020 | Python, Bash, JavaScript, C# and automation |
+| III — Kali Linux and system engineering | 021–030 | Linux architecture, filesystems, systemd, packages, processes and recovery |
 | IV — Hardware and performance | 031–040 | Processor policy, CPPC/PEP, memory, integrated graphics and measurement |
 | V — AI and visual computing | 041–050 | ComfyUI, latent tensors, models, OpenVINO and inference |
 | VI — Networking and connected systems | 051–060 | DNS, DHCP, APIs, WebSockets, observability and cloud-gaming concepts |
@@ -490,7 +467,7 @@ This edition brings the complete book directly into the profile README. It is in
 
 ## Chapter 001 — A developer defined by building
 
-I prefer to describe myself through the work I choose to investigate and the tools I try to make useful. The handle is flashhez777; the work is a changing collection of Windows utilities, automation, application experiments, technical research, documentation and visual-computing projects. A profile can list technologies, but a repository tells a more useful story: what problem was selected, what approach was attempted, what changed, and what evidence exists that the result behaves as intended.
+I prefer to describe myself through the work I choose to investigate and the tools I try to make useful. The handle is flashhez777; the work is a changing collection of Linux workstation experiments, shell automation, application projects, technical research, documentation and visual-computing projects. A profile can list technologies, but a repository tells a more useful story: what problem was selected, what approach was attempted, what changed, and what evidence exists that the result behaves as intended.
 
 Building is not limited to writing a large application. A well-scoped script, a repeatable diagnostic, a careful installer, a small custom node or a clear explanation of a difficult failure can all be meaningful engineering. I want the public record to show the process as well as the result, including revisions, failed approaches and remaining limitations.
 
@@ -502,7 +479,7 @@ The same habit applies to a performance setting, a model-loading error or a conn
 
 ## Chapter 003 — Connected disciplines
 
-Windows engineering, Python automation, networking, visual computing and AI inference may appear to be separate disciplines, but practical software repeatedly connects them. A desktop application depends on operating-system APIs and runtime libraries. A model workflow depends on memory, tensor shapes, device support and file paths. A streaming application depends on encoding, networking, audio, input and latency. A configuration tool needs a reliable interface to system state and a safe way to recover from failure.
+Linux systems engineering, Python automation, networking, visual computing and AI inference may appear to be separate disciplines, but practical software repeatedly connects them. A desktop application depends on operating-system APIs and runtime libraries. A model workflow depends on memory, tensor shapes, device support and file paths. A streaming application depends on encoding, networking, audio, input and latency. A configuration tool needs a reliable interface to system state and a safe way to recover from failure.
 
 I am interested in these intersections because they explain why apparently simple tasks become complicated in real environments. The goal is not to claim expertise in every layer at once. It is to learn enough about each boundary to build tools that respect it, diagnose faults accurately and avoid pretending that a change in one layer can solve every problem in another.
 
@@ -514,13 +491,13 @@ This point of view favors useful artifacts over impressive wording. A documented
 
 ## Chapter 005 — The project-first habit
 
-A technology list does not explain why a tool exists. I try to organize work around the problem, the user-facing behavior, the system boundary and the acceptance criteria. For a Windows utility, that can mean defining the exact setting to inspect, the permissions required, the expected state change and the restoration path. For a ComfyUI node, it means defining input types, output types, model expectations and error behavior. For an API diagnostic, it means separating transport errors from application-level responses.
+A technology list does not explain why a tool exists. I try to organize work around the problem, the user-facing behavior, the system boundary and the acceptance criteria. For a Linux utility, that can mean defining the exact service, package or configuration file to inspect, the permissions required, the expected state change and the recovery path. For a ComfyUI node, it means defining input types, output types, model expectations and error behavior. For an API diagnostic, it means separating transport errors from application-level responses.
 
 This project-first habit also makes scope visible. An idea can be interesting without belonging in the current release. A feature can be partially implemented without being described as complete. Keeping a clear boundary between the requested change and adjacent possibilities helps protect existing behavior and makes reviews easier.
 
 ## Chapter 006 — Ambition with boundaries
 
-I like exploring ambitious technical directions, including low-level Windows behavior, model ecosystems, autonomous workflows and remote computing. Ambition is useful when it expands the set of questions worth asking. It becomes unreliable when an idea is described as a working product before its dependencies, permissions, infrastructure and failure modes have been solved.
+I like exploring ambitious technical directions, including Linux kernel and userspace behavior, model ecosystems, autonomous workflows and remote computing. Ambition is useful when it expands the set of questions worth asking. It becomes unreliable when an idea is described as a working product before its dependencies, permissions, infrastructure and failure modes have been solved.
 
 A responsible project description therefore separates the destination from the current state. A cloud-gaming design is not a multi-region streaming service. A proposed agent workflow is not an autonomous system with unlimited access. An integrated-graphics experiment is not proof that every model will run efficiently on that hardware. Naming those boundaries does not make the work less interesting; it creates a more realistic path from architecture to implementation.
 
@@ -568,7 +545,7 @@ I pay attention to argument validation, paths containing spaces, encoding, worki
 
 Automation becomes fragile when it assumes that every machine has the same software, permissions and filesystem layout. A setup routine should discover the environment before it acts: locate the intended interpreter, verify required packages, check platform support and identify configuration files. If an expected component is missing, the program should provide a useful recovery path rather than silently selecting an unrelated installation.
 
-For Windows and AI workflows, environment checks can include Python discovery, virtual environments, GPU runtime availability, model directories, administrative rights and external command availability. The checks should be narrow and explain exactly what was detected. Automatic repair can be useful, but it should be bounded and reversible. A tool should not make broad changes to a user's system merely because one dependency could not be found.
+For Linux and AI workflows, environment checks can include Python discovery, virtual environments, GPU runtime availability, model directories, filesystem permissions and external command availability. The checks should be narrow and explain exactly what was detected. Automatic repair can be useful, but it should be bounded and reversible. A tool should not make broad changes to a user's system merely because one dependency could not be found.
 
 ## Chapter 014 — APIs and structured data
 
@@ -582,23 +559,21 @@ Tests are not a decoration added after a feature is written. They help define th
 
 I want tests to be meaningful and repeatable. They should cover success paths, invalid input, missing dependencies and important failure cases. When a bug is fixed, a regression test should make the original failure visible. A test suite also needs honest reporting: a passing parser does not prove a feature works at runtime, and a test that uses a mock does not prove a remote service accepted the request. The scope of the evidence matters.
 
-## Chapter 016 — PowerShell for Windows
+## Chapter 016 — Bash for Linux automation
 
-PowerShell is a major tool in my Windows configuration and automation work. It provides access to .NET, Windows management interfaces, the registry provider, services, processes, scheduled tasks and many native administrative tools. It is useful for building guided configuration workflows that inspect current state, make controlled changes and report the outcome.
+Bash is a practical interface for composing Linux commands and creating repeatable workflows. Reliable scripts use quoted variables, explicit exit-status handling, clear input validation and predictable working directories. I pay attention to traps, signals, pipelines, subshell behavior and the difference between shell built-ins and external utilities.
 
-System scripts need more discipline than a short one-off command. They should validate elevation, preserve native exit codes, distinguish terminating from non-terminating errors and avoid assuming that pipeline output always has one shape. Registry operations should use explicit paths and value types. Native commands may emit text that needs careful parsing. The objective is a script whose behavior can be understood before it is run and diagnosed after it completes.
+System scripts need more discipline than a short one-off command. They should validate permissions, preserve process exit codes, distinguish command failure from empty output and avoid assuming that pipeline output always has one shape. The objective is a script whose behavior can be understood before it is run and diagnosed after it completes.
 
-## Chapter 017 — Windows PowerShell 5.1 compatibility
+## Chapter 017 — Linux shell portability
 
-Windows PowerShell 5.1 remains important for compatibility with built-in Windows environments. It differs from PowerShell 7 in areas such as the underlying .NET runtime, available language features, module behavior and some object-handling details. A script intended for broad Windows use should not accidentally depend on syntax or APIs available only in a newer shell.
+A shell script should state its interpreter and expected environment. Bash-specific features should not be mistaken for POSIX shell behavior. Distribution versions, coreutils variants, paths, permissions and installed packages can differ. Compatibility work starts with explicit requirements and tests against the target environment rather than assuming every Linux system is identical.
 
-Compatibility review includes quoting, array enumeration, pipeline behavior, encoding, registry access, native-process invocation and the handling of .NET or WinRT types. The shell's treatment of an empty result, a single result and multiple results can change the shape of an expression. I therefore value explicit type checks and test cases that run under the actual minimum supported version. Version compatibility is a design constraint, not just a release note.
+Compatibility review includes quoting, array behavior, pipelines, encoding, process invocation, environment variables and exit-code handling. The shell's treatment of an empty result, a single result and multiple results can change the shape of an expression. I therefore value explicit checks and test cases that run under the actual minimum supported environment.
 
-## Chapter 018 — Batch as a small entry layer
+## Chapter 018 — Linux desktop launchers and service entry points
 
-Batch and CMD remain useful for simple Windows entry points. A small launcher can check whether it is elevated, forward arguments to PowerShell, set a working directory or display a clear first-run message. It can also provide a familiar double-click interface for users who do not normally open a terminal.
-
-The strength of a launcher depends on keeping it small. Complex logic is usually easier to test and maintain in PowerShell or another application language. Batch quoting and variable expansion can be surprising, especially with spaces, percent signs and delayed expansion. A launcher must also preserve the exit code of the real operation rather than report success simply because the wrapper started. Its job is to start the intended process and communicate its outcome.
+A Linux desktop application may be started from a terminal, a .desktop file, an application menu or a user-level systemd unit. Each entry point needs a predictable executable path, working directory, environment and exit behavior. Launchers should not silently discard standard error or mask a failing process.
 
 ## Chapter 019 — JavaScript and Node.js
 
@@ -608,73 +583,53 @@ I distinguish browser-side behavior from server-side execution. A page script ha
 
 ## Chapter 020 — C# and .NET application work
 
-C# and .NET are part of my desktop-application and Windows engineering path. They provide a structured way to build user interfaces, manage application logic and interact with platform APIs. A desktop tool has responsibilities that a one-shot script may not: startup behavior, dependency loading, exception reporting, configuration storage, update strategy and clean shutdown.
+C# and .NET are part of my Linux desktop-application and cross-platform engineering path. They provide a structured way to build user interfaces, manage application logic and interact with platform APIs. A desktop tool has responsibilities that a one-shot script may not: startup behavior, dependency loading, exception reporting, configuration storage, update strategy and clean shutdown.
 
 Assembly identity and runtime loading are particularly important in .NET applications. Two files can have different filenames yet still collide if their assembly identities are the same. A dependency can also exist on disk and still fail to load because of an incompatible version, architecture or missing transitive assembly. These details motivate explicit build outputs, predictable naming and startup diagnostics that reveal the actual loader failure instead of hiding it behind a generic message.
 
 ---
 
-# VOLUME III — WINDOWS AND SYSTEM ENGINEERING
+# VOLUME III — KALI LINUX AND SYSTEM ENGINEERING
 
-## Chapter 021 — Windows as an engineering platform
+## Chapter 021 — Kali Linux as a workstation
 
-Windows is not a single component. It is a platform made of user-mode applications, runtime libraries, operating-system services, kernel components, device drivers and hardware. A configuration change can affect several of these layers, sometimes in ways that are not immediately visible. Understanding the boundary that owns a setting is essential before trying to change it.
+Kali Linux is a Debian-derived Linux distribution with a security and system-administration toolset. A workstation built around it is still a Linux system: processes, filesystems, users, permissions, packages, services, networking and the kernel form the same basic operating-system structure found across Linux distributions. Distribution-specific defaults and tooling should be documented rather than assumed.
 
-My Windows work ranges from user-facing configuration and recovery scripts to investigation of processes, threads, device behavior and runtime compatibility. The safe approach is to identify the documented interface first, inspect the current state and make the narrowest change that achieves the goal. Unsupported registry edits or low-level access paths may be useful subjects for research, but they require extra caution and should never be presented as universally safe.
+## Chapter 022 — Filesystems and configuration
 
-## Chapter 022 — Registry and configuration
+Linux configuration is distributed across text files, service-specific directories, environment variables, command-line options and desktop settings. The filesystem hierarchy provides conventions for system binaries, configuration, variable state, logs, user data and mounted filesystems. A configuration tool should identify the owning component, back up files before changing them and validate syntax before a service reload.
 
-The Windows registry stores configuration used by applications, services and operating-system components. It is powerful because a configuration tool can inspect or update values programmatically, but a registry value is not a universal control switch. Its meaning depends on the consuming component, supported Windows version, policy precedence and sometimes the next sign-in or restart.
+## Chapter 023 — systemd services and timers
 
-A reliable registry workflow records the exact key, value name, data type and intended value. It checks whether the key exists, handles permissions and verifies the result after writing. Where a change affects a user's existing configuration, the prior value should be captured so a restore operation can return the system to its original state. A tool should not claim a setting is effective merely because the registry accepted a write; the relevant system behavior must also be verified.
+systemd manages system and user services, boot targets, timers and dependencies on many Linux distributions, including Kali. A unit file describes how a service is started, stopped, restarted and ordered. Before changing a unit, inspect its current state, dependencies, logs and override configuration. A timer should be observable and its schedule should be clear to the user.
 
-## Chapter 023 — Services and scheduled tasks
+## Chapter 024 — Processes, threads and signals
 
-Windows services and scheduled tasks are different execution models with their own triggers, security contexts and lifecycle rules. A service may start with the operating system or respond to a control request. A scheduled task may run at a time, event or user-logon trigger. Changing either can affect background features that are not immediately obvious from the application's interface.
+Linux processes have identifiers, parent-child relationships, credentials, namespaces and resource limits. Threads share process resources while retaining their own execution state. Signals provide a mechanism for delivering asynchronous notifications, but a signal handler must be designed carefully. Process inspection should account for races: a process can exit between discovery and the next operation.
 
-Before disabling or modifying one, identify its purpose, dependencies, trigger conditions and recovery method. A task name alone does not establish that it is unnecessary. A service may be shared by multiple features, and a scheduled task may be responsible for maintenance or security updates. My preference is to document the exact target and expose a restore path rather than perform broad deletion based on a generic optimization list.
+## Chapter 025 — Linux system calls and runtime boundaries
 
-## Chapter 024 — Processes and threads
+Applications interact with the kernel through system calls and userspace libraries. A reliable program treats permissions, return values, errno, file descriptors, signals and process lifecycle as explicit interfaces. Higher-level tools such as Python or shell scripts still depend on these boundaries, so diagnostics should distinguish a command-line parsing error from a filesystem permission problem or a kernel-level failure.
 
-A process provides an isolated execution environment with resources such as virtual address space, handles and loaded modules. Threads are schedulable execution units within that process. Understanding the distinction helps explain CPU usage, synchronization, priority, thread affinity, wait states and the way an application responds under load.
+## Chapter 026 — APT, dpkg and package identity
 
-Process and thread control tools need precise permissions and strong safety boundaries. Changing priority or affinity can alter responsiveness, but it can also reduce performance or starve other work. A utility should identify the selected process correctly, handle processes that exit during inspection and avoid assuming that a process name uniquely identifies one instance. This subject is a central reason for exploring Windows APIs and building tooling that makes system state observable rather than hiding it behind vague presets.
+Kali uses the Debian package ecosystem. APT resolves repositories and dependencies, while dpkg manages installed package state. Package names, versions, architecture and repository origin matter when diagnosing an installation. A robust setup script checks the current state, uses configured repositories, handles interrupted package operations and avoids downloading arbitrary replacement binaries when a signed package is available.
 
-## Chapter 025 — Windows APIs and runtime boundaries
+## Chapter 027 — Boot process and initramfs
 
-Windows exposes documented APIs for processes, memory, devices, configuration and application integration. These interfaces may be accessed through native code, .NET wrappers, PowerShell, WMI/CIM or WinRT depending on the operation. The choice matters because each interface has different permissions, data types, version support and error behavior.
+Linux startup involves firmware handoff, a bootloader, kernel initialization, an initramfs environment and the init system. Failures can occur at each boundary, so recovery starts by identifying the last successful stage and preserving logs. Kernel and initramfs changes should be treated as high-impact operations with a tested recovery entry where practical.
 
-A runtime boundary is a place where assumptions often fail. A PowerShell script may receive a .NET object rather than plain text. A native command may return a status code separately from its output. A WinRT method may use an asynchronous operation or a special return value. Reliable tooling treats those boundaries explicitly: convert types deliberately, check returned status, distinguish missing data from a genuine zero value and record the actual operation that failed.
+## Chapter 028 — Logs and troubleshooting
 
-## Chapter 026 — ThreadTool and CLR identity
+Linux diagnostics commonly draw on the systemd journal, service logs, kernel messages, process state, filesystem status and package-manager output. Useful troubleshooting records include the exact command, exit status, relevant logs, system version and recent changes. Logs should be filtered to the failure window and sensitive values should not be copied into public reports.
 
-ThreadTool is a Windows process and thread control-center project targeting .NET Framework 4.7.2, x64. One important engineering lesson from its development was that a program can contain files whose names look distinct while their CLR assembly identities collide. In the diagnosed startup failure, the executable and a backend library both had the simple assembly name ThreadTool. The runtime could therefore encounter an identity conflict while resolving types.
+## Chapter 029 — Linux power and performance profiles
 
-The correction is architectural, not cosmetic: the backend assembly uses the distinct identity ThreadTool.Core and is built as ThreadTool.Core.dll. Startup code should verify the exact backend path and report loader details. This is a useful example of why .NET dependency naming, output layout and runtime diagnostics need to be designed together. The filename is part of deployment; the assembly identity is part of the runtime contract.
-
-## Chapter 027 — ThreadTool build discipline
-
-A desktop application's build pipeline is part of its product behavior. ThreadTool targets a defined .NET Framework and architecture, so the compiler, reference assemblies, Windows SDK tools and signing utilities must be predictable. Depending on an arbitrary executable found on PATH can make the result vary between machines and CI agents.
-
-The project uses pinned NuGet packages for its Roslyn compiler and Microsoft Windows SDK BuildTools. SignTool must come from the pinned SDK package rather than an unrelated copy on PATH. This reduces environmental drift and makes the signing step reproducible. Build validation should check output filenames and assembly identities, reject an obsolete colliding backend, and ensure the installer contains the same intended runtime layout as the build. A successful compile alone does not prove that the packaged application will start.
-
-## Chapter 028 — ThreadTool diagnostics
-
-Startup failures are difficult to resolve when the application reports only that a type could not be loaded. A useful diagnostic captures the real exception, especially the individual LoaderExceptions inside a ReflectionTypeLoadException. It should also record the exact path from which the runtime attempted to load the backend assembly and enough context to distinguish a missing file from an identity conflict.
-
-ThreadTool's startup diagnostics belong in the user's local application data directory at %LOCALAPPDATA%\ThreadTool\Startup.log. This keeps logs separate from the installation directory and makes them available when the application is installed in a protected location. Diagnostic code should avoid swallowing the original exception. The goal is to turn a startup crash into an actionable report while preserving the original failure information for engineering review.
-
-## Chapter 029 — VAIN and power-plan state
-
-Windows power plans contain system-wide settings that can affect processor behavior, display policy, sleep and other power-management decisions. A tool that creates or applies a plan should first identify the currently active plan, preserve that plan as the rollback baseline and verify the result after activation. It should not assume that a requested plan is always available or that every command succeeds in the same way on every machine.
-
-The VAIN work includes careful handling of the powercfg command sequence. The active-plan marker from powercfg /list is valuable because it provides a direct view of the current selection. The implementation can cross-check powercfg /getactivescheme when possible and treat the absence of an active marker differently from a failure to enumerate plans. The aim is to preserve the user's prior state instead of leaving the machine in an unknown configuration.
+Power behavior depends on the processor, firmware, kernel driver, scheduler, thermal limits and user-space policy. Linux systems may expose controls through cpufreq drivers, platform profiles, power-profiles-daemon or distribution-specific tools. The presence of a setting does not guarantee that the hardware supports it. A useful comparison records the device, kernel, driver, power source and measured workload.
 
 ## Chapter 030 — Recovery is a feature
 
-A system tool is not complete simply because it can apply a setting. It should also explain what it changed, detect when an operation failed and provide a credible way back. Recovery is especially important for changes involving power policy, registry values, adapters, services or Windows features. A restore path should be designed at the same time as the apply path, not improvised after users report a problem.
-
-Rollback has limits. Some actions are reversible only if the previous state was captured; some require a restart; and some external side effects cannot be undone by restoring one registry key. A responsible tool documents these limitations. It should distinguish a full restoration from a best-effort recovery and should not claim complete reversibility when only a subset of state was saved.
+A system change should include a recovery plan. For Linux this can mean backing up configuration, retaining the previous package version, recording the original service state, keeping a known-good kernel entry and documenting how to reverse a change from a live environment. A recovery claim should describe exactly what is restored and what still requires manual attention.
 
 ---
 
@@ -688,13 +643,13 @@ That is why performance claims need a defined workload and measurement method. T
 
 ## Chapter 032 — Processor power policy
 
-Modern processors do not operate at one fixed frequency. They respond dynamically to workload, thermal conditions, power limits and platform policy. Windows and firmware participate in deciding how aggressively the processor should request or sustain performance. A configuration that looks ideal on one CPU or laptop can behave differently on another because the platform controls and firmware implementation differ.
+Modern processors do not operate at one fixed frequency. They respond dynamically to workload, thermal conditions, power limits and platform policy. The Linux kernel, platform firmware and power-management driver participate in deciding how aggressively the processor should request or sustain performance. A configuration that looks ideal on one CPU or laptop can behave differently on another because the platform controls and firmware implementation differ.
 
-Power-policy research therefore needs a clear baseline and a model of the hardware. It should record the processor, firmware, Windows version, power source and active plan. The same setting may have different meanings when hardware-managed performance control is active. Rather than copying a collection of registry values from an unrelated system, I prefer to inspect the available policy interfaces and measure the actual result.
+Linux power-policy research therefore needs a clear baseline and a model of the hardware. It should record the processor, firmware, kernel version, power source and active profile. The same setting may have different meanings when hardware-managed performance control is active. Rather than copying a collection of registry values from an unrelated system, I prefer to inspect the available policy interfaces and measure the actual result.
 
 ## Chapter 033 — CPPC and PEP behavior
 
-Collaborative Processor Performance Control and the Windows Processor Energy Performance interface help communicate performance preferences between the operating system and platform. They are part of a larger power-management model, not isolated switches that guarantee a particular clock frequency. The processor, firmware and Windows policy all participate in the final outcome.
+Processor performance preferences and energy-performance settings communicate policy between the Linux kernel, platform firmware and processor. They are part of a larger power-management model, not isolated switches that guarantee a particular clock frequency. The processor, firmware, kernel driver and user-space policy all participate in the final outcome.
 
 The important lesson is to distinguish autonomous and non-autonomous platform behavior. A preference index can be interpreted differently depending on which side is making the performance decision. A script that writes a value without checking the platform's capabilities risks applying an assumption that does not match the hardware. Good documentation should describe the conditions under which a setting is meaningful and should report unsupported or unknown behavior honestly.
 
@@ -812,7 +767,7 @@ The architecture should also allow the library to grow. Shared validation helper
 
 Network quality is a combination of several independent properties. Name resolution, route selection, connection establishment, loss, jitter, throughput and remote-service load each affect the experience differently. A single speed test or DNS change cannot explain every problem. When an application feels slow, the investigation should identify which stage is responsible.
 
-I am interested in diagnostics that show the path from local interface to remote service. On Windows, that may include adapter state, DHCP configuration, DNS server selection, route metrics, TCP connection behavior and TLS setup. The result should distinguish a local configuration problem from an ISP routing issue or a remote service limitation. The goal is to make network behavior measurable before recommending changes.
+I am interested in diagnostics that show the path from local interface to remote service. On Linux, that may include interface state, DHCP configuration, resolver selection, route tables, TCP connection behavior and TLS setup. The result should distinguish a local configuration problem from an ISP routing issue or a remote service limitation. The goal is to make network behavior measurable before recommending changes.
 
 ## Chapter 052 — DNS is not a queue bypass
 
@@ -828,7 +783,7 @@ Adapter configuration should target the correct interface and distinguish IPv4 f
 
 ## Chapter 054 — Wi-Fi and Ethernet together
 
-A computer can have Wi-Fi and Ethernet connected at the same time. Windows chooses routes based on routing metrics, interface state and network conditions; the mere presence of two active adapters does not mean their bandwidth is automatically combined. Traffic may prefer one path while the other remains available for a different route or as a fallback.
+A computer can have Wi-Fi and Ethernet connected at the same time. Linux selects routes based on routing tables, route metrics, interface state and network conditions; the mere presence of two active adapters does not mean their bandwidth is automatically combined. Traffic may prefer one path while the other remains available for a different route or as a fallback.
 
 A diagnostic should inspect the route table and interface metrics rather than assuming that two links create one faster connection. Link aggregation requires compatible network infrastructure and configuration; ordinary dual connectivity is not equivalent to aggregation. For latency-sensitive applications, unnecessary route changes or competing default routes can make behavior less predictable. The right configuration depends on the topology and the actual route used by the application.
 
@@ -864,9 +819,9 @@ This remains an architecture and research direction unless a working implementat
 
 ## Chapter 060 — Gamepad input and HID
 
-Gamepad support involves more than drawing buttons on a web page. A client needs to capture controller state, represent buttons and axes correctly, handle disconnects and reconnects, and transfer input to the remote application with low and consistent latency. On Windows, Human Interface Device concepts help explain how controllers and other input devices are exposed to applications.
+Gamepad support involves more than drawing buttons on a web page. A client needs to capture controller state, represent buttons and axes correctly, handle disconnects and reconnects, and transfer input to the remote application with low and consistent latency. On Linux, evdev and udev help explain how controllers and other input devices are exposed to applications.
 
-A remote system must decide where input is translated and which interface receives it. Browser input APIs, virtual controller devices and native HID interfaces are different mechanisms with different permission and compatibility boundaries. A design should not claim to emulate a physical Windows device unless it actually installs and verifies an appropriate driver or virtual-device component. Correct input mapping and safe device lifecycle management are essential for a usable streaming experience.
+A remote system must decide where input is translated and which interface receives it. Browser input APIs, virtual controller devices and native HID interfaces are different mechanisms with different permission and compatibility boundaries. A design should not claim to emulate a physical input device unless it actually installs and verifies an appropriate driver or virtual-device component. Correct input mapping and safe device lifecycle management are essential for a usable streaming experience.
 
 ---
 
@@ -974,15 +929,15 @@ Validation should inspect the actual package contents and compare them with the 
 
 ## Chapter 077 — Exit codes and failure paths
 
-Programs communicate success and failure through more than printed text. Native Windows commands often return process exit codes independently of standard output. PowerShell has its own error model, and a wrapper can accidentally hide a child's failure by ending with a successful command. A reliable automation chain must preserve the outcome of the operation that matters.
+Programs communicate success and failure through more than printed text. Native Linux commands often return process exit codes independently of standard output. Shell pipelines and wrappers can accidentally hide a child's failure by ending with a successful command. A reliable automation chain must preserve the outcome of the operation that matters.
 
 Failure-path design includes timeouts, missing executables, invalid arguments, permission problems and partial success. If a multi-step script changes several settings and fails halfway through, it should report exactly which steps completed and which did not. A single generic “failed” message is not enough. The goal is to leave the user with a clear status and enough information to choose the next safe action.
 
 ## Chapter 078 — Backups and reversible changes
 
-Before a tool changes important configuration, it should ask what state must be preserved. A registry backup, a captured previous power plan or a saved adapter configuration can make restoration possible. The backup format should be understandable and tied to the operation that created it. A restore operation should validate its input before applying changes.
+Before a tool changes important configuration, it should ask what state must be preserved. A configuration backup, a captured previous power profile or a saved network-interface configuration can make restoration possible. The backup format should be understandable and tied to the operation that created it. A restore operation should validate its input before applying changes.
 
-Not every change can be fully reversed. A download may consume bandwidth, a remote API operation may have external side effects, and some Windows features may require a restart to return to their previous state. Documentation should identify those limits. A trustworthy tool does not advertise a rollback button as proof that all consequences are reversible. It describes which values are saved, which actions are restored and what still requires manual attention.
+Not every change can be fully reversed. A download may consume bandwidth, a remote API operation may have external side effects, and some system features may require a restart to return to their previous state. Documentation should identify those limits. A trustworthy tool does not advertise a rollback button as proof that all consequences are reversible. It describes which values are saved, which actions are restored and what still requires manual attention.
 
 ## Chapter 079 — CI as evidence
 
@@ -1022,7 +977,7 @@ A source repository still needs provenance. It may be an upstream project, a for
 
 A repeatable experiment records the inputs, environment, procedure and observations. It avoids changing several independent variables at once and uses a baseline for comparison. Where possible, it repeats runs to estimate normal variation. A single successful attempt can be encouraging, but it is not enough to establish reliability.
 
-This applies to both performance and compatibility research. A graphics comparison should state the game, settings and driver. A model test should state the checkpoint, runtime and hardware. A Windows script test should state the operating-system build and shell version. Reproducibility helps separate an actual improvement from a coincidence and allows another person to confirm or challenge the result.
+This applies to both performance and compatibility research. A graphics comparison should state the game, settings and driver. A model test should state the checkpoint, runtime and hardware. A Linux shell test should state the distribution release, kernel version and interpreter version. Reproducibility helps separate an actual improvement from a coincidence and allows another person to confirm or challenge the result.
 
 ## Chapter 085 — Separate fact and hypothesis
 
@@ -1034,7 +989,7 @@ I want technical writing to make its confidence level visible. If a driver behav
 
 Broad technical interests can compete for attention. A bounded learning cycle makes progress easier to observe: choose one primary practical skill, define a small outcome and complete a testable exercise. Other topics can remain in a reading queue without becoming simultaneous commitments.
 
-This does not prevent interdisciplinary thinking. A focused project can still touch several layers when they are necessary to solve the problem. The key is to keep the primary objective clear. A bounded task might validate one API contract, build one custom node, diagnose one Windows startup issue or compare two power-policy states. A finished small experiment leaves behind an artifact or finding that can support later work.
+This does not prevent interdisciplinary thinking. A focused project can still touch several layers when they are necessary to solve the problem. The key is to keep the primary objective clear. A bounded task might validate one API contract, build one custom node, diagnose one Linux service startup issue or compare two power-policy states. A finished small experiment leaves behind an artifact or finding that can support later work.
 
 ## Chapter 087 — Learning by building
 
@@ -1050,7 +1005,7 @@ Repeatedly running the same failed step without changing the hypothesis adds lit
 
 ## Chapter 089 — Compare competing approaches
 
-Engineering choices involve trade-offs. A native API may offer more control but require lower-level error handling. A PowerShell command may be simpler but depend on output parsing. A GPU backend may be faster for one model but less compatible with another. A tiled workflow may lower memory use while increasing runtime and edge artifacts.
+Engineering choices involve trade-offs. A native API may offer more control but require lower-level error handling. A shell command may be simpler but depend on output parsing. A GPU backend may be faster for one model but less compatible with another. A tiled workflow may lower memory use while increasing runtime and edge artifacts.
 
 Comparisons should state the criterion being optimized. Ease of maintenance, compatibility, security, latency, throughput and visual quality can lead to different choices. A small decision record is helpful: list the options, evidence, constraints, chosen approach and conditions that would justify revisiting it. The best solution is not necessarily the most complex or the newest; it is the one that meets the defined requirement with acceptable cost and risk.
 
@@ -1058,7 +1013,7 @@ Comparisons should state the criterion being optimized. Ease of maintenance, com
 
 Research notes are most useful when they can be found and applied later. A good note identifies the question, environment, sources, result and confidence level. It should preserve exact version information where it matters and distinguish observations from explanations. Short summaries are valuable, but they should link to the source material needed for verification.
 
-Knowledge also needs maintenance. A driver or API can change, a model can be superseded and a Windows setting can be reinterpreted by a future platform. A note should therefore include a date or version when the result is time-sensitive. The aim is not to create an archive of every thought; it is to build a reference that reduces repeated investigation and supports better future decisions.
+Knowledge also needs maintenance. A driver or API can change, a model can be superseded and a Linux kernel or desktop setting can be reinterpreted by a future release. A note should therefore include a date or version when the result is time-sensitive. The aim is not to create an archive of every thought; it is to build a reference that reduces repeated investigation and supports better future decisions.
 
 ---
 
@@ -1082,11 +1037,9 @@ Motion is used for desktop boot-in, terminal text reveal, scanline drift, soft b
 
 The browser terminal is a fixed local simulation. Its commands navigate portfolio sections or show static environment information. It does not spawn a shell, execute arbitrary input, run scans, access files, or invoke system tools. Animation is presentation, not a back door to the visitor's device.
 
-## Chapter 094 — Linux-first workflow
+## Chapter 094 — Kali Linux workstation workflow
 
-Linux is the primary direction for the current workstation. The practical toolchain includes a Linux desktop, terminal and shell, Python, Git, SSH, package management, service and process inspection, network diagnostics, logs and hardware-aware development. The specific distribution and tool versions are environment details that should be documented against the machine actually used.
-
-Existing Windows tools and Windows-specific research remain part of the public project history. A Linux-first workstation does not silently convert Windows-only scripts into Linux-compatible tools: ports need explicit platform checks, Linux-native implementations, tests and documentation.
+The Kali workstation workflow centers on the terminal, Bash, Python, Git, APT, SSH, networking, service inspection, logs and hardware-aware development. The exact distribution release, kernel, desktop environment and installed tool versions should be documented when a workflow is tested. Kali's security-tool catalogue is useful, but a workstation still benefits from ordinary package hygiene, backups, access control and clear system maintenance.
 
 ## Chapter 095 — Claude as a separate assistant
 
@@ -1147,12 +1100,12 @@ The following register summarizes how to interpret the public work described in 
 
 | Area | Public work or direction | Status language to use |
 |---|---|---|
-| Windows Tools | Windows configuration, maintenance, power-plan and recovery utilities | Repository implementation; verify each script's current support and rollback behavior |
-| ThreadTool | .NET Framework 4.7.2 x64 process/thread control center | Application development; inspect current source and release state |
+| Kali Linux workstation | Desktop, Bash, package management, services, networking and diagnostics | Workstation direction; document only tested configuration |
+| Linux developer tooling | Setup scripts, shell helpers, diagnostics and maintenance utilities | Planned tooling; do not imply a public repository exists until published |
 | Flash ComfyUI Latent Nodes | Custom nodes and latent-processing experiments | Active node development and compatibility research |
 | Discord API Trace | Service and API diagnostics | Project implementation and observability work |
 | BadgeMaxxer | Community-oriented Discord tooling | Separate project; review its own documentation and account-risk notes |
-| WindowsNoirTheme | Windows visual configuration | Engineering work thread; verify supported Windows versions |
+| Kali desktop configuration | Desktop layout, terminal appearance and Linux environment setup | Workstation direction; document the exact tested environment |
 | VAIN / Adaptive Power | Power-plan and processor-policy configuration | Repository implementation with platform-specific behavior |
 | Flash Media Player | Desktop media playback direction | Development direction; consult its own published implementation |
 | Remote cloud gaming | Remote workers, encoding, storage, audio, input and routing | Architecture and research unless a working service is published |
@@ -1183,7 +1136,7 @@ The following register summarizes how to interpret the public work described in 
 
 **Latent:** An internal representation used by a generative model or other learned system, rather than a direct representation of the final image.
 
-**PEP:** Windows Processor Energy Performance interface, part of processor power-management policy.
+**EPP:** Energy Performance Preference, a hint that can influence processor performance-versus-efficiency policy.
 
 **Rollback:** A controlled attempt to restore a previously captured state after a change.
 
@@ -1205,7 +1158,7 @@ The same standard applies to technical claims. Official documentation, source co
 - It does not claim that a passing static check proves runtime behavior on every machine.
 - It does not claim that local network settings can bypass remote queues, capacity controls or provider policy.
 - It does not claim that every model family runs on every GPU or inference backend.
-- It does not imply sponsorship, employment or official affiliation with Microsoft, NVIDIA, AMD, Intel, Anthropic, OpenAI, Discord or any other vendor mentioned.
+- It does not imply sponsorship, employment or official affiliation with NVIDIA, AMD, Intel, Anthropic, OpenAI, Discord, Offensive Security or any other vendor or project mentioned.
 - It does not replace the source code, license, release notes, test results or documentation of an individual project.
 
 # COLOPHON — BUILD WITH PURPOSE

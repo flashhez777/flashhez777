@@ -14,6 +14,7 @@ on:
       - "site.webmanifest"
       - "README.md"
       - "tools/validate_portfolio.py"
+      - "tools/update_profile.py"
       - "tools/sync_github_activity.py"
       - "tests/**"
       - "data/activity-state.json"

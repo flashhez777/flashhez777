@@ -119,6 +119,8 @@ def main() -> int:
     check('<a id="github-activity"></a>' in readme, "README must expose its live activity section anchor", failures)
     check("https://flashhez777.github.io/flashhez777/#activity" in readme, "README must link to the live activity dashboard", failures)
     check("github-readme-stats.vercel.app" not in readme, "README should not depend on third-party stat-card images", failures)
+    check(not re.search(r"windows|powershell|win32|win64|winnt|threadtool|winring0|inpout32|winio|wmi|winrt|microsoft|batchfile", readme, re.IGNORECASE),
+          "Profile README must remain Kali/Linux-focused without Windows-specific references", failures)
     check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex, "Codex must include accessible mobile navigation", failures)
     check('class="hero-layout"' in home and 'class="mr-desktop reveal" id="terminal"' in home, "Homepage must include the Kali terminal desktop hero", failures)
     check("KALI DESKTOP / 2027" in home and "family=Space+Grotesk" in home and "family=Space+Grotesk" in codex, "Homepage and Codex must share the 2027 typography system", failures)

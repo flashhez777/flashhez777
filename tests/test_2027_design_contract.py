@@ -88,10 +88,11 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("h4ndshake", self.js.lower())
         self.assertIn("data-quote-index", self.home)
 
-    def test_profile_readme_describes_linux_first_workstation(self) -> None:
-        self.assertIn("My current workstation is **Linux-first**", self.readme)
+    def test_profile_readme_is_kali_linux_focused(self) -> None:
+        self.assertIn("Kali Linux", self.readme)
         self.assertIn("LINUX WORKSTATION", self.readme)
         self.assertIn("MIDNIGHT / SLATE / STEEL BLUE / TERMINAL GREY", self.readme)
+        self.assertNotRegex(self.readme, r"(?i)windows|powershell|win32|win64|winnt|threadtool|winring0|inpout32|winio|microsoft|batchfile")
 
     def test_touch_controls_have_comfortable_minimum_size(self) -> None:
         self.assertIn("min-height:44px", self.css)

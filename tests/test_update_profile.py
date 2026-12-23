@@ -19,9 +19,25 @@ class ProfileUpdateTests(unittest.TestCase):
             {"full_name": "flashhez777/secret", "name": "secret", "visibility": "private"},
             {"full_name": "flashhez777/flashhez777", "name": "flashhez777", "visibility": "public"},
             {"full_name": "flashhez777/older", "name": "older", "visibility": "public", "pushed_at": "2026-12-01T10:00:00Z"},
+            {"full_name": "flashhez777/windows-tools", "name": "windows-tools", "visibility": "public"},
+            {"full_name": "flashhez777/WinRing0", "name": "WinRing0", "visibility": "public"},
+            {"full_name": "flashhez777/linux-shell-lab", "name": "linux-shell-lab", "visibility": "public"},
         ]
         result = select_public_repositories(data)
-        self.assertEqual([item["full_name"] for item in result], ["flashhez777/tool", "flashhez777/older"])
+        self.assertEqual(
+            [item["full_name"] for item in result],
+            ["flashhez777/tool", "flashhez777/linux-shell-lab", "flashhez777/older"],
+        )
+
+    def test_non_linux_repositories_are_excluded_from_linux_profile(self):
+        repos = [
+            {"full_name": "flashhez777/windows-tools", "name": "windows-tools", "visibility": "public"},
+            {"full_name": "flashhez777/ThreadTool", "name": "ThreadTool", "visibility": "public"},
+            {"full_name": "flashhez777/win-helper", "name": "win-helper", "visibility": "public", "description": "Windows administration utilities"},
+            {"full_name": "flashhez777/kali-shell", "name": "kali-shell", "visibility": "public"},
+        ]
+        selected = select_public_repositories(repos)
+        self.assertEqual([item["full_name"] for item in selected], ["flashhez777/kali-shell"])
 
     def test_research_entries_are_validated_and_sorted_newest_first(self):
         entries = validate_updates({"schema_version": 1, "entries": [
