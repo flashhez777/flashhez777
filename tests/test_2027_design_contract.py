@@ -91,8 +91,8 @@ class ModernDesignContractTests(unittest.TestCase):
         community = self.home[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
             screenshot = (
-                "https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/"
-                f"https://github.com/{username}"
+                "https://pageshot.site/v1/screenshot?url=https%3A%2F%2Fgithub.com%2F"
+                f"{username}&amp;full_page=true&amp;dark_mode=true&amp;width=1440&amp;delay=2000&amp;format=png"
             )
             self.assertIn(screenshot, community)
             self.assertIn(f'href="https://github.com/{username}"', community)
