@@ -147,6 +147,13 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertTrue((ROOT / "assets/windows10-wallpaper.svg").is_file())
         self.assertTrue((ROOT / "assets/windows10-mark.svg").is_file())
         self.assertTrue((ROOT / "assets/windows10-profile-banner.svg").is_file())
+        linux_css = read("assets/linux-desktop.css")
+        linux_ui = read("assets/linux-desktop.js")
+        self.assertIn("--linux-arch:#1797d2", linux_css)
+        self.assertIn("--linux-kali:#45c8e8", linux_css)
+        self.assertIn("--linux-mint:#9bcf55", linux_css)
+        self.assertIn(".linux-dock", linux_css)
+        self.assertIn("data-window-target", linux_ui)
 
 
     def test_live_profile_views_are_shared_between_readme_and_portfolio(self):
