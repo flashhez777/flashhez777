@@ -1,4 +1,4 @@
-name: Windows 10 portfolio validation
+name: Linux desktop portfolio validation
 
 on:
   pull_request:
@@ -47,7 +47,7 @@ jobs:
       - name: Check browser JavaScript syntax
         run: |
           node --check assets/site.js
-          node --check assets/windows10-ui.js
+          node --check assets/linux-desktop.js
 
       - name: Validate web manifest
         run: python -m json.tool site.webmanifest > /dev/null
