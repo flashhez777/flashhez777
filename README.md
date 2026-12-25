@@ -16,7 +16,7 @@
   <img src="https://visitor-badge.laobi.icu/badge?page_id=flashhez777.profile-and-portfolio&left_color=%230b1324&right_color=%23367bf5&left_text=PROFILE+VIEWS" alt="Shared profile and portfolio page-hit count" />
 </p>
 <p align="center"><sub>SHARED PROFILE + PORTFOLIO VIEWS · SAME COUNTER KEY · REQUEST-BASED, NOT UNIQUE PEOPLE</sub></p>
-<p align="center"><sub>WINDOWS 10 DESKTOP VISUAL LANGUAGE · KALI BLUE / CYAN · FLUENT-INSPIRED SURFACES</sub></p>
+<p align="center"><sub>ARCH / KALI / MINT LINUX DESKTOP · GRAPHITE / CYAN / MINT PALETTE</sub></p>
 
 ---
 
@@ -78,7 +78,7 @@ I am drawn to problems where a visible symptom hides a deeper contract. A deskto
 
 I prefer practical artifacts: scripts that can be rerun, utilities that explain what they changed, tests that reproduce a regression, installers that verify downloads, and documentation that describes the actual requirements. I value automation, but I do not equate automation with removing every approval or ignoring platform security boundaries.
 
-I also care about the presentation layer. The Windows 10 desktop, Start menu, taskbar, File Explorer, system panels, typography and motion language are useful design references because they make a system feel familiar and structured. The portfolio uses that visual language as a browser interface; it does not pretend to be a real operating system or an official Microsoft product.
+I also care about the presentation layer. I also care about the presentation layer. Arch Linux provides a useful reference for minimal structure and keyboard-oriented workflow; Kali Linux contributes the blue/cyan technical identity; Linux Mint informs the readable layout and restrained green accent. The portfolio combines those cues in an original browser-based Linux workspace. It does not pretend to be an actual Linux installation or an official distribution product.
 
 <a id="selected-projects"></a>
 ## / SELECTED PROJECTS
@@ -131,7 +131,7 @@ My AI work focuses on ComfyUI custom nodes, latent processing, tensor shapes and
 
 ### 08 — Interface design and presentation
 
-I care about the usability of the tool as well as its internal behavior. This includes desktop metaphors, navigation, responsive layouts, typography, iconography, animation, keyboard access and reduced-motion behavior. The portfolio redesign applies a Windows 10-inspired desktop shell to the existing content and activity dashboard rather than reducing the site to a static landing page.
+I care about the usability of the tool as well as its internal behavior. This includes desktop metaphors, navigation, responsive layouts, typography, iconography, animation, keyboard access and reduced-motion behavior. The portfolio redesign applies a Linux desktop-inspired desktop shell to the existing content and activity dashboard rather than reducing the site to a static landing page.
 
 <a id="research-and-learning"></a>
 ## / RESEARCH AND LEARNING
@@ -392,7 +392,7 @@ The portfolio website now contains a first-party activity dashboard for the publ
 
 **A long-form record of the systems I build, the technologies I investigate, the methods I value, and the ideas I am still working toward.**
 
-This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion Codex presents the same 120-chapter structure in a Windows 10-inspired desktop reading experience. <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/OPEN-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open the interactive Codex" /></a>
+This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion Codex presents the same 120-chapter structure in a Linux desktop-inspired desktop reading experience. <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/OPEN-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open the interactive Codex" /></a>
 
 **A note about scope:** this is a public-facing portrait of a developing body of work, not a claim that every subject is mastered or every idea has shipped. The projects linked here, their source histories, releases, tests, and current documentation remain authoritative. Where a subject is research, a prototype direction, an upstream reference, or a future architecture, the text says so. The aim is breadth with technical honesty—not a list of inflated credentials.
 
@@ -409,7 +409,7 @@ This edition brings the complete book directly into the profile README. It is in
 | VII — Graphics, media and games | 061–070 | Reconstruction, DLSS, FSR, XeSS, Streamline, PhysX and presentation |
 | VIII — Engineering and release discipline | 071–080 | Debugging, architecture, tests, builds, installers, rollback and CI |
 | IX — Research and learning | 081–090 | Documentation, source analysis, experiments, evidence and knowledge |
-| X — Creative direction and what comes next | 091–100 | Windows 10 desktop language, motion, AI collaboration and future directions |
+| X — Creative direction and what comes next | 091–100 | Linux desktop design language, motion, AI collaboration and future directions |
 | XI — Platform engineering in practice | 101–110 | Windows, Linux, Android, drivers, CPU/GPU, networking, automation and recovery |
 | XII — Products, community and long-term direction | 111–120 | Security, interface design, architecture, community, documentation and ownership |
 
@@ -980,9 +980,9 @@ Knowledge also needs maintenance. A driver or API can change, a model can be sup
 
 # VOLUME X — CREATIVE DIRECTION AND WHAT COMES NEXT
 
-## Chapter 091 — The Windows 10 desktop language
+## Chapter 091 — The Linux desktop design language
 
-The portfolio now uses a Windows 10-inspired desktop as its visual framework: a blue desktop wallpaper, taskbar, Start menu, window chrome, quick settings and pinned sections. This layout gives a long technical portfolio a familiar desktop metaphor while keeping the content accessible inside a browser window.
+The portfolio now uses a Linux desktop-inspired desktop as its visual framework: a blue desktop wallpaper, taskbar, Start menu, window chrome, quick settings and pinned sections. This layout gives a long technical portfolio a familiar desktop metaphor while keeping the content accessible inside a browser window.
 
 This is an independent browser experience, not a native Windows desktop, an operating-system replacement or an official Microsoft product. The site's controls affect only the website and do not change settings on the visitor's computer.
 
@@ -1221,28 +1221,28 @@ The short profile introduces the work. The chapters explain the technical intere
 
 <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/OPEN-PORTFOLIO%20WEBSITE-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Open the FLASH portfolio website" /></a>
 
-This repository includes a responsive, animated, Windows 10-inspired desktop portfolio. Open source surfaces through the file tabs:
+This repository includes a responsive, animated, Linux desktop-inspired portfolio. Open source surfaces through the file tabs:
 
 <p align="center"><strong>FILE TABS</strong></p>
 
 <p align="center">
   <a href="index.html"><img src="https://img.shields.io/badge/HOMEPAGE-OPEN-367BF5?style=flat-square&logo=html5&logoColor=white" alt="Open homepage source" /></a>
-  <a href="assets/windows10.css"><img src="https://img.shields.io/badge/WINDOWS%20DESKTOP-CSS-367BF5?style=flat-square&logo=css3&logoColor=white" alt="Open Windows desktop styles" /></a>
+  <a href="assets/linux-desktop.css"><img src="https://img.shields.io/badge/LINUX%20DESKTOP-CSS-168FC6?style=flat-square&logo=css3&logoColor=white" alt="Open Linux desktop styles" /></a>
   <a href="assets/site.css"><img src="https://img.shields.io/badge/BASE-CSS-526D8A?style=flat-square&logo=css3&logoColor=white" alt="Open base content styles" /></a>
   <a href="assets/site.js"><img src="https://img.shields.io/badge/PORTFOLIO-JAVASCRIPT-526D8A?style=flat-square&logo=javascript&logoColor=white" alt="Open portfolio interactions and telemetry" /></a>
-  <a href="assets/windows10-ui.js"><img src="https://img.shields.io/badge/DESKTOP-CONTROLS-526D8A?style=flat-square&logo=javascript&logoColor=white" alt="Open desktop controls" /></a>
-  <a href="assets/windows10-wallpaper.svg"><img src="https://img.shields.io/badge/WINDOWS-WALLPAPER-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open Windows wallpaper" /></a>
+  <a href="assets/linux-desktop.js"><img src="https://img.shields.io/badge/LINUX%20DESKTOP-CONTROLS-526D8A?style=flat-square&logo=javascript&logoColor=white" alt="Open Linux desktop controls" /></a>
+  <a href="assets/linux-wallpaper.svg"><img src="https://img.shields.io/badge/LINUX-WALLPAPER-168FC6?style=flat-square&logo=linux&logoColor=white" alt="Open Linux wallpaper" /></a>
   <a href="assets/flash-profile-banner.svg"><img src="https://img.shields.io/badge/PROFILE-BANNER-20A6C7?style=flat-square&logo=svg&logoColor=white" alt="Open profile banner" /></a>
-  <a href="assets/windows10-mark.svg"><img src="https://img.shields.io/badge/APP-MARK-526D8A?style=flat-square&logo=svg&logoColor=white" alt="Open app mark" /></a>
+  <a href="assets/linux-mark.svg"><img src="https://img.shields.io/badge/APP-MARK-526D8A?style=flat-square&logo=svg&logoColor=white" alt="Open app mark" /></a>
   <a href="dossier/index.html"><img src="https://img.shields.io/badge/120%20CHAPTERS-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open interactive 120-chapter Codex source" /></a>
   <a href="404.html"><img src="https://img.shields.io/badge/CUSTOM-404%20PAGE-526D8A?style=flat-square&logo=html5&logoColor=white" alt="Open custom 404 page" /></a>
 </p>
 
-The site is presented as a Windows 10-style desktop: blue wallpaper, desktop shortcuts, taskbar, Start menu, pinned tiles, quick settings, window chrome and minimize/maximize/close controls. The main portfolio and Codex share the same window and taskbar language. The homepage retains the project archive, cross-platform biography, research sections, safe simulated PowerShell console, engineering-note carousel, community links and public GitHub activity dashboard. The Codex now contains twelve volumes and 120 chapters, matching the expanded profile README.
+The site is presented as a Linux workstation: an original graphite wallpaper, desktop shortcuts, a compact top panel, an Applications launcher, quick settings, a floating application window, Linux-style window controls and a centered dock. The portfolio and Codex share the same workspace language. The homepage retains the project archive, cross-platform biography, research sections, safe browser-only terminal, engineering-note carousel, community links and public GitHub activity dashboard. The Codex now contains twelve volumes and 120 chapters, matching the expanded profile README.
 
-Motion includes the desktop boot sequence, window entrance, wallpaper lighting, hover feedback, section reveals, quote transitions and activity-chart animation. The taskbar clock uses local browser time. Start-menu search filters its local navigation entries. Window dragging is available on pointer devices. Quick settings can reduce motion or increase contrast. The site honors `prefers-reduced-motion`, preserves keyboard focus indicators and adapts to narrow screens. The simulated console uses an explicit command allowlist and never runs a shell or accesses the visitor's host system.
+Motion includes the desktop boot sequence, window entrance, wallpaper lighting, hover feedback, section reveals, quote transitions and activity-chart animation. The panel clock uses local browser time. Applications search filters local navigation entries. Window dragging is available on pointer devices. Workspace settings can reduce motion or increase contrast. The site honors `prefers-reduced-motion`, preserves keyboard focus indicators and adapts to narrow screens. The simulated console uses an explicit command allowlist and never runs a shell or accesses the visitor's host system.
 
-The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
+The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full interactive Linux workspace lives in the website source.
 
 To publish the website, open this repository's **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, and save. The workflow at `.github/workflows/deploy-portfolio.yml` then publishes the static site after relevant pushes to `main` and can also be started manually from the Actions tab. GitHub Pages requires this one-time publishing-source selection for a new site.
 
@@ -1262,7 +1262,7 @@ The public workflow reads public GitHub repository metadata. It does not read pr
 ---
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/windows10-mark.svg" width="64" alt="FLASH Windows 10-inspired mark" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/linux-mark.svg" width="64" alt="FLASH Linux desktop-inspired mark" />
   <p><strong>BUILD WITH PURPOSE. UNDERSTAND THE SYSTEM. MEASURE WHAT MATTERS. VERIFY THE RESULT.</strong></p>
   <sub>†　FLASH / flashhez777　†</sub>
   <p><sub>An evolving overview of my public work, engineering interests and learning path. Project repositories, source history, tests and release notes remain the source of truth for implementation status and supported behavior.</sub></p>
