@@ -159,6 +159,7 @@
     }, { passive: true });
   }
 
+  const scrollContainer = document.getElementById('main') || document.getElementById('codex-content');
   let scrollFrame = 0;
   const updateScrollEffects = () => {
     const doc = document.documentElement;
@@ -184,7 +185,6 @@
   }, { passive: true });
   updateScrollEffects();
 
-  const scrollContainer = document.getElementById('main');
   const revealItems = document.querySelectorAll('.reveal');
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, instance) => {
