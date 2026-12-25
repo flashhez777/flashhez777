@@ -1000,7 +1000,7 @@ The browser console is a local simulation. Its commands navigate portfolio secti
 
 ## Chapter 094 — Responsive and accessible desktop interaction
 
-A desktop-style site still needs to work on a phone, keyboard and assistive technology. The layout adapts to narrow screens, keeps focus states visible and offers a reduced-motion control alongside the operating-system motion preference. The Start menu, navigation, window controls and interactive sections should remain understandable without a mouse or animation.
+A desktop-style site still needs to work on a phone, keyboard and assistive technology. The layout adapts to narrow screens, keeps focus states visible and offers a reduced-motion control alongside the operating-system motion preference. The Applications launcher, navigation, window controls and interactive sections should remain understandable without a mouse or animation.
 
 ## Chapter 095 — Claude as a separate assistant
 
@@ -1090,7 +1090,7 @@ Security is not a final badge or a collection of aggressive toggles. It comes fr
 
 ## Chapter 112 — Interface design is part of the system
 
-An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Windows 10's desktop language: Start, taskbar, window chrome, live tiles, Explorer-like layouts, system panels and restrained motion. The portfolio uses those ideas as a browser-based presentation system. It is a visual homage, not a real Windows session and not an official Microsoft product.
+An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Linux desktop design cues: Arch-inspired minimal structure, Kali's blue/cyan technical palette, Mint's readable layouts, compact top panels, application launchers and restrained motion. The portfolio combines those ideas in an original browser-based presentation system, not a real operating-system session or an official distribution product.
 
 ## Chapter 113 — Small contracts make better architecture
 
