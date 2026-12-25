@@ -146,5 +146,38 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertTrue((ROOT / "assets/windows10-profile-banner.svg").is_file())
 
 
+    def test_live_profile_views_are_shared_between_readme_and_portfolio(self):
+        html = read("index.html")
+        readme = read("README.md")
+        counter = "https://visitor-badge.laobi.icu/badge?page_id=flashhez777.profile-and-portfolio&left_color=%230b1324&right_color=%23367bf5&left_text=PROFILE+VIEWS"
+        self.assertIn(counter, html)
+        self.assertIn(counter, readme)
+        self.assertEqual(html.count(counter), 1)
+        self.assertEqual(readme.count(counter), 1)
+        self.assertIn('class="profile-view-counter"', html)
+        self.assertIn("SHARED PROFILE + PORTFOLIO VIEWS", html)
+
+    def test_homepage_loads_the_modern_visual_layer(self):
+        html = read("index.html")
+        css = read("assets/modern-portfolio.css")
+        self.assertIn('assets/modern-portfolio.css', html)
+        self.assertIn(".modern-glass-surface", css)
+        self.assertIn("backdrop-filter:", css)
+        self.assertIn("prefers-reduced-motion:reduce", css)
+        self.assertIn(".people-grid", css)
+        self.assertIn(".profile-view-counter", css)
+
+    def test_profile_readme_uses_the_new_visual_identity_and_stack_badges(self):
+        readme = read("README.md")
+        banner = "https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/flash-profile-banner.svg"
+        self.assertIn(banner, readme)
+        self.assertIn("SYSTEMS ENGINEERING", readme)
+        self.assertIn("TECH STACK", readme)
+        self.assertIn("img.shields.io/badge/PYTHON", readme)
+        self.assertIn("img.shields.io/badge/LINUX", readme)
+        self.assertIn("img.shields.io/badge/WINDOWS", readme)
+        self.assertNotIn("github-readme-stats.vercel.app", readme)
+        self.assertTrue((ROOT / "assets" / "flash-profile-banner.svg").is_file())
+
 if __name__ == "__main__":
     unittest.main()
