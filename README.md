@@ -15,7 +15,8 @@
 <p align="center">
   <img src="https://visitor-badge.laobi.icu/badge?page_id=flashhez777.profile-and-portfolio&left_color=%230b1324&right_color=%23367bf5&left_text=PROFILE+VIEWS" alt="Shared profile and portfolio page-hit count" />
 </p>
-<p align="center"><sub>SHARED PROFILE + PORTFOLIO VIEWS · SAME COUNTER KEY ON BOTH SURFACES</sub></p>
+<p align="center"><sub>SHARED PROFILE + PORTFOLIO VIEWS · SAME COUNTER KEY · REQUEST-BASED, NOT UNIQUE PEOPLE</sub></p>
+<p align="center"><sub>WINDOWS 10 DESKTOP VISUAL LANGUAGE · KALI BLUE / CYAN · FLUENT-INSPIRED SURFACES</sub></p>
 
 ---
 
