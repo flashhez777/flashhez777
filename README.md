@@ -1,37 +1,54 @@
-<div align="center">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/flash-profile-banner.svg" width="100%" alt="FLASH — Systems Engineering" />
+</p>
 
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/windows10-profile-banner.svg" width="100%" alt="FLASH — Windows 10-inspired developer portfolio desktop" />
+<h1 align="center">FLASH / SYSTEMS ENGINEERING</h1>
+<p align="center"><strong>@flashhez777</strong> · Independent developer</p>
+<p align="center">I build, investigate and refine software across operating systems, devices, networks and AI workflows — with a focus on understanding the subsystem that owns the behavior.</p>
 
-  <h1>FLASH — DEVELOPER PORTFOLIO</h1>
-  <p><strong>@flashhez777</strong></p>
-  <p><sub>WINDOWS SYSTEMS · LINUX ENGINEERING · ANDROID TOOLING · PERFORMANCE · AI / VISUAL COMPUTING</sub></p>
+<p align="center">
+  <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/PORTFOLIO-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/badge/BADGEMAXXER-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="BadgeMaxxer Discord" /></a>
+</p>
 
-  <p><em>I build and investigate software systems across desktop, mobile, hardware and network boundaries — then verify what actually changed.</em></p>
-
-  <p>
-    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/OPEN%20WINDOWS%2010%20PORTFOLIO-0078D7?style=for-the-badge&logo=windows&logoColor=white" alt="Open the Windows 10-inspired portfolio" /></a>
-    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-15263B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" /></a>
-    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=BADGEMAXXER&color=0078D7" alt="BadgeMaxxer Discord community" /></a>
-  </p>
-
-  <p>
-    <a href="#what-i-code">WHAT I BUILD</a>　·　
-    <a href="#selected-projects">PROJECTS</a>　·　
-    <a href="#research-and-learning">RESEARCH</a>　·　
-    <a href="#engineering-method">METHOD</a>　·　
-    <a href="#ai-collaboration">AI COLLABORATION</a>　·　
-    <a href="#community">COMMUNITY</a>　·　
-    <a href="#github-activity">GITHUB ACTIVITY</a>　·　
-    <a href="#the-120-chapter-book">THE 120-CHAPTER BOOK</a>　·　
-    <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX</a>
-  </p>
-
-  <sub>WINDOWS 10 DESKTOP LANGUAGE / FLUENT-INSPIRED BLUE / SEGoe UI / MOTION WITH REDUCED-MOTION SUPPORT</sub>
-
-</div>
+<p align="center">
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=flashhez777.profile-and-portfolio&left_color=%230b1324&right_color=%23367bf5&left_text=PROFILE+VIEWS" alt="Shared profile and portfolio page-hit count" />
+</p>
+<p align="center"><sub>SHARED PROFILE + PORTFOLIO VIEWS · SAME COUNTER KEY ON BOTH SURFACES</sub></p>
 
 ---
 
+## / TECH STACK
+
+<p align="center">
+  <img src="https://img.shields.io/badge/WINDOWS-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/LINUX-FCC624?style=for-the-badge&logo=linux&logoColor=111827" alt="Linux" />
+  <img src="https://img.shields.io/badge/ANDROID-3DDC84?style=for-the-badge&logo=android&logoColor=111827" alt="Android" />
+  <img src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/BASH-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Bash" />
+  <img src="https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="C sharp and .NET" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+</p>
+
+<p align="center"><sub>WINDOWS SYSTEMS · LINUX ENGINEERING · ANDROID TOOLING · AUTOMATION · PERFORMANCE · AI / VISUAL COMPUTING</sub></p>
+
+<p align="center">
+  <a href="#what-i-code">WHAT I BUILD</a>　·　
+  <a href="#selected-projects">PROJECTS</a>　·　
+  <a href="#research-and-learning">RESEARCH</a>　·　
+  <a href="#engineering-method">METHOD</a>　·　
+  <a href="#ai-collaboration">AI</a>　·　
+  <a href="#community">COMMUNITY</a>　·　
+  <a href="#github-activity">ACTIVITY</a>　·　
+  <a href="#the-120-chapter-book">THE 120-CHAPTER BOOK</a>　·　
+  <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX ↗</a>
+</p>
+
+---
 ## / THE DEVELOPER
 
 I am a project-driven developer focused on the parts of computing that are easy to overlook: operating-system behavior, runtimes, system services, APIs, device interfaces, performance policy and the hardware underneath an application. I like understanding how the layers connect, why a particular feature behaves the way it does, and which component is actually responsible when something fails.
@@ -218,49 +235,50 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
 <a id="community"></a>
 ## / COMMUNITY
 
-The BadgeMaxxer community is part of the wider development environment. The profile pictures below are exported copies of the members’ public GitHub avatars and are stored in this repository, so the portfolio uses local image assets instead of external page screenshots.
-
 <div align="center">
-  <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=JOIN%20BADGEMAXXER&color=0078D7" alt="Join the official BadgeMaxxer Discord community" /></a>
+  <p><strong>BADGEMAXXER / COMMUNITY CONTRIBUTORS</strong></p>
+  <p>Four profiles from the shared development circle. Each avatar is a locally exported GitHub profile image and links to its canonical account.</p>
+  <a href="https://github.com/ItzMeShadow999/BadgeMaxxer"><img src="https://img.shields.io/badge/BADGEMAXXER-SOURCE-367BF5?style=for-the-badge&logo=github&logoColor=white" alt="BadgeMaxxer source" /></a>
+  <a href="https://github.com/ItzMeShadow999/BadgeMaxxer/graphs/contributors"><img src="https://img.shields.io/badge/CONTRIBUTORS-GRAPH-20C5EF?style=for-the-badge&logo=github&logoColor=111827" alt="BadgeMaxxer contributor graph" /></a>
+  <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/badge/DISCORD-BADGEMAXXER-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Official BadgeMaxxer Discord" /></a>
 </div>
-
-<p align="center">
-  <a href="https://github.com/ItzMeShadow999/BadgeMaxxer">BADGEMAXXER SOURCE REPOSITORY ↗</a> ·
-  <a href="https://github.com/ItzMeShadow999/BadgeMaxxer/graphs/contributors">CONTRIBUTOR GRAPH ↗</a>
-</p>
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://github.com/wingednasa"><img src="assets/community/wingednasa.png" width="112" height="112" alt="wept's GitHub profile picture" /></a><br />
+      <a href="https://github.com/wingednasa"><img src="assets/community/wingednasa.png" width="104" height="104" alt="wept GitHub profile picture" /></a><br />
       <strong>wept</strong><br />
-      <sub>@wingednasa · BadgeMaxxer contributor · 8 commits</sub><br />
-      <sub><a href="https://github.com/wingednasa">GITHUB PROFILE ↗</a></sub>
+      <sub>@wingednasa</sub><br />
+      <img src="https://img.shields.io/badge/CONTRIBUTOR-8_COMMITS-20C5EF?style=flat-square" alt="8 BadgeMaxxer commits" />
+      <br /><a href="https://github.com/wingednasa">GITHUB PROFILE ↗</a>
     </td>
     <td align="center" width="50%">
-      <a href="https://github.com/ItzMeShadow999"><img src="assets/community/ItzMeShadow999.png" width="112" height="112" alt="literally.shadow's GitHub profile picture" /></a><br />
+      <a href="https://github.com/ItzMeShadow999"><img src="assets/community/ItzMeShadow999.png" width="104" height="104" alt="literally.shadow GitHub profile picture" /></a><br />
       <strong>literally.shadow</strong><br />
-      <sub>@ItzMeShadow999 · BadgeMaxxer contributor · 141 commits</sub><br />
-      <sub><a href="https://github.com/ItzMeShadow999">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a></sub>
+      <sub>@ItzMeShadow999</sub><br />
+      <img src="https://img.shields.io/badge/CONTRIBUTOR-141_COMMITS-367BF5?style=flat-square" alt="141 BadgeMaxxer commits" />
+      <br /><a href="https://github.com/ItzMeShadow999">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <a href="https://github.com/Rockykln"><img src="assets/community/Rockykln.png" width="112" height="112" alt="rockykln's GitHub profile picture" /></a><br />
+      <a href="https://github.com/Rockykln"><img src="assets/community/Rockykln.png" width="104" height="104" alt="rockykln GitHub profile picture" /></a><br />
       <strong>rockykln</strong><br />
-      <sub>@Rockykln · BadgeMaxxer contributor · 115 commits</sub><br />
-      <sub><a href="https://github.com/Rockykln">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/722068753617125466">Discord</a></sub>
+      <sub>@Rockykln</sub><br />
+      <img src="https://img.shields.io/badge/CONTRIBUTOR-115_COMMITS-367BF5?style=flat-square" alt="115 BadgeMaxxer commits" />
+      <br /><a href="https://github.com/Rockykln">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/722068753617125466">Discord</a>
     </td>
     <td align="center" width="50%">
-      <a href="https://github.com/flashhez777"><img src="assets/community/flashhez777.png" width="112" height="112" alt="flash's GitHub profile picture" /></a><br />
+      <a href="https://github.com/flashhez777"><img src="assets/community/flashhez777.png" width="104" height="104" alt="flash GitHub profile picture" /></a><br />
       <strong>flash</strong><br />
-      <sub>@flashhez777 · Portfolio owner</sub><br />
-      <sub><a href="https://github.com/flashhez777">GITHUB PROFILE ↗</a></sub>
+      <sub>@flashhez777 · Profile owner</sub><br />
+      <img src="https://img.shields.io/badge/PROFILE-OWNER-8B7BFF?style=flat-square" alt="Profile owner" />
+      <br /><a href="https://github.com/flashhez777">GITHUB PROFILE ↗</a>
     </td>
   </tr>
 </table>
 
-The local PNG files are copies of the public GitHub profile avatars. The linked profiles remain the canonical source for account details and current activity.
+<p align="center"><sub>Commit totals are a snapshot from the public contributor graph and may change. The local PNGs preserve the four profile pictures; GitHub remains the source of truth for accounts and current activity.</sub></p>
 
 ## / LIVE PUBLIC REPOSITORY INDEX
 
