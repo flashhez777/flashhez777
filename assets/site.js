@@ -26,11 +26,11 @@
   if (terminalForm && terminalInput && terminalOutput) {
     const commands = {
       help: 'Available: help, whoami, uname, date, about, projects, research, codex, activity, quotes, clear. These commands only navigate this portfolio.',
-      whoami: 'flash / independent developer / root is a visual prompt only',
-      uname: 'Kali-inspired desktop mockup · browser environment · no operating-system access',
-      pwd: '/home/flash',
-      ls: 'Desktop  Documents  Downloads  payloads  projects  wordlists',
-      neofetch: 'OS: Kali-inspired browser desktop\\nKernel: simulated / browser runtime\\nShell: safe portfolio console\\nFont: Hack 12px\\nUser: flash',
+      whoami: 'flash / independent developer / simulated console only',
+      uname: 'Windows 10-inspired portfolio shell · browser environment · no operating-system access',
+      pwd: 'C:\\Users\\flash',
+      ls: 'Desktop  Documents  Downloads  Projects  Tools  Research',
+      neofetch: 'OS: Windows 10-inspired portfolio\\nRuntime: browser sandbox\\nShell: safe PowerShell-style console\\nDesktop: FLASH / Windows UI\\nUser: flash',
       date: () => new Date().toString(),
       about: () => { window.location.hash = 'about'; return 'Opening /about'; },
       projects: () => { window.location.hash = 'work'; return 'Opening /work'; },
