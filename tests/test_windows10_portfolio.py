@@ -98,7 +98,7 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertEqual(readme.count("<!-- FLASH_PROFILE_AUTO_END -->"), 1)
         self.assertIn("XI — Platform engineering in practice", readme)
         self.assertIn("XII — Products, community and long-term direction", readme)
-        self.assertIn("/main/assets/windows10-profile-banner.svg", readme)
+        self.assertIn("/main/assets/flash-profile-banner.svg", readme)
 
     def test_codex_has_twelve_volumes_and_120_chapters(self):
         codex = read("dossier/index.html")
