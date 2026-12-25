@@ -132,8 +132,5 @@ body.kali-windows-desktop :focus-visible{outline-color:#65dfff;box-shadow:0 0 0 
 }
 
 
-/* Keep full-page GitHub captures static inside their preview frames. */
-body.kali-windows-desktop .portfolio-window .person-card img.person-profile-shot{filter:none}
-body.kali-windows-desktop .portfolio-window .person-card:hover img.person-profile-shot{
-  filter:none;transform:none;box-shadow:none
-}
+/* Locally cached GitHub avatars keep their original profile colors in this theme. */
+body.kali-windows-desktop .portfolio-window .person-card img.person-avatar{filter:none}
