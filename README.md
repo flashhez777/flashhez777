@@ -232,13 +232,13 @@ The BadgeMaxxer community is part of the wider development environment. The card
       <sub><a href="https://github.com/wingednasa">GITHUB PROFILE ↗</a></sub>
     </td>
     <td valign="middle">
-      **Community members**
+      <strong>Community members</strong>
       <br /><br />
-      **literally.shadow** — [GitHub](https://github.com/ItzMeShadow999) · [Discord](https://discord.com/users/1065604516399026176)
+      <strong>literally.shadow</strong> — <a href="https://github.com/ItzMeShadow999">GitHub</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a>
       <br />
-      **rockykln** — [GitHub](https://github.com/Rockykln) · [Discord](https://discord.com/users/722068753617125466)
+      <strong>rockykln</strong> — <a href="https://github.com/Rockykln">GitHub</a> · <a href="https://discord.com/users/722068753617125466">Discord</a>
       <br />
-      **flash** — [GitHub](https://github.com/flashhez777) · Profile owner
+      <strong>flash</strong> — <a href="https://github.com/flashhez777">GitHub</a> · Profile owner
     </td>
   </tr>
 </table>
