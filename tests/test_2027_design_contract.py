@@ -136,6 +136,11 @@ class ModernDesignContractTests(unittest.TestCase):
     def test_linux_visual_system_uses_arch_kali_mint_palette_and_system_typography(self) -> None:
         self.assertIn("ARCH LINUX × KALI LINUX × MINT / SYSTEMS PORTFOLIO", self.home)
         self.assertIn("ARCH × KALI × MINT / 2026", self.home)
+        linux_css = (ROOT / "assets" / "linux-desktop.css").read_text(encoding="utf-8")
+        self.assertIn("--linux-arch:#1797d2", linux_css)
+        self.assertIn("--linux-kali:#45c8e8", linux_css)
+        self.assertIn("--linux-mint:#9bcf55", linux_css)
+        self.assertIn(".linux-dock", linux_css)
         self.assertIn('font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif', self.windows_css)
         self.assertIn(".portfolio-window", self.windows_css)
         self.assertIn(".desktop-shortcuts", self.windows_css)
