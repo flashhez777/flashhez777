@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/feature/windows10-profile-20261224/assets/windows10-profile-banner.svg" width="100%" alt="FLASH — Windows 10-inspired developer portfolio desktop" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/windows10-profile-banner.svg" width="100%" alt="FLASH — Windows 10-inspired developer portfolio desktop" />
 
   <h1>FLASH — DEVELOPER PORTFOLIO</h1>
   <p><strong>@flashhez777</strong></p>
@@ -331,11 +331,12 @@ The portfolio website now contains a first-party activity dashboard for the publ
 **Visual system:** the dashboard uses the same pitch-black, black, charcoal, graphite, silver and soft-white palette as the rest of the FLASH portfolio and interactive Codex. Counters, activity traces, data bars and the event feed animate in monochrome; reduced-motion preferences are respected.
 
 <a id="the-100-chapter-book"></a>
+<a id="the-120-chapter-book"></a>
 ## / THE FLASH BOOK — A 120-CHAPTER DEVELOPER PORTRAIT
 
 **A long-form record of the systems I build, the technologies I investigate, the methods I value, and the ideas I am still working toward.**
 
-This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion [interactive Codex](https://flashhez777.github.io/flashhez777/dossier/) presents the same hundred-chapter structure in a motion-enabled reading experience.
+This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion [interactive Codex](https://flashhez777.github.io/flashhez777/dossier/) presents the same 120-chapter structure in a Windows 10-inspired desktop reading experience.
 
 **A note about scope:** this is a public-facing portrait of a developing body of work, not a claim that every subject is mastered or every idea has shipped. The projects linked here, their source histories, releases, tests, and current documentation remain authoritative. Where a subject is research, a prototype direction, an upstream reference, or a future architecture, the text says so. The aim is breadth with technical honesty—not a list of inflated credentials.
 
@@ -352,7 +353,9 @@ This edition brings the complete book directly into the profile README. It is in
 | VII — Graphics, media and games | 061–070 | Reconstruction, DLSS, FSR, XeSS, Streamline, PhysX and presentation |
 | VIII — Engineering and release discipline | 071–080 | Debugging, architecture, tests, builds, installers, rollback and CI |
 | IX — Research and learning | 081–090 | Documentation, source analysis, experiments, evidence and knowledge |
-| X — Creative direction and what comes next | 091–100 | Angelcore identity, motion, AI collaboration and future directions |
+| X — Creative direction and what comes next | 091–100 | Windows 10 desktop language, motion, AI collaboration and future directions |
+| XI — Platform engineering in practice | 101–110 | Windows, Linux, Android, drivers, CPU/GPU, networking, automation and recovery |
+| XII — Products, community and long-term direction | 111–120 | Security, interface design, architecture, community, documentation and ownership |
 
 ### How to read the status language
 
