@@ -85,14 +85,19 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", self.windows_css)
         self.assertIn("pointermove", (ROOT / "assets" / "windows10-ui.js").read_text(encoding="utf-8"))
 
-    def test_every_community_profile_has_its_own_github_avatar(self) -> None:
+    def test_every_community_profile_uses_a_github_page_screenshot(self) -> None:
         start = self.home.index('id="community"')
         end = self.home.index("</section>", start)
         community = self.home[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
-            self.assertIn(f"https://github.com/{username}.png?size=256", community)
-        self.assertEqual(community.count("<img "), 4)
-        self.assertNotIn("Only wept's card uses a profile image", community)
+            screenshot = (
+                "https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/"
+                f"https://github.com/{username}"
+            )
+            self.assertIn(screenshot, community)
+            self.assertIn(f'href="https://github.com/{username}"', community)
+        self.assertEqual(community.count('class="person-profile-shot"'), 4)
+        self.assertNotIn("github.com/wingednasa.png?size=256", community)
 
     def test_terminal_is_a_safe_local_simulation(self) -> None:
         self.assertIn('id="portfolio-terminal-form"', self.home)
