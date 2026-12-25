@@ -130,3 +130,10 @@ body.kali-windows-desktop :focus-visible{outline-color:#65dfff;box-shadow:0 0 0 
   body.kali-windows-desktop *:before,
   body.kali-windows-desktop *:after{scroll-behavior:auto!important}
 }
+
+
+/* Keep full-page GitHub captures static inside their preview frames. */
+body.kali-windows-desktop .portfolio-window .person-card img.person-profile-shot{filter:none}
+body.kali-windows-desktop .portfolio-window .person-card:hover img.person-profile-shot{
+  filter:none;transform:none;box-shadow:none
+}
