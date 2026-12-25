@@ -346,7 +346,7 @@ This edition brings the complete book directly into the profile README. It is in
 |---|---:|---|
 | I — The developer and the method | 001–010 | Identity, curiosity, principles, ownership and ambition |
 | II — Languages and tools | 011–020 | Python, Bash, JavaScript, C# and automation |
-| III — Kali Linux and system engineering | 021–030 | Linux architecture, filesystems, systemd, packages, processes and recovery |
+| III — Linux systems and system engineering | 021–030 | Linux architecture, filesystems, systemd, packages, processes and recovery |
 | IV — Hardware and performance | 031–040 | Processor policy, CPPC/PEP, memory, integrated graphics and measurement |
 | V — AI and visual computing | 041–050 | ComfyUI, latent tensors, models, OpenVINO and inference |
 | VI — Networking and connected systems | 051–060 | DNS, DHCP, APIs, WebSockets, observability and cloud-gaming concepts |
@@ -924,27 +924,27 @@ Knowledge also needs maintenance. A driver or API can change, a model can be sup
 
 # VOLUME X — CREATIVE DIRECTION AND WHAT COMES NEXT
 
-## Chapter 091 — Kali Linux workstation language
+## Chapter 091 — The Windows 10 desktop language
 
-The portfolio's visual system now references a Kali Linux workstation: a deep midnight desktop, restrained slate-blue panel chrome, dark terminal surfaces, muted grey output and cool steel-blue highlights. The terminal uses Hack at 12 pixels with soft grey text. The goal is the controlled, lived-in atmosphere of a developer workstation rather than a generic neon-green hacker theme.
+The portfolio now uses a Windows 10-inspired desktop as its visual framework: a blue desktop wallpaper, taskbar, Start menu, window chrome, quick settings and pinned sections. This layout gives a long technical portfolio a familiar desktop metaphor while keeping the content accessible inside a browser window.
 
-This is a visual homage. The website is not a Kali desktop, does not execute shell commands, and does not imply affiliation with Offensive Security. The simulated terminal exposes a deliberately small list of safe, local navigation commands.
+This is an independent browser experience, not a native Windows desktop, an operating-system replacement or an official Microsoft product. The site's controls affect only the website and do not change settings on the visitor's computer.
 
-## Chapter 092 — Mr. Robot and fsociety references
+## Chapter 092 — Fluent-inspired surfaces and blue accents
 
-The Mr. Robot influence comes through the terminal-first composition, quiet blue desktop chrome, folder labels, a command prompt, restrained scanlines, subdued typography and short quote fragments attributed to their episode context. References include Elliot's opening “Hello, friend.” and the show's recurring questions about control and reality.
+The visual system uses a Windows blue accent, translucent dark surfaces, square panel geometry, Start-style tiles, restrained gradients and Segoe UI-style typography. The goal is a coherent desktop language rather than a collection of unrelated cards. Window borders, taskbar highlights and focus states should help visitors understand what is interactive.
 
-The portfolio is an independent fan-inspired design. It does not use show logos or character likenesses as proof of affiliation, and it is not an official Mr. Robot, USA Network, NBCUniversal, Kali Linux or Offensive Security property.
+Third-party names and marks remain the property of their respective owners. The portfolio is independently designed and does not claim Microsoft endorsement, affiliation or ownership of Windows assets.
 
 ## Chapter 093 — Animated interface and terminal simulation
 
-Motion is used for desktop boot-in, terminal text reveal, scanline drift, soft background movement, quote transitions, card hover depth and section reveals. The ambient particle layer remains capped at 30 FPS and suspends when the page is hidden or the relevant visual region is out of view. Reduced-motion preferences disable continuous animation and quote rotation.
+Motion is used for the desktop boot-in, window entrance, wallpaper lighting, hover feedback, section reveals, quote transitions and taskbar interactions. The experience should remain responsive rather than animating every element continuously. Reduced-motion preferences disable or sharply limit transitions and animation.
 
-The browser terminal is a fixed local simulation. Its commands navigate portfolio sections or show static environment information. It does not spawn a shell, execute arbitrary input, run scans, access files, or invoke system tools. Animation is presentation, not a back door to the visitor's device.
+The browser console is a local simulation. Its commands navigate portfolio sections or show static environment information. It does not spawn a shell, execute arbitrary input, run scans, access files or invoke operating-system tools. Animation is presentation, not a route into the visitor's device.
 
-## Chapter 094 — Kali Linux workstation workflow
+## Chapter 094 — Responsive and accessible desktop interaction
 
-The Kali workstation workflow centers on the terminal, Bash, Python, Git, APT, SSH, networking, service inspection, logs and hardware-aware development. The exact distribution release, kernel, desktop environment and installed tool versions should be documented when a workflow is tested. Kali's security-tool catalogue is useful, but a workstation still benefits from ordinary package hygiene, backups, access control and clear system maintenance.
+A desktop-style site still needs to work on a phone, keyboard and assistive technology. The layout adapts to narrow screens, keeps focus states visible and offers a reduced-motion control alongside the operating-system motion preference. The Start menu, navigation, window controls and interactive sections should remain understandable without a mouse or animation.
 
 ## Chapter 095 — Claude as a separate assistant
 
