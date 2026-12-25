@@ -68,14 +68,14 @@ class ModernDesignContractTests(unittest.TestCase):
     def test_entire_site_uses_windows_blue_and_dark_desktop_surfaces(self) -> None:
         for name, source in (("home", self.home), ("Codex", self.codex)):
             self.assertIn('<meta name="color-scheme" content="dark">', source, name)
-            self.assertIn('<meta name="theme-color" content="#0078d7">', source, name)
+            self.assertIn('<meta name="theme-color" content="#367bf5">', source, name)
             self.assertIn("windows10-desktop", source, name)
             self.assertNotIn("mr-robot-kali-theme", source, name)
         self.assertIn("color-scheme:dark;", self.css)
         self.assertIn("--win-blue:#0078d7", self.windows_css)
         manifest = (ROOT / "site.webmanifest").read_text(encoding="utf-8")
         self.assertIn('"background_color": "#061326"', manifest)
-        self.assertIn('"theme_color": "#0078d7"', manifest)
+        self.assertIn('"theme_color": "#367bf5"', manifest)
 
     def test_motion_system_includes_desktop_boot_window_and_accessibility_states(self) -> None:
         for animation in ("win-mark-breathe", "win-boot-load", "win-window-open", "win-panel-open"):
@@ -89,7 +89,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn('id="portfolio-terminal-form"', self.home)
         self.assertIn("Object.prototype.hasOwnProperty.call(commands, command)", self.js)
         self.assertIn("LOCAL COMMANDS ONLY", self.home)
-        self.assertIn("simulated PowerShell", self.home)
+        self.assertIn("Kali-style browser terminal", self.home)
         self.assertNotIn("eval(", self.js)
         self.assertNotIn("new Function", self.js)
 
@@ -121,8 +121,8 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("https://github.com/flashhez777/BadgeMaxxer", self.home)
 
     def test_windows_visual_system_uses_blue_desktop_and_segoe_typography(self) -> None:
-        self.assertIn("WINDOWS / SYSTEMS PORTFOLIO", self.home)
-        self.assertIn("WINDOWS DESKTOP / 2026", self.home)
+        self.assertIn("KALI LINUX × WINDOWS 10 / SYSTEMS PORTFOLIO", self.home)
+        self.assertIn("KALI × WINDOWS 10 / 2026", self.home)
         self.assertIn('font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif', self.windows_css)
         self.assertIn(".portfolio-window", self.windows_css)
         self.assertIn(".desktop-shortcuts", self.windows_css)
