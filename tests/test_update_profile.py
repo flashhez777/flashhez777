@@ -93,6 +93,8 @@ class ProfileUpdateTests(unittest.TestCase):
         self.assertIn("2026-12-20 00:00 UTC", rendered)
 
 
+
+
     def test_generated_repository_links_render_as_badge_tabs(self):
         repos = [{
             "full_name": "flashhez777/sample", "name": "sample", "url": "https://github.com/flashhez777/sample",
