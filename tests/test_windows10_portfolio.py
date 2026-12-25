@@ -34,22 +34,23 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertNotIn('root@kali', html.lower())
         self.assertNotIn('fsociety', html.lower())
 
-    def test_homepage_community_uses_github_profile_page_screenshots(self):
+    def test_homepage_community_uses_exported_github_avatar_images(self):
         html = read("index.html")
         start = html.index('id="community"')
         end = html.index("</section>", start)
         community = html[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
-            screenshot = (
-                "https://pageshot.site/v1/screenshot?url=https%3A%2F%2Fgithub.com%2F"
-                f"{username}&amp;full_page=true&amp;dark_mode=true&amp;width=1440&amp;delay=2000&amp;format=png"
-            )
-            self.assertIn(screenshot, community)
+            asset = f"assets/community/{username}.png"
+            self.assertIn(f'src="{asset}"', community)
             self.assertIn(f'href="https://github.com/{username}"', community)
-        self.assertEqual(community.count('class="person-profile-shot"'), 4)
-        self.assertEqual(community.count('class="person-profile-shot-frame"'), 4)
-        self.assertNotIn("https://github.com/wingednasa.png?size=256", community)
-        self.assertIn("full-page screenshots of the public GitHub profiles", community)
+            image_path = ROOT / asset
+            self.assertTrue(image_path.is_file(), f"Missing exported avatar: {asset}")
+            self.assertGreater(image_path.stat().st_size, 1024, f"Avatar is unexpectedly small: {asset}")
+        self.assertEqual(community.count('class="person-avatar"'), 4)
+        self.assertNotIn("pageshot.site/v1/screenshot", community)
+        self.assertNotIn("person-profile-shot", community)
+        self.assertIn("locally stored copies", community)
+        self.assertIn('</div>\n      <div class="badgemaxxer-discord-card">', community)
 
     def test_badgemaxxer_contributors_and_official_discord_are_linked(self):
         html = read("index.html")
@@ -74,22 +75,19 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertIn("The official server for BadgeMaxxer", community)
         self.assertNotIn("discord.gg/DTEBqvv9fb", community)
 
-    def test_profile_readme_uses_github_profile_page_screenshots(self):
+    def test_profile_readme_uses_the_same_exported_github_avatar_images(self):
         readme = read("README.md")
         start = readme.index("## / COMMUNITY")
         end = readme.index("## / LIVE PUBLIC REPOSITORY INDEX", start)
         community = readme[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
-            screenshot = (
-                "https://pageshot.site/v1/screenshot?url=https%3A%2F%2Fgithub.com%2F"
-                f"{username}&amp;full_page=true&amp;dark_mode=true&amp;width=1440&amp;delay=2000&amp;format=png"
-            )
-            self.assertIn(screenshot, community)
-        self.assertEqual(community.count("https://pageshot.site/v1/screenshot?"), 4)
-        self.assertIn("full_page=true", community)
-        self.assertIn("dark_mode=true", community)
-        self.assertIn("PageShot", community)
-        self.assertNotIn("github.com/wingednasa.png?size=160", community)
+            asset = f"assets/community/{username}.png"
+            self.assertIn(f'src="{asset}"', community)
+            self.assertIn(f'href="https://github.com/{username}"', community)
+        self.assertEqual(community.count('src="assets/community/'), 4)
+        self.assertIn("https://discord.gg/badgemaxxer", community)
+        self.assertIn("CONTRIBUTOR GRAPH", community)
+        self.assertNotIn("pageshot.site/v1/screenshot", community)
 
     def test_readme_has_120_chapters_and_preserves_generated_region(self):
         readme = read("README.md")
