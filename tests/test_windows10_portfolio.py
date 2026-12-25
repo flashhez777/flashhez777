@@ -61,7 +61,7 @@ class Windows10PortfolioTests(unittest.TestCase):
                 f"https://github.com/{username}"
             )
             self.assertIn(screenshot, community)
-        self.assertEqual(community.count('class="profile-page-screenshot"'), 4)
+        self.assertEqual(community.count("https://image.thum.io/get/"), 4)
         self.assertIn("Thum.io", community)
         self.assertNotIn("github.com/wingednasa.png?size=160", community)
 
