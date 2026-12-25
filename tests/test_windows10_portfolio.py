@@ -203,6 +203,8 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertIn("shields.io/badge/01", readme)
         self.assertIn("PROJECT TABS", readme)
         self.assertIn("REFERENCE TABS", readme)
+        self.assertIn("FILE TABS", readme)
+        self.assertNotIn("- **Homepage:** [index.html](index.html)", readme)
         self.assertIn("shields.io/badge/OPEN", readme)
         self.assertIn("profile-navigation-tabs", readme)
 
