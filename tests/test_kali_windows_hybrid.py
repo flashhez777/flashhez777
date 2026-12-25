@@ -51,6 +51,20 @@ class LinuxDesktopPortfolioTests(unittest.TestCase):
     def test_pages_deployment_copies_the_complete_assets_directory(self) -> None:
         self.assertIn("cp -R assets/. _site/assets/", self.deploy)
 
+    def test_oled_mode_is_persistent_and_uses_true_black_surfaces(self) -> None:
+        self.assertIn('data-ui-toggle="oled"', self.home)
+        self.assertIn("flash-oled-mode", self.home)
+        self.assertIn('localStorage.setItem("flash-oled-mode"', self.ui)
+        self.assertIn('kind==="oled"', self.ui)
+        self.assertIn("html.oled-dark,html.oled-dark body{background:#000", self.theme)
+        self.assertIn('themeMeta?.setAttribute("content",enabled?"#000000":"#1797d2")', self.ui)
+
+    def test_platform_icons_match_their_operating_systems(self) -> None:
+        self.assertIn('src="assets/windows10-mark.svg"', self.home)
+        self.assertIn('src="assets/linux-mark.svg"', self.home)
+        self.assertIn("win-boot-logo-image", self.home)
+        self.assertNotIn('<div class="win-boot-logo" aria-hidden="true">', self.home)
+
     def test_installed_theme_color_matches_the_linux_workspace(self) -> None:
         self.assertEqual(self.manifest.get("theme_color"), "#1797d2")
         self.assertEqual(self.manifest.get("background_color"), "#09111a")

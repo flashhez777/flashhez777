@@ -235,3 +235,25 @@ body.linux-desktop.linux-high-contrast .portfolio-window p{color:#d1dfe6}
 }
 @media(max-width:520px){body.linux-desktop .brand{border-right:0}body.linux-desktop .brand img{width:20px;height:20px}body.linux-desktop .brand strong{letter-spacing:.1em}body.linux-desktop .taskbar-tray .tray-clock{display:none}body.linux-desktop .primary-nav.is-open{grid-template-columns:repeat(2,minmax(0,1fr))}body.linux-desktop .win-start-menu{grid-template-columns:38px 1fr;min-height:0}body.linux-desktop .start-tiles{display:none}body.linux-desktop .start-menu-list{grid-template-columns:1fr}body.linux-desktop .portfolio-window .mr-panel-left>span:not(.mr-panel-active),body.linux-desktop .portfolio-window .mr-panel-session{display:none}}
 @media(prefers-reduced-motion:reduce){body.linux-desktop *,body.linux-desktop *:before,body.linux-desktop *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* OLED-black refinement and platform-accurate iconography. */
+:root{--oled-black:#000;--oled-panel:#080b10;--oled-panel-raised:#0d1219;--oled-line:rgba(160,190,215,.13);--oled-text:#eef5fa}
+.win-boot-logo-image{display:block;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(69,200,232,.28))}
+.platform-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 28px}
+.platform-chip{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;align-items:center;gap:2px 9px;min-width:0;padding:13px 14px;border:1px solid var(--linux-line);border-radius:13px;background:linear-gradient(145deg,rgba(18,34,48,.9),rgba(8,15,23,.9))}
+.platform-chip img,.platform-android{grid-row:1/3;width:24px;height:24px;object-fit:contain}
+.platform-chip strong{font-size:12px;letter-spacing:.025em}
+.platform-chip small{font-size:10px;color:var(--muted)}
+.platform-android{display:grid;place-items:center;border-radius:7px;background:#9bcf55;color:#07110a;font-weight:900}
+html.oled-dark,html.oled-dark body{background:#000!important;color:#edf4fa;color-scheme:dark}
+html.oled-dark body{--linux-bg:#000;--linux-surface:#050505;--linux-surface2:#090909;--panel:#050505;--panel-2:#080808;--panel-3:#101010;--void:#000;--ink:#edf4fa;--line:rgba(150,185,210,.16)}
+html.oled-dark .linux-wallpaper{background:#000!important;opacity:.5}
+html.oled-dark .portfolio-window,html.oled-dark .site-header,html.oled-dark .win-start-menu,html.oled-dark .win-action-center,html.oled-dark .linux-dock,html.oled-dark .mr-window,html.oled-dark .mr-quote-console,html.oled-dark .project-card,html.oled-dark .craft-item,html.oled-dark .research-card,html.oled-dark .modern-glass-surface{background:#050505!important;border-color:rgba(140,180,210,.17)!important;box-shadow:0 12px 50px rgba(0,0,0,.72)}
+html.oled-dark .hero,html.oled-dark .section-wrap,html.oled-dark .mr-desktop-wallpaper{background-color:#000!important}
+html.oled-dark .start-tile,html.oled-dark .action-toggle,html.oled-dark .platform-chip,html.oled-dark .resource-tab{background:#080808!important;border-color:#1b252e!important}
+html.oled-dark .button-light{background:#eaf7ff;color:#05090d}
+html.oled-dark .linux-dock{backdrop-filter:blur(24px) saturate(130%)}
+html.oled-dark .linux-wallpaper-mark{opacity:.13}
+html.oled-dark .section-index,html.oled-dark .section-heading,html.oled-dark .intro-main p{color:#d5e0e8}
+@media(max-width:680px){.platform-strip{grid-template-columns:1fr}.platform-chip{grid-template-columns:28px 1fr}}
+@media(prefers-reduced-motion:reduce){.platform-chip,.win-boot-logo-image{animation:none!important;transition:none!important}}

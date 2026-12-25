@@ -80,6 +80,14 @@ I prefer practical artifacts: scripts that can be rerun, utilities that explain 
 
 I also care about the presentation layer. Arch Linux provides a useful reference for minimal structure and keyboard-oriented workflow; Kali Linux contributes the blue/cyan technical identity; Linux Mint informs the readable layout and restrained green accent. The portfolio combines those cues in an original browser-based Linux workspace. It does not pretend to be an actual Linux installation or an official distribution product.
 
+### Current engineering focus
+
+My current work is deliberately cross-platform. On **Windows**, I build and investigate system configuration utilities, power-plan behavior, processor scheduling and topology, .NET Framework tooling, installer reliability, and desktop integration. On **Linux**, I work on Kali/Debian-oriented desktop setup, shell automation, package and service workflows, diagnostics, and repeatable installers. My **Android** work focuses on device setup, maintenance and configuration workflows.
+
+I also develop Python automation and ComfyUI/PyTorch custom-node workflows for AI image and video pipelines; work with JavaScript/TypeScript, HTML, CSS and SVG for web interfaces; and use C#, C/C++, Bash and PowerShell where the platform and problem call for them. Additional interests include Intel integrated graphics behavior, networking and API observability, GitHub Actions/CI, packaging, Witcher 3 modding APIs, and Czech localization.
+
+These are active engineering areas, not a claim that every language or subsystem is equally mastered. I distinguish released tools from prototypes, source research, forks, compatibility work and ongoing study. For system-level changes, I prioritize preflight checks, explicit permissions, rollback paths, meaningful logs and verification on the target operating system or hardware.
+
 <a id="selected-projects"></a>
 ## / SELECTED PROJECTS
 
