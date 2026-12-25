@@ -34,25 +34,36 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertNotIn('root@kali', html.lower())
         self.assertNotIn('fsociety', html.lower())
 
-    def test_homepage_community_has_avatars_for_every_profile(self):
+    def test_homepage_community_uses_github_profile_page_screenshots(self):
         html = read("index.html")
         start = html.index('id="community"')
         end = html.index("</section>", start)
         community = html[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
-            self.assertIn(f"https://github.com/{username}.png?size=256", community)
-        self.assertEqual(community.count("<img "), 4)
-        self.assertNotIn("Only wept's card uses a profile image", community)
+            screenshot = (
+                "https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/"
+                f"https://github.com/{username}"
+            )
+            self.assertIn(screenshot, community)
+            self.assertIn(f'href="https://github.com/{username}"', community)
+        self.assertEqual(community.count('class="person-profile-shot"'), 4)
+        self.assertNotIn("https://github.com/wingednasa.png?size=256", community)
+        self.assertIn("public GitHub profile-page screenshots", community)
 
-    def test_profile_community_has_avatars_for_every_profile(self):
+    def test_profile_readme_uses_github_profile_page_screenshots(self):
         readme = read("README.md")
         start = readme.index("## / COMMUNITY")
         end = readme.index("## / LIVE PUBLIC REPOSITORY INDEX", start)
         community = readme[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
-            self.assertIn(f"https://github.com/{username}.png?size=160", community)
-        self.assertEqual(community.count('<img src="https://github.com/'), 4)
-        self.assertIn("Each picture is served directly by GitHub", community)
+            screenshot = (
+                "https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/"
+                f"https://github.com/{username}"
+            )
+            self.assertIn(screenshot, community)
+        self.assertEqual(community.count('class="profile-page-screenshot"'), 4)
+        self.assertIn("Thum.io", community)
+        self.assertNotIn("github.com/wingednasa.png?size=160", community)
 
     def test_readme_has_120_chapters_and_preserves_generated_region(self):
         readme = read("README.md")
