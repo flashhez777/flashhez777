@@ -1,0 +1,53 @@
+name: Windows 10 portfolio validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "dossier/**"
+      - "assets/**"
+      - "site.webmanifest"
+      - "README.md"
+      - "tests/**"
+      - ".github/workflows/windows10-portfolio.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows10-portfolio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run repository regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check assets/site.js
+          node --check assets/windows10-ui.js
+
+      - name: Validate web manifest
+        run: python -m json.tool site.webmanifest > /dev/null

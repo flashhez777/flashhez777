@@ -1,32 +1,32 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/angelcore-banner.svg" width="100%" alt="FLASH — Kali Linux workstation and Mr. Robot-inspired terminal visual identity" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/windows10-profile-banner.svg" width="100%" alt="FLASH — Windows 10-inspired developer portfolio desktop" />
 
-  <h1>†　F L A S H　†</h1>
-  <p><strong>@FLASHHEZ777</strong></p>
-  <p><sub>LINUX-FIRST WORKSTATION　·　SYSTEMS ENGINEERING　·　SOFTWARE　·　VISUAL COMPUTING　·　FIELD NOTES / 2027</sub></p>
+  <h1>FLASH — DEVELOPER PORTFOLIO</h1>
+  <p><strong>@flashhez777</strong></p>
+  <p><sub>WINDOWS SYSTEMS · LINUX ENGINEERING · ANDROID TOOLING · PERFORMANCE · AI / VISUAL COMPUTING</sub></p>
 
-  <p><em>My workstation is Linux-first. I build practical tools, investigate systems, and verify what actually happens.</em></p>
+  <p><em>I build and investigate software systems across desktop, mobile, hardware and network boundaries — then verify what actually changed.</em></p>
 
   <p>
-    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/ENTER%20THE%20PORTFOLIO-304A60?style=for-the-badge&amp;logo=linux&amp;logoColor=E0E7ED" alt="Open the FLASH portfolio website" /></a>
-    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-172635?style=for-the-badge&amp;logo=github&amp;logoColor=DCE4EB" alt="GitHub profile" /></a>
-    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111b25&amp;labelColor=2b4358&amp;label=BADGEMAXXER&amp;color=8CA8BF" alt="BadgeMaxxer Inc. Discord community" /></a>
+    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/OPEN%20WINDOWS%2010%20PORTFOLIO-0078D7?style=for-the-badge&logo=windows&logoColor=white" alt="Open the Windows 10-inspired portfolio" /></a>
+    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-PROFILE-15263B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" /></a>
+    <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=BADGEMAXXER&color=0078D7" alt="BadgeMaxxer Discord community" /></a>
   </p>
 
   <p>
-    <a href="#what-i-code">WHAT I CODE</a>　·　
+    <a href="#what-i-code">WHAT I BUILD</a>　·　
     <a href="#selected-projects">PROJECTS</a>　·　
     <a href="#research-and-learning">RESEARCH</a>　·　
     <a href="#engineering-method">METHOD</a>　·　
     <a href="#ai-collaboration">AI COLLABORATION</a>　·　
     <a href="#community">COMMUNITY</a>　·　
     <a href="#github-activity">GITHUB ACTIVITY</a>　·　
-    <a href="#the-100-chapter-book">THE 100-CHAPTER BOOK</a>　·　
+    <a href="#the-120-chapter-book">THE 120-CHAPTER BOOK</a>　·　
     <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX</a>
   </p>
 
-  <sub>MIDNIGHT / SLATE / STEEL BLUE / TERMINAL GREY　·　KALI LINUX / MR. ROBOT / FSOCIETY-INSPIRED</sub>
+  <sub>WINDOWS 10 DESKTOP LANGUAGE / FLUENT-INSPIRED BLUE / SEGoe UI / MOTION WITH REDUCED-MOTION SUPPORT</sub>
 
 </div>
 
@@ -34,239 +34,120 @@
 
 ## / THE DEVELOPER
 
-My current workstation is **Linux-first**. I am shaping my daily development environment around the Linux desktop, the command line, shell scripting, Python, Git, package management, networking and system diagnostics.
+I am a project-driven developer focused on the parts of computing that are easy to overlook: operating-system behavior, runtimes, system services, APIs, device interfaces, performance policy and the hardware underneath an application. I like understanding how the layers connect, why a particular feature behaves the way it does, and which component is actually responsible when something fails.
 
-My current public direction is **Kali Linux desktop and systems administration, Bash and Python automation, package and service management, networking, diagnostics, AI-assisted visual computing, and hardware-aware performance research**. The project list below is limited to cross-platform and Linux-relevant work.
+My work spans **Windows system tooling and platform research, Linux desktop and systems administration, Android device workflows, Python and shell automation, networking diagnostics, AI inference and visual computing**. These areas are connected by one practical interest: making software and systems behave predictably on real machines.
 
-I enjoy understanding why something behaves the way it does. When a script fails, a device behaves unexpectedly, a model runs out of memory, or a service becomes unreliable, I want to inspect the actual cause, form a testable explanation and verify the fix rather than hide the symptom.
-
-I do not present every topic below as equal expertise. Some are technologies I actively use in public code; others are areas I am studying, investigating or using as source-level references. My projects, source history, tests and release notes are the evidence for what is implemented.
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="25%"><sub>PRIMARY WORK</sub><br /><strong>Software & tools</strong></td>
-      <td align="center" width="25%"><sub>WORKSTATION</sub><br /><strong>Linux / Kali-style desktop</strong></td>
-      <td align="center" width="25%"><sub>COMPUTE</sub><br /><strong>CPU / GPU / AI</strong></td>
-      <td align="center" width="25%"><sub>METHOD</sub><br /><strong>Inspect → Verify</strong></td>
-    </tr>
-  </table>
-</div>
+I do not treat every topic in this profile as equal-depth expertise. Some subjects are represented by public repositories and repeatable tests; others are active development threads, source-level research or skills I am building. The distinction matters. A source mirror is not an original implementation, an experiment is not a finished release, and a passing unit test is not proof of behavior on every device.
 
 ### Developer manifest
 
-~~~ts
-type Developer = {
-  handle: "flashhez777";
-  focus: [
-    "Linux desktop and systems engineering",
-    "Bash, Python, Git and shell automation",
-    "Networking, packages, services and diagnostics",
-    "Kali Linux desktop configuration and maintenance",
-    "AI inference, CPU/GPU performance and visual computing"
-  ];
-  method: "Inspect → Design → Implement → Measure → Verify";
-  workstation: "Linux-first; Kali-inspired visual environment.",
-  principle: "Understand the system before changing it.";
-};
-~~~
+| Field | Current direction |
+|---|---|
+| Handle | **flashhez777** / **flash** |
+| Primary interests | Systems software, desktop engineering, automation, hardware-aware performance and visual computing |
+| Platforms | Windows, Linux / Debian / Kali, Android |
+| Languages and tools | Python, Bash, JavaScript / Node.js, HTML / CSS / SVG, C# / .NET; C/C++ and PowerShell in platform research and tooling contexts |
+| Research surfaces | Operating-system interfaces, drivers, processor policy, GPUs, networking, AI runtimes and device input |
+| Engineering loop | **Inspect → Design → Implement → Test → Measure → Verify** |
+| Working principle | Understand the component that owns the behavior before changing it |
 
-<a id="linux-workstation"></a>
-## / LINUX WORKSTATION
+### How I approach development
 
-My current day-to-day workstation direction is Linux-first. The environment and tooling I am building around includes the Linux desktop, terminal workflow, Bash, Python, Git, package management, SSH, networking, service inspection, logs and system diagnostics.
+I am drawn to problems where a visible symptom hides a deeper contract. A desktop setting may be owned by a system service; a driver may expose only part of a device's capabilities; an installer may succeed while a later runtime load fails; and a network request may be blocked before it reaches the application. I try to separate those layers instead of treating every failure as the same kind of problem.
 
-~~~bash
-┌──(flash㉿kali)-[~]
-└─$ uname -s
-Linux
+I prefer practical artifacts: scripts that can be rerun, utilities that explain what they changed, tests that reproduce a regression, installers that verify downloads, and documentation that describes the actual requirements. I value automation, but I do not equate automation with removing every approval or ignoring platform security boundaries.
 
-┌──(flash㉿kali)-[~]
-└─$ printf "%s\\n" "Inspect → Understand → Verify"
-Inspect → Understand → Verify
-~~~
-
-The Kali Linux / *Mr. Robot* visual language used by the portfolio is a desktop-inspired design reference, not a claim that the website is a Kali session, a penetration-testing suite, or an official product of Offensive Security. I will link a dedicated Linux tools repository here when one exists; the connected public repositories do not currently include a repository named `linux-tools`.
+I also care about the presentation layer. The Windows 10 desktop, Start menu, taskbar, File Explorer, system panels, typography and motion language are useful design references because they make a system feel familiar and structured. The portfolio uses that visual language as a browser interface; it does not pretend to be a real operating system or an official Microsoft product.
 
 <a id="selected-projects"></a>
 ## / SELECTED PROJECTS
 
-A project-first overview, with the problem and technical area stated directly. Each linked repository remains the source of truth for supported features, setup instructions and current status.
+The repositories below are public work or active project areas. Their source history, licenses, tests and current documentation remain authoritative for implementation status.
 
-<table>
+| Project | Focus | Public evidence |
+|---|---|---|
+| [FLASH Linux Tools](https://github.com/flashhez777/linux-tools) | Linux utilities, Android setup and maintenance workflows, system diagnostics, device configuration and reversible automation | Public repository |
+| [ComfyUI Latent Nodes](https://github.com/flashhez777/comfyui-latent-nodes) | Custom nodes, latent-space processing, tensor-aware operations, tiling and AI image/video workflows | Public repository |
+| [Discord API Trace](https://github.com/flashhez777/discord-api-trace) | API and service observation, DNS/TLS checks, HTTP and WebSocket diagnostics, latency and change tracking | Public repository |
+| [BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer) | Python-oriented desktop and Discord community tooling; review its own disclaimer and account-risk notes before use | Public repository |
+| Windows platform work | System configuration, processor topology, power policy, process/thread behavior and low-level Windows research | Active workstream; do not assume every experiment is a released product |
+| VAIN Tools | Windows system and performance tooling, configuration, diagnostics and workload-aware processor research | Development direction; see [vain.zone](https://vain.zone/) for project information |
 
-  <tr>
-    <td align="center" valign="top">✧</td>
-    <td valign="top">
-      <strong><a href="https://github.com/flashhez777/comfyui-latent-nodes">Flash ComfyUI Latent Nodes</a></strong> · AI / Python / PyTorch<br />
-      Custom-node development and experiments around latent-space operations, tensor-aware processing, tiling, image and video workflows, inference memory, and GPU-conscious execution. Current investigation includes integrated-graphics runtime setup and OpenVINO compatibility.
-      <br />
-      <img src="https://img.shields.io/badge/PYTHON-111b25?style=flat-square&amp;logo=python&amp;logoColor=DCE4EB" alt="Python" />
-      <img src="https://img.shields.io/badge/PYTORCH-111b25?style=flat-square&amp;logo=pytorch&amp;logoColor=DCE4EB" alt="PyTorch" />
-      <img src="https://img.shields.io/github/stars/flashhez777/comfyui-latent-nodes?style=flat-square&amp;label=STARS&amp;labelColor=2b4358&amp;color=8CA8BF" alt="ComfyUI Latent Nodes GitHub stars" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top">⌁</td>
-    <td valign="top">
-      <strong><a href="https://github.com/flashhez777/discord-api-trace">Discord API Trace</a></strong> · Networking / Observability<br />
-      Diagnostics and observation for Discord-related APIs and services: DNS and TLS checks, HTTP and WebSocket behavior, latency, service availability and API-change tracking.
-      <br />
-      <img src="https://img.shields.io/badge/PYTHON-111b25?style=flat-square&amp;logo=python&amp;logoColor=DCE4EB" alt="Python" />
-      <img src="https://img.shields.io/badge/NETWORKING-111b25?style=flat-square&amp;logo=wireshark&amp;logoColor=DCE4EB" alt="Networking" />
-      <img src="https://img.shields.io/github/stars/flashhez777/discord-api-trace?style=flat-square&amp;label=STARS&amp;labelColor=2b4358&amp;color=8CA8BF" alt="Discord API Trace GitHub stars" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top">✦</td>
-    <td valign="top">
-      <strong><a href="https://github.com/flashhez777/BadgeMaxxer">BadgeMaxxer</a></strong> · Python / Discord tooling<br />
-      A desktop-oriented community project with Python automation and cross-platform setup workflows. Review its own documentation, disclaimer and account-risk notes before using features that interact with third-party services.
-      <br />
-      <img src="https://img.shields.io/badge/PYTHON-111b25?style=flat-square&amp;logo=python&amp;logoColor=DCE4EB" alt="Python" />
-      <img src="https://img.shields.io/badge/DISCORD-111b25?style=flat-square&amp;logo=discord&amp;logoColor=DCE4EB" alt="Discord" />
-      <a href="https://discord.gg/DTEBqvv9fb">COMMUNITY ↗</a>
-    </td>
-  </tr>
-</table>
-
-### Other engineering threads
-
-- **Kali Linux workstation:** desktop configuration, terminal workflow, Bash scripting, APT package management, service inspection, system logs, SSH and network diagnostics.
-- **Linux developer tooling:** repeatable setup scripts, Python environments, Git workflows, package checks, backup routines and clear diagnostic output. A dedicated linux-tools repository has not yet been published.
-- **Intel graphics / ComfyUI:** Python runtime discovery, OpenVINO environment setup, inference-backend compatibility and constrained integrated-GPU workflows.
-- **Flash Media Player:** an application-development direction around media playback and desktop software design; implementation status belongs to its own project record when published.
-
-These names describe work threads and engineering interests. They are not a claim that every component is already released as a finished product.
+I also maintain a source and reference shelf containing upstream and mirrored graphics, operating-system and developer-tool projects. Their presence under my account does not imply authorship of every upstream line. Check repository history and licenses before reuse.
 
 <a id="what-i-code"></a>
-## / WHAT I CODE
+## / WHAT I BUILD
 
-### Python — automation, applications and AI tooling
+### 01 — System software and desktop tooling
 
-Python is one of the main languages in my public project work. I use it for:
+I am interested in software that interacts with the actual operating system rather than simulating a result. That includes configuration tools, launchers, diagnostics, package workflows, service integration, desktop utilities and the interfaces that connect applications to system components. A useful utility should discover the environment, validate its assumptions, report the operations it performs and leave a route back to the prior state.
 
-- Command-line utilities, workflow automation and setup tooling.
-- API clients, service checks, network diagnostics and structured data handling.
-- ComfyUI custom nodes and image/video pipeline experiments.
-- Tensor-aware processing and integration with PyTorch-based workflows.
-- Installer logic, environment discovery, dependency checks and diagnostic logs.
-- Unit tests, regression checks, packaging and release support.
+### 02 — Windows platform research and performance
 
-I care about clear error handling, reproducible behavior, useful logging and installers that detect missing dependencies instead of assuming the environment is ready.
+My Windows interests include process and thread behavior, CPU topology, system power policy, core scheduling, memory, device interfaces, services, input and performance diagnostics. The goal is to understand the documented API, the owning subsystem and the hardware constraints before changing a setting. Performance claims should be measured against the same workload and should not rely on generic tweak lists.
 
-### Bash — Linux administration and automation
+### 03 — Linux administration and automation
 
-Bash is the primary shell direction for the Kali Linux workstation. I use shell scripts for repeatable setup, system inspection, package workflows, service checks, network diagnostics and developer-environment automation.
+On Linux I work with Bash, Python, APT / dpkg, systemd, desktop integration, permissions, logs, network interfaces and service diagnostics. I prefer native package management, shell scripts with predictable exit codes, user-level services where appropriate and explicit preflight checks. Kali Linux is part of my Debian-based workstation and research path, while the engineering concepts apply more broadly across Linux distributions.
 
-- APT package discovery, installation, upgrades and dependency checks.
-- Process, disk, memory, service and journal inspection.
-- Network interfaces, routes, DNS, SSH and connectivity diagnostics.
-- File operations, backups, environment setup and project launchers.
-- Safe configuration changes with explicit checks, logs and recovery instructions.
+### 04 — Android device workflows
 
-Scripts should quote variables, validate inputs, handle errors deliberately and avoid destructive defaults. Interactive and unattended modes should be clear about what they will change.
+Android work involves a separate permission and boot model. My public tooling includes Android 11 Termux workflows for wallpaper setup, diagnostics and a conservative, reversible settings profile. I distinguish app permissions, Android shell access, Shizuku and Magisk root. A manager APK does not create root by itself; bootloader state, matching firmware and device-specific flashing remain separate requirements.
 
-### Linux desktop and terminal integration
+### 05 — Python, shell and application development
 
-The workstation workflow is based around the Linux desktop, terminal, shell profiles, .desktop launchers, user services and command-line utilities. I prefer tools that work cleanly with the package manager and standard filesystem layout.
+Python supports automation, API clients, ComfyUI nodes, diagnostics, testing and data processing. Bash connects Linux tools into repeatable workflows. JavaScript, Node.js, HTML, CSS and SVG support interactive interfaces and developer tooling. C# / .NET and native C/C++ topics are part of my wider application and platform research. The right language depends on the ownership boundary and the target environment.
 
-The terminal style is deliberately quiet: Hack at 12px for the simulated portfolio terminal, muted #AAAAAA output, concise prompts and readable diagnostics. Visual resemblance does not replace correct system behavior.
+### 06 — Networking, APIs and observability
 
-### Linux launchers and desktop integration
+I investigate DNS, DHCP, routing, TLS, HTTP, WebSockets, latency and service availability. My preference is to identify whether a failure belongs to local configuration, transport, authentication, rate limiting, application behavior or a remote provider. Diagnostics should expose useful evidence without leaking tokens, credentials or private content.
 
-Linux desktop workflows can use shell launchers, .desktop entries, user-level systemd units and application menus. A launcher should use absolute or resolved paths where practical, preserve process exit status, handle spaces safely and show actionable errors instead of silently failing.
+### 07 — AI inference and visual computing
 
-### JavaScript / Node.js, HTML, CSS and SVG
+My AI work focuses on ComfyUI custom nodes, latent processing, tensor shapes and data types, tiled workflows, model loading, execution backends and memory planning. Graphics research includes DLSS, FSR, XeSS, Streamline, PhysX, OptiScaler and image scaling. I distinguish learning from integration, and integration from authorship of upstream technology.
 
-These technologies support companion tools, API and automation workflows, repository interfaces, documentation and visual assets. This profile repository now also includes a standalone responsive portfolio website with its own CSS motion system and accessible JavaScript interactions.
+### 08 — Interface design and presentation
 
-### C# / .NET — cross-platform application development
-
-C# and .NET are part of my wider application-development interests. On Linux, the important engineering concerns include SDK/runtime selection, dependency packaging, filesystem permissions, process lifecycle, desktop integration and reproducible builds. I distinguish ongoing study from code represented in a public release.
-
-### Configuration, CI and release engineering
-
-I also work with JSON, YAML, Git, GitHub Actions and repository automation. Relevant work includes shell linting, JavaScript tooling, Python unit tests, static validation, verifying downloadable assets and reviewing complete CI results before treating a change as finished.
+I care about the usability of the tool as well as its internal behavior. This includes desktop metaphors, navigation, responsive layouts, typography, iconography, animation, keyboard access and reduced-motion behavior. The portfolio redesign applies a Windows 10-inspired desktop shell to the existing content and activity dashboard rather than reducing the site to a static landing page.
 
 <a id="research-and-learning"></a>
 ## / RESEARCH AND LEARNING
 
-My research interests connect application development with operating-system behavior and hardware execution. The subjects below describe what I investigate and want to understand more deeply.
+The research areas below describe what I investigate, build against or study. They are not a blanket claim of mastery.
 
-### 01 — Kali Linux, Debian and operating-system architecture
+- **Windows internals and system behavior:** process/thread lifecycle, scheduling, processor topology, power policy, memory, services, Win32/NT boundaries, device interfaces and driver models.
+- **Linux and Debian architecture:** kernel/userspace boundaries, system calls, filesystems, permissions, package management, systemd, udev, networking and desktop integration.
+- **Android platform behavior:** application sandboxing, Package Manager, Settings Provider, shell identity, Shizuku, Magisk, verified boot, boot images and device-specific recovery.
+- **CPU and platform performance:** topology discovery, power states, core parking, workload placement, thermals, latency, memory pressure and repeatable measurement.
+- **GPU and rendering systems:** integrated graphics, VRAM/shared memory, image reconstruction, upscaling, temporal stability, frame pacing and hardware decoding.
+- **AI inference:** ComfyUI graphs, PyTorch tensors, latent-space operations, tiled processing, OpenVINO, model compatibility and memory-aware execution.
+- **Networking and connected services:** DNS, DHCP, TCP/IP, TLS, HTTP, WebSockets, API contracts, rate limits, observability and public telemetry.
+- **Input, media and device integration:** controllers, HID, virtual input, audio routing, codecs, media pipelines and the separation between hardware, drivers and application mappings.
+- **Agents and developer infrastructure:** MCP, tool permissions, task decomposition, repository-aware workflows, CI, durable project context and verification.
+- **Visual and interaction design:** desktop UI patterns, realistic visual references, interface states, motion, accessible interaction and performance-conscious presentation.
 
-- Linux kernel and userspace boundaries, system calls, processes, threads and scheduling.
-- Filesystem hierarchy, mount points, block devices, permissions, ownership and ACLs.
-- APT and dpkg package management, repositories, package trust and dependency resolution.
-- systemd units, services, timers, boot targets and journal inspection.
-- Networking through interfaces, routes, DNS, DHCP, NetworkManager and standard Linux tools.
-- Kernel modules, device discovery, udev, hardware interfaces and driver/runtime compatibility.
-- Kali Linux's Debian foundation, rolling distribution model, metapackages and documentation.
+### Research method
 
-### 02 — CPU, GPU, memory and platform performance
-
-- CPU scheduling, processor performance states, core parking and latency.
-- Memory allocation, memory pressure, paging, shared GPU memory and VRAM limits.
-- Integrated graphics and the practical constraints of Intel UHD-class hardware.
-- GPU execution, hardware decoding, driver/runtime compatibility and power/thermal behavior.
-- Profiling and repeatable before/after comparisons rather than optimization by intuition alone.
-
-### 03 — AI models, ComfyUI and inference engineering
-
-- ComfyUI graph execution, custom-node interfaces and dependency management.
-- PyTorch tensors, shape and dtype handling, latent representations and memory movement.
-- Tiled processing, model loading, execution backends and memory-aware workflows.
-- OpenVINO setup and compatibility, especially for integrated graphics and local inference.
-- Image and video generation pipelines, quality controls and reproducible environment setup.
-
-### 04 — Rendering, reconstruction and game technology
-
-- Real-time rendering concepts, image reconstruction and upscaling.
-- DLSS, NVIDIA Image Scaling, Streamline, AMD FidelityFX FSR, Intel XeSS and OptiScaler.
-- Temporal stability, motion artifacts, frame pacing, image quality and hardware trade-offs.
-- PhysX and the relationship between engine features, runtime components and hardware.
-- Game-specific environments, visual direction, lighting and believable material presentation.
-
-### 05 — Networking, APIs and observability
-
-- DNS resolution, DHCP, routing, TCP/IP, TLS and connection diagnostics.
-- HTTP request/response behavior, WebSockets, API contracts and rate limits.
-- Service availability, latency, trace data, error classification and change monitoring.
-- Cross-platform command-line diagnostics and clear separation between local and remote faults.
-
-### 06 — AI agents, MCP and developer tooling
-
-- Model Context Protocol and tool integration.
-- Agent workflows, task decomposition, explicit permissions and bounded execution.
-- Repository-aware coding agents, review loops, test execution and CI integration.
-- Durable project context, memory systems, traceability and evidence-backed reporting.
-- Measuring agent usefulness through correctness, reproducibility, regression rate and reviewability.
-
-### 07 — Native software, drivers and low-level source research
-
-- Linux system calls, libc boundaries, process APIs and filesystem interfaces.
-- C and C#/.NET application development on Linux and application lifecycle.
-- Kernel modules, udev, device permissions, hardware access and system compatibility.
-- Reading kernel, distribution and vendor source to understand implementation details.
-
-### 08 — Visual design and creative technology
-
-- Photorealistic image generation, consistent visual references and iterative correction.
-- Camera framing, composition, lighting, reflections, fabric, skin and material realism.
-- Game art direction, environmental authenticity, OLED-friendly contrast and desktop presentation.
-- UI systems, typography, iconography, motion design and accessibility.
-
-### How I learn
-
-I prefer a practical research loop:
-
-1. Define the question and what would count as evidence.
-2. Read official documentation and inspect relevant source code.
-3. Build a small reproducible test or inspect a real implementation.
-4. Record expected and observed behavior, including version and hardware constraints.
+1. Form a question that can be answered by observable evidence.
+2. Read the official documentation and identify the subsystem that owns the behavior.
+3. Inspect source code, interfaces and version-specific constraints.
+4. Build a small reproducible test or capture a baseline.
 5. Change one important variable at a time where practical.
-6. Retest, document uncertainty and revise the conclusion when evidence changes.
+6. Retest the success path, failure path and recovery path.
+7. Record the version, environment, evidence and remaining uncertainty.
+
+### What I optimize for
+
+**Correctness over appearance.** A polished interface cannot make a broken operation correct.
+
+**Reversibility over brute force.** System changes should have a defined scope, a backup strategy and a restoration path.
+
+**Measured performance over tweak folklore.** A setting is useful only when the target workload improves without unacceptable regressions.
+
+**Clear ownership over vague claims.** Every behavior belongs to a component, and every public statement should match the evidence available.
+
+**Useful documentation over impressive wording.** A reader should be able to understand the requirements, limitations and current maturity of a project before using it.
 
 ## / THE SOURCE AND REFERENCE SHELF
 
@@ -337,19 +218,33 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
 <a id="community"></a>
 ## / COMMUNITY
 
-The BadgeMaxxer community and project contributors are part of the wider development environment.
+The BadgeMaxxer community is part of the wider development environment. The cards below link to public GitHub profiles already listed in the community directory. Names and links are shown without assigning unverified maintainer or code-author roles.
 
-<p align="center">
-  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&amp;logo=discord&amp;logoColor=111b25&amp;labelColor=2b4358&amp;label=JOIN%20BADGEMAXXER&amp;color=8CA8BF" alt="Join the BadgeMaxxer Inc. Discord community" /></a>
-</p>
+<div align="center">
+  <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=JOIN%20BADGEMAXXER&color=0078D7" alt="Join the BadgeMaxxer Discord community" /></a>
+</div>
 
-| Community member | Public profile |
-|---|---|
-| literally.shadow | [GitHub](https://github.com/ItzMeShadow999) · [Discord](https://discord.com/users/1065604516399026176) |
-| wept | [GitHub](https://github.com/wingednasa) · [Discord](https://discord.com/users/1003968507517607976) |
-| rockykln | [GitHub](https://github.com/Rockykln) · [Discord](https://discord.com/users/722068753617125466) |
-| flash | [GitHub](https://github.com/flashhez777) · Profile owner |
+<table>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/wingednasa"><img src="https://github.com/wingednasa.png?size=160" width="92" height="92" alt="wept GitHub profile picture" /></a><br />
+      <strong>wept</strong><br />
+      <sub><a href="https://github.com/wingednasa">GITHUB PROFILE ↗</a></sub>
+    </td>
+    <td valign="middle">
+      <strong>Community members</strong>
+      <br /><br />
+      <strong>literally.shadow</strong> — <a href="https://github.com/ItzMeShadow999">GitHub</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a>
+      <br />
+      <strong>rockykln</strong> — <a href="https://github.com/Rockykln">GitHub</a> · <a href="https://discord.com/users/722068753617125466">Discord</a>
+      <br />
+      <strong>flash</strong> — <a href="https://github.com/flashhez777">GitHub</a> · Profile owner
+    </td>
+  </tr>
+</table>
 
+The website uses only wept's GitHub profile image in this community section. Other entries remain text-and-link cards; the image is served by GitHub from the account's own profile picture.
+  
 ## / LIVE PUBLIC REPOSITORY INDEX
 
 The section below is maintained by this repository's profile automation. It lists public repository metadata and deliberately does not infer skills or authorship from repository names.
@@ -435,11 +330,13 @@ The portfolio website now contains a first-party activity dashboard for the publ
 
 **Visual system:** the dashboard uses the same pitch-black, black, charcoal, graphite, silver and soft-white palette as the rest of the FLASH portfolio and interactive Codex. Counters, activity traces, data bars and the event feed animate in monochrome; reduced-motion preferences are respected.
 
-## / THE FLASH BOOK — A 100-CHAPTER DEVELOPER PORTRAIT
+<a id="the-100-chapter-book"></a>
+<a id="the-120-chapter-book"></a>
+## / THE FLASH BOOK — A 120-CHAPTER DEVELOPER PORTRAIT
 
 **A long-form record of the systems I build, the technologies I investigate, the methods I value, and the ideas I am still working toward.**
 
-This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: ten volumes, one hundred chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion [interactive Codex](https://flashhez777.github.io/flashhez777/dossier/) presents the same hundred-chapter structure in a motion-enabled reading experience.
+This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion [interactive Codex](https://flashhez777.github.io/flashhez777/dossier/) presents the same 120-chapter structure in a Windows 10-inspired desktop reading experience.
 
 **A note about scope:** this is a public-facing portrait of a developing body of work, not a claim that every subject is mastered or every idea has shipped. The projects linked here, their source histories, releases, tests, and current documentation remain authoritative. Where a subject is research, a prototype direction, an upstream reference, or a future architecture, the text says so. The aim is breadth with technical honesty—not a list of inflated credentials.
 
@@ -449,14 +346,16 @@ This edition brings the complete book directly into the profile README. It is in
 |---|---:|---|
 | I — The developer and the method | 001–010 | Identity, curiosity, principles, ownership and ambition |
 | II — Languages and tools | 011–020 | Python, Bash, JavaScript, C# and automation |
-| III — Kali Linux and system engineering | 021–030 | Linux architecture, filesystems, systemd, packages, processes and recovery |
+| III — Linux systems and system engineering | 021–030 | Linux architecture, filesystems, systemd, packages, processes and recovery |
 | IV — Hardware and performance | 031–040 | Processor policy, CPPC/PEP, memory, integrated graphics and measurement |
 | V — AI and visual computing | 041–050 | ComfyUI, latent tensors, models, OpenVINO and inference |
 | VI — Networking and connected systems | 051–060 | DNS, DHCP, APIs, WebSockets, observability and cloud-gaming concepts |
 | VII — Graphics, media and games | 061–070 | Reconstruction, DLSS, FSR, XeSS, Streamline, PhysX and presentation |
 | VIII — Engineering and release discipline | 071–080 | Debugging, architecture, tests, builds, installers, rollback and CI |
 | IX — Research and learning | 081–090 | Documentation, source analysis, experiments, evidence and knowledge |
-| X — Creative direction and what comes next | 091–100 | Angelcore identity, motion, AI collaboration and future directions |
+| X — Creative direction and what comes next | 091–100 | Windows 10 desktop language, motion, AI collaboration and future directions |
+| XI — Platform engineering in practice | 101–110 | Windows, Linux, Android, drivers, CPU/GPU, networking, automation and recovery |
+| XII — Products, community and long-term direction | 111–120 | Security, interface design, architecture, community, documentation and ownership |
 
 ### How to read the status language
 
@@ -1025,27 +924,27 @@ Knowledge also needs maintenance. A driver or API can change, a model can be sup
 
 # VOLUME X — CREATIVE DIRECTION AND WHAT COMES NEXT
 
-## Chapter 091 — Kali Linux workstation language
+## Chapter 091 — The Windows 10 desktop language
 
-The portfolio's visual system now references a Kali Linux workstation: a deep midnight desktop, restrained slate-blue panel chrome, dark terminal surfaces, muted grey output and cool steel-blue highlights. The terminal uses Hack at 12 pixels with soft grey text. The goal is the controlled, lived-in atmosphere of a developer workstation rather than a generic neon-green hacker theme.
+The portfolio now uses a Windows 10-inspired desktop as its visual framework: a blue desktop wallpaper, taskbar, Start menu, window chrome, quick settings and pinned sections. This layout gives a long technical portfolio a familiar desktop metaphor while keeping the content accessible inside a browser window.
 
-This is a visual homage. The website is not a Kali desktop, does not execute shell commands, and does not imply affiliation with Offensive Security. The simulated terminal exposes a deliberately small list of safe, local navigation commands.
+This is an independent browser experience, not a native Windows desktop, an operating-system replacement or an official Microsoft product. The site's controls affect only the website and do not change settings on the visitor's computer.
 
-## Chapter 092 — Mr. Robot and fsociety references
+## Chapter 092 — Fluent-inspired surfaces and blue accents
 
-The Mr. Robot influence comes through the terminal-first composition, quiet blue desktop chrome, folder labels, a command prompt, restrained scanlines, subdued typography and short quote fragments attributed to their episode context. References include Elliot's opening “Hello, friend.” and the show's recurring questions about control and reality.
+The visual system uses a Windows blue accent, translucent dark surfaces, square panel geometry, Start-style tiles, restrained gradients and Segoe UI-style typography. The goal is a coherent desktop language rather than a collection of unrelated cards. Window borders, taskbar highlights and focus states should help visitors understand what is interactive.
 
-The portfolio is an independent fan-inspired design. It does not use show logos or character likenesses as proof of affiliation, and it is not an official Mr. Robot, USA Network, NBCUniversal, Kali Linux or Offensive Security property.
+Third-party names and marks remain the property of their respective owners. The portfolio is independently designed and does not claim Microsoft endorsement, affiliation or ownership of Windows assets.
 
 ## Chapter 093 — Animated interface and terminal simulation
 
-Motion is used for desktop boot-in, terminal text reveal, scanline drift, soft background movement, quote transitions, card hover depth and section reveals. The ambient particle layer remains capped at 30 FPS and suspends when the page is hidden or the relevant visual region is out of view. Reduced-motion preferences disable continuous animation and quote rotation.
+Motion is used for the desktop boot-in, window entrance, wallpaper lighting, hover feedback, section reveals, quote transitions and taskbar interactions. The experience should remain responsive rather than animating every element continuously. Reduced-motion preferences disable or sharply limit transitions and animation.
 
-The browser terminal is a fixed local simulation. Its commands navigate portfolio sections or show static environment information. It does not spawn a shell, execute arbitrary input, run scans, access files, or invoke system tools. Animation is presentation, not a back door to the visitor's device.
+The browser console is a local simulation. Its commands navigate portfolio sections or show static environment information. It does not spawn a shell, execute arbitrary input, run scans, access files or invoke operating-system tools. Animation is presentation, not a route into the visitor's device.
 
-## Chapter 094 — Kali Linux workstation workflow
+## Chapter 094 — Responsive and accessible desktop interaction
 
-The Kali workstation workflow centers on the terminal, Bash, Python, Git, APT, SSH, networking, service inspection, logs and hardware-aware development. The exact distribution release, kernel, desktop environment and installed tool versions should be documented when a workflow is tested. Kali's security-tool catalogue is useful, but a workstation still benefits from ordinary package hygiene, backups, access control and clear system maintenance.
+A desktop-style site still needs to work on a phone, keyboard and assistive technology. The layout adapts to narrow screens, keeps focus states visible and offers a reduced-motion control alongside the operating-system motion preference. The Start menu, navigation, window controls and interactive sections should remain understandable without a mouse or animation.
 
 ## Chapter 095 — Claude as a separate assistant
 
@@ -1085,6 +984,92 @@ The most durable thread is the method: inspect the system, ask a precise questio
 
 ---
 
+# VOLUME XI — PLATFORM ENGINEERING IN PRACTICE
+
+## Chapter 101 — Systems are boundaries, not boxes
+
+I think about software as a chain of contracts. A visible control may call an application, a runtime, an operating-system service, a driver and finally a device. Each layer owns different state and failure modes. When a feature breaks, I want to identify the first boundary that stops behaving as expected. That approach prevents a user-interface symptom from becoming an excuse for unrelated system changes.
+
+## Chapter 102 — Windows platform engineering
+
+Windows is an important area of my systems work and research. I am interested in process and thread behavior, processor topology, power policy, services, device interfaces, configuration APIs and the boundary between documented Win32 contracts and lower-level NT behavior. I treat source trees and technical references as research material, not proof that I authored the upstream code. A claim about Windows behavior should be tied to a version, an interface and a reproducible observation.
+
+## Chapter 103 — Linux as a complete workstation
+
+Linux work is more than a collection of terminal commands. A dependable workstation connects the desktop session, display server, window manager, panel, applications, package manager, user services, filesystem, kernel and hardware drivers. My Linux tooling direction favors native package workflows, inspectable configuration, clear diagnostics and reversible changes. Kali is one environment in that broader Linux and Debian learning path, not a substitute for understanding the platform beneath it.
+
+## Chapter 104 — Android privilege and device ownership
+
+Android adds a distinct security model built around application identities, sandboxing, package installation, system services and protected settings. My Android tooling work distinguishes ordinary application access, Android shell access, Shizuku and UID-zero root rather than treating them as interchangeable. Magisk manager installation is not the same as obtaining root. Device-specific boot images, verified boot, bootloader state and data-loss risks must be understood before any privileged modification.
+
+## Chapter 105 — Drivers and device interfaces
+
+Hardware support is a chain of interfaces: enumeration, bus and device identity, driver binding, kernel or framework services, runtime libraries and application-facing APIs. I am interested in reading the relevant documentation and source to find which component owns a capability. A device appearing in a menu does not prove that every input, audio path, display mode or acceleration feature is correctly supported.
+
+## Chapter 106 — Processor topology and power policy
+
+Processor performance is not a single slider. Core topology, scheduling classes, power states, firmware policy, thermal constraints, workload shape and operating-system decisions interact. I am interested in measuring these layers rather than applying generic registry or configuration recipes. A meaningful optimization records its baseline, workload, hardware and result, and it keeps a recovery path when the platform behaves differently from the test machine.
+
+## Chapter 107 — GPU, memory and AI workloads
+
+AI and graphics workloads make resource boundaries visible. Model size, tensor format, memory transfers, shared graphics memory, VRAM, execution backend and tiling strategy can change whether a workflow completes at all. My ComfyUI work explores latent-space processing and memory-aware image and video pipelines. I distinguish successful model loading from sustained inference performance, and I treat hardware compatibility as something to test in a real environment.
+
+## Chapter 108 — Networking as a measurable system
+
+A network problem can originate in name resolution, addressing, routing, transport setup, TLS, a proxy, an API contract or the remote service. My diagnostics interests include DNS, HTTP, WebSockets, latency and availability. I prefer reporting these layers separately so a local network issue is not confused with an application rejection or a provider-side outage. Useful telemetry is precise, limited and safe to publish.
+
+## Chapter 109 — Automation that can be repeated
+
+Automation should be predictable on a machine that has not been prepared specifically for the author. A setup tool should discover its platform, versions, permissions and dependencies before it acts. It should quote paths, validate inputs, return meaningful exit codes and explain the state it changed. I prefer a bounded repair routine with explicit checks over a script that makes broad changes because one dependency is missing.
+
+## Chapter 110 — Installers, rollback and recovery
+
+An installer is part of the product interface. It needs to handle partial downloads, integrity checks, permissions, interrupted work, existing installations and clean removal. When a tool changes system state, a backup and restoration plan belong in the design rather than being added after a failure. I value installers that say exactly what succeeded, what remains pending and which action still requires a person or device-specific decision.
+
+# VOLUME XII — PRODUCTS, COMMUNITY AND LONG-TERM DIRECTION
+
+## Chapter 111 — Security is an engineering property
+
+Security is not a final badge or a collection of aggressive toggles. It comes from clear trust boundaries, least privilege, secure defaults, validation, protected credentials, dependency integrity and honest error handling. A request for full access does not make an application capable of bypassing an operating-system security boundary. Good tooling reports the actual authority available and refuses to pretend that an unapproved operation succeeded.
+
+## Chapter 112 — Interface design is part of the system
+
+An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Windows 10's desktop language: Start, taskbar, window chrome, live tiles, Explorer-like layouts, system panels and restrained motion. The portfolio uses those ideas as a browser-based presentation system. It is a visual homage, not a real Windows session and not an official Microsoft product.
+
+## Chapter 113 — Small contracts make better architecture
+
+Large projects become manageable when their components have explicit inputs, outputs, dependencies and failure behavior. A script, API route, desktop widget or model node should state what it accepts and what it guarantees. This makes tests more useful and lets adjacent work evolve without silently changing unrelated features. I would rather split a complicated workflow into inspectable units than hide every decision in one oversized installer.
+
+## Chapter 114 — Community is part of development
+
+Technical work benefits from people who report a failure, test a build, ask a better question or help make a tool easier to use. I want community pages to credit people accurately and link to the profiles they choose to publish. A name in a community list is not automatically a code contribution, maintainer role or endorsement; attribution should match the evidence and the person's actual relationship to the project.
+
+## Chapter 115 — Documentation is a working interface
+
+Documentation is where assumptions become visible to the next person. I value installation instructions, compatibility notes, known limitations, recovery steps, examples and a clear statement of which claims are tested. A README should help someone decide whether a project fits their environment before they run it. It should not turn an experiment, fork or source mirror into a finished product through wording alone.
+
+## Chapter 116 — AI collaboration needs explicit ownership
+
+AI assistants can help search documentation, inspect code, draft tests, compare approaches and organize repetitive work. They do not automatically share private history or permissions, and they do not own the result. I want tool access to be deliberate, changes to remain reviewable and generated code to pass the same checks as human-written code. The developer remains responsible for the requirement, risk and release decision.
+
+## Chapter 117 — Research notes should survive the session
+
+A useful discovery should record the question, source, environment, observation, uncertainty and next test. That makes it possible to revisit a conclusion after a software update or a different hardware configuration. Public notes should contain only information that is safe to publish and should link to a source that supports the claim. Private work and unsupported speculation do not belong in a public developer profile.
+
+## Chapter 118 — Integration is where complexity appears
+
+The most difficult defects often appear where otherwise reasonable systems meet: a controller and a virtual input device, a media player and an audio backend, a model and a runtime, an installer and an operating-system policy. I am interested in mapping these integration boundaries and testing them as a whole. A component can pass its own tests while the complete user workflow still fails.
+
+## Chapter 119 — Build toward maintainable products
+
+My long-term direction is to turn useful experiments into tools that can be installed, understood, tested and maintained. That includes system utilities, performance-aware applications, Linux and Android automation, network diagnostics, AI workflow components and polished desktop interfaces. Each project will have its own maturity level. The public record should make the difference between a shipped feature, an active workstream and an idea easy to see.
+
+## Chapter 120 — The work is the evidence
+
+The goal is not to collect technology names or present every research topic as expertise. The goal is to create a body of work whose source, tests, limitations and decisions can be inspected. I want each iteration to improve the actual behavior of a project and leave enough documentation for another person to understand it. Build with purpose, measure what matters and verify the result.
+
+---
+
 # APPENDIX A — THE ENGINEERING LOOP
 
 A practical project can be organized into eight connected stages:
@@ -1111,7 +1096,7 @@ The following register summarizes how to interpret the public work described in 
 | Flash ComfyUI Latent Nodes | Custom nodes and latent-processing experiments | Active node development and compatibility research |
 | Discord API Trace | Service and API diagnostics | Project implementation and observability work |
 | BadgeMaxxer | Community-oriented Discord tooling | Separate project; review its own documentation and account-risk notes |
-| Kali desktop configuration | Desktop layout, terminal appearance and Linux environment setup | Workstation direction; document the exact tested environment |
+| Linux desktop configuration | Desktop layout, terminal appearance and Linux environment setup | Workstation direction; document the exact tested environment |
 | VAIN / Adaptive Power | Power-plan and processor-policy configuration | Repository implementation with platform-specific behavior |
 | Flash Media Player | Desktop media playback direction | Development direction; consult its own published implementation |
 | Remote cloud gaming | Remote workers, encoding, storage, audio, input and routing | Architecture and research unless a working service is published |
@@ -1173,22 +1158,29 @@ The same standard applies to technical claims. Official documentation, source co
 
 The short profile introduces the work. The chapters explain the technical interests and engineering approach. The repositories provide the implementation evidence. The interactive Codex provides a companion reading experience.
 
-**[Return to the interactive 100-chapter Codex →](https://flashhez777.github.io/flashhez777/dossier/)**
+**[Return to the interactive 120-chapter Codex →](https://flashhez777.github.io/flashhez777/dossier/)**
 
 
 ## / THE PORTFOLIO WEBSITE
 
 **Website:** [https://flashhez777.github.io/flashhez777/](https://flashhez777.github.io/flashhez777/)
 
-This repository now includes a standalone responsive website:
+This repository includes a responsive, animated, Windows 10-inspired desktop portfolio:
 
-- **Website source:** [index.html](index.html)
-- **Visual system:** [assets/site.css](assets/site.css)
-- **Accessible interactions and motion:** [assets/site.js](assets/site.js)
-- **Fallen Angel banner:** [assets/angelcore-banner.svg](assets/angelcore-banner.svg)
-- **Sigil and favicon:** [assets/angelcore-mark.svg](assets/angelcore-mark.svg)
+- **Homepage:** [index.html](index.html)
+- **Windows desktop styles:** [assets/windows10.css](assets/windows10.css)
+- **Base content styles:** [assets/site.css](assets/site.css)
+- **Portfolio interactions and telemetry:** [assets/site.js](assets/site.js)
+- **Desktop controls:** [assets/windows10-ui.js](assets/windows10-ui.js)
+- **Windows-inspired wallpaper:** [assets/windows10-wallpaper.svg](assets/windows10-wallpaper.svg)
+- **Profile banner:** [assets/windows10-profile-banner.svg](assets/windows10-profile-banner.svg)
+- **App mark:** [assets/windows10-mark.svg](assets/windows10-mark.svg)
+- **Interactive 120-chapter Codex:** [dossier/index.html](dossier/index.html)
+- **Custom 404 page:** [404.html](404.html)
 
-The 2027 Kali / Mr. Robot-inspired redesign uses a terminal-first Linux desktop language: midnight surfaces, restrained slate-blue XFCE-style panel chrome, Hack monospace terminal text at 12px, muted grey output, scanline texture, animated terminal boot, quote transitions and responsive system panels. The homepage, Codex and 404 page share the same dark Linux workstation palette and visual rules. The page includes the interactive local terminal simulation, short episode-attributed quote fragments, public project cards, the 100-chapter Codex and the live public GitHub telemetry dashboard. Motion includes staggered reveals, slow environmental drift, terminal typing, desktop movement, subtle scanlines, card depth and activity chart transitions. Continuous canvas motion is capped at 30 frames per second; the terminal simulation uses an explicit safe command allowlist and never executes shell input. Keyboard dismissal, touch targets, focus visibility and reduced-motion preferences remain supported.
+The site is presented as a Windows 10-style desktop: blue wallpaper, desktop shortcuts, taskbar, Start menu, pinned tiles, quick settings, window chrome and minimize/maximize/close controls. The main portfolio and Codex share the same window and taskbar language. The homepage retains the project archive, cross-platform biography, research sections, safe simulated PowerShell console, engineering-note carousel, community links and public GitHub activity dashboard. The Codex now contains twelve volumes and 120 chapters, matching the expanded profile README.
+
+Motion includes the desktop boot sequence, window entrance, wallpaper lighting, hover feedback, section reveals, quote transitions and activity-chart animation. The taskbar clock uses local browser time. Start-menu search filters its local navigation entries. Window dragging is available on pointer devices. Quick settings can reduce motion or increase contrast. The site honors `prefers-reduced-motion`, preserves keyboard focus indicators and adapts to narrow screens. The simulated console uses an explicit command allowlist and never runs a shell or accesses the visitor's host system.
 
 The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
 
@@ -1208,7 +1200,7 @@ The public workflow reads public GitHub repository metadata. It does not read pr
 ---
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/angelcore-mark.svg" width="64" alt="FLASH angel sigil" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/windows10-mark.svg" width="64" alt="FLASH Windows 10-inspired mark" />
   <p><strong>BUILD WITH PURPOSE. UNDERSTAND THE SYSTEM. MEASURE WHAT MATTERS. VERIFY THE RESULT.</strong></p>
   <sub>†　FLASH / flashhez777　†</sub>
   <p><sub>An evolving overview of my public work, engineering interests and learning path. Project repositories, source history, tests and release notes remain the source of truth for implementation status and supported behavior.</sub></p>

@@ -3,30 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b10">
+  <meta name="theme-color" content="#0078d7">
   <meta name="color-scheme" content="dark">
   <meta name="author" content="FLASH / flashhez777">
-  <meta name="description" content="FLASH — Linux-first developer workstation, Kali-inspired terminal portfolio, software systems, automation and AI visual computing.">
+  <meta name="description" content="FLASH — Windows 10-inspired desktop portfolio for cross-platform systems engineering, software, performance tooling and AI visual computing.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="FLASH — fsociety / Kali Linux workstation">
-  <meta property="og:description" content="A Mr. Robot-inspired Kali Linux desktop homage for independent software systems, automation and visual computing.">
-  <meta name="twitter:title" content="FLASH — root@kali / fsociety workstation">
-  <meta name="twitter:description" content="Linux-first workstation, terminal-first systems engineering, software and visual computing.">
-  <meta name="twitter:image" content="https://flashhez777.github.io/flashhez777/assets/angelcore-banner.svg">
+  <meta property="og:title" content="FLASH — Windows 10-inspired developer desktop">
+  <meta property="og:description" content="A Windows 10-inspired desktop portfolio for independent systems engineering, software tools, automation, performance research and visual computing.">
+  <meta name="twitter:title" content="FLASH — Windows 10 desktop portfolio">
+  <meta name="twitter:description" content="Cross-platform systems engineering, desktop tooling, automation and visual computing.">
+  <meta name="twitter:image" content="https://flashhez777.github.io/flashhez777/assets/windows10-profile-banner.svg">
   <link rel="canonical" href="https://flashhez777.github.io/flashhez777/">
   <meta property="og:url" content="https://flashhez777.github.io/flashhez777/">
-  <meta property="og:image" content="https://flashhez777.github.io/flashhez777/assets/angelcore-banner.svg">
+  <meta property="og:image" content="https://flashhez777.github.io/flashhez777/assets/windows10-profile-banner.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>FLASH — root@kali:~ / fsociety workstation</title>
-  <link rel="icon" type="image/svg+xml" href="assets/angelcore-mark.svg">
+  <title>FLASH — Windows 10 desktop portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/windows10-mark.svg">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Mono:wght@400;500family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack-subset.css">
+  
+  
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/windows10.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,30 +35,37 @@
     "sameAs": [
       "https://github.com/flashhez777"
     ],
-    "description": "Independent developer focused on Kali Linux, Linux systems engineering, Bash and Python automation, software diagnostics and AI visual computing.",
+    "description": "Independent developer exploring Windows systems, Linux and Android tooling, performance engineering, automation, networking and AI visual computing.",
     "knowsAbout": [
-      "Kali Linux and Debian systems",
-      "Linux kernel and userspace",
-      "Bash and shell automation",
-      "Python automation",
-      "Linux diagnostics and system administration",
-      "AI visual computing",
-      "Networking and observability"
+      "Windows and Linux operating-system behavior",
+      "Android device workflows and system configuration",
+      "Python and shell automation",
+      "CPU topology and platform performance",
+      "Networking and API observability",
+      "AI inference and visual computing",
+      "Desktop interface design and engineering workflow"
     ]
   }
   </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="site-page site-home mr-robot-kali-theme">
+<body class="site-page site-home windows10-desktop">
+  <div class="win-wallpaper" aria-hidden="true"><div class="win-wallpaper-mark"><span></span><span></span><span></span><span></span></div></div>
+  <div class="win-boot-screen" id="win-boot-screen" aria-label="Loading FLASH desktop"><div class="win-boot-inner"><div class="win-boot-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>FLASH / PORTFOLIO DESKTOP</span><div class="win-boot-bar" aria-hidden="true"></div></div></div>
+  <div class="desktop-shortcuts" aria-label="Desktop shortcuts"><button class="desktop-shortcut" type="button" data-window-target="about"><span class="desktop-shortcut-icon">▣</span><small>This PC</small></button><button class="desktop-shortcut" type="button" data-window-target="work"><span class="desktop-shortcut-icon">▰</span><small>Projects</small></button><button class="desktop-shortcut" type="button" data-window-target="research"><span class="desktop-shortcut-icon">⌕</span><small>Research</small></button><button class="desktop-shortcut" type="button" data-window-target="book"><span class="desktop-shortcut-icon">▤</span><small>Developer book</small></button><button class="desktop-shortcut" type="button" data-window-target="community"><span class="desktop-shortcut-icon">♙</span><small>Community</small></button><button class="desktop-shortcut" type="button" data-window-target="activity"><span class="desktop-shortcut-icon">▥</span><small>Activity</small></button></div>
+  
+  
+  
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <div class="pointer-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
+      <button class="win-start-button" id="win-start-button" type="button" aria-label="Open Start menu" aria-expanded="false" aria-controls="win-start-menu"><span class="win-start-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
       <a class="brand" href="#top" aria-label="FLASH home">
-        <img src="assets/angelcore-mark.svg" width="42" height="42" alt="" aria-hidden="true">
-        <span><strong>FLASH</strong><small>ROOT@KALI / SYSTEMS ARCHIVE</small></span>
+        <img src="assets/windows10-mark.svg" width="42" height="42" alt="" aria-hidden="true">
+        <span><strong>FLASH</strong><small>WINDOWS / SYSTEMS PORTFOLIO</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
         <span></span><span></span>
@@ -71,85 +76,103 @@
         <a href="#research">RESEARCH</a>
         <a href="#terminal">TERMINAL</a>
         <a href="#quotes">QUOTES</a>
+        <a href="#book">BOOK</a>
         <a href="#codex">CODEX</a>
         <a href="#activity">ACTIVITY</a>
         <a class="nav-github" href="https://github.com/flashhez777" target="_blank" rel="noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
       </nav>
+      <button class="win-window-launcher" id="win-window-launcher" type="button" aria-pressed="true" title="Restore portfolio window"><span class="window-title-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> FLASH / Portfolio</button>
+      <div class="taskbar-tray"><span class="tray-locale">EN</span><div class="tray-clock"><time id="taskbar-clock">--:--</time><small id="taskbar-date">--/--/----</small></div><button class="taskbar-action" id="win-action-button" type="button" aria-label="Open portfolio quick settings" aria-expanded="false" aria-controls="win-action-center">⌃</button></div>
     </div>
   </header>
-
+  <aside class="win-start-menu" id="win-start-menu" hidden aria-label="Start menu">
+    <div class="start-rail"><span class="start-rail-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>FLASH</span></div>
+    <div class="start-menu-main"><div class="start-menu-heading"><strong>Start</strong><small>PORTFOLIO APPLICATIONS</small></div><input class="start-search" id="win-start-search" type="search" placeholder="Search projects, research, book..." aria-label="Search portfolio sections">
+      <div class="start-menu-list">
+        <button class="start-menu-item" type="button" data-window-target="about"><span>▣</span>About FLASH</button><button class="start-menu-item" type="button" data-window-target="work"><span>▰</span>Projects</button><button class="start-menu-item" type="button" data-window-target="craft"><span>⌘</span>What I build</button><button class="start-menu-item" type="button" data-window-target="research"><span>⌕</span>Research</button><button class="start-menu-item" type="button" data-window-target="book"><span>▤</span>Developer book</button><button class="start-menu-item" type="button" data-window-target="community"><span>♙</span>Community</button><button class="start-menu-item" type="button" data-window-target="activity"><span>▥</span>GitHub activity</button><button class="start-menu-item" type="button" data-window-target="collaboration"><span>◎</span>AI collaboration</button>
+      </div>
+    </div>
+    <div class="start-tiles"><span class="start-tiles-label">PINNED</span><div class="start-tile-grid"><button class="start-tile" type="button" data-window-target="work"><span>▰</span><strong>Projects</strong><small>Source repositories</small></button><button class="start-tile" type="button" data-window-target="research"><span>⌕</span><strong>Research</strong><small>Systems notebook</small></button><button class="start-tile" type="button" data-window-target="book"><span>▤</span><strong>Book</strong><small>120 chapters</small></button><button class="start-tile" type="button" data-window-target="activity"><span>▥</span><strong>Activity</strong><small>Public telemetry</small></button></div></div>
+  </aside>
+  <aside class="win-action-center" id="win-action-center" hidden aria-label="Portfolio quick settings">
+    <div class="action-center-top"><strong>Quick settings</strong><small>THIS WEBSITE ONLY</small></div>
+    <div class="action-toggle-grid"><button class="action-toggle" type="button" data-ui-toggle="motion" aria-pressed="false"><span>◌</span><span><strong>Reduce motion</strong><small>Limit page animation</small></span></button><button class="action-toggle" type="button" data-ui-toggle="contrast" aria-pressed="false"><span>◐</span><span><strong>High contrast</strong><small>Increase UI separation</small></span></button><button class="action-toggle" type="button" data-window-target="activity"><span>▥</span><span><strong>Activity</strong><small>Open GitHub telemetry</small></span></button><button class="action-toggle" type="button" data-window-target="community"><span>♙</span><span><strong>Community</strong><small>Open profile directory</small></span></button></div>
+    <p class="action-center-note">These controls change the portfolio presentation only. They do not change Windows settings on your device.</p>
+  </aside>
+  <div class="portfolio-window" id="portfolio-window">
+    <div class="window-titlebar" id="window-titlebar"><div class="window-titlebar-main"><span class="window-title-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="window-title-text">FLASH — Developer Portfolio</span><span class="window-titlebar-subtitle">Windows 10 desktop experience</span></div><div class="window-controls"><button class="window-control minimize" type="button" data-window-control="minimize" aria-label="Minimize portfolio window"><span class="control-glyph"></span></button><button class="window-control maximize" type="button" data-window-control="maximize" aria-label="Maximize portfolio window" aria-pressed="false"><span class="control-glyph"></span></button><button class="window-control close" type="button" data-window-control="close" aria-label="Close portfolio window"><span class="control-glyph"></span></button></div></div>
   <main id="main">
     <section class="hero hero--editorial" id="top" aria-labelledby="hero-title">
       <div class="hero-noise" aria-hidden="true"></div>
       <div class="hero-layout">
         <div class="hero-content">
-          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT DEVELOPER <span class="hero-year">KALI DESKTOP / 2027</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT DEVELOPER <span class="hero-year">WINDOWS DESKTOP / 2026</span></p>
           <h1 id="hero-title">FLASH<span>†</span></h1>
-          <p class="hero-subtitle">Hello, <em>friend.</em></p>
-          <p class="hero-copy">An independent developer archive staged like Elliot’s workstation: Kali Linux desktop chrome, a Hack terminal, muted XFCE panels, system traces and the quiet tension of fsociety. The projects and their evidence remain real; the desktop is a visual homage.</p>
+          <p class="hero-subtitle">Build systems.<br><em>Understand them.</em></p>
+          <p class="hero-copy">An independent developer portfolio arranged as a Windows 10 desktop: taskbar, Start menu, window chrome, quick settings, a simulated PowerShell console and an interactive project archive. The projects and their evidence remain real; the desktop is a browser-based visual experience.</p>
           <div class="hero-actions">
             <a class="button button-light" href="#work">VIEW PROJECTS <span aria-hidden="true">↘</span></a>
             <a class="button button-quiet" href="dossier/">OPEN THE CODEX <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-foot">
-            <span>KALI LINUX / SYSTEMS</span><i></i><span>BASH / AUTOMATION</span><i></i><span>AI / VISUAL COMPUTING</span>
+            <span>WINDOWS / LINUX SYSTEMS</span><i></i><span>BASH / AUTOMATION</span><i></i><span>AI / VISUAL COMPUTING</span>
           </div>
         </div>
 
         <aside class="mr-desktop reveal" id="terminal" aria-labelledby="desktop-title">
           <div class="mr-desktop-panel">
-            <div class="mr-panel-left"><span class="mr-menu-trigger">Applications</span><span>Places</span><span class="mr-panel-active">Terminal</span></div>
+            <div class="mr-panel-left"><span class="mr-menu-trigger">Start</span><span>Projects</span><span class="mr-panel-active">PowerShell</span></div>
             <div class="mr-panel-right"><span class="mr-panel-network" aria-hidden="true">◉</span><span>EN</span><time id="desktop-clock">00:00</time><span aria-hidden="true">▰</span></div>
           </div>
           <div class="mr-desktop-wallpaper">
             <div class="mr-desktop-icons" aria-label="Desktop folders">
               <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>Computer</span></div>
-              <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>payloads</span></div>
-              <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>wordlists</span></div>
+              <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>Projects</span></div>
+              <div class="mr-desktop-icon"><span class="mr-folder-glyph" aria-hidden="true">▰</span><span>Research</span></div>
               <div class="mr-desktop-icon"><span class="mr-folder-glyph mr-trash-glyph" aria-hidden="true">▤</span><span>Trash</span></div>
             </div>
             <div class="mr-window">
               <div class="mr-window-titlebar">
                 <span class="mr-window-app" aria-hidden="true">⌁</span>
-                <span id="desktop-title">Terminal — root@kali: ~</span>
+                <span id="desktop-title">PowerShell — flash@PC</span>
                 <span class="mr-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
               </div>
-              <div class="mr-terminal-screen" id="terminal-output" aria-live="polite" aria-label="Simulated Kali-style terminal">
-                <p class="mr-terminal-muted">Kali GNU/Linux Rolling · x86_64 · visual desktop simulation</p>
-                <p class="mr-terminal-muted">Last login: <span id="terminal-login-date">today</span> on tty1</p>
-                <p><span class="mr-prompt-top">┌──(</span><b>root㉿kali</b><span class="mr-prompt-top">)-[~]</span></p>
-                <p>└─# <span class="mr-typewriter" data-typewriter="uname -a">uname -a</span></p>
-                <p class="mr-terminal-output">Linux kali 6.12.0-amd64 #1 SMP x86_64 GNU/Linux</p>
-                <p><span class="mr-prompt-top">┌──(</span><b>root㉿kali</b><span class="mr-prompt-top">)-[~]</span></p>
-                <p>└─# <span class="mr-typewriter" data-typewriter="whoami">whoami</span></p>
+              <div class="mr-terminal-screen" id="terminal-output" aria-live="polite" aria-label="Simulated PowerShell-style terminal">
+                <p class="mr-terminal-muted">Windows 10-inspired browser desktop · simulated PowerShell session</p>
+                <p class="mr-terminal-muted">Session date: <span id="terminal-login-date">today</span> · browser simulation</p>
+                <p><span class="mr-prompt-top">PS </span><b>C:\\Users\\flash</b><span class="mr-prompt-top">&gt;</span></p>
+                <p><span class="mr-typewriter" data-typewriter="Get-ComputerInfo">Get-ComputerInfo</span></p>
+                <p class="mr-terminal-output">Windows 10-inspired portfolio shell · Browser runtime · No host access</p>
+                <p><span class="mr-prompt-top">PS </span><b>C:\\Users\\flash</b><span class="mr-prompt-top">&gt;</span></p>
+                <p><span class="mr-typewriter" data-typewriter="whoami">whoami</span></p>
                 <p class="mr-terminal-output">flash / independent developer</p>
                 <p class="mr-terminal-hint">Browser console ready. Type <strong>help</strong> to list safe commands.</p>
               </div>
               <form class="mr-terminal-form" id="portfolio-terminal-form" autocomplete="off">
-                <label for="portfolio-terminal-input"><span>└─#</span></label>
+                <label for="portfolio-terminal-input"><span>PS C:\\Users\\flash></span></label>
                 <input id="portfolio-terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Enter a safe portfolio terminal command" placeholder="help">
                 <button type="submit" aria-label="Run local terminal command">ENTER</button>
               </form>
-              <div class="mr-terminal-foot"><span>HACK REGULAR / 12 PX</span><span id="terminal-feedback">LOCAL COMMANDS ONLY</span></div>
+              <div class="mr-terminal-foot"><span>CONSOLAS / 12 PX</span><span id="terminal-feedback">LOCAL COMMANDS ONLY</span></div>
             </div>
-            <div class="mr-wallpaper-caption"><span>FSOCIETY / WORKSTATION 01</span><span>INSPECT · OBSERVE · VERIFY</span></div>
+            <div class="mr-wallpaper-caption"><span>FLASH / WINDOWS DESKTOP 01</span><span>INSPECT · OBSERVE · VERIFY</span></div>
           </div>
-          <div class="mr-desktop-taskbar"><span class="mr-taskbar-dot"></span><span>Terminal</span><span>Files</span><span class="mr-taskbar-spacer"></span><span>root@kali:~</span></div>
+          <div class="mr-desktop-taskbar"><span class="mr-taskbar-dot"></span><span>PowerShell</span><span>File Explorer</span><span class="mr-taskbar-spacer"></span><span>FLASH / PORTFOLIO</span></div>
         </aside>
       </div>
       <a class="scroll-cue" href="#about" aria-label="Scroll to about section"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
     <section class="mr-quotes-section section-wrap reveal" id="quotes" aria-labelledby="mr-quotes-heading">
-      <div class="section-index"><span>00</span><b>INTERCEPTED DIALOGUE / MR. ROBOT</b></div>
+      <div class="section-index"><span>00</span><b>ENGINEERING PRINCIPLES / ROTATING NOTES</b></div>
       <div class="mr-quotes-layout">
-        <div><p class="kicker">THE VOICE IN THE TERMINAL</p><h2 id="mr-quotes-heading">Hello,<br><em>friend.</em></h2><p class="mr-quotes-intro">A small collection of lines from the series, presented as rotating terminal fragments.</p></div>
+        <div><p class="kicker">THE VOICE IN THE TERMINAL</p><h2 id="mr-quotes-heading">Hello,<br><em>friend.</em></h2><p class="mr-quotes-intro">Short engineering notes presented as rotating desktop notifications.</p></div>
         <div class="mr-quote-console">
-          <div class="mr-quote-top"><span>fsociety / quote_buffer.log</span><span>READ ONLY</span></div>
+          <div class="mr-quote-top"><span>flash / engineering_notes.log</span><span>READ ONLY</span></div>
           <blockquote class="mr-quote" aria-live="polite">
             <span class="mr-quote-mark" aria-hidden="true">“</span>
-            <p id="mr-quote-text">Hello, friend.</p>
-            <footer id="mr-quote-credit">ELLIOT ALDERSON / S01E01 · HELLOFRIEND.MOV</footer>
+            <p id="mr-quote-text">Understand the system before changing it.</p>
+            <footer id="mr-quote-credit">FLASH / ENGINEERING PRINCIPLE</footer>
           </blockquote>
           <div class="mr-quote-controls" aria-label="Select a quote">
             <button type="button" data-quote-index="0" aria-pressed="true">01</button>
@@ -166,28 +189,22 @@
       <div class="intro-grid">
         <div class="intro-main reveal">
           <p class="kicker">ABOUT / FLASHHEZ777</p>
-          <h2>Curiosity goes<br><em>below the surface.</em></h2>
-          <p class="lead">I am a project-driven developer interested in how complete systems work — from the user-facing application down through operating-system behavior, APIs, memory, hardware and the runtime that connects everything.</p>
-          <p>I build practical software and automation for Linux-first environments, work with Bash and Python, investigate kernel and userspace behavior, and explore AI-powered image and video pipelines. I enjoy turning a vague problem into a reproducible test, a concrete implementation and a result that can be checked.</p>
-          <p>My profile separates public projects, technical references, active experiments and topics I am still learning. I would rather describe the work accurately than inflate a list of skills.</p>
+          <h2>Understand the system.<br><em>Then change it.</em></h2>
+          <p class="lead">I am a project-driven developer interested in how complete systems work — from the user-facing interface through application runtimes, operating-system services, drivers, APIs, memory and the hardware underneath.</p>
+          <p>My work and research span Windows system tooling and platform behavior, Linux desktop and administration workflows, Android device configuration, Python and shell automation, networking diagnostics, AI inference and visual computing. I enjoy problems where the visible symptom is only the beginning: a device is detected but not fully supported, a setting changes but the expected behavior does not, an installer completes but the application fails at runtime, or a model loads but cannot sustain the workload.</p>
+          <p>I prefer to trace those failures to the component that owns the behavior. That means reading documentation and source, identifying version and hardware constraints, forming a testable explanation, making a focused change and verifying the result. I value reversible system operations, useful diagnostics, regression tests and installation instructions that do not hide their dependencies.</p>
+          <p>My public account contains original tools, experiments, forks, mirrors and technical references. I do not treat them as interchangeable. A source tree is not proof of authorship, a research topic is not a shipped feature, and a passing test only proves the behavior it actually exercises.</p>
+          <p>Presentation matters too. I am interested in desktop interfaces that feel coherent and familiar. This portfolio uses the Windows 10 desktop language — Start, taskbar, window controls, pinned applications, system panels and measured motion — as an interactive browser experience, not as a real operating system or an official Microsoft product.</p>
         </div>
         <aside class="identity-panel reveal">
           <div class="panel-top"><span>DEVELOPER MANIFEST</span><span>№ 001</span></div>
           <div class="manifest-lines">
-            <div><small>HANDLE</small><strong>flashhez777</strong></div>
-            <div><small>FOCUS</small><strong>Systems · Software · Visual Compute</strong></div>
-            <div><small>BUILD STYLE</small><strong>Inspect → Implement → Verify</strong></div>
-            <div><small>DEFAULT QUESTION</small><strong>What is the actual cause?</strong></div>
+            <div><small>HANDLE</small><strong>flashhez777 / flash</strong></div><div><small>PLATFORMS</small><strong>Windows · Linux · Android</strong></div><div><small>FOCUS</small><strong>Systems · Software · Performance</strong></div><div><small>COMPUTE</small><strong>CPU / GPU / AI</strong></div><div><small>BUILD STYLE</small><strong>Inspect → Implement → Verify</strong></div><div><small>DEFAULT QUESTION</small><strong>Which component owns this behavior?</strong></div>
           </div>
-          <div class="panel-seal"><img src="assets/angelcore-mark.svg" alt="" aria-hidden="true" width="58" height="58" loading="lazy" decoding="async"><span>UNDERSTAND<br>THEN BUILD</span></div>
+          <div class="panel-seal"><img src="assets/windows10-mark.svg" alt="" aria-hidden="true" width="58" height="58" loading="lazy" decoding="async"><span>UNDERSTAND<br>THEN BUILD</span></div>
         </aside>
       </div>
-      <div class="discipline-strip reveal">
-        <div><span>01 / SYSTEMS</span><strong>Kali Linux & Debian</strong></div>
-        <div><span>02 / CODE</span><strong>Python & scripting</strong></div>
-        <div><span>03 / HARDWARE</span><strong>CPU / GPU / memory</strong></div>
-        <div><span>04 / COMPUTE</span><strong>AI & rendering</strong></div>
-      </div>
+      <div class="discipline-strip reveal"><div><span>01 / PLATFORMS</span><strong>Windows / Linux / Android</strong></div><div><span>02 / CODE</span><strong>Python / Bash / JavaScript</strong></div><div><span>03 / HARDWARE</span><strong>CPU / GPU / memory</strong></div><div><span>04 / COMPUTE</span><strong>AI / networking / media</strong></div></div>
     </section>
 
     <section class="work-section section-wrap" id="work">
@@ -199,12 +216,12 @@
       </div>
       <div class="project-grid">
         <article class="project-card project-feature reveal project-card-linux">
-          <div class="project-top"><span class="project-number">PROJECT 01</span><span class="project-tag">KALI LINUX / SYSTEMS · REBUILD IN PROGRESS</span></div>
+          <div class="project-top"><span class="project-number">PROJECT 01</span><span class="project-tag">LINUX / ANDROID TOOLING · PUBLIC REPOSITORY</span></div>
           <div class="project-symbol symbol-linux" aria-hidden="true"><span>$_</span></div>
           <h3>FLASH Linux Tools</h3>
           <p class="project-problem">A Linux workstation should be inspectable, reproducible and recoverable.</p>
-          <p>The canonical home for rebuilding the project as Linux-native administration tooling. Planned areas include Bash utilities, package and service workflows, networking diagnostics, workstation configuration and recovery.</p>
-          <div class="project-stack"><span>Bash</span><span>APT / dpkg</span><span>systemd</span><span>Linux</span></div>
+          <p>A public collection of Linux workstation and Android workflows. Current tooling includes Linux administration scripts, Termux-based Android setup, device diagnostics, Windows 10-inspired Android wallpaper and reversible configuration profiles. Each script documents its own permissions, platform limits and recovery steps.</p>
+          <div class="project-stack"><span>Bash</span><span>Python</span><span>APT / dpkg</span><span>Termux</span><span>Android 11</span></div>
           <a class="project-link" href="https://github.com/flashhez777/linux-tools" target="_blank" rel="noreferrer" aria-label="Open the FLASH Linux Tools repository on GitHub">OPEN LINUX-TOOLS REPOSITORY <b>↗</b></a>
         </article>
         <article class="project-card reveal">
@@ -283,40 +300,40 @@
         <h2>Questions worth<br><em>investigating.</em></h2>
         <p>These are active interests and learning areas, not claims that every subject is already mastered. I learn by reading documentation, examining source, testing behavior and building small experiments.</p>
       </div>
-      <div class="research-list">
+      <div class="research-list"><details class="research-entry reveal" open><summary><span>01</span><strong>Windows platform architecture & system behavior</strong><b>＋</b></summary><div class="research-content"><p>Process and thread lifecycle, Win32 and NT boundaries, services, processor topology, power policy, memory, device interfaces, driver models and system diagnostics. I want to trace which subsystem owns each behavior and test it against a specific Windows version and hardware configuration.</p><div class="research-tags"><span>Win32 / NT concepts</span><span>Services</span><span>CPU topology</span><span>Power policy</span><span>Drivers</span><span>Diagnostics</span></div></div></details>
         <details class="research-entry reveal" open>
-          <summary><span>01</span><strong>Kali Linux, kernel & userspace internals</strong><b>＋</b></summary>
+          <summary><span>02</span><strong>Linux, kernel & userspace internals</strong><b>＋</b></summary>
           <div class="research-content"><p>How Linux manages processes, threads, scheduling, virtual memory, drivers, I/O, systemd, permissions and power. I am particularly interested in the boundary between documented interfaces, kernel behavior and hardware-specific implementation details.</p><div class="research-tags"><span>Kernel / userspace</span><span>systemd</span><span>cgroups</span><span>udev</span><span>procfs / sysfs</span><span>Permissions</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>02</span><strong>CPU, GPU, memory & platform performance</strong><b>＋</b></summary>
+          <summary><span>03</span><strong>CPU, GPU, memory & platform performance</strong><b>＋</b></summary>
           <div class="research-content"><p>Processor performance states, core parking, memory pressure, scheduling latency, GPU utilization, shared memory, hardware decoding and the trade-offs between power, thermals and responsiveness.</p><div class="research-tags"><span>CPU P-states</span><span>Core parking</span><span>GPU / iGPU</span><span>VRAM</span><span>Latency measurement</span><span>Intel UHD</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>03</span><strong>ComfyUI, AI inference & model execution</strong><b>＋</b></summary>
+          <summary><span>04</span><strong>ComfyUI, AI inference & model execution</strong><b>＋</b></summary>
           <div class="research-content"><p>Node graphs, tensor shapes, latent-space operations, tiled processing, model loading, inference backends and memory-aware execution. A current point of investigation is making AI workflows behave reliably on constrained integrated graphics hardware, including Intel UHD and OpenVINO environments.</p><div class="research-tags"><span>ComfyUI</span><span>PyTorch</span><span>OpenVINO</span><span>Latent tensors</span><span>Inference</span><span>Memory planning</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>04</span><strong>Rendering, image quality & game technology</strong><b>＋</b></summary>
+          <summary><span>05</span><strong>Rendering, image quality & game technology</strong><b>＋</b></summary>
           <div class="research-content"><p>Upscaling and reconstruction pipelines, image scaling, temporal stability, frame pacing, neural rendering and the engineering behind real-time graphics. I explore technologies and source ecosystems such as DLSS, FSR, XeSS, Streamline, PhysX and OptiScaler.</p><div class="research-tags"><span>DLSS</span><span>FSR</span><span>XeSS</span><span>PhysX</span><span>OptiScaler</span><span>Image scaling</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>05</span><strong>Networking, APIs & service observability</strong><b>＋</b></summary>
+          <summary><span>06</span><strong>Networking, APIs & service observability</strong><b>＋</b></summary>
           <div class="research-content"><p>DNS resolution, DHCP, TCP/IP, TLS, HTTP semantics, WebSockets, API contracts, rate limits and service availability. The goal is to turn connectivity problems into measurable signals rather than guess at a fix.</p><div class="research-tags"><span>DNS / DHCP</span><span>TCP / TLS</span><span>HTTP</span><span>WebSockets</span><span>API tracing</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>06</span><strong>AI agents, MCP & developer automation</strong><b>＋</b></summary>
+          <summary><span>07</span><strong>AI agents, MCP & developer automation</strong><b>＋</b></summary>
           <div class="research-content"><p>How agents use tools, preserve project context, coordinate work, enforce permissions and verify changes. I am interested in auditable workflows where tool access is explicit and results are checked against source code, tests and real behavior.</p><div class="research-tags"><span>MCP</span><span>Tool permissions</span><span>Agent workflows</span><span>Memory systems</span><span>CI automation</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>07</span><strong>Native Linux development & low-level software</strong><b>＋</b></summary>
+          <summary><span>08</span><strong>Native Linux development & low-level software</strong><b>＋</b></summary>
           <div class="research-content"><p>Linux syscalls, libc, C/C++, device interfaces, driver architecture and the relationship between userspace applications and kernel components. I use source repositories as learning material and distinguish study from original implementation.</p><div class="research-tags"><span>POSIX</span><span>syscalls</span><span>udev</span><span>C / C++</span><span>Kernel concepts</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>08</span><strong>Visual design & creative technology</strong><b>＋</b></summary>
+          <summary><span>09</span><strong>Visual design & creative technology</strong><b>＋</b></summary>
           <div class="research-content"><p>Photorealistic image generation, visual reference consistency, lighting, materials, composition, game environments, UI presentation and the relationship between technical controls and visual quality.</p><div class="research-tags"><span>Image generation</span><span>Visual references</span><span>Lighting</span><span>Composition</span><span>Game art direction</span></div></div>
         </details>
-      </div>
+<details class="research-entry reveal"><summary><span>10</span><strong>Android device configuration & privilege boundaries</strong><b>＋</b></summary><div class="research-content"><p>Application permissions, Android shell identity, protected Settings Provider values, Package Manager, Shizuku, Magisk, verified boot and device-specific boot images. My tooling distinguishes ordinary access from authorized shell and UID-zero root, with backups and explicit checks for system-changing operations.</p><div class="research-tags"><span>Android 11</span><span>Termux</span><span>Shizuku</span><span>Magisk</span><span>Package Manager</span><span>Recovery</span></div></div></details>      </div>
     </section>
 
     <section class="method-section section-wrap" id="method">
@@ -351,25 +368,59 @@
 
     <section class="community-section section-wrap" id="community">
       <div class="section-index"><span>07</span><b>COMMUNITY / PEOPLE</b></div>
-      <div class="community-heading reveal"><div><p class="kicker">BADGEMAXXER INC.</p><h2>Built around<br><em>people, too.</em></h2></div><a class="button button-light" href="https://discord.gg/DTEBqvv9fb" target="_blank" rel="noreferrer">JOIN THE DISCORD ↗</a></div>
+      <div class="community-heading reveal"><div><p class="kicker">BADGEMAXXER INC.</p><h2>Good work is<br><em>better connected.</em></h2><p>Community members and public profiles associated with the wider BadgeMaxxer space.</p></div><a class="button button-light" href="https://discord.gg/DTEBqvv9fb" target="_blank" rel="noreferrer">JOIN THE DISCORD ↗</a></div>
       <div class="people-grid">
-        <a class="person-card reveal" href="https://github.com/ItzMeShadow999" target="_blank" rel="noreferrer"><img src="https://cdn.discordapp.com/avatars/1065604516399026176/43d51cebe305c472263d01a60a37b9a6.webp?size=256" width="48" height="48" loading="lazy" decoding="async" alt="literally.shadow avatar"><span><strong>literally.shadow</strong><small>GITHUB PROFILE ↗</small></span></a>
-        <a class="person-card reveal" href="https://github.com/wingednasa" target="_blank" rel="noreferrer"><img src="https://github.com/wingednasa.png?size=256" width="48" height="48" loading="lazy" decoding="async" alt="wept GitHub avatar"><span><strong>wept</strong><small>GITHUB PROFILE ↗</small></span></a>
-        <a class="person-card reveal" href="https://github.com/Rockykln" target="_blank" rel="noreferrer"><img src="https://cdn.discordapp.com/avatars/722068753617125466/8560f8b26a5f59636a9e3d465a865fa1.webp?size=256" width="48" height="48" loading="lazy" decoding="async" alt="rockykln avatar"><span><strong>rockykln</strong><small>GITHUB PROFILE ↗</small></span></a>
-        <a class="person-card reveal" href="https://github.com/flashhez777" target="_blank" rel="noreferrer"><img src="https://avatars.githubusercontent.com/u/292569028?v=4" width="48" height="48" loading="lazy" decoding="async" alt="flash GitHub avatar"><span><strong>flash</strong><small>GITHUB PROFILE ↗</small></span></a>
+        <a class="person-card person-card-feature reveal" href="https://github.com/wingednasa" target="_blank" rel="noreferrer"><img src="https://github.com/wingednasa.png?size=256" width="72" height="72" loading="lazy" decoding="async" alt="wept GitHub profile picture"><span><strong>wept</strong><small>GITHUB PROFILE ↗</small></span></a>
+        <a class="person-card reveal" href="https://github.com/ItzMeShadow999" target="_blank" rel="noreferrer"><span class="person-index">02</span><span><strong>literally.shadow</strong><small>GITHUB PROFILE ↗</small></span></a>
+        <a class="person-card reveal" href="https://github.com/Rockykln" target="_blank" rel="noreferrer"><span class="person-index">03</span><span><strong>rockykln</strong><small>GITHUB PROFILE ↗</small></span></a>
       </div>
+      <p class="community-note reveal">Only wept's card uses a profile image, sourced directly from GitHub. Other profiles are shown as text links. These entries identify community members; they do not imply a verified code-author, maintainer or endorsement role.</p>
     </section>
 
+
+    <section class="section-wrap book-section" id="book" aria-labelledby="book-title">
+  <div class="section-index"><span>09</span><b>THE DEVELOPER BOOK / VOLUMES XI–XII</b></div>
+  <div class="section-heading reveal">
+    <p class="kicker">PLATFORM ENGINEERING / LONG-FORM NOTES</p>
+    <h2 id="book-title">Beyond the interface.<br><em>Into the system.</em></h2>
+    <p>This extension adds twenty chapters to the existing one-hundred-chapter archive. It covers the platform boundaries, tools, design choices and working principles behind the projects. The complete twelve-volume edition is available in the interactive Codex and profile README.</p>
+    <div class="book-actions"><a class="button button-light" href="dossier/">OPEN THE 120-CHAPTER CODEX ↗</a><a class="button button-quiet" href="https://github.com/flashhez777/flashhez777#the-120-chapter-book" target="_blank" rel="noreferrer">READ THE PROFILE BOOK ↗</a></div>
+  </div>
+  <div class="book-volume-label"><span>VOLUME XI</span><strong>PLATFORM ENGINEERING IN PRACTICE</strong><small>101–110</small></div>
+  <div class="book-grid"><details class="book-entry reveal"><summary><span>101</span><strong>Systems are boundaries, not boxes</strong><b>＋</b></summary><p>I think about software as a chain of contracts. A visible control may call an application, a runtime, an operating-system service, a driver and finally a device. Each layer owns different state and failure modes. When a feature breaks, I want to identify the first boundary that stops behaving as expected. That approach prevents a user-interface symptom from becoming an excuse for unrelated system changes.</p></details>
+<details class="book-entry reveal"><summary><span>102</span><strong>Windows platform engineering</strong><b>＋</b></summary><p>Windows is an important area of my systems work and research. I am interested in process and thread behavior, processor topology, power policy, services, device interfaces, configuration APIs and the boundary between documented Win32 contracts and lower-level NT behavior. I treat source trees and technical references as research material, not proof that I authored the upstream code. A claim about Windows behavior should be tied to a version, an interface and a reproducible observation.</p></details>
+<details class="book-entry reveal"><summary><span>103</span><strong>Linux as a complete workstation</strong><b>＋</b></summary><p>Linux work is more than a collection of terminal commands. A dependable workstation connects the desktop session, display server, window manager, panel, applications, package manager, user services, filesystem, kernel and hardware drivers. My Linux tooling direction favors native package workflows, inspectable configuration, clear diagnostics and reversible changes. Kali is one environment in that broader Linux and Debian learning path, not a substitute for understanding the platform beneath it.</p></details>
+<details class="book-entry reveal"><summary><span>104</span><strong>Android privilege and device ownership</strong><b>＋</b></summary><p>Android adds a distinct security model built around application identities, sandboxing, package installation, system services and protected settings. My Android tooling work distinguishes ordinary application access, Android shell access, Shizuku and UID-zero root rather than treating them as interchangeable. Magisk manager installation is not the same as obtaining root. Device-specific boot images, verified boot, bootloader state and data-loss risks must be understood before any privileged modification.</p></details>
+<details class="book-entry reveal"><summary><span>105</span><strong>Drivers and device interfaces</strong><b>＋</b></summary><p>Hardware support is a chain of interfaces: enumeration, bus and device identity, driver binding, kernel or framework services, runtime libraries and application-facing APIs. I am interested in reading the relevant documentation and source to find which component owns a capability. A device appearing in a menu does not prove that every input, audio path, display mode or acceleration feature is correctly supported.</p></details>
+<details class="book-entry reveal"><summary><span>106</span><strong>Processor topology and power policy</strong><b>＋</b></summary><p>Processor performance is not a single slider. Core topology, scheduling classes, power states, firmware policy, thermal constraints, workload shape and operating-system decisions interact. I am interested in measuring these layers rather than applying generic registry or configuration recipes. A meaningful optimization records its baseline, workload, hardware and result, and it keeps a recovery path when the platform behaves differently from the test machine.</p></details>
+<details class="book-entry reveal"><summary><span>107</span><strong>GPU, memory and AI workloads</strong><b>＋</b></summary><p>AI and graphics workloads make resource boundaries visible. Model size, tensor format, memory transfers, shared graphics memory, VRAM, execution backend and tiling strategy can change whether a workflow completes at all. My ComfyUI work explores latent-space processing and memory-aware image and video pipelines. I distinguish successful model loading from sustained inference performance, and I treat hardware compatibility as something to test in a real environment.</p></details>
+<details class="book-entry reveal"><summary><span>108</span><strong>Networking as a measurable system</strong><b>＋</b></summary><p>A network problem can originate in name resolution, addressing, routing, transport setup, TLS, a proxy, an API contract or the remote service. My diagnostics interests include DNS, HTTP, WebSockets, latency and availability. I prefer reporting these layers separately so a local network issue is not confused with an application rejection or a provider-side outage. Useful telemetry is precise, limited and safe to publish.</p></details>
+<details class="book-entry reveal"><summary><span>109</span><strong>Automation that can be repeated</strong><b>＋</b></summary><p>Automation should be predictable on a machine that has not been prepared specifically for the author. A setup tool should discover its platform, versions, permissions and dependencies before it acts. It should quote paths, validate inputs, return meaningful exit codes and explain the state it changed. I prefer a bounded repair routine with explicit checks over a script that makes broad changes because one dependency is missing.</p></details>
+<details class="book-entry reveal"><summary><span>110</span><strong>Installers, rollback and recovery</strong><b>＋</b></summary><p>An installer is part of the product interface. It needs to handle partial downloads, integrity checks, permissions, interrupted work, existing installations and clean removal. When a tool changes system state, a backup and restoration plan belong in the design rather than being added after a failure. I value installers that say exactly what succeeded, what remains pending and which action still requires a person or device-specific decision.</p></details>
+  </div>
+  <div class="book-volume-label"><span>VOLUME XII</span><strong>PRODUCTS, COMMUNITY AND LONG-TERM DIRECTION</strong><small>111–120</small></div>
+  <div class="book-grid"><details class="book-entry reveal"><summary><span>111</span><strong>Security is an engineering property</strong><b>＋</b></summary><p>Security is not a final badge or a collection of aggressive toggles. It comes from clear trust boundaries, least privilege, secure defaults, validation, protected credentials, dependency integrity and honest error handling. A request for full access does not make an application capable of bypassing an operating-system security boundary. Good tooling reports the actual authority available and refuses to pretend that an unapproved operation succeeded.</p></details>
+<details class="book-entry reveal"><summary><span>112</span><strong>Interface design is part of the system</strong><b>＋</b></summary><p>An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Windows 10's desktop language: Start, taskbar, window chrome, live tiles, Explorer-like layouts, system panels and restrained motion. The portfolio uses those ideas as a browser-based presentation system. It is a visual homage, not a real Windows session and not an official Microsoft product.</p></details>
+<details class="book-entry reveal"><summary><span>113</span><strong>Small contracts make better architecture</strong><b>＋</b></summary><p>Large projects become manageable when their components have explicit inputs, outputs, dependencies and failure behavior. A script, API route, desktop widget or model node should state what it accepts and what it guarantees. This makes tests more useful and lets adjacent work evolve without silently changing unrelated features. I would rather split a complicated workflow into inspectable units than hide every decision in one oversized installer.</p></details>
+<details class="book-entry reveal"><summary><span>114</span><strong>Community is part of development</strong><b>＋</b></summary><p>Technical work benefits from people who report a failure, test a build, ask a better question or help make a tool easier to use. I want community pages to credit people accurately and link to the profiles they choose to publish. A name in a community list is not automatically a code contribution, maintainer role or endorsement; attribution should match the evidence and the person's actual relationship to the project.</p></details>
+<details class="book-entry reveal"><summary><span>115</span><strong>Documentation is a working interface</strong><b>＋</b></summary><p>Documentation is where assumptions become visible to the next person. I value installation instructions, compatibility notes, known limitations, recovery steps, examples and a clear statement of which claims are tested. A README should help someone decide whether a project fits their environment before they run it. It should not turn an experiment, fork or source mirror into a finished product through wording alone.</p></details>
+<details class="book-entry reveal"><summary><span>116</span><strong>AI collaboration needs explicit ownership</strong><b>＋</b></summary><p>AI assistants can help search documentation, inspect code, draft tests, compare approaches and organize repetitive work. They do not automatically share private history or permissions, and they do not own the result. I want tool access to be deliberate, changes to remain reviewable and generated code to pass the same checks as human-written code. The developer remains responsible for the requirement, risk and release decision.</p></details>
+<details class="book-entry reveal"><summary><span>117</span><strong>Research notes should survive the session</strong><b>＋</b></summary><p>A useful discovery should record the question, source, environment, observation, uncertainty and next test. That makes it possible to revisit a conclusion after a software update or a different hardware configuration. Public notes should contain only information that is safe to publish and should link to a source that supports the claim. Private work and unsupported speculation do not belong in a public developer profile.</p></details>
+<details class="book-entry reveal"><summary><span>118</span><strong>Integration is where complexity appears</strong><b>＋</b></summary><p>The most difficult defects often appear where otherwise reasonable systems meet: a controller and a virtual input device, a media player and an audio backend, a model and a runtime, an installer and an operating-system policy. I am interested in mapping these integration boundaries and testing them as a whole. A component can pass its own tests while the complete user workflow still fails.</p></details>
+<details class="book-entry reveal"><summary><span>119</span><strong>Build toward maintainable products</strong><b>＋</b></summary><p>My long-term direction is to turn useful experiments into tools that can be installed, understood, tested and maintained. That includes system utilities, performance-aware applications, Linux and Android automation, network diagnostics, AI workflow components and polished desktop interfaces. Each project will have its own maturity level. The public record should make the difference between a shipped feature, an active workstream and an idea easy to see.</p></details>
+<details class="book-entry reveal"><summary><span>120</span><strong>The work is the evidence</strong><b>＋</b></summary><p>The goal is not to collect technology names or present every research topic as expertise. The goal is to create a body of work whose source, tests, limitations and decisions can be inspected. I want each iteration to improve the actual behavior of a project and leave enough documentation for another person to understand it. Build with purpose, measure what matters and verify the result.</p></details>
+  </div>
+</section>
 
     <section class="section-wrap" id="codex">
       <div class="section-index"><span>08</span><b>THE DEVELOPER ARCHIVE</b></div>
       <div class="codex-promo reveal motion-card">
         <div>
-          <p class="kicker">TEN VOLUMES / ONE HUNDRED CHAPTERS</p>
+          <p class="kicker">TWELVE VOLUMES / ONE HUNDRED AND TWENTY CHAPTERS</p>
           <h2>A deeper portrait<br><em>beneath the surface.</em></h2>
-          <p>A long-form archive about what I code, the systems I investigate, the projects I refine, the technology I am learning and the principles behind my work. It is designed like a library: open a volume, explore a chapter and follow the subjects that connect.</p>
+          <p>A twelve-volume archive about the platforms I investigate, the tools I build, the systems I study, the projects I refine and the engineering principles behind the work. The extended edition now contains 120 chapters.</p>
           <div class="codex-volume-chips">
-            <span>THE DEVELOPER</span><span>LANGUAGES</span><span>KALI / LINUX SYSTEMS</span><span>PERFORMANCE</span><span>AI / COMFYUI</span><span>NETWORKING</span><span>GRAPHICS</span><span>ENGINEERING</span><span>LEARNING</span><span>CREATIVE DIRECTION</span>
+            <span>THE DEVELOPER</span><span>LANGUAGES</span><span>WINDOWS / LINUX / ANDROID</span><span>PERFORMANCE</span><span>AI / COMFYUI</span><span>NETWORKING</span><span>GRAPHICS</span><span>ENGINEERING</span><span>LEARNING</span><span>CREATIVE DIRECTION</span>
           </div>
         </div>
         <a class="button button-light" href="dossier/">ENTER THE CODEX ↗</a>
@@ -459,12 +510,13 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-top"><img src="assets/angelcore-mark.svg" alt="" aria-hidden="true" width="54" height="54" loading="lazy" decoding="async"><div><strong>FLASH</strong><small>ROOT@KALI / SYSTEMS ARCHIVE</small></div></div>
+    <div class="footer-top"><img src="assets/windows10-mark.svg" alt="" aria-hidden="true" width="54" height="54" loading="lazy" decoding="async"><div><strong>FLASH</strong><small>WINDOWS / SYSTEMS PORTFOLIO</small></div></div>
     <p class="footer-line">Build with purpose. Understand the system. Measure what matters. Verify the result.</p>
     <div class="footer-links"><a href="https://github.com/flashhez777">GITHUB ↗</a><a href="dossier/">THE CODEX ↗</a><a href="https://github.com/flashhez777/flashhez777/blob/main/README.md">README ↗</a><a href="https://discord.gg/DTEBqvv9fb">DISCORD ↗</a><a href="#top">BACK TO TOP ↑</a></div>
-    <p class="footer-meta">© <span id="year">2026</span> FLASH / flashhez777 · Mr. Robot / Kali-inspired fan styling. Not affiliated with USA Network, NBCUniversal or Offensive Security. Third-party names and marks belong to their respective owners.</p>
+    <p class="footer-meta">© <span id="year">2026</span> FLASH / flashhez777 · Windows 10-inspired portfolio interface. Not affiliated with Microsoft. Third-party names and marks belong to their respective owners.</p>
   </footer>
-
+  </div>
   <script src="assets/site.js" defer></script>
+  <script src="assets/windows10-ui.js" defer></script>
 </body>
 </html>

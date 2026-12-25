@@ -1,15 +1,15 @@
 {
-  "name": "FLASH — root@kali / fsociety workstation",
+  "name": "FLASH — Windows 10 desktop portfolio",
   "short_name": "FLASH",
-  "description": "Linux-first developer workstation, Kali-inspired terminal portfolio, software systems, automation and visual computing.",
+  "description": "Windows 10-inspired desktop portfolio for cross-platform systems engineering, Windows and Linux tooling, Android workflows, performance research and AI visual computing.",
   "start_url": "/flashhez777/",
   "scope": "/flashhez777/",
   "display": "standalone",
-  "background_color": "#080b10",
-  "theme_color": "#080b10",
+  "background_color": "#061326",
+  "theme_color": "#0078d7",
   "icons": [
     {
-      "src": "assets/angelcore-mark.svg",
+      "src": "assets/windows10-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

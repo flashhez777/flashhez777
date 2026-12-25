@@ -25,16 +25,21 @@
   // A deliberately limited browser terminal: safe commands, no shell execution.
   if (terminalForm && terminalInput && terminalOutput) {
     const commands = {
-      help: 'Available: help, whoami, uname, date, about, projects, research, codex, activity, quotes, clear. These commands only navigate this portfolio.',
-      whoami: 'flash / independent developer / root is a visual prompt only',
-      uname: 'Kali-inspired desktop mockup · browser environment · no operating-system access',
-      pwd: '/home/flash',
-      ls: 'Desktop  Documents  Downloads  payloads  projects  wordlists',
-      neofetch: 'OS: Kali-inspired browser desktop\\nKernel: simulated / browser runtime\\nShell: safe portfolio console\\nFont: Hack 12px\\nUser: flash',
+      help: 'Available: help, whoami, Get-ComputerInfo, uname, pwd, ls, date, about, projects, research, book, community, codex, activity, quotes, clear. Commands are local portfolio navigation only.',
+      whoami: 'flash / independent developer / browser-only session',
+      uname: 'Windows 10-inspired portfolio shell · browser environment · no host operating-system access',
+      pwd: 'C:\\Users\\flash',
+      ls: 'Desktop  Documents  Downloads  Projects  Tools  Research',
+      neofetch: 'OS: Windows 10-inspired portfolio\\nRuntime: browser sandbox\\nShell: simulated PowerShell console\\nDesktop: FLASH / Windows 10 UI\\nUser: flash',
+      'get-computerinfo': 'FLASH portfolio desktop / Windows 10-inspired interface / browser sandbox only',
+      hostname: 'FLASH-PORTFOLIO',
+      ver: 'Windows 10-inspired portfolio shell · not a host OS query',
       date: () => new Date().toString(),
       about: () => { window.location.hash = 'about'; return 'Opening /about'; },
       projects: () => { window.location.hash = 'work'; return 'Opening /work'; },
       research: () => { window.location.hash = 'research'; return 'Opening /research'; },
+      book: () => { window.location.hash = 'book'; return 'Opening /book'; },
+      community: () => { window.location.hash = 'community'; return 'Opening /community'; },
       activity: () => { window.location.hash = 'activity'; return 'Opening /activity'; },
       quotes: () => { window.location.hash = 'quotes'; return 'Opening /quotes'; },
       codex: () => { window.location.href = 'dossier/'; return 'Opening /dossier/'; },
@@ -78,12 +83,12 @@
     window.setInterval(() => { if (!document.hidden) updateDesktopClock(); }, 30000);
   }
 
-  // Three short, episode-attributed lines. Auto-rotation stops for reduced motion.
+  // Original engineering notes rotate; reduced-motion mode disables the motion.
   if (quoteText && quoteCredit) {
     const quotes = [
-      { text: 'Hello, friend.', credit: 'ELLIOT ALDERSON / S01E01 · eps1.0_hellofriend.mov' },
-      { text: 'Is any of it real?', credit: 'MR. ROBOT / S01E10 · eps1.9_zer0-day.avi' },
-      { text: 'Control can sometimes be an illusion.', credit: 'ELLIOT ALDERSON / S02E07 · eps2.5_h4ndshake.sme' }
+      { text: 'Understand the system before changing it.', credit: 'FLASH / ENGINEERING PRINCIPLE' },
+      { text: 'A successful patch is not the same as a verified result.', credit: 'FLASH / ENGINEERING METHOD' },
+      { text: 'Make the smallest change that proves the hypothesis.', credit: 'FLASH / DEVELOPMENT NOTE' }
     ];
     const quoteButtons = Array.from(document.querySelectorAll('[data-quote-index]'));
     let activeQuote = 0;
@@ -154,11 +159,13 @@
     }, { passive: true });
   }
 
+  const scrollContainer = document.getElementById('main') || document.getElementById('codex-content');
   let scrollFrame = 0;
   const updateScrollEffects = () => {
     const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    const max = scrollContainer ? scrollContainer.scrollHeight - scrollContainer.clientHeight : doc.scrollHeight - window.innerHeight;
+    const position = scrollContainer ? scrollContainer.scrollTop : window.scrollY;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, position / max)) : 0;
     if (progress) progress.style.width = (ratio * 100).toFixed(2) + '%';
 
     if (!reducedMotion && hero && cathedral && wings && heroContent) {
@@ -172,7 +179,8 @@
     }
     scrollFrame = 0;
   };
-  window.addEventListener('scroll', () => {
+  const scrollTarget = scrollContainer || window;
+  scrollTarget.addEventListener('scroll', () => {
     if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollEffects);
   }, { passive: true });
   updateScrollEffects();
@@ -186,7 +194,7 @@
           instance.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+    }, { root: scrollContainer || null, threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
     revealItems.forEach((item) => revealObserver.observe(item));
   } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
@@ -203,7 +211,7 @@
           link.classList.toggle('active', active);
         });
       });
-    }, { rootMargin: '-22% 0px -65% 0px' });
+    }, { root: scrollContainer || null, rootMargin: '-22% 0px -65% 0px' });
     sections.forEach((section) => activeObserver.observe(section));
   }
 

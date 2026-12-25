@@ -3,34 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b10">
+  <meta name="theme-color" content="#0078d7">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="The FLASH developer codex: 100 chapters on Linux-first systems work, software, research, performance, AI, creativity and engineering practice.">
+  <meta name="description" content="The FLASH developer Codex: 120 chapters on Windows, Linux and Android systems, software, performance, AI, creativity and engineering practice.">
   <link rel="canonical" href="https://flashhez777.github.io/flashhez777/dossier/">
   <meta property="og:url" content="https://flashhez777.github.io/flashhez777/dossier/">
-  <meta property="og:title" content="The FLASH Codex — 100 Chapters">
-  <meta property="og:description" content="A long-form technical portrait of the developer behind flashhez777.">
-  <meta property="og:image" content="https://flashhez777.github.io/flashhez777/assets/angelcore-banner.svg">
-  <title>The FLASH Codex — root@kali / 100 Chapters</title>
-  <link rel="icon" href="../assets/angelcore-mark.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack-subset.css">
+  <meta property="og:title" content="The FLASH Codex — 120 Chapters">
+  <meta property="og:description" content="A twelve-volume technical portrait of the developer behind flashhez777.">
+  <meta property="og:image" content="https://flashhez777.github.io/flashhez777/assets/windows10-profile-banner.svg">
+  <title>The FLASH Codex — Windows 10 Desktop / 120 Chapters</title>
+  <link rel="icon" href="../assets/windows10-mark.svg" type="image/svg+xml">
+  
+  
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/windows10.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="site-page site-codex mr-robot-kali-theme">
+<body class="site-page site-codex windows10-desktop">
+  <div class="win-wallpaper" aria-hidden="true"><div class="win-wallpaper-mark"><span></span><span></span><span></span><span></span></div></div>
+  <div class="win-boot-screen" id="win-boot-screen" aria-label="Loading FLASH Codex"><div class="win-boot-inner"><div class="win-boot-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>FLASH / 120-CHAPTER CODEX</span><div class="win-boot-bar" aria-hidden="true"></div></div></div>
+  <div class="desktop-shortcuts" aria-label="Codex shortcuts"><button class="desktop-shortcut" type="button" data-window-target="volume-01"><span class="desktop-shortcut-icon">▤</span><small>Volume 01</small></button><button class="desktop-shortcut" type="button" data-window-target="volume-11"><span class="desktop-shortcut-icon">▣</span><small>Platform</small></button><button class="desktop-shortcut" type="button" data-window-target="volume-12"><span class="desktop-shortcut-icon">♙</span><small>Direction</small></button></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <div class="pointer-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#codex-content">Skip to codex</a>
   <header class="site-header">
     <div class="header-inner">
+      <button class="win-start-button" id="win-start-button" type="button" aria-label="Open Start menu" aria-expanded="false" aria-controls="win-start-menu"><span class="win-start-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
       <a class="brand" href="../" aria-label="FLASH home">
-        <img src="../assets/angelcore-mark.svg" width="42" height="42" alt="" aria-hidden="true">
-        <span><strong>FLASH</strong><small>ROOT@KALI / SYSTEMS ARCHIVE</small></span>
+        <img src="../assets/windows10-mark.svg" width="42" height="42" alt="" aria-hidden="true">
+        <span><strong>FLASH</strong><small>WINDOWS / SYSTEMS CODEX</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
         <span></span><span></span>
@@ -43,56 +45,63 @@
         <a href="./" class="active">THE CODEX</a>
         <a class="nav-github" href="https://github.com/flashhez777" target="_blank" rel="noreferrer">GITHUB ↗</a>
       </nav>
+      <button class="win-window-launcher" id="win-window-launcher" type="button" aria-pressed="true" title="Restore Codex window"><span class="window-title-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span> FLASH / Codex</button>
+      <div class="taskbar-tray"><span class="tray-locale">EN</span><div class="tray-clock"><time id="taskbar-clock">--:--</time><small id="taskbar-date">--/--/----</small></div><button class="taskbar-action" id="win-action-button" type="button" aria-label="Open Codex quick settings" aria-expanded="false" aria-controls="win-action-center">⌃</button></div>
     </div>
   </header>
-
+  <aside class="win-start-menu" id="win-start-menu" hidden aria-label="Start menu"><div class="start-rail"><span class="start-rail-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>FLASH</span></div><div class="start-menu-main"><div class="start-menu-heading"><strong>Start</strong><small>CODEX VOLUMES</small></div><input class="start-search" id="win-start-search" type="search" placeholder="Search the Codex..." aria-label="Search Codex sections"><div class="start-menu-list"><button class="start-menu-item" type="button" data-window-target="volume-01"><span>▤</span>Volumes 01–10</button><button class="start-menu-item" type="button" data-window-target="volume-11"><span>▣</span>Platform engineering</button><button class="start-menu-item" type="button" data-window-target="volume-12"><span>♙</span>Products and direction</button><button class="start-menu-item" type="button" data-window-target="codex-end"><span>↗</span>End of archive</button></div></div><div class="start-tiles"><span class="start-tiles-label">PINNED</span><div class="start-tile-grid"><button class="start-tile" type="button" data-window-target="volume-11"><strong>Volume 11</strong><small>101–110</small></button><button class="start-tile" type="button" data-window-target="volume-12"><strong>Volume 12</strong><small>111–120</small></button></div></div></aside>
+  <aside class="win-action-center" id="win-action-center" hidden aria-label="Codex quick settings"><div class="action-center-top"><strong>Quick settings</strong><small>THIS WEBSITE ONLY</small></div><div class="action-toggle-grid"><button class="action-toggle" type="button" data-ui-toggle="motion" aria-pressed="false"><span>◌</span><span><strong>Reduce motion</strong><small>Limit page animation</small></span></button><button class="action-toggle" type="button" data-ui-toggle="contrast" aria-pressed="false"><span>◐</span><span><strong>High contrast</strong><small>Increase UI separation</small></span></button></div><p class="action-center-note">These controls affect the Codex presentation only.</p></aside>
+  <div class="portfolio-window codex-window" id="portfolio-window">
+    <div class="window-titlebar" id="window-titlebar"><div class="window-titlebar-main"><span class="window-title-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="window-title-text">FLASH — Developer Codex</span><span class="window-titlebar-subtitle">120 chapters / 12 volumes</span></div><div class="window-controls"><button class="window-control minimize" type="button" data-window-control="minimize" aria-label="Minimize Codex window"><span class="control-glyph"></span></button><button class="window-control maximize" type="button" data-window-control="maximize" aria-label="Maximize Codex window" aria-pressed="false"><span class="control-glyph"></span></button><button class="window-control close" type="button" data-window-control="close" aria-label="Close Codex window"><span class="control-glyph"></span></button></div></div>
   <main class="codex-page" id="codex-content">
     <section class="codex-hero codex-hero--editorial" aria-labelledby="codex-title">
       <div class="codex-hero-layout">
         <div class="codex-hero-content">
-          <p class="eyebrow"><span class="eyebrow-line"></span> A LONG-FORM TECHNICAL PORTRAIT <span class="hero-year">KALI DESKTOP / 2027</span></p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LONG-FORM TECHNICAL PORTRAIT <span class="hero-year">WINDOWS DESKTOP / 2026</span></p>
           <h1 id="codex-title">THE FLASH <em>CODEX / 001</em></h1>
-          <p>A hundred chapters presented through a Kali-inspired terminal archive: the code, systems, research questions, working methods, visual direction and ideas that shape the work.</p>
+          <p>One hundred and twenty chapters presented through a Windows 10-inspired desktop archive: the code, systems, research questions, working methods, visual direction and ideas that shape the work.</p>
           <div class="hero-actions">
             <a class="button button-light" href="#volume-01">OPEN THE ARCHIVE <span aria-hidden="true">↘</span></a>
             <a class="button button-quiet" href="../">BACK TO PORTFOLIO <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <aside class="codex-hero-aside" aria-label="Codex overview">
-          <div class="codex-count">100<span>CHAPTERS</span></div>
+          <div class="codex-count">120<span>CHAPTERS</span></div>
           <div class="codex-meta-grid">
-            <div><strong>10</strong><span>VOLUMES</span></div>
+            <div><strong>12</strong><span>VOLUMES</span></div>
             <div><strong>05</strong><span>CORE DOMAINS</span></div>
             <div><strong>01</strong><span>EVOLVING ARCHIVE</span></div>
           </div>
-          <p>FSOCIETY / SYSTEMS / RESEARCH / METHOD / DIRECTION</p>
+          <p>WINDOWS / LINUX / ANDROID / SYSTEMS / RESEARCH</p>
         </aside>
       </div>
     </section>
 
     <section class="codex-intro">
-      <p class="kicker">ROOT@KALI / HOW TO READ THIS ARCHIVE</p>
+      <p class="kicker">FLASH / HOW TO READ THIS ARCHIVE</p>
       <h2>One evolving developer.<br><em>Many connected systems.</em></h2>
       <p>This codex is intentionally expansive. It turns the recurring subjects in my public projects and development discussions into a structured technical portrait. It covers what I build, what I maintain, what I study, what I want to understand next and how I approach the work.</p>
       <p>It is not a claim of formal qualifications, a complete record of my private life or proof that every idea has been implemented. Project status, source ownership and current behavior must be checked in the linked repositories. Research topics are labeled as interests or ongoing investigations rather than finished expertise.</p>
       <div class="codex-warning"><strong>Reading note:</strong> “I build” refers to project work represented in my public software and development history. “I study” or “I am interested in” describes active learning and research. “Concept” means an architectural direction, not a released product.</div>
     </section>
 
-    <nav class="codex-toc" aria-label="Ten codex volumes">
-      <a href="#volume-01"><span>VOLUME 01</span><strong>The person behind the handle</strong></a>
+    <nav class="codex-toc" aria-label="Twelve Codex volumes">
+<a href="#volume-01"><span>VOLUME 01</span><strong>The person behind the handle</strong></a>
 <a href="#volume-02"><span>VOLUME 02</span><strong>Languages, code and tools</strong></a>
-<a href="#volume-03"><span>VOLUME 03</span><strong>Kali Linux, kernel and system engineering</strong></a>
+<a href="#volume-03"><span>VOLUME 03</span><strong>Linux systems, kernel and system engineering</strong></a>
 <a href="#volume-04"><span>VOLUME 04</span><strong>Power, processors and performance</strong></a>
 <a href="#volume-05"><span>VOLUME 05</span><strong>AI, ComfyUI and visual computing</strong></a>
 <a href="#volume-06"><span>VOLUME 06</span><strong>Networking, APIs and connected systems</strong></a>
 <a href="#volume-07"><span>VOLUME 07</span><strong>Graphics, media and game technology</strong></a>
 <a href="#volume-08"><span>VOLUME 08</span><strong>Engineering workflow, reliability and release discipline</strong></a>
 <a href="#volume-09"><span>VOLUME 09</span><strong>Learning, research and knowledge building</strong></a>
-<a href="#volume-10"><span>VOLUME 10</span><strong>Creative direction, AI collaboration and the road ahead</strong></a>
-    </nav>
+<a href="#volume-10"><span>VOLUME 10</span><strong>Visual systems, AI collaboration and the road ahead</strong></a>
+<a href="#volume-11"><span>VOLUME 11</span><strong>Platform engineering in practice</strong></a>
+<a href="#volume-12"><span>VOLUME 12</span><strong>Products, community and long-term direction</strong></a>
+</nav>
 
     <section class="codex-volume" id="volume-01">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 01 / TEN</p><h2>The person behind the handle</h2><p>Identity, curiosity, motivation and the way projects take shape.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 01 / TWELVE</p><h2>The person behind the handle</h2><p>Identity, curiosity, motivation and the way projects take shape.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" open id="book-001">
       <summary><span class="codex-chapter">001</span><span class="codex-entry-title">A developer defined by building</span><span class="codex-status">IDENTITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>I present myself through the tools I work on, the systems I investigate and the questions I keep returning to. The handle is flashhez777; the work is a changing collection of software, experiments, documentation and research interests.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -103,7 +112,7 @@
     </details>
 <details class="codex-entry reveal" id="book-003">
       <summary><span class="codex-chapter">003</span><span class="codex-entry-title">Connected disciplines</span><span class="codex-status">MINDSET</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
-      <div class="codex-entry-body"><p>Kali Linux, Python automation, networking, graphics and AI may look like separate subjects. In practice they meet inside real applications: a media tool needs codecs, a model needs memory, and a workstation utility depends on operating-system behavior.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
+      <div class="codex-entry-body"><p>Windows, Linux, Android, Python automation, networking, graphics and AI may look like separate subjects. In practice they meet inside real applications: a media tool needs codecs, a model needs memory, and a workstation utility depends on operating-system behavior.</p><a href="#volume-01" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-004">
       <summary><span class="codex-chapter">004</span><span class="codex-entry-title">A practical point of view</span><span class="codex-status">PRINCIPLE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
@@ -135,7 +144,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-02">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 02 / TEN</p><h2>Languages, code and tools</h2><p>What I write, how I use each language and the engineering around it.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 02 / TWELVE</p><h2>Languages, code and tools</h2><p>What I write, how I use each language and the engineering around it.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-011">
       <summary><span class="codex-chapter">011</span><span class="codex-entry-title">Python as a workhorse</span><span class="codex-status">PYTHON</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>Python appears across my automation, API tooling, diagnostics, ComfyUI experiments and testing. I use it when the task benefits from fast iteration, ecosystem libraries, cross-platform behavior or a clear command-line interface.</p><a href="#volume-02" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -178,7 +187,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-03">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 03 / TEN</p><h2>Kali Linux, kernel and system engineering</h2><p>Filesystems, processes, services, devices, power, networking and recovery.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 03 / TWELVE</p><h2>Linux systems, kernel and system engineering</h2><p>Filesystems, processes, services, devices, power, networking and recovery.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-021">
       <summary><span class="codex-chapter">021</span><span class="codex-entry-title">Linux as an engineering platform</span><span class="codex-status">LINUX / KERNEL</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>Linux applications depend on much more than their own source. Kernel interfaces, userspace libraries, services, devices, drivers, scheduling, permissions and system configuration all influence the behavior users experience.</p><a href="#volume-03" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -221,7 +230,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-04">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 04 / TEN</p><h2>Power, processors and performance</h2><p>Hardware-aware behavior, measurements and the difference between tuning and guessing.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 04 / TWELVE</p><h2>Power, processors and performance</h2><p>Hardware-aware behavior, measurements and the difference between tuning and guessing.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-031">
       <summary><span class="codex-chapter">031</span><span class="codex-entry-title">Performance is a system property</span><span class="codex-status">PERFORMANCE</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>Responsiveness is affected by the operating system, application workload, processor, memory, graphics device, drivers, thermals and network. I am interested in the whole path rather than assuming one configuration flag explains every performance issue.</p><a href="#volume-04" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -264,7 +273,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-05">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 05 / TEN</p><h2>AI, ComfyUI and visual computing</h2><p>Node graphs, tensor operations, model execution, inference constraints and AI systems.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 05 / TWELVE</p><h2>AI, ComfyUI and visual computing</h2><p>Node graphs, tensor operations, model execution, inference constraints and AI systems.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-041">
       <summary><span class="codex-chapter">041</span><span class="codex-entry-title">AI as an engineering workflow</span><span class="codex-status">AI / RESEARCH</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>I am interested in both the creative output of generative models and the software systems required to run them: model files, node graphs, execution backends, memory planning, dependencies and error handling.</p><a href="#volume-05" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -307,7 +316,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-06">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 06 / TEN</p><h2>Networking, APIs and connected systems</h2><p>Diagnostics, service behavior, connectivity and distributed-system ideas.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 06 / TWELVE</p><h2>Networking, APIs and connected systems</h2><p>Diagnostics, service behavior, connectivity and distributed-system ideas.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-051">
       <summary><span class="codex-chapter">051</span><span class="codex-entry-title">Networking as observable behavior</span><span class="codex-status">NETWORKING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>A connection problem can originate at the device, local router, ISP, DNS resolver, route, remote service or application. I am interested in diagnosing each layer instead of changing random settings.</p><a href="#volume-06" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -350,7 +359,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-07">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 07 / TEN</p><h2>Graphics, media and game technology</h2><p>Image quality, reconstruction, playback, rendering and creative presentation.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 07 / TWELVE</p><h2>Graphics, media and game technology</h2><p>Image quality, reconstruction, playback, rendering and creative presentation.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-061">
       <summary><span class="codex-chapter">061</span><span class="codex-entry-title">Graphics as a complete pipeline</span><span class="codex-status">GRAPHICS</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>Visual output depends on the application, renderer, driver, runtime, display and post-processing path. I am interested in understanding how each stage contributes to image quality and performance.</p><a href="#volume-07" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -393,7 +402,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-08">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 08 / TEN</p><h2>Engineering workflow, reliability and release discipline</h2><p>From source inspection to packaging, tests, version control and maintenance.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 08 / TWELVE</p><h2>Engineering workflow, reliability and release discipline</h2><p>From source inspection to packaging, tests, version control and maintenance.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-071">
       <summary><span class="codex-chapter">071</span><span class="codex-entry-title">Inspect before changing</span><span class="codex-status">WORKFLOW</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>I prefer to understand a repository before editing it. Existing behavior, project architecture, dependency pins, build scripts and tests often contain constraints that are invisible in a brief feature request.</p><a href="#volume-08" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -436,7 +445,7 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-09">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 09 / TEN</p><h2>Learning, research and knowledge building</h2><p>How I approach new topics and turn curiosity into technical understanding.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 09 / TWELVE</p><h2>Learning, research and knowledge building</h2><p>How I approach new topics and turn curiosity into technical understanding.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-081">
       <summary><span class="codex-chapter">081</span><span class="codex-entry-title">Start with a precise question</span><span class="codex-status">LEARNING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>A broad subject becomes easier to study when it is converted into a question that can be investigated. I try to identify the expected behavior, the unknowns and the evidence that would change my conclusion.</p><a href="#volume-09" class="codex-back">BACK TO VOLUME ↑</a></div>
@@ -479,22 +488,22 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-10">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 10 / TEN</p><h2>Creative direction, AI collaboration and the road ahead</h2><p>Aesthetic identity, human-directed AI work and the projects still taking shape.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 10 / TWELVE</p><h2>Creative direction, AI collaboration and the road ahead</h2><p>Windows desktop presentation, human-directed AI work and the projects still taking shape.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-091">
-      <summary><span class="codex-chapter">091</span><span class="codex-entry-title">A monochrome visual identity</span><span class="codex-status">VISUAL IDENTITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
-      <div class="codex-entry-body"><p>My chosen visual direction is black, charcoal, graphite, silver and white. It creates a consistent palette across the portfolio, badges, icons, interface surfaces and technical diagrams.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+      <summary><span class="codex-chapter">091</span><span class="codex-entry-title">The Windows 10 desktop language</span><span class="codex-status">VISUAL IDENTITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The portfolio now uses the Windows 10 desktop as its visual framework: a blue desktop wallpaper, taskbar, Start menu, window chrome, quick settings and pinned sections. This is a browser interface inspired by the platform, not a native Windows desktop or an official Microsoft product.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-092">
-      <summary><span class="codex-chapter">092</span><span class="codex-entry-title">Fallen angel and Gothic references</span><span class="codex-status">ART DIRECTION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
-      <div class="codex-entry-body"><p>The portfolio uses fallen-angel, angelcore and Gothic imagery as an art direction: arches, halos, feather forms, symmetry, ornamental linework and restrained contrast. It is a visual theme, not a claim about personal beliefs.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+      <summary><span class="codex-chapter">092</span><span class="codex-entry-title">Fluent-inspired panels and blue accents</span><span class="codex-status">ART DIRECTION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The visual system uses a Windows blue accent, translucent dark surfaces, square panel geometry, restrained gradients and typography inspired by the Windows desktop. Product names and marks remain the property of their respective owners; the site is an independent fan-inspired design.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-093">
       <summary><span class="codex-chapter">093</span><span class="codex-entry-title">Modern motion with restraint</span><span class="codex-status">INTERACTION DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
       <div class="codex-entry-body"><p>Animation should add depth and feedback without making the interface tiring or inaccessible. I want subtle movement, scroll transitions and interactive surfaces while preserving reduced-motion preferences and usable navigation.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-094">
-      <summary><span class="codex-chapter">094</span><span class="codex-entry-title">OLED-aware contrast</span><span class="codex-status">INTERFACE DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
-      <div class="codex-entry-body"><p>Dark interfaces need more than turning every pixel black. Text contrast, panel separation, glow intensity and focus states all matter, particularly on OLED displays where deep blacks and bright highlights are visually prominent.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+      <summary><span class="codex-chapter">094</span><span class="codex-entry-title">Responsive and accessible desktop interaction</span><span class="codex-status">INTERFACE DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A desktop-style site still needs to work on a phone, keyboard and assistive technology. The layout adapts to narrow screens, keeps focus states visible and offers a reduced-motion control alongside the operating-system motion preference.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-095">
       <summary><span class="codex-chapter">095</span><span class="codex-entry-title">Claude as a separate assistant</span><span class="codex-status">AI COLLABORATION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
@@ -522,8 +531,97 @@
     </details></div>
   </section>
 
-    <section class="codex-end">
-      <img src="../assets/angelcore-mark.svg" width="68" height="68" alt="" aria-hidden="true" class="codex-end-mark" loading="lazy" decoding="async">
+<section class="codex-volume" id="volume-11">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 11 / TWELVE</p><h2>Platform engineering in practice</h2><p>Windows, Linux, Android, drivers, processor policy, graphics, networking, automation and recovery.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-101">
+      <summary><span class="codex-chapter">101</span><span class="codex-entry-title">Systems are boundaries, not boxes</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>I think about software as a chain of contracts. A visible control may call an application, a runtime, an operating-system service, a driver and finally a device. Each layer owns different state and failure modes. When a feature breaks, I want to identify the first boundary that stops behaving as expected.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-102">
+      <summary><span class="codex-chapter">102</span><span class="codex-entry-title">Windows platform engineering</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Windows is an important area of my systems work and research. I am interested in process and thread behavior, processor topology, power policy, services, device interfaces, configuration APIs and the boundary between documented Win32 contracts and lower-level NT behavior. A claim about Windows behavior should be tied to a version, an interface and a reproducible observation.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-103">
+      <summary><span class="codex-chapter">103</span><span class="codex-entry-title">Linux as a complete workstation</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Linux work is more than a collection of terminal commands. A dependable workstation connects the desktop session, display server, window manager, panel, applications, package manager, user services, filesystem, kernel and hardware drivers. My Linux tooling direction favors native package workflows, inspectable configuration, clear diagnostics and reversible changes.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-104">
+      <summary><span class="codex-chapter">104</span><span class="codex-entry-title">Android privilege and device ownership</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Android adds a distinct security model built around application identities, sandboxing, package installation, system services and protected settings. My tooling distinguishes ordinary application access, Android shell access, Shizuku and UID-zero root rather than treating them as interchangeable. Magisk manager installation is not the same as obtaining root. Device-specific boot images, verified boot, bootloader state and data-loss risks must be understood before privileged modification.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-105">
+      <summary><span class="codex-chapter">105</span><span class="codex-entry-title">Drivers and device interfaces</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Hardware support is a chain of interfaces: enumeration, bus and device identity, driver binding, kernel or framework services, runtime libraries and application-facing APIs. I am interested in reading the relevant documentation and source to find which component owns a capability. A device appearing in a menu does not prove that every input, audio path, display mode or acceleration feature is correctly supported.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-106">
+      <summary><span class="codex-chapter">106</span><span class="codex-entry-title">Processor topology and power policy</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Processor performance is not a single slider. Core topology, scheduling classes, power states, firmware policy, thermal constraints, workload shape and operating-system decisions interact. I am interested in measuring these layers rather than applying generic registry or configuration recipes. A meaningful optimization records its baseline, workload, hardware and result, and keeps a recovery path.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-107">
+      <summary><span class="codex-chapter">107</span><span class="codex-entry-title">GPU, memory and AI workloads</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>AI and graphics workloads make resource boundaries visible. Model size, tensor format, memory transfers, shared graphics memory, VRAM, execution backend and tiling strategy can change whether a workflow completes. My ComfyUI work explores latent-space processing and memory-aware image and video pipelines. I distinguish successful model loading from sustained inference performance.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-108">
+      <summary><span class="codex-chapter">108</span><span class="codex-entry-title">Networking as a measurable system</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A network problem can originate in name resolution, addressing, routing, transport setup, TLS, a proxy, an API contract or the remote service. My diagnostics interests include DNS, HTTP, WebSockets, latency and availability. I prefer reporting these layers separately so a local network issue is not confused with an application rejection or a provider-side outage.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-109">
+      <summary><span class="codex-chapter">109</span><span class="codex-entry-title">Automation that can be repeated</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Automation should be predictable on a machine that has not been prepared specifically for the author. A setup tool should discover its platform, versions, permissions and dependencies before it acts. It should quote paths, validate inputs, return meaningful exit codes and explain the state it changed. I prefer bounded repair with explicit checks over broad changes made because one dependency is missing.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-110">
+      <summary><span class="codex-chapter">110</span><span class="codex-entry-title">Installers, rollback and recovery</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>An installer is part of the product interface. It needs to handle partial downloads, integrity checks, permissions, interrupted work, existing installations and clean removal. When a tool changes system state, backup and restoration belong in the design. A trustworthy installer reports exactly what succeeded, what remains pending and which action still requires a person or device-specific decision.</p><a href="#volume-11" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+
+<section class="codex-volume" id="volume-12">
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 12 / TWELVE</p><h2>Products, community and long-term direction</h2><p>Security, interface design, architecture, community, documentation and ownership.</p></div>
+    <div class="codex-volume-list"><details class="codex-entry reveal" id="book-111">
+      <summary><span class="codex-chapter">111</span><span class="codex-entry-title">Security is an engineering property</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Security is not a final badge or a collection of aggressive toggles. It comes from clear trust boundaries, least privilege, secure defaults, validation, protected credentials, dependency integrity and honest error handling. A request for full access does not make an application capable of bypassing an operating-system boundary. Good tooling reports the actual authority available.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-112">
+      <summary><span class="codex-chapter">112</span><span class="codex-entry-title">Interface design is part of the system</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Windows 10's desktop language: Start, taskbar, window chrome, live tiles, Explorer-like layouts, system panels and restrained motion. The portfolio uses those ideas as a browser-based presentation system, not a real Windows session or an official Microsoft product.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-113">
+      <summary><span class="codex-chapter">113</span><span class="codex-entry-title">Small contracts make better architecture</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Large projects become manageable when their components have explicit inputs, outputs, dependencies and failure behavior. A script, API route, desktop widget or model node should state what it accepts and what it guarantees. This makes tests more useful and lets adjacent work evolve without silently changing unrelated features.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-114">
+      <summary><span class="codex-chapter">114</span><span class="codex-entry-title">Community is part of development</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Technical work benefits from people who report a failure, test a build, ask a better question or help make a tool easier to use. I want community pages to credit people accurately and link to the profiles they choose to publish. A name in a community list is not automatically a code contribution, maintainer role or endorsement.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-115">
+      <summary><span class="codex-chapter">115</span><span class="codex-entry-title">Documentation is a working interface</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>Documentation is where assumptions become visible to the next person. I value installation instructions, compatibility notes, known limitations, recovery steps, examples and a clear statement of which claims are tested. A README should help someone decide whether a project fits their environment before they run it.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-116">
+      <summary><span class="codex-chapter">116</span><span class="codex-entry-title">AI collaboration needs explicit ownership</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>AI assistants can help search documentation, inspect code, draft tests, compare approaches and organize repetitive work. They do not automatically share private history or permissions, and they do not own the result. Tool access should be deliberate, changes reviewable and generated code subject to the same checks as human-written code.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-117">
+      <summary><span class="codex-chapter">117</span><span class="codex-entry-title">Research notes should survive the session</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>A useful discovery should record the question, source, environment, observation, uncertainty and next test. That makes it possible to revisit a conclusion after a software update or a different hardware configuration. Public notes should contain only information that is safe to publish and should link to a source that supports the claim.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-118">
+      <summary><span class="codex-chapter">118</span><span class="codex-entry-title">Integration is where complexity appears</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The most difficult defects often appear where otherwise reasonable systems meet: a controller and a virtual input device, a media player and an audio backend, a model and a runtime, an installer and an operating-system policy. I am interested in mapping these integration boundaries and testing them as a whole.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-119">
+      <summary><span class="codex-chapter">119</span><span class="codex-entry-title">Build toward maintainable products</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>My long-term direction is to turn useful experiments into tools that can be installed, understood, tested and maintained. That includes system utilities, performance-aware applications, Linux and Android automation, network diagnostics, AI workflow components and polished desktop interfaces. Each project has its own maturity level.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details>
+<details class="codex-entry reveal" id="book-120">
+      <summary><span class="codex-chapter">120</span><span class="codex-entry-title">The work is the evidence</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The goal is not to collect technology names or present every research topic as expertise. The goal is to create a body of work whose source, tests, limitations and decisions can be inspected. I want each iteration to improve actual behavior and leave enough documentation for another person to understand it.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+    </details></div>
+  </section>
+
+
+    <section class="codex-end" id="codex-end">
+      <img src="../assets/windows10-mark.svg" width="68" height="68" alt="" aria-hidden="true" class="codex-end-mark" loading="lazy" decoding="async">
       <h2>The archive keeps evolving.</h2>
       <p>This is a snapshot of a developer journey, not a final biography. The code, experiments, failed attempts, documentation and future questions will keep changing.</p>
       <div class="hero-actions">
@@ -534,11 +632,13 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-top"><img src="../assets/angelcore-mark.svg" alt="" aria-hidden="true" width="54" height="54" loading="lazy" decoding="async"><div><strong>FLASH</strong><small>ROOT@KALI / SYSTEMS ARCHIVE</small></div></div>
+    <div class="footer-top"><img src="../assets/windows10-mark.svg" alt="" aria-hidden="true" width="54" height="54" loading="lazy" decoding="async"><div><strong>FLASH</strong><small>WINDOWS / SYSTEMS CODEX</small></div></div>
     <p class="footer-line">Build with purpose. Understand the system. Measure what matters. Verify the result.</p>
     <div class="footer-links"><a href="../">PORTFOLIO ↗</a><a href="https://github.com/flashhez777">GITHUB ↗</a><a href="https://discord.gg/DTEBqvv9fb">DISCORD ↗</a></div>
-    <p class="footer-meta">© 2026 FLASH / flashhez777 · A public technical profile, not a credential list.</p>
+    <p class="footer-meta">© 2026 FLASH / flashhez777 · Windows 10-inspired browser portfolio. Not affiliated with Microsoft.</p>
   </footer>
+  </div>
   <script src="../assets/site.js" defer></script>
+  <script src="../assets/windows10-ui.js" defer></script>
 </body>
 </html>
