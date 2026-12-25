@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/windows10.css">
   <link rel="stylesheet" href="../assets/linux-desktop.css">
-  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('flash-oled-mode')==='on')document.documentElement.classList.add('oled-dark');}catch(_){}</script>
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('flash-oled-mode')==='on'){document.documentElement.classList.add('oled-dark');document.querySelector('meta[name=theme-color]')?.setAttribute('content','#000000');}}catch(_){}</script>
 </head>
 <body class="site-page site-codex windows10-desktop linux-desktop kali-arch-mint">
   <div class="linux-wallpaper" aria-hidden="true"><div class="linux-wallpaper-mark"><span></span><span></span><span></span><span></span></div></div>
