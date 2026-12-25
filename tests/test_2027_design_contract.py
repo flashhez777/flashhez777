@@ -105,7 +105,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("Windows 10", self.readme)
         self.assertIn("Linux", self.readme)
         self.assertIn("Android", self.readme)
-        self.assertIn("LINUX WORKSTATION", self.readme)
+        self.assertIn("Linux systems and system engineering", self.readme)
         self.assertIn("WINDOWS 10 DESKTOP", self.readme)
         self.assertIn("THE 120-CHAPTER BOOK", self.readme)
         self.assertNotIn("Kali Linux and Mr. Robot-inspired terminal visual identity", self.readme)
