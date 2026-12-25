@@ -25,15 +25,22 @@
   // A deliberately limited browser terminal: safe commands, no shell execution.
   if (terminalForm && terminalInput && terminalOutput) {
     const commands = {
-      help: 'Available: help, whoami, neofetch, uname, pwd, ls, date, Get-ComputerInfo, hostname, about, projects, research, book, community, codex, activity, quotes, clear. Browser-only commands; no host shell.',
-      whoami: 'flash / independent developer / browser-only session',
-      uname: 'Kali-style terminal facade · browser environment · no host operating-system access',
-      pwd: '~',
+      help: 'Available: help, whoami, neofetch, uname, pwd, ls, date, arch, kali, mint, pacman, apt, ip, cat, about, projects, research, book, community, codex, activity, quotes, clear. Browser-only commands; no host shell.',
+      whoami: 'flash / independent developer / simulated Linux desktop session',
+      uname: 'Linux-style terminal facade · browser runtime · no host operating-system access',
+      pwd: '/home/flash',
       ls: 'Desktop  Documents  Downloads  Projects  Tools  Research',
-      neofetch: 'OS: Kali-inspired portfolio desktop (simulation) · Runtime: browser sandbox · Shell: safe local command router · Desktop: Windows 10-style window manager · Host access: none',
-      'get-computerinfo': 'FLASH portfolio desktop / Windows 10 interface simulation / browser sandbox only',
-      hostname: 'FLASH-PORTFOLIO',
-      ver: 'Windows 10-inspired portfolio shell · not a host OS query',
+      neofetch: 'OS: FLASH Linux desktop (Arch × Kali × Mint visual profile) · Kernel: browser sandbox · Shell: safe command router · DE: custom Linux-inspired workspace · Host access: none',
+      arch: 'Arch Linux visual reference: minimal structure, clear hierarchy and keyboard-oriented workflow.',
+      kali: 'Kali Linux visual reference: blue/cyan technical palette and research-workstation presentation.',
+      mint: 'Linux Mint visual reference: readable layouts, restrained green accents and approachable navigation.',
+      pacman: 'Simulated package manager · no packages are installed or modified by this website.',
+      apt: 'Simulated APT command · no packages are installed or modified by this website.',
+      ip: 'Network information is not read from the visitor device in this browser demo.',
+      cat: 'FLASH Linux-inspired portfolio shell · browser-only simulation · no host filesystem access.',
+      'get-computerinfo': 'FLASH Linux portfolio workspace / browser-only presentation shell',
+      hostname: 'FLASH-WORKSPACE',
+      ver: 'Linux-inspired portfolio interface · not a host OS query',
       date: () => new Date().toString(),
       about: () => { window.location.hash = 'about'; return 'Opening /about'; },
       projects: () => { window.location.hash = 'work'; return 'Opening /work'; },
@@ -57,7 +64,7 @@
       event.preventDefault();
       const raw = terminalInput.value.trim();
       if (!raw) return;
-      appendTerminalLine('flash@kali:~$ ' + raw, 'mr-terminal-command-line');
+      appendTerminalLine('flash@arch:~$ ' + raw, 'mr-terminal-command-line');
       const command = raw.toLowerCase().split(/\s+/)[0];
       if (command === 'clear') {
         terminalOutput.replaceChildren();

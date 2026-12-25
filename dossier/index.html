@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#367bf5">
+  <meta name="theme-color" content="#1797d2">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="The FLASH developer Codex: 120 chapters on Windows, Linux and Android systems, software, performance, AI, creativity and engineering practice.">
   <link rel="canonical" href="https://flashhez777.github.io/flashhez777/dossier/">
@@ -11,17 +11,17 @@
   <meta property="og:title" content="The FLASH Codex — 120 Chapters">
   <meta property="og:description" content="A twelve-volume technical portrait of the developer behind flashhez777.">
   <meta property="og:image" content="https://flashhez777.github.io/flashhez777/assets/windows10-profile-banner.svg">
-  <title>The FLASH Codex — Kali Linux × Windows 10 / 120 Chapters</title>
-  <link rel="icon" href="../assets/windows10-mark.svg" type="image/svg+xml">
+  <title>The FLASH Codex — Arch Linux × Kali Linux × Mint / 120 Chapters</title>
+  <link rel="icon" href="../assets/linux-mark.svg" type="image/svg+xml">
   
   
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/windows10.css">
-  <link rel="stylesheet" href="../assets/kali-windows.css">
+  <link rel="stylesheet" href="../assets/linux-desktop.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="site-page site-codex windows10-desktop kali-windows-desktop">
-  <div class="win-wallpaper" aria-hidden="true"><div class="win-wallpaper-mark"><span></span><span></span><span></span><span></span></div></div>
+<body class="site-page site-codex windows10-desktop linux-desktop kali-arch-mint">
+  <div class="linux-wallpaper" aria-hidden="true"><div class="linux-wallpaper-mark"><span></span><span></span><span></span><span></span></div></div>
   <div class="win-boot-screen" id="win-boot-screen" aria-label="Loading FLASH Codex"><div class="win-boot-inner"><div class="win-boot-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>FLASH / 120-CHAPTER CODEX</span><div class="win-boot-bar" aria-hidden="true"></div></div></div>
   <div class="desktop-shortcuts" aria-label="Codex shortcuts"><button class="desktop-shortcut" type="button" data-window-target="volume-01"><span class="desktop-shortcut-icon">▤</span><small>Volume 01</small></button><button class="desktop-shortcut" type="button" data-window-target="volume-11"><span class="desktop-shortcut-icon">▣</span><small>Platform</small></button><button class="desktop-shortcut" type="button" data-window-target="volume-12"><span class="desktop-shortcut-icon">♙</span><small>Direction</small></button></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
@@ -30,10 +30,10 @@
   <a class="skip-link" href="#codex-content">Skip to codex</a>
   <header class="site-header">
     <div class="header-inner">
-      <button class="win-start-button" id="win-start-button" type="button" aria-label="Open Start menu" aria-expanded="false" aria-controls="win-start-menu"><span class="win-start-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <button class="win-start-button" id="win-start-button" type="button" aria-label="Open Applications menu" aria-expanded="false" aria-controls="win-start-menu"><span class="win-start-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="panel-button-label">Applications</span></button>
       <a class="brand" href="../" aria-label="FLASH home">
-        <img src="../assets/windows10-mark.svg" width="42" height="42" alt="" aria-hidden="true">
-        <span><strong>FLASH</strong><small>KALI LINUX × WINDOWS 10 / SYSTEMS CODEX</small></span>
+        <img src="../assets/linux-mark.svg" width="42" height="42" alt="" aria-hidden="true">
+        <span><strong>FLASH</strong><small>ARCH LINUX × KALI LINUX × MINT / SYSTEMS CODEX</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
         <span></span><span></span>
@@ -50,7 +50,7 @@
       <div class="taskbar-tray"><span class="tray-locale">EN</span><div class="tray-clock"><time id="taskbar-clock">--:--</time><small id="taskbar-date">--/--/----</small></div><button class="taskbar-action" id="win-action-button" type="button" aria-label="Open Codex quick settings" aria-expanded="false" aria-controls="win-action-center">⌃</button></div>
     </div>
   </header>
-  <aside class="win-start-menu" id="win-start-menu" hidden aria-label="Start menu"><div class="start-rail"><span class="start-rail-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>FLASH</span></div><div class="start-menu-main"><div class="start-menu-heading"><strong>Start</strong><small>CODEX VOLUMES</small></div><input class="start-search" id="win-start-search" type="search" placeholder="Search the Codex..." aria-label="Search Codex sections"><div class="start-menu-list"><button class="start-menu-item" type="button" data-window-target="volume-01"><span>▤</span>Volumes 01–10</button><button class="start-menu-item" type="button" data-window-target="volume-11"><span>▣</span>Platform engineering</button><button class="start-menu-item" type="button" data-window-target="volume-12"><span>♙</span>Products and direction</button><button class="start-menu-item" type="button" data-window-target="codex-end"><span>↗</span>End of archive</button></div></div><div class="start-tiles"><span class="start-tiles-label">PINNED</span><div class="start-tile-grid"><button class="start-tile" type="button" data-window-target="volume-11"><strong>Volume 11</strong><small>101–110</small></button><button class="start-tile" type="button" data-window-target="volume-12"><strong>Volume 12</strong><small>111–120</small></button></div></div></aside>
+  <aside class="win-start-menu" id="win-start-menu" hidden aria-label="Applications menu"><div class="start-rail"><span class="start-rail-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>FLASH</span></div><div class="start-menu-main"><div class="start-menu-heading"><strong>Applications</strong><small>CODEX VOLUMES</small></div><input class="start-search" id="win-start-search" type="search" placeholder="Search the Codex..." aria-label="Search Codex sections"><div class="start-menu-list"><button class="start-menu-item" type="button" data-window-target="volume-01"><span>▤</span>Volumes 01–10</button><button class="start-menu-item" type="button" data-window-target="volume-11"><span>▣</span>Platform engineering</button><button class="start-menu-item" type="button" data-window-target="volume-12"><span>♙</span>Products and direction</button><button class="start-menu-item" type="button" data-window-target="codex-end"><span>↗</span>End of archive</button></div></div><div class="start-tiles"><span class="start-tiles-label">PINNED</span><div class="start-tile-grid"><button class="start-tile" type="button" data-window-target="volume-11"><strong>Volume 11</strong><small>101–110</small></button><button class="start-tile" type="button" data-window-target="volume-12"><strong>Volume 12</strong><small>111–120</small></button></div></div></aside>
   <aside class="win-action-center" id="win-action-center" hidden aria-label="Codex quick settings"><div class="action-center-top"><strong>Quick settings</strong><small>THIS WEBSITE ONLY</small></div><div class="action-toggle-grid"><button class="action-toggle" type="button" data-ui-toggle="motion" aria-pressed="false"><span>◌</span><span><strong>Reduce motion</strong><small>Limit page animation</small></span></button><button class="action-toggle" type="button" data-ui-toggle="contrast" aria-pressed="false"><span>◐</span><span><strong>High contrast</strong><small>Increase UI separation</small></span></button></div><p class="action-center-note">These controls affect the Codex presentation only.</p></aside>
   <div class="portfolio-window codex-window" id="portfolio-window">
     <div class="window-titlebar" id="window-titlebar"><div class="window-titlebar-main"><span class="window-title-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="window-title-text">FLASH — Developer Codex</span><span class="window-titlebar-subtitle">120 chapters / 12 volumes</span></div><div class="window-controls"><button class="window-control minimize" type="button" data-window-control="minimize" aria-label="Minimize Codex window"><span class="control-glyph"></span></button><button class="window-control maximize" type="button" data-window-control="maximize" aria-label="Maximize Codex window" aria-pressed="false"><span class="control-glyph"></span></button><button class="window-control close" type="button" data-window-control="close" aria-label="Close Codex window"><span class="control-glyph"></span></button></div></div>
@@ -60,7 +60,7 @@
         <div class="codex-hero-content">
           <p class="eyebrow"><span class="eyebrow-line"></span> A LONG-FORM TECHNICAL PORTRAIT <span class="hero-year">WINDOWS DESKTOP / 2026</span></p>
           <h1 id="codex-title">THE FLASH <em>CODEX / 001</em></h1>
-          <p>One hundred and twenty chapters presented through a Windows 10-inspired desktop archive: the code, systems, research questions, working methods, visual direction and ideas that shape the work.</p>
+          <p>One hundred and twenty chapters presented through a Linux desktop-inspired desktop archive: the code, systems, research questions, working methods, visual direction and ideas that shape the work.</p>
           <div class="hero-actions">
             <a class="button button-light" href="#volume-01">OPEN THE ARCHIVE <span aria-hidden="true">↘</span></a>
             <a class="button button-quiet" href="../">BACK TO PORTFOLIO <span aria-hidden="true">↗</span></a>
@@ -489,14 +489,14 @@
     </details></div>
   </section>
 <section class="codex-volume" id="volume-10">
-    <div class="codex-volume-head"><p class="codex-label">VOLUME 10 / TWELVE</p><h2>Creative direction, AI collaboration and the road ahead</h2><p>Windows desktop presentation, human-directed AI work and the projects still taking shape.</p></div>
+    <div class="codex-volume-head"><p class="codex-label">VOLUME 10 / TWELVE</p><h2>Creative direction, AI collaboration and the road ahead</h2><p>Linux desktop presentation, human-directed AI work and the projects still taking shape.</p></div>
     <div class="codex-volume-list"><details class="codex-entry reveal" id="book-091">
-      <summary><span class="codex-chapter">091</span><span class="codex-entry-title">The Windows 10 desktop language</span><span class="codex-status">VISUAL IDENTITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
-      <div class="codex-entry-body"><p>The portfolio now uses the Windows 10 desktop as its visual framework: a blue desktop wallpaper, taskbar, Start menu, window chrome, quick settings and pinned sections. This is a browser interface inspired by the platform, not a native Windows desktop or an official Microsoft product.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+      <summary><span class="codex-chapter">091</span><span class="codex-entry-title">Arch-inspired Linux desktop design cues</span><span class="codex-status">VISUAL IDENTITY</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The portfolio now uses an original Linux workspace as its visual framework: graphite mountain wallpaper, a compact top panel, Applications launcher, quick settings, window chrome and a centered dock. Arch Linux informs the minimal structure, Kali contributes the blue/cyan technical palette, and Linux Mint informs the readable layout and restrained green accent. This is a browser experience, not a native operating system or an official distribution product.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-092">
-      <summary><span class="codex-chapter">092</span><span class="codex-entry-title">Fluent-inspired panels and blue accents</span><span class="codex-status">ART DIRECTION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
-      <div class="codex-entry-body"><p>The visual system uses a Windows blue accent, translucent dark surfaces, square panel geometry, restrained gradients and typography inspired by the Windows desktop. Product names and marks remain the property of their respective owners; the site is an independent fan-inspired design.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
+      <summary><span class="codex-chapter">092</span><span class="codex-entry-title">Arch minimalism, Kali blue and Mint green</span><span class="codex-status">ART DIRECTION</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
+      <div class="codex-entry-body"><p>The visual system combines restrained graphite surfaces, cyan-blue interaction states, subtle Mint-green status accents, compact monospace labels and rounded application surfaces. Arch Linux, Kali Linux and Linux Mint are visual references only; their names and marks remain the property of their respective owners. The portfolio is an independent design, not an official distribution product.</p><a href="#volume-10" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-093">
       <summary><span class="codex-chapter">093</span><span class="codex-entry-title">Modern motion with restraint</span><span class="codex-status">INTERACTION DESIGN</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
@@ -584,7 +584,7 @@
     </details>
 <details class="codex-entry reveal" id="book-112">
       <summary><span class="codex-chapter">112</span><span class="codex-entry-title">Interface design is part of the system</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
-      <div class="codex-entry-body"><p>An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Windows 10's desktop language: Start, taskbar, window chrome, live tiles, Explorer-like layouts, system panels and restrained motion. The portfolio uses those ideas as a browser-based presentation system, not a real Windows session or an official Microsoft product.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
+      <div class="codex-entry-body"><p>An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Linux desktop design cues: Arch-inspired minimal structure, Kali's blue/cyan technical palette, Mint's readable layouts, compact top panels, application launchers and restrained motion. The portfolio combines those ideas in an original browser-based presentation system, not a real operating-system session or an official distribution product.</p><a href="#volume-12" class="codex-back">BACK TO VOLUME ↑</a></div>
     </details>
 <details class="codex-entry reveal" id="book-113">
       <summary><span class="codex-chapter">113</span><span class="codex-entry-title">Small contracts make better architecture</span><span class="codex-status">PLATFORM ENGINEERING</span><b class="codex-plus" aria-hidden="true">＋</b></summary>
@@ -622,7 +622,7 @@
 
 
     <section class="codex-end" id="codex-end">
-      <img src="../assets/windows10-mark.svg" width="68" height="68" alt="" aria-hidden="true" class="codex-end-mark" loading="lazy" decoding="async">
+      <img src="../assets/linux-mark.svg" width="68" height="68" alt="" aria-hidden="true" class="codex-end-mark" loading="lazy" decoding="async">
       <h2>The archive keeps evolving.</h2>
       <p>This is a snapshot of a developer journey, not a final biography. The code, experiments, failed attempts, documentation and future questions will keep changing.</p>
       <div class="hero-actions">
@@ -633,13 +633,21 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-top"><img src="../assets/windows10-mark.svg" alt="" aria-hidden="true" width="54" height="54" loading="lazy" decoding="async"><div><strong>FLASH</strong><small>KALI LINUX × WINDOWS 10 / SYSTEMS CODEX</small></div></div>
+    <div class="footer-top"><img src="../assets/linux-mark.svg" alt="" aria-hidden="true" width="54" height="54" loading="lazy" decoding="async"><div><strong>FLASH</strong><small>ARCH LINUX × KALI LINUX × MINT / SYSTEMS CODEX</small></div></div>
     <p class="footer-line">Build with purpose. Understand the system. Measure what matters. Verify the result.</p>
     <div class="footer-links"><a href="../">PORTFOLIO ↗</a><a href="https://github.com/flashhez777">GITHUB ↗</a><a href="https://discord.gg/DTEBqvv9fb">DISCORD ↗</a></div>
-    <p class="footer-meta">© 2026 FLASH / flashhez777 · Windows 10-inspired browser portfolio. Not affiliated with Microsoft.</p>
+    <p class="footer-meta">© 2026 FLASH / flashhez777 · Arch / Kali / Mint-inspired browser portfolio. Not affiliated with the Linux distributions.</p>
   </footer>
   </div>
   <script src="../assets/site.js" defer></script>
-  <script src="../assets/windows10-ui.js" defer></script>
+  <script src="../assets/linux-desktop.js" defer></script>
+  <nav class="linux-dock" aria-label="Linux desktop dock">
+    <a href="../" aria-label="Return to portfolio" title="Portfolio"><span class="dock-glyph" aria-hidden="true">⌂</span><small>Portfolio</small></a>
+    <button type="button" data-window-target="volume-01" aria-label="Open volume one" title="Volume 01"><span class="dock-glyph" aria-hidden="true">▤</span><small>Volume 01</small></button>
+    <button type="button" data-window-target="volume-11" aria-label="Open platform engineering" title="Platform"><span class="dock-glyph" aria-hidden="true">⌘</span><small>Platform</small></button>
+    <button type="button" data-window-target="volume-12" aria-label="Open long-term direction" title="Direction"><span class="dock-glyph" aria-hidden="true">◇</span><small>Direction</small></button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <a href="https://github.com/flashhez777/flashhez777" target="_blank" rel="noreferrer" aria-label="Open source repository" title="GitHub"><span class="dock-glyph" aria-hidden="true">GH</span><small>GitHub</small></a>
+  </nav>
 </body>
 </html>

@@ -13,7 +13,7 @@ class Windows10PortfolioTests(unittest.TestCase):
     def test_homepage_has_one_complete_windows_desktop_shell(self):
         html = read("index.html")
         for marker in (
-            'class="site-page site-home windows10-desktop kali-windows-desktop"',
+            'class="site-page site-home windows10-desktop linux-desktop kali-arch-mint"',
             'class="portfolio-window" id="portfolio-window"',
             'id="window-titlebar"',
             'id="win-start-button"',
@@ -26,10 +26,11 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertEqual(html.count('id="portfolio-window"'), 1)
         self.assertEqual(html.count('id="window-titlebar"'), 1)
         self.assertEqual(html.count('id="win-boot-screen"'), 1)
-        self.assertEqual(html.count('class="win-wallpaper"'), 1)
+        self.assertEqual(html.count('class="linux-wallpaper"'), 1)
         self.assertEqual(html.count('class="desktop-shortcuts"'), 1)
         self.assertIn('assets/windows10.css', html)
-        self.assertIn('assets/windows10-ui.js', html)
+        self.assertIn('assets/linux-desktop.css', html)
+        self.assertIn('assets/linux-desktop.js', html)
         self.assertNotIn('mr-robot-kali-theme', html)
         self.assertNotIn('root@kali', html.lower())
         self.assertNotIn('fsociety', html.lower())
@@ -108,9 +109,10 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertEqual(volumes, [f"{number:02d}" for number in range(1, 13)])
         self.assertIn("120<span>CHAPTERS</span>", codex)
         self.assertIn("<strong>12</strong><span>VOLUMES</span>", codex)
-        self.assertIn('class="site-page site-codex windows10-desktop kali-windows-desktop"', codex)
+        self.assertIn('class="site-page site-codex windows10-desktop linux-desktop kali-arch-mint"', codex)
         self.assertIn("../assets/windows10.css", codex)
-        self.assertIn("../assets/windows10-ui.js", codex)
+        self.assertIn("../assets/linux-desktop.css", codex)
+        self.assertIn("../assets/linux-desktop.js", codex)
         self.assertNotIn("mr-robot-kali-theme", codex)
         self.assertNotIn("ROOT@KALI", codex)
         self.assertNotIn("angelcore-mark.svg", codex)
@@ -119,20 +121,21 @@ class Windows10PortfolioTests(unittest.TestCase):
 
     def test_404_route_uses_the_same_recoverable_windows_desktop(self):
         page = read("404.html")
-        self.assertIn('class="site-page site-not-found windows10-desktop kali-windows-desktop"', page)
+        self.assertIn('class="site-page site-not-found windows10-desktop linux-desktop kali-arch-mint"', page)
         self.assertIn('id="portfolio-window"', page)
         self.assertIn('id="window-titlebar"', page)
         self.assertIn('id="win-window-launcher"', page)
         self.assertIn('id="win-start-menu"', page)
         self.assertIn('assets/windows10.css', page)
-        self.assertIn('assets/windows10-ui.js', page)
+        self.assertIn('assets/linux-desktop.css', page)
+        self.assertIn('assets/linux-desktop.js', page)
         self.assertIn('id="codex"', page) if 'id="codex"' in page else self.assertIn('/flashhez777/dossier/', page)
         self.assertNotIn('root@kali', page.lower())
         self.assertNotIn('angelcore', page.lower())
 
     def test_windows_assets_include_motion_controls_and_reduced_motion_support(self):
         css = read("assets/windows10.css")
-        ui = read("assets/windows10-ui.js")
+        ui = read("assets/linux-desktop.js")
         self.assertIn("@media(prefers-reduced-motion:reduce)", css)
         self.assertIn("win-reduce-motion", css)
         self.assertIn("win-high-contrast", css)
@@ -144,6 +147,13 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertTrue((ROOT / "assets/windows10-wallpaper.svg").is_file())
         self.assertTrue((ROOT / "assets/windows10-mark.svg").is_file())
         self.assertTrue((ROOT / "assets/windows10-profile-banner.svg").is_file())
+        linux_css = read("assets/linux-desktop.css")
+        linux_ui = read("assets/linux-desktop.js")
+        self.assertIn("--linux-arch:#1797d2", linux_css)
+        self.assertIn("--linux-kali:#45c8e8", linux_css)
+        self.assertIn("--linux-mint:#9bcf55", linux_css)
+        self.assertIn(".linux-dock", linux_css)
+        self.assertIn("data-window-target", linux_ui)
 
 
     def test_live_profile_views_are_shared_between_readme_and_portfolio(self):

@@ -32,7 +32,7 @@ class ModernDesignContractTests(unittest.TestCase):
         cls.js = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
         cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    def test_homepage_uses_the_windows_desktop_shell_and_compact_navigation(self) -> None:
+    def test_homepage_uses_the_linux_desktop_shell_and_compact_navigation(self) -> None:
         self.assertRegex(self.home, r'<body class="[^"]*\bwindows10-desktop\b[^"]*">')
         self.assertIn('class="hero-layout"', self.home)
         self.assertIn('class="portfolio-window" id="portfolio-window"', self.home)
@@ -43,11 +43,11 @@ class ModernDesignContractTests(unittest.TestCase):
         nav = self.home.split('<nav class="primary-nav"', 1)[1].split("</nav>", 1)[0]
         self.assertLessEqual(nav.count("<a "), 10)
 
-    def test_home_and_codex_share_the_windows_design_system(self) -> None:
+    def test_home_and_codex_share_the_linux_design_system(self) -> None:
         for name, source in (("home", self.home), ("Codex", self.codex)):
             self.assertRegex(source, r'<body class="[^"]*\bwindows10-desktop\b[^"]*">', name)
             self.assertIn("windows10.css", source, name)
-            self.assertIn("windows10-ui.js", source, name)
+            self.assertIn("linux-desktop.js", source, name)
         self.assertIn("--win-blue:#0078d7", self.windows_css)
         self.assertIn('"Segoe UI"', self.windows_css)
         self.assertIn(".site-codex.windows10-desktop", self.windows_css)
@@ -65,17 +65,17 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("document.hidden", self.js)
         self.assertIn("visibilitychange", self.js)
 
-    def test_entire_site_uses_windows_blue_and_dark_desktop_surfaces(self) -> None:
+    def test_entire_site_uses_linux_blue_cyan_and_dark_desktop_surfaces(self) -> None:
         for name, source in (("home", self.home), ("Codex", self.codex)):
             self.assertIn('<meta name="color-scheme" content="dark">', source, name)
-            self.assertIn('<meta name="theme-color" content="#367bf5">', source, name)
-            self.assertIn("windows10-desktop", source, name)
+            self.assertIn('<meta name="theme-color" content="#1797d2">', source, name)
+            self.assertIn("linux-desktop", source, name)
             self.assertNotIn("mr-robot-kali-theme", source, name)
         self.assertIn("color-scheme:dark;", self.css)
         self.assertIn("--win-blue:#0078d7", self.windows_css)
         manifest = (ROOT / "site.webmanifest").read_text(encoding="utf-8")
-        self.assertIn('"background_color": "#061326"', manifest)
-        self.assertIn('"theme_color": "#367bf5"', manifest)
+        self.assertIn('"background_color": "#09111a"', manifest)
+        self.assertIn('"theme_color": "#1797d2"', manifest)
 
     def test_motion_system_includes_desktop_boot_window_and_accessibility_states(self) -> None:
         for animation in ("win-mark-breathe", "win-boot-load", "win-window-open", "win-panel-open"):
@@ -83,7 +83,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("win-reduce-motion", self.windows_css)
         self.assertIn("win-high-contrast", self.windows_css)
         self.assertIn("prefers-reduced-motion", self.windows_css)
-        self.assertIn("pointermove", (ROOT / "assets" / "windows10-ui.js").read_text(encoding="utf-8"))
+        self.assertIn("pointermove", (ROOT / "assets" / "linux-desktop.js").read_text(encoding="utf-8"))
 
     def test_every_community_profile_uses_exported_github_avatar_assets(self) -> None:
         start = self.home.index('id="community"')
@@ -102,7 +102,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn('id="portfolio-terminal-form"', self.home)
         self.assertIn("Object.prototype.hasOwnProperty.call(commands, command)", self.js)
         self.assertIn("LOCAL COMMANDS ONLY", self.home)
-        self.assertIn("Kali-style browser terminal", self.home)
+        self.assertIn("Linux browser terminal", self.home)
         self.assertNotIn("eval(", self.js)
         self.assertNotIn("new Function", self.js)
 
@@ -114,12 +114,12 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertNotIn("eps1.0_hellofriend.mov", self.js.lower())
         self.assertNotIn("h4ndshake", self.js.lower())
 
-    def test_profile_readme_describes_cross_platform_work_and_windows_visual_identity(self) -> None:
+    def test_profile_readme_describes_cross_platform_work_and_linux_visual_identity(self) -> None:
         self.assertIn("Windows 10", self.readme)
         self.assertIn("Linux", self.readme)
         self.assertIn("Android", self.readme)
         self.assertIn("Linux systems and system engineering", self.readme)
-        self.assertIn("WINDOWS 10 DESKTOP", self.readme)
+        self.assertIn("ARCH / KALI / MINT LINUX DESKTOP", self.readme)
         self.assertIn("THE 120-CHAPTER BOOK", self.readme)
         self.assertNotIn("Kali Linux and Mr. Robot-inspired terminal visual identity", self.readme)
 
@@ -133,9 +133,14 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("BadgeMaxxer", self.home)
         self.assertIn("https://github.com/flashhez777/BadgeMaxxer", self.home)
 
-    def test_windows_visual_system_uses_blue_desktop_and_segoe_typography(self) -> None:
-        self.assertIn("KALI LINUX × WINDOWS 10 / SYSTEMS PORTFOLIO", self.home)
-        self.assertIn("KALI × WINDOWS 10 / 2026", self.home)
+    def test_linux_visual_system_uses_arch_kali_mint_palette_and_system_typography(self) -> None:
+        self.assertIn("ARCH LINUX × KALI LINUX × MINT / SYSTEMS PORTFOLIO", self.home)
+        self.assertIn("ARCH × KALI × MINT / 2026", self.home)
+        linux_css = (ROOT / "assets" / "linux-desktop.css").read_text(encoding="utf-8")
+        self.assertIn("--linux-arch:#1797d2", linux_css)
+        self.assertIn("--linux-kali:#45c8e8", linux_css)
+        self.assertIn("--linux-mint:#9bcf55", linux_css)
+        self.assertIn(".linux-dock", linux_css)
         self.assertIn('font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif', self.windows_css)
         self.assertIn(".portfolio-window", self.windows_css)
         self.assertIn(".desktop-shortcuts", self.windows_css)

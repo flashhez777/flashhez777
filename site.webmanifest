@@ -1,15 +1,15 @@
 {
-  "name": "FLASH — Kali Linux × Windows 10 desktop",
+  "name": "FLASH — Arch / Kali / Mint Linux workspace",
   "short_name": "FLASH",
-  "description": "Kali Linux × Windows 10-inspired desktop portfolio for systems engineering, software, automation, performance research and AI visual computing.",
+  "description": "Arch / Kali / Mint Linux desktop-inspired portfolio for systems engineering, software, automation, performance research and AI visual computing.",
   "start_url": "/flashhez777/",
   "scope": "/flashhez777/",
   "display": "standalone",
-  "background_color": "#061326",
-  "theme_color": "#367bf5",
+  "background_color": "#09111a",
+  "theme_color": "#1797d2",
   "icons": [
     {
-      "src": "assets/windows10-mark.svg",
+      "src": "assets/linux-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

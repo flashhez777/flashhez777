@@ -1,0 +1,237 @@
+/* FLASH Linux desktop: Arch minimalism + Kali blue/cyan + Mint green. Browser-only presentation layer. */
+:root{--linux-bg:#09111a;--linux-surface:#111f2c;--linux-surface2:#172a3a;--linux-line:rgba(157,190,211,.16);--linux-arch:#1797d2;--linux-kali:#45c8e8;--linux-mint:#9bcf55;--win-blue:var(--linux-arch);--kali-blue:var(--linux-arch);--kali-cyan:var(--linux-kali);--linux-text:#e8f0f5;--void:#09111a;--ink:#e8f0f5;--panel:#111f2c;--panel-2:#172a3a;--panel-3:#20384a;--white:#e8f0f5;--silver:#c4d2dc;--mist:#9eb2c0;--muted:#8299a9;--dim:#607989;--line:rgba(157,190,211,.16);--line-strong:rgba(104,176,213,.36);--sans:Inter,"Noto Sans","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono","Iosevka Term",Consolas,monospace}
+html{background:#09111a;color-scheme:dark;scroll-behavior:smooth}
+body.linux-desktop{margin:0;min-height:100vh;overflow:hidden;color:var(--linux-text);background:#09111a;font-family:var(--sans);isolation:isolate}
+body.linux-desktop:before,body.linux-desktop:after{display:none!important}
+body.linux-desktop img{max-width:100%;filter:none!important}
+body.linux-desktop a{color:inherit;text-decoration:none}
+body.linux-desktop ::selection{color:#06131b;background:var(--linux-kali)}
+body.linux-desktop :focus-visible{outline:2px solid var(--linux-kali);outline-offset:3px;box-shadow:0 0 0 4px rgba(69,200,232,.13)}
+body.linux-desktop .linux-wallpaper{position:fixed;inset:0;z-index:-10;overflow:hidden;background:#07111b url("linux-wallpaper.svg") center/cover no-repeat}
+body.linux-desktop .linux-wallpaper:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,10,16,.08),rgba(4,10,16,.46)),radial-gradient(ellipse at 50% 110%,rgba(12,31,44,.6),transparent 55%)}
+body.linux-desktop .linux-wallpaper-mark{display:none}
+body.linux-desktop .scroll-progress{top:46px;height:2px;background:rgba(205,227,240,.08)}
+body.linux-desktop .scroll-progress span{background:linear-gradient(90deg,var(--linux-arch),var(--linux-kali),var(--linux-mint));box-shadow:0 0 14px rgba(69,200,232,.28)}
+body.linux-desktop .pointer-glow{background:radial-gradient(circle,rgba(23,151,210,.16),rgba(69,200,232,.04) 38%,transparent 72%)}
+body.linux-desktop .skip-link{z-index:400;color:#08131c;background:var(--linux-kali);border-radius:6px}
+/* Desktop top panel */
+body.linux-desktop .site-header,body.site-codex.linux-desktop .site-header{position:fixed;top:0;right:0;bottom:auto;left:0;z-index:90;width:100%;height:46px;min-height:46px;padding:0;background:rgba(7,14,21,.94);border:0;border-bottom:1px solid rgba(146,184,207,.19);box-shadow:0 5px 22px rgba(0,0,0,.22);backdrop-filter:blur(20px)}
+body.linux-desktop .header-inner,body.site-codex.linux-desktop .header-inner{width:100%;max-width:none;height:46px;min-height:46px;margin:0;padding:0 12px;display:flex;align-items:center;gap:10px}
+body.linux-desktop .win-start-button{flex:0 0 auto;width:auto;min-width:122px;height:34px;margin:0;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#dceaf2;background:rgba(29,49,64,.62);border:1px solid rgba(142,180,203,.15);border-radius:7px;cursor:pointer}
+body.linux-desktop .win-start-button:hover,body.linux-desktop .win-start-button[aria-expanded=true]{color:#fff;background:rgba(23,151,210,.18);border-color:rgba(69,200,232,.4)}
+body.linux-desktop .win-start-glyph{width:18px;height:18px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2px;transform:none}
+body.linux-desktop .win-start-glyph i{border-radius:2px;background:var(--linux-arch)}
+body.linux-desktop .win-start-glyph i:nth-child(2){background:var(--linux-kali)}
+body.linux-desktop .win-start-glyph i:nth-child(3){background:#397ba0}
+body.linux-desktop .win-start-glyph i:nth-child(4){background:var(--linux-mint)}
+body.linux-desktop .panel-button-label{font:10px var(--mono);white-space:nowrap}
+body.linux-desktop .brand,body.site-codex.linux-desktop .brand{flex:0 0 auto;min-width:150px;height:34px;padding:0 12px 0 2px;display:flex;align-items:center;gap:8px;border:0;border-right:1px solid var(--linux-line)}
+body.linux-desktop .brand img,body.site-codex.linux-desktop .brand img{width:25px;height:25px;filter:drop-shadow(0 0 10px rgba(23,151,210,.22))!important}
+body.linux-desktop .brand span,body.site-codex.linux-desktop .brand span{display:grid;line-height:1.08}
+body.linux-desktop .brand strong,body.site-codex.linux-desktop .brand strong{color:#f0f6f9;font:700 12px var(--sans);letter-spacing:.19em}
+body.linux-desktop .brand small,body.site-codex.linux-desktop .brand small{margin-top:4px;color:#84a1b3;font:7px var(--mono);letter-spacing:.09em;white-space:nowrap}
+body.linux-desktop .primary-nav{flex:1 1 auto;min-width:0;height:46px;margin:0;display:flex;align-items:stretch;gap:1px;overflow:hidden}
+body.linux-desktop .primary-nav a{height:46px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;color:#a7bbc8;border:0;border-bottom:2px solid transparent;background:transparent;font:9px var(--mono);white-space:nowrap}
+body.linux-desktop .primary-nav a:hover,body.linux-desktop .primary-nav a.active{color:#f4fbff;background:rgba(28,62,82,.42);border-bottom-color:var(--linux-kali)}
+body.linux-desktop .primary-nav .nav-github{margin-left:3px;padding-inline:12px;color:#c8e9f4;border:1px solid rgba(69,200,232,.24);border-radius:6px;align-self:center;height:30px}
+body.linux-desktop .menu-toggle{display:none;flex:0 0 auto;width:34px;height:34px;padding:6px;border:1px solid var(--linux-line);border-radius:7px;background:rgba(21,39,52,.9)}
+body.linux-desktop .menu-toggle span{display:block;width:17px;height:2px;margin:4px auto;background:#c6d9e5}
+body.linux-desktop .win-window-launcher{flex:0 1 auto;min-width:118px;max-width:160px;height:31px;padding:0 10px;display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;color:#c0d7e4;background:rgba(25,45,59,.58);border:1px solid rgba(151,186,205,.14);border-radius:6px;font:9px var(--mono);white-space:nowrap;overflow:hidden;cursor:pointer}
+body.linux-desktop .win-window-launcher[aria-pressed=false]{opacity:.58}
+body.linux-desktop .window-title-icon{width:15px;height:15px;display:grid;grid-template-columns:repeat(2,1fr);gap:2px;transform:none}
+body.linux-desktop .window-title-icon i{background:var(--linux-arch);border-radius:1px}
+body.linux-desktop .window-title-icon i:nth-child(2){background:var(--linux-kali)}
+body.linux-desktop .window-title-icon i:nth-child(3){background:#397ba0}
+body.linux-desktop .window-title-icon i:nth-child(4){background:var(--linux-mint)}
+body.linux-desktop .taskbar-tray{flex:0 0 auto;height:46px;display:flex;align-items:center;gap:10px;margin-left:auto;color:#b7cbd7}
+body.linux-desktop .tray-locale{padding:4px 6px;color:#96acb9;border:1px solid var(--linux-line);border-radius:4px;font:8px var(--mono)}
+body.linux-desktop .tray-clock{display:grid;justify-items:end;line-height:1.15}
+body.linux-desktop .tray-clock time{color:#e2edf2;font:10px var(--mono)}
+body.linux-desktop .tray-clock small{margin-top:3px;color:#8299a9;font:8px var(--mono)}
+body.linux-desktop .taskbar-action{width:32px;height:32px;display:grid;place-items:center;color:#c3dce8;background:rgba(24,45,59,.72);border:1px solid var(--linux-line);border-radius:6px;cursor:pointer}
+body.linux-desktop .taskbar-action:hover,body.linux-desktop .taskbar-action[aria-expanded=true]{color:#fff;background:rgba(23,151,210,.2);border-color:rgba(69,200,232,.36)}
+/* Applications menu and quick settings */
+body.linux-desktop .win-start-menu,body.linux-desktop .win-action-center{top:53px;bottom:auto;z-index:120;max-height:calc(100vh - 112px);overflow:auto;color:var(--linux-text);background:rgba(10,20,29,.97);border:1px solid rgba(112,164,193,.28);border-radius:12px;box-shadow:0 22px 70px rgba(0,0,0,.52);backdrop-filter:blur(24px)}
+body.linux-desktop .win-start-menu{left:12px;width:min(590px,calc(100vw - 24px))}
+body.linux-desktop .win-action-center{right:12px;width:min(350px,calc(100vw - 24px));padding:17px}
+body.linux-desktop .win-start-menu[hidden],body.linux-desktop .win-action-center[hidden]{display:none!important}
+body.linux-desktop .start-rail{padding:16px 7px;background:rgba(3,10,15,.55);border-right:1px solid var(--linux-line)}
+body.linux-desktop .start-rail>span:last-child{color:#a9bfcc;font:8px var(--mono);letter-spacing:.18em;writing-mode:vertical-rl}
+body.linux-desktop .start-rail-mark{transform:none}
+body.linux-desktop .start-rail-mark i:nth-child(1),body.linux-desktop .start-rail-mark i:nth-child(4){background:var(--linux-mint)}
+body.linux-desktop .start-rail-mark i:nth-child(2),body.linux-desktop .start-rail-mark i:nth-child(3){background:var(--linux-arch)}
+body.linux-desktop .start-menu-heading{color:#edf5f9}
+body.linux-desktop .start-menu-heading small,body.linux-desktop .start-tiles-label,body.linux-desktop .action-center-top small{color:var(--linux-kali);font:8px var(--mono);letter-spacing:.11em}
+body.linux-desktop .start-search{height:38px;color:#edf5f9;background:#08131d;border:1px solid rgba(122,169,194,.28);border-radius:7px;font:11px var(--sans)}
+body.linux-desktop .start-menu-list{gap:6px}
+body.linux-desktop .start-menu-item,body.linux-desktop .start-tile{min-height:42px;color:#d5e4ec;background:rgba(19,37,50,.46);border:1px solid rgba(138,175,197,.1);border-radius:7px;font-size:11px}
+body.linux-desktop .start-menu-item span:first-child{color:var(--linux-kali)}
+body.linux-desktop .start-menu-item:hover,body.linux-desktop .start-menu-item:focus-visible,body.linux-desktop .start-tile:hover,body.linux-desktop .action-toggle:hover{color:#fff;background:rgba(23,151,210,.16);border-color:rgba(69,200,232,.34)}
+body.linux-desktop .start-tiles{background:rgba(19,39,51,.42);border-left:1px solid var(--linux-line)}
+body.linux-desktop .start-tile-grid{gap:7px}
+body.linux-desktop .start-tile{min-height:82px;padding:10px;align-items:flex-start}
+body.linux-desktop .start-tile>span{color:var(--linux-mint)}
+body.linux-desktop .start-tile strong{color:#e4f0f4}
+body.linux-desktop .start-tile small{color:#8fa9b8}
+body.linux-desktop .action-center-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--linux-line)}
+body.linux-desktop .action-toggle-grid{gap:7px;margin-top:14px}
+body.linux-desktop .action-toggle{min-height:62px;padding:9px;display:flex;align-items:center;gap:10px;color:#d8e6ed;background:rgba(20,38,51,.68);border:1px solid var(--linux-line);border-radius:8px;text-align:left}
+body.linux-desktop .action-toggle>span:first-child{color:var(--linux-kali);font-size:18px}
+body.linux-desktop .action-toggle strong{display:block;font-size:10px}
+body.linux-desktop .action-toggle small{color:#8da6b5;font-size:9px}
+body.linux-desktop .action-center-note{margin:13px 0 0;color:#8199a8;font-size:9px;line-height:1.55}
+/* Desktop shortcuts, window shell and centered dock */
+body.linux-desktop .desktop-shortcuts{top:66px;left:10px;bottom:94px;z-index:3;width:76px;gap:5px}
+body.linux-desktop .desktop-shortcut{min-height:75px;padding:6px 3px;gap:6px;color:#e0ebf0;border:1px solid transparent;border-radius:8px;font:10px var(--sans);text-shadow:0 1px 5px #000}
+body.linux-desktop .desktop-shortcut:hover,body.linux-desktop .desktop-shortcut:focus-visible{background:rgba(23,151,210,.16);border-color:rgba(116,196,228,.24)}
+body.linux-desktop .desktop-shortcut-icon{min-width:40px;height:40px;display:grid;place-items:center;color:var(--linux-kali);background:linear-gradient(145deg,rgba(26,65,87,.92),rgba(11,26,38,.95));border:1px solid rgba(111,185,218,.24);border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.25);font-size:20px}
+body.linux-desktop .portfolio-window{position:fixed;z-index:10;top:58px;right:20px;bottom:88px;left:102px;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;color:var(--linux-text);background:rgba(9,18,27,.965);border:1px solid rgba(118,166,192,.28);border-radius:12px;box-shadow:0 26px 90px rgba(0,0,0,.48),0 0 50px rgba(23,151,210,.055);backdrop-filter:blur(18px);isolation:isolate}
+body.linux-desktop .portfolio-window.is-hidden{display:none}
+body.linux-desktop .portfolio-window.is-maximized{top:53px;right:8px;bottom:86px;left:8px}
+body.linux-desktop .window-titlebar{flex:0 0 38px;height:38px;min-height:38px;padding-left:14px;color:#dce9ef;background:linear-gradient(90deg,#162a38,#10212d 55%,#142735);border:0;border-bottom:1px solid rgba(130,172,194,.2)}
+body.linux-desktop .window-titlebar-main{gap:9px}
+body.linux-desktop .window-title-text{color:#e7f1f5;font:10px var(--sans)}
+body.linux-desktop .window-titlebar-subtitle{color:#8da7b7;font:9px var(--mono)}
+body.linux-desktop .window-controls{gap:1px;padding:0 7px}
+body.linux-desktop .window-control{width:30px;height:30px;align-self:center;color:transparent;background:transparent;border:0;border-radius:50%}
+body.linux-desktop .window-control:hover{background:rgba(194,219,231,.1)}
+body.linux-desktop .window-control .control-glyph{width:10px;height:10px;border:0;border-radius:50%;background:#9aaab2}
+body.linux-desktop .window-control.minimize .control-glyph{background:#e3b95d}
+body.linux-desktop .window-control.maximize .control-glyph{background:var(--linux-mint)}
+body.linux-desktop .window-control.close .control-glyph{background:#e06f6f}
+body.linux-desktop .window-control.close .control-glyph:before,body.linux-desktop .window-control.close .control-glyph:after{display:none}
+body.linux-desktop .portfolio-window main#main,body.linux-desktop .portfolio-window main#codex-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-color:#315d75 #0c1822;scrollbar-width:thin;padding:0 clamp(16px,3vw,40px)}
+body.linux-desktop .portfolio-window main#main::-webkit-scrollbar,body.linux-desktop .portfolio-window main#codex-content::-webkit-scrollbar{width:10px}
+body.linux-desktop .portfolio-window main#main::-webkit-scrollbar-thumb,body.linux-desktop .portfolio-window main#codex-content::-webkit-scrollbar-thumb{background:#315d75;border:2px solid #0b1720;border-radius:8px}
+body.linux-desktop .portfolio-window .site-footer{flex:0 0 auto;background:#0d1a25;border-top:1px solid var(--linux-line)}
+body.linux-desktop .linux-dock{position:fixed;z-index:100;left:50%;bottom:10px;transform:translateX(-50%);max-width:calc(100vw - 20px);min-height:62px;padding:7px 10px;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(8,17,25,.92);border:1px solid rgba(129,173,195,.25);border-radius:13px;box-shadow:0 12px 38px rgba(0,0,0,.4);backdrop-filter:blur(22px)}
+body.linux-desktop .linux-dock button,body.linux-desktop .linux-dock a{width:58px;min-width:48px;height:48px;padding:4px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9fb8c6;background:transparent;border:1px solid transparent;border-radius:8px;cursor:pointer}
+body.linux-desktop .linux-dock button:hover,body.linux-desktop .linux-dock a:hover{color:#fff;background:rgba(23,151,210,.17);border-color:rgba(69,200,232,.25);transform:translateY(-3px)}
+body.linux-desktop .linux-dock .dock-glyph{width:25px;height:24px;display:grid;place-items:center;color:var(--linux-kali);font:18px/1 var(--sans)}
+body.linux-desktop .linux-dock button:nth-child(2) .dock-glyph{color:var(--linux-mint)}
+body.linux-desktop .linux-dock button:nth-child(3) .dock-glyph{color:#83b9e2}
+body.linux-desktop .linux-dock small{max-width:58px;color:inherit;font:7px var(--mono);line-height:1.1;white-space:nowrap}
+body.linux-desktop .linux-dock .dock-divider{width:1px;height:32px;margin:0 3px;background:var(--linux-line)}
+/* Portfolio typography, content cards and terminal */
+body.linux-desktop .portfolio-window .section-wrap{width:min(1120px,100%);margin:0 auto;padding:62px 0}
+body.linux-desktop .portfolio-window .hero{min-height:0;padding:45px 0 35px;display:block;border-bottom:1px solid var(--linux-line)}
+body.linux-desktop .portfolio-window .hero:before{background:radial-gradient(ellipse 42% 46% at 73% 36%,rgba(23,151,210,.14),transparent 72%),radial-gradient(ellipse 34% 50% at 5% 88%,rgba(155,207,85,.06),transparent 74%),linear-gradient(180deg,rgba(9,18,27,.05),rgba(9,18,27,.42))}
+body.linux-desktop .portfolio-window .hero:after{opacity:.22;background:linear-gradient(90deg,transparent 49.9%,rgba(69,200,232,.11) 50%,transparent 50.1%),repeating-linear-gradient(90deg,transparent 0 79px,rgba(157,190,211,.035) 80px),repeating-linear-gradient(0deg,transparent 0 79px,rgba(157,190,211,.025) 80px)}
+body.linux-desktop .portfolio-window .hero-layout{grid-template-columns:minmax(0,1fr) minmax(360px,.92fr);gap:clamp(24px,4vw,54px);align-items:center}
+body.linux-desktop .portfolio-window .eyebrow,body.linux-desktop .portfolio-window .kicker,body.linux-desktop .portfolio-window .section-index b,body.linux-desktop .portfolio-window .project-tag,body.linux-desktop .portfolio-window .project-number,body.linux-desktop .portfolio-window .research-tags span,body.linux-desktop .portfolio-window .mini-tags span,body.linux-desktop .portfolio-window .footer-meta{font-family:var(--mono);letter-spacing:.06em}
+body.linux-desktop .portfolio-window .eyebrow{color:#8cc9e2;font-size:9px}
+body.linux-desktop .portfolio-window .eyebrow-line{background:var(--linux-arch)}
+body.linux-desktop .portfolio-window .hero-year{color:var(--linux-mint);font-size:9px}
+body.linux-desktop .portfolio-window .hero h1{color:#eff7fa;font:760 clamp(58px,8vw,104px)/.93 var(--sans);letter-spacing:-.075em;text-shadow:0 8px 34px rgba(23,151,210,.14)}
+body.linux-desktop .portfolio-window .hero h1 span{color:var(--linux-kali)}
+body.linux-desktop .portfolio-window .hero-subtitle{color:#c8d8e0;font:350 clamp(22px,3vw,36px)/1.2 var(--sans);letter-spacing:-.045em}
+body.linux-desktop .portfolio-window .hero-subtitle em,body.linux-desktop .portfolio-window .section-wrap h2 em{color:var(--linux-kali);font-style:normal}
+body.linux-desktop .portfolio-window .hero-copy{max-width:640px;color:#a9bdc9;font-size:13px;line-height:1.85}
+body.linux-desktop .portfolio-window .hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+body.linux-desktop .portfolio-window .button{min-height:40px;padding:0 16px;color:#dceaf0;background:rgba(18,37,50,.82);border:1px solid rgba(121,177,205,.26);border-radius:7px;font:600 9px var(--mono);letter-spacing:.04em}
+body.linux-desktop .portfolio-window .button:hover{transform:translateY(-2px);background:rgba(23,151,210,.16);border-color:rgba(69,200,232,.46)}
+body.linux-desktop .portfolio-window .button-light{color:#f6fcff;background:linear-gradient(120deg,#116c9c,#168fba);border-color:rgba(91,207,236,.5);box-shadow:0 8px 24px rgba(12,105,150,.2)}
+body.linux-desktop .portfolio-window .button-quiet{color:#b7d0dc}
+body.linux-desktop .portfolio-window .hero-foot{color:#7893a3;font:8px var(--mono);letter-spacing:.07em}
+body.linux-desktop .portfolio-window .section-index{border-bottom-color:var(--linux-line)}
+body.linux-desktop .portfolio-window .section-index span,body.linux-desktop .portfolio-window .kicker{color:#7fc9e3}
+body.linux-desktop .portfolio-window .section-index b{color:#829baa}
+body.linux-desktop .portfolio-window h2,body.linux-desktop .portfolio-window h3{color:#e7f0f4}
+body.linux-desktop .portfolio-window p{color:#a4b8c5}
+body.linux-desktop .portfolio-window .lead{color:#c1d0d9}
+body.linux-desktop .portfolio-window .project-card,body.linux-desktop .portfolio-window .research-card,body.linux-desktop .portfolio-window .mr-quote-console,body.linux-desktop .portfolio-window .activity-metric,body.linux-desktop .portfolio-window .activity-panel{background:linear-gradient(145deg,rgba(18,37,51,.95),rgba(10,22,32,.98));border-color:rgba(121,167,190,.2);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.14)}
+body.linux-desktop .portfolio-window .project-card:hover,body.linux-desktop .portfolio-window .research-card:hover{border-color:rgba(69,200,232,.4)}
+body.linux-desktop .portfolio-window .project-tag,body.linux-desktop .portfolio-window .research-tags span,body.linux-desktop .portfolio-window .mini-tags span{color:#a5d9e9;background:rgba(19,77,103,.23);border-color:rgba(69,200,232,.18)}
+body.linux-desktop .portfolio-window .project-link,body.linux-desktop .portfolio-window .shelf-links a,body.linux-desktop .portfolio-window .footer-links a{color:#8fd7ec;border-color:rgba(69,200,232,.21)}
+body.linux-desktop .portfolio-window .project-link:hover,body.linux-desktop .portfolio-window .shelf-links a:hover,body.linux-desktop .portfolio-window .footer-links a:hover{color:#fff;border-color:var(--linux-kali)}
+body.linux-desktop .portfolio-window .project-note,body.linux-desktop .portfolio-window .method-quote,body.linux-desktop .portfolio-window .activity-disclosure,body.linux-desktop .portfolio-window .codex-warning{color:#afc0ca;background:rgba(18,38,51,.78);border-color:rgba(129,176,198,.18);border-radius:9px}
+body.linux-desktop .portfolio-window .activity-metric strong,body.linux-desktop .portfolio-window .activity-panel-heading h3{color:#e6f0f3}
+body.linux-desktop .portfolio-window .activity-language-track{background:#233947}
+body.linux-desktop .portfolio-window .activity-language-track span{background:linear-gradient(90deg,var(--linux-arch),var(--linux-kali))}
+body.linux-desktop .portfolio-window .site-footer{padding:12px 20px 13px;background:#0b1822;border-top-color:var(--linux-line)}
+body.linux-desktop .portfolio-window .footer-top strong{color:#edf5f8}
+body.linux-desktop .portfolio-window .footer-top small,body.linux-desktop .portfolio-window .footer-meta{color:#718998}
+body.linux-desktop .portfolio-window .footer-line{color:#9cb1bf}
+body.linux-desktop .portfolio-window .profile-view-panel{background:rgba(16,36,49,.85);border-color:rgba(69,200,232,.22);border-radius:9px}
+body.linux-desktop .portfolio-window .mr-desktop{filter:drop-shadow(0 22px 30px rgba(0,0,0,.2))}
+body.linux-desktop .portfolio-window .mr-desktop-panel{color:#c3d7e1;background:linear-gradient(90deg,#0d1c27,#152b39 54%,#0d1c27);border:1px solid rgba(100,177,207,.27);border-radius:9px 9px 0 0}
+body.linux-desktop .portfolio-window .mr-panel-active{color:var(--linux-kali)}
+body.linux-desktop .portfolio-window .mr-panel-session{color:var(--linux-mint)}
+body.linux-desktop .portfolio-window .mr-desktop-wallpaper{background:radial-gradient(ellipse at 76% 32%,rgba(23,151,210,.3),transparent 38%),radial-gradient(ellipse at 21% 78%,rgba(155,207,85,.12),transparent 36%),linear-gradient(135deg,#091824,#112c3c 55%,#07131d)}
+body.linux-desktop .portfolio-window .mr-window{border:1px solid rgba(119,173,198,.32);border-radius:9px;overflow:hidden;box-shadow:0 15px 34px rgba(0,0,0,.34)}
+body.linux-desktop .portfolio-window .mr-window-titlebar{background:linear-gradient(90deg,#1a303d,#132734);border-bottom:1px solid rgba(115,177,204,.2)}
+body.linux-desktop .portfolio-window .mr-window-controls i:nth-child(1){background:#e06f6f}
+body.linux-desktop .portfolio-window .mr-window-controls i:nth-child(2){background:#e2b65c}
+body.linux-desktop .portfolio-window .mr-window-controls i:nth-child(3){background:var(--linux-mint)}
+body.linux-desktop .portfolio-window .mr-terminal-screen{color:#d2e4e9;background:#071019;scrollbar-color:#24485b #071019}
+body.linux-desktop .portfolio-window .mr-terminal-muted{color:#7893a2}
+body.linux-desktop .portfolio-window .mr-prompt-top{color:var(--linux-kali)}
+body.linux-desktop .portfolio-window .mr-terminal-output{color:#a9d8a0}
+body.linux-desktop .portfolio-window .mr-terminal-hint{color:#80bfd1}
+body.linux-desktop .portfolio-window .mr-terminal-form{background:#0b1923;border-top:1px solid rgba(69,200,232,.2)}
+body.linux-desktop .portfolio-window .mr-terminal-form label{color:var(--linux-kali)}
+body.linux-desktop .portfolio-window .mr-terminal-form input{color:#e7f4f6;caret-color:var(--linux-mint)}
+body.linux-desktop .portfolio-window .mr-terminal-form button{color:#fff;background:#126f9d;border:1px solid rgba(69,200,232,.25);border-radius:4px}
+body.linux-desktop .portfolio-window .mr-terminal-foot,body.linux-desktop .portfolio-window .mr-desktop-taskbar{color:#88a6b5;background:#0c1b26;border-color:rgba(115,177,204,.18)}
+/* 120-chapter Codex and accessibility */
+body.site-codex.linux-desktop .portfolio-window main#codex-content{padding:0 clamp(16px,3vw,40px)}
+body.site-codex.linux-desktop .codex-hero{background:radial-gradient(ellipse at 80% 28%,rgba(23,151,210,.15),transparent 43%),linear-gradient(180deg,#101f2a,#0b1720);border-bottom:1px solid var(--linux-line)}
+body.site-codex.linux-desktop .codex-volume{border-bottom-color:var(--linux-line)}
+body.site-codex.linux-desktop .codex-volume-head{background:rgba(19,39,52,.72);border:1px solid var(--linux-line);border-radius:9px}
+body.site-codex.linux-desktop .codex-entry{background:rgba(16,33,45,.8);border-color:var(--linux-line);border-radius:8px}
+body.site-codex.linux-desktop .codex-entry summary{color:#d8e8ed}
+body.site-codex.linux-desktop .codex-entry summary:hover,body.site-codex.linux-desktop .codex-entry[open] summary{background:rgba(23,151,210,.1)}
+body.site-codex.linux-desktop .codex-chapter{color:var(--linux-kali)}
+body.site-codex.linux-desktop .codex-status{color:var(--linux-mint)}
+body.site-codex.linux-desktop .codex-entry-body{color:#a9bec8}
+body.site-codex.linux-desktop .codex-entry-body a{color:#8ed3e7}
+body.site-codex.linux-desktop .codex-end{background:radial-gradient(ellipse at center,rgba(23,151,210,.12),transparent 66%)}
+body.linux-desktop .not-found-code{color:var(--linux-kali);font-family:var(--mono)}
+body.linux-desktop.linux-reduce-motion *,body.linux-desktop.linux-reduce-motion *:before,body.linux-desktop.linux-reduce-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+body.linux-desktop.linux-high-contrast{--linux-line:rgba(225,241,248,.34);--linux-line-strong:rgba(225,241,248,.55)}
+body.linux-desktop.linux-high-contrast .portfolio-window{border-color:rgba(225,241,248,.55)}
+body.linux-desktop.linux-high-contrast .portfolio-window p{color:#d1dfe6}
+@media(max-width:1120px){body.linux-desktop .primary-nav a{padding-inline:6px;font-size:8px}body.linux-desktop .brand{min-width:128px}body.linux-desktop .brand small{font-size:6px}}
+@media(max-width:980px){
+ body.linux-desktop .primary-nav{display:none}
+ body.linux-desktop .menu-toggle{display:block}
+ body.linux-desktop .primary-nav.is-open{position:absolute;top:49px;left:10px;right:10px;z-index:140;height:auto;max-height:calc(100vh - 130px);padding:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:auto;background:rgba(8,18,27,.98);border:1px solid var(--linux-line-strong);border-radius:10px;box-shadow:0 18px 45px rgba(0,0,0,.4)}
+ body.linux-desktop .primary-nav.is-open a{min-height:36px;height:auto;justify-content:flex-start;padding:7px 9px;border:1px solid var(--linux-line);border-radius:6px}
+ body.linux-desktop .win-window-launcher{min-width:42px;width:42px;max-width:42px;padding:0;justify-content:center;font-size:0}
+ body.linux-desktop .portfolio-window .hero-layout{grid-template-columns:minmax(0,1fr)}
+ body.linux-desktop .portfolio-window .mr-desktop{max-width:720px;margin:18px auto 0}
+}
+@media(max-width:760px){
+ body.linux-desktop .desktop-shortcuts{display:none}
+ body.linux-desktop .portfolio-window,body.site-not-found.linux-desktop .portfolio-window{top:53px;left:8px;right:8px;bottom:82px;border-radius:9px}
+ body.linux-desktop .portfolio-window.is-maximized{top:50px;left:5px;right:5px;bottom:80px}
+ body.linux-desktop .header-inner{padding-inline:7px;gap:6px}
+ body.linux-desktop .win-start-button{min-width:34px;width:34px;padding:0}
+ body.linux-desktop .panel-button-label{display:none}
+ body.linux-desktop .brand{min-width:0;padding-right:8px;gap:5px}
+ body.linux-desktop .brand img{width:22px;height:22px}
+ body.linux-desktop .brand strong{font-size:11px}
+ body.linux-desktop .brand small{display:none}
+ body.linux-desktop .menu-toggle{width:30px;height:30px}
+ body.linux-desktop .tray-locale{display:none}
+ body.linux-desktop .taskbar-tray{gap:5px}
+ body.linux-desktop .tray-clock small{display:none}
+ body.linux-desktop .taskbar-action{width:29px;height:29px}
+ body.linux-desktop .window-titlebar-subtitle{display:none}
+ body.linux-desktop .window-control{width:25px;height:25px}
+ body.linux-desktop .portfolio-window main#main,body.linux-desktop .portfolio-window main#codex-content{padding-inline:13px}
+ body.linux-desktop .portfolio-window .section-wrap{padding:42px 0}
+ body.linux-desktop .portfolio-window .hero{padding:30px 0 26px}
+ body.linux-desktop .portfolio-window .eyebrow{flex-wrap:wrap}
+ body.linux-desktop .portfolio-window .hero-year{margin-left:0}
+ body.linux-desktop .portfolio-window .hero h1{font-size:clamp(52px,17vw,86px)}
+ body.linux-desktop .linux-dock{bottom:7px;min-height:55px;padding:5px 7px;gap:2px}
+ body.linux-desktop .linux-dock button,body.linux-desktop .linux-dock a{width:47px;min-width:42px;height:43px}
+ body.linux-desktop .linux-dock small{display:none}
+ body.linux-desktop .linux-dock .dock-glyph{font-size:17px}
+ body.linux-desktop .linux-dock .dock-divider{height:26px;margin-inline:1px}
+ body.linux-desktop .portfolio-window .site-footer{grid-template-columns:1fr;gap:7px}
+ body.linux-desktop .portfolio-window .footer-meta{grid-column:auto}
+}
+@media(max-width:520px){body.linux-desktop .brand{border-right:0}body.linux-desktop .brand img{width:20px;height:20px}body.linux-desktop .brand strong{letter-spacing:.1em}body.linux-desktop .taskbar-tray .tray-clock{display:none}body.linux-desktop .primary-nav.is-open{grid-template-columns:repeat(2,minmax(0,1fr))}body.linux-desktop .win-start-menu{grid-template-columns:38px 1fr;min-height:0}body.linux-desktop .start-tiles{display:none}body.linux-desktop .start-menu-list{grid-template-columns:1fr}body.linux-desktop .portfolio-window .mr-panel-left>span:not(.mr-panel-active),body.linux-desktop .portfolio-window .mr-panel-session{display:none}}
+@media(prefers-reduced-motion:reduce){body.linux-desktop *,body.linux-desktop *:before,body.linux-desktop *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
