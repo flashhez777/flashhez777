@@ -32,7 +32,7 @@ class ModernDesignContractTests(unittest.TestCase):
         cls.js = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
         cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    def test_homepage_uses_the_windows_desktop_shell_and_compact_navigation(self) -> None:
+    def test_homepage_uses_the_linux_desktop_shell_and_compact_navigation(self) -> None:
         self.assertRegex(self.home, r'<body class="[^"]*\bwindows10-desktop\b[^"]*">')
         self.assertIn('class="hero-layout"', self.home)
         self.assertIn('class="portfolio-window" id="portfolio-window"', self.home)
@@ -43,7 +43,7 @@ class ModernDesignContractTests(unittest.TestCase):
         nav = self.home.split('<nav class="primary-nav"', 1)[1].split("</nav>", 1)[0]
         self.assertLessEqual(nav.count("<a "), 10)
 
-    def test_home_and_codex_share_the_windows_design_system(self) -> None:
+    def test_home_and_codex_share_the_linux_design_system(self) -> None:
         for name, source in (("home", self.home), ("Codex", self.codex)):
             self.assertRegex(source, r'<body class="[^"]*\bwindows10-desktop\b[^"]*">', name)
             self.assertIn("windows10.css", source, name)
@@ -65,7 +65,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("document.hidden", self.js)
         self.assertIn("visibilitychange", self.js)
 
-    def test_entire_site_uses_windows_blue_and_dark_desktop_surfaces(self) -> None:
+    def test_entire_site_uses_linux_blue_cyan_and_dark_desktop_surfaces(self) -> None:
         for name, source in (("home", self.home), ("Codex", self.codex)):
             self.assertIn('<meta name="color-scheme" content="dark">', source, name)
             self.assertIn('<meta name="theme-color" content="#1797d2">', source, name)
@@ -114,7 +114,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertNotIn("eps1.0_hellofriend.mov", self.js.lower())
         self.assertNotIn("h4ndshake", self.js.lower())
 
-    def test_profile_readme_describes_cross_platform_work_and_windows_visual_identity(self) -> None:
+    def test_profile_readme_describes_cross_platform_work_and_linux_visual_identity(self) -> None:
         self.assertIn("Windows 10", self.readme)
         self.assertIn("Linux", self.readme)
         self.assertIn("Android", self.readme)
