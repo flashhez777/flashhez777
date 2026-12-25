@@ -384,7 +384,7 @@ The portfolio website now contains a first-party activity dashboard for the publ
 
 <a id="the-100-chapter-book"></a>
 <a id="the-120-chapter-book"></a>
-## / THE FLASH BOOK — A 120-CHAPTER DEVELOPER PORTRAIT
+## / THE 120-CHAPTER BOOK — A DEVELOPER PORTRAIT
 
 **A long-form record of the systems I build, the technologies I investigate, the methods I value, and the ideas I am still working toward.**
 
