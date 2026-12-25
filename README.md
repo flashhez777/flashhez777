@@ -1,29 +1,26 @@
-<p align="center">
+<div align="center">
   <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/flash-profile-banner.svg" width="100%" alt="FLASH — Systems Engineering" />
-</p>
-
-<h1 align="center">FLASH / SYSTEMS ENGINEERING</h1>
-<p align="center"><strong>@flashhez777</strong> · Independent developer</p>
-<p align="center">I build, investigate and refine software across operating systems, devices, networks and AI workflows — with a focus on understanding the subsystem that owns the behavior.</p>
-
-<p align="center">
-  <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/PORTFOLIO-367BF5?style=for-the-badge&logo=linux&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/badge/BADGEMAXXER-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="BadgeMaxxer Discord" /></a>
-</p>
-
-<p align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=flashhez777.profile-and-portfolio&left_color=%230b1324&right_color=%23367bf5&left_text=PROFILE+VIEWS" alt="Shared profile and portfolio page-hit count" />
-</p>
-<p align="center"><sub>SHARED PROFILE + PORTFOLIO VIEWS · SAME COUNTER KEY · REQUEST-BASED, NOT UNIQUE PEOPLE</sub></p>
-<p align="center"><sub>ARCH / KALI / MINT LINUX DESKTOP · GRAPHITE / CYAN / MINT PALETTE</sub></p>
+  <br>
+  <h1>FLASH <sup>†</sup></h1>
+  <p><strong>INDEPENDENT DEVELOPER · SYSTEMS ENGINEERING</strong></p>
+  <p>Software, operating systems, automation and visual computing — built by tracing behavior to the component that owns it.</p>
+  <p>
+    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/PORTFOLIO-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Portfolio" /></a>
+    <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/badge/BADGEMAXXER-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="BadgeMaxxer Discord" /></a>
+  </p>
+  <p>
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=flashhez777.profile-and-portfolio&left_color=%230b1324&right_color=%23367bf5&left_text=PROFILE+VIEWS" alt="Shared profile and portfolio page-hit count" />
+  </p>
+  <sub>ARCH × KALI × MINT INSPIRED · OLED BLACK · GRAPHITE / CYAN / MINT</sub>
+</div>
 
 ---
 
 ## / TECH STACK
 
 <p align="center">
-  <img src="https://img.shields.io/badge/WINDOWS-0078D6?style=for-the-badge&logo=linux&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/WINDOWS-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
   <img src="https://img.shields.io/badge/LINUX-FCC624?style=for-the-badge&logo=linux&logoColor=111827" alt="Linux" />
   <img src="https://img.shields.io/badge/ANDROID-3DDC84?style=for-the-badge&logo=android&logoColor=111827" alt="Android" />
   <img src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
