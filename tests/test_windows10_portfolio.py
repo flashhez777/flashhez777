@@ -83,6 +83,20 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertNotIn("angelcore-mark.svg", codex)
         self.assertNotIn("angelcore-banner.svg", codex)
 
+
+    def test_404_route_uses_the_same_recoverable_windows_desktop(self):
+        page = read("404.html")
+        self.assertIn('class="site-page site-not-found windows10-desktop"', page)
+        self.assertIn('id="portfolio-window"', page)
+        self.assertIn('id="window-titlebar"', page)
+        self.assertIn('id="win-window-launcher"', page)
+        self.assertIn('id="win-start-menu"', page)
+        self.assertIn('assets/windows10.css', page)
+        self.assertIn('assets/windows10-ui.js', page)
+        self.assertIn('id="codex"', page) if 'id="codex"' in page else self.assertIn('/flashhez777/dossier/', page)
+        self.assertNotIn('root@kali', page.lower())
+        self.assertNotIn('angelcore', page.lower())
+
     def test_windows_assets_include_motion_controls_and_reduced_motion_support(self):
         css = read("assets/windows10.css")
         ui = read("assets/windows10-ui.js")
