@@ -83,7 +83,7 @@
     window.setInterval(() => { if (!document.hidden) updateDesktopClock(); }, 30000);
   }
 
-  // Three short, episode-attributed lines. Auto-rotation stops for reduced motion.
+  // Original engineering notes rotate; reduced-motion mode disables the motion.
   if (quoteText && quoteCredit) {
     const quotes = [
       { text: 'Understand the system before changing it.', credit: 'FLASH / ENGINEERING PRINCIPLE' },
