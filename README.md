@@ -1096,7 +1096,7 @@ The following register summarizes how to interpret the public work described in 
 | Flash ComfyUI Latent Nodes | Custom nodes and latent-processing experiments | Active node development and compatibility research |
 | Discord API Trace | Service and API diagnostics | Project implementation and observability work |
 | BadgeMaxxer | Community-oriented Discord tooling | Separate project; review its own documentation and account-risk notes |
-| Kali desktop configuration | Desktop layout, terminal appearance and Linux environment setup | Workstation direction; document the exact tested environment |
+| Linux desktop configuration | Desktop layout, terminal appearance and Linux environment setup | Workstation direction; document the exact tested environment |
 | VAIN / Adaptive Power | Power-plan and processor-policy configuration | Repository implementation with platform-specific behavior |
 | Flash Media Player | Desktop media playback direction | Development direction; consult its own published implementation |
 | Remote cloud gaming | Remote workers, encoding, storage, audio, input and routing | Architecture and research unless a working service is published |
