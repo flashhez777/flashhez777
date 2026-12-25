@@ -13,7 +13,7 @@ class Windows10PortfolioTests(unittest.TestCase):
     def test_homepage_has_one_complete_windows_desktop_shell(self):
         html = read("index.html")
         for marker in (
-            'class="site-page site-home windows10-desktop"',
+            'class="site-page site-home windows10-desktop kali-windows-desktop"',
             'class="portfolio-window" id="portfolio-window"',
             'id="window-titlebar"',
             'id="win-start-button"',
@@ -75,7 +75,7 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertEqual(volumes, [f"{number:02d}" for number in range(1, 13)])
         self.assertIn("120<span>CHAPTERS</span>", codex)
         self.assertIn("<strong>12</strong><span>VOLUMES</span>", codex)
-        self.assertIn('class="site-page site-codex windows10-desktop"', codex)
+        self.assertIn('class="site-page site-codex windows10-desktop kali-windows-desktop"', codex)
         self.assertIn("../assets/windows10.css", codex)
         self.assertIn("../assets/windows10-ui.js", codex)
         self.assertNotIn("mr-robot-kali-theme", codex)
@@ -86,7 +86,7 @@ class Windows10PortfolioTests(unittest.TestCase):
 
     def test_404_route_uses_the_same_recoverable_windows_desktop(self):
         page = read("404.html")
-        self.assertIn('class="site-page site-not-found windows10-desktop"', page)
+        self.assertIn('class="site-page site-not-found windows10-desktop kali-windows-desktop"', page)
         self.assertIn('id="portfolio-window"', page)
         self.assertIn('id="window-titlebar"', page)
         self.assertIn('id="win-window-launcher"', page)
