@@ -87,7 +87,7 @@
       <div class="taskbar-tray"><span class="tray-locale">EN</span><div class="tray-clock"><time id="taskbar-clock">--:--</time><small id="taskbar-date">--/--/----</small></div><button class="taskbar-action" id="win-action-button" type="button" aria-label="Open portfolio quick settings" aria-expanded="false" aria-controls="win-action-center">⌃</button></div>
     </div>
   </header>
-  <aside class="win-start-menu" id="win-start-menu" hidden aria-label="Start menu">
+  <aside class="win-start-menu" id="win-start-menu" hidden aria-label="Applications menu">
     <div class="start-rail"><span class="start-rail-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>FLASH</span></div>
     <div class="start-menu-main"><div class="start-menu-heading"><strong>Applications</strong><small>LINUX WORKSPACE / APP LAUNCHER</small></div><input class="start-search" id="win-start-search" type="search" placeholder="Search apps, projects, research..." aria-label="Search portfolio sections">
       <div class="start-menu-list">
@@ -111,7 +111,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT DEVELOPER <span class="hero-year">ARCH × KALI × MINT / 2026</span></p>
           <h1 id="hero-title">FLASH<span>†</span></h1>
           <p class="hero-subtitle">Build systems.<br><em>Understand them.</em></p>
-          <p class="hero-copy">An independent developer portfolio arranged as a Linux desktop: taskbar, Start menu, window chrome, quick settings, a simulated Kali-style terminal and an interactive project archive. The projects and their evidence remain real; the desktop is a browser-based visual experience.</p>
+          <p class="hero-copy">An independent developer portfolio presented as an original Linux workspace: Arch-inspired minimal structure, Kali blue/cyan detail, Mint-green accents, an Applications launcher, compact top panel, centered dock, simulated terminal and an interactive project archive. The projects and their evidence remain real; the desktop is a browser-based visual experience.</p>
           <div class="hero-actions">
             <a class="button button-light" href="#work">VIEW PROJECTS <span aria-hidden="true">↘</span></a>
             <a class="button button-quiet" href="dossier/">OPEN THE CODEX <span aria-hidden="true">↗</span></a>
@@ -141,22 +141,22 @@
             <div class="mr-window">
               <div class="mr-window-titlebar">
                 <span class="mr-window-app" aria-hidden="true">⌁</span>
-                <span id="desktop-title">Terminal — flash@kali</span>
+                <span id="desktop-title">Terminal — flash@arch</span>
                 <span class="mr-window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
               </div>
               <div class="mr-terminal-screen" id="terminal-output" aria-live="polite" aria-label="Simulated Linux browser terminal">
                 <p class="mr-terminal-muted">Linux terminal · Browser simulation only · No host access</p>
                 <p class="mr-terminal-muted">Session date: <span id="terminal-login-date">today</span> · browser simulation</p>
-                <p><span class="mr-prompt-top">flash@kali</span><b>:~$</b></p>
+                <p><span class="mr-prompt-top">flash@arch</span><b>:~$</b></p>
                 <p><span class="mr-typewriter" data-typewriter="neofetch">neofetch</span></p>
                 <p class="mr-terminal-output">Arch / Kali / Mint-inspired workspace · Browser runtime · No host access</p>
-                <p><span class="mr-prompt-top">flash@kali</span><b>:~$</b></p>
+                <p><span class="mr-prompt-top">flash@arch</span><b>:~$</b></p>
                 <p><span class="mr-typewriter" data-typewriter="whoami">whoami</span></p>
                 <p class="mr-terminal-output">flash / independent developer</p>
                 <p class="mr-terminal-hint">Browser console ready. Type <strong>help</strong> to list safe commands.</p>
               </div>
               <form class="mr-terminal-form" id="portfolio-terminal-form" autocomplete="off">
-                <label for="portfolio-terminal-input"><span>flash@kali:~$</span></label>
+                <label for="portfolio-terminal-input"><span>flash@arch:~$</span></label>
                 <input id="portfolio-terminal-input" name="command" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Enter a safe portfolio terminal command" placeholder="help">
                 <button type="submit" aria-label="Run local terminal command">ENTER</button>
               </form>
@@ -201,7 +201,7 @@
           <p>My work and research span Windows system tooling and platform behavior, Linux desktop and administration workflows, Android device configuration, Python and shell automation, networking diagnostics, AI inference and visual computing. I enjoy problems where the visible symptom is only the beginning: a device is detected but not fully supported, a setting changes but the expected behavior does not, an installer completes but the application fails at runtime, or a model loads but cannot sustain the workload.</p>
           <p>I prefer to trace those failures to the component that owns the behavior. That means reading documentation and source, identifying version and hardware constraints, forming a testable explanation, making a focused change and verifying the result. I value reversible system operations, useful diagnostics, regression tests and installation instructions that do not hide their dependencies.</p>
           <p>My public account contains original tools, experiments, forks, mirrors and technical references. I do not treat them as interchangeable. A source tree is not proof of authorship, a research topic is not a shipped feature, and a passing test only proves the behavior it actually exercises.</p>
-          <p>Presentation matters too. I am interested in desktop interfaces that feel coherent and familiar. This portfolio uses the Linux desktop language — Start, taskbar, window controls, pinned applications, system panels and measured motion — as an interactive browser experience, not as a real operating system or an official Microsoft product.</p>
+          <p>Presentation matters too. I am interested in desktop interfaces that feel coherent, familiar and efficient. This portfolio combines Arch Linux minimalism, Kali blue/cyan and Linux Mint green in an original browser workspace with an Applications launcher, top panel, window controls, dock and measured motion. It is not a real operating system or an official distribution spin.</p>
         </div>
         <aside class="identity-panel reveal">
           <div class="panel-top"><span>DEVELOPER MANIFEST</span><span>№ 001</span></div>
@@ -453,7 +453,7 @@
   </div>
   <div class="book-volume-label"><span>VOLUME XII</span><strong>PRODUCTS, COMMUNITY AND LONG-TERM DIRECTION</strong><small>111–120</small></div>
   <div class="book-grid"><details class="book-entry reveal"><summary><span>111</span><strong>Security is an engineering property</strong><b>＋</b></summary><p>Security is not a final badge or a collection of aggressive toggles. It comes from clear trust boundaries, least privilege, secure defaults, validation, protected credentials, dependency integrity and honest error handling. A request for full access does not make an application capable of bypassing an operating-system security boundary. Good tooling reports the actual authority available and refuses to pretend that an unapproved operation succeeded.</p></details>
-<details class="book-entry reveal"><summary><span>112</span><strong>Interface design is part of the system</strong><b>＋</b></summary><p>An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Windows 10's desktop language: Start, taskbar, window chrome, live tiles, Explorer-like layouts, system panels and restrained motion. The portfolio uses those ideas as a browser-based presentation system. It is a visual homage, not a real Windows session and not an official Microsoft product.</p></details>
+<details class="book-entry reveal"><summary><span>112</span><strong>Interface design is part of the system</strong><b>＋</b></summary><p>An interface is useful when it communicates state, supports recovery and makes the next action understandable. I am interested in Linux desktop design cues: Arch-inspired minimal structure, Kali's blue/cyan technical palette, Mint's readable layouts, compact top panels, application launchers and restrained motion. The portfolio combines those ideas in an original browser-based presentation system, not a real operating-system session or an official distribution product.</p></details>
 <details class="book-entry reveal"><summary><span>113</span><strong>Small contracts make better architecture</strong><b>＋</b></summary><p>Large projects become manageable when their components have explicit inputs, outputs, dependencies and failure behavior. A script, API route, desktop widget or model node should state what it accepts and what it guarantees. This makes tests more useful and lets adjacent work evolve without silently changing unrelated features. I would rather split a complicated workflow into inspectable units than hide every decision in one oversized installer.</p></details>
 <details class="book-entry reveal"><summary><span>114</span><strong>Community is part of development</strong><b>＋</b></summary><p>Technical work benefits from people who report a failure, test a build, ask a better question or help make a tool easier to use. I want community pages to credit people accurately and link to the profiles they choose to publish. A name in a community list is not automatically a code contribution, maintainer role or endorsement; attribution should match the evidence and the person's actual relationship to the project.</p></details>
 <details class="book-entry reveal"><summary><span>115</span><strong>Documentation is a working interface</strong><b>＋</b></summary><p>Documentation is where assumptions become visible to the next person. I value installation instructions, compatibility notes, known limitations, recovery steps, examples and a clear statement of which claims are tested. A README should help someone decide whether a project fits their environment before they run it. It should not turn an experiment, fork or source mirror into a finished product through wording alone.</p></details>
