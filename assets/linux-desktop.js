@@ -6,6 +6,9 @@
   const clock=byId("taskbar-clock"), date=byId("taskbar-date"), boot=byId("win-boot-screen");
   const launcher=byId("win-window-launcher"), search=byId("win-start-search");
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const oledToggle=document.querySelector('[data-ui-toggle="oled"]');
+  const applyOled=enabled=>{document.documentElement.classList.toggle("oled-dark",enabled);oledToggle?.setAttribute("aria-pressed",String(enabled));try{localStorage.setItem("flash-oled-mode",enabled?"on":"off");}catch(_){}};
+  applyOled(document.documentElement.classList.contains("oled-dark"));
   const setExpanded=(button,open)=>button?.setAttribute("aria-expanded",String(open));
   const closePanels=()=>{if(appsMenu)appsMenu.hidden=true;if(quickPanel)quickPanel.hidden=true;setExpanded(appsButton,false);setExpanded(panelButton,false);};
   const showWindow=()=>{win?.classList.remove("is-hidden");launcher?.setAttribute("aria-pressed","true");};
@@ -32,6 +35,7 @@
     const kind=control.getAttribute("data-ui-toggle");
     if(kind==="motion")document.body.classList.toggle("linux-reduce-motion");
     else if(kind==="contrast")document.body.classList.toggle("linux-high-contrast");
+    else if(kind==="oled"){applyOled(!document.documentElement.classList.contains("oled-dark"));return;}
     control.setAttribute("aria-pressed",String(control.getAttribute("aria-pressed")!=="true"));
   }));
   document.addEventListener("keydown",event=>{
