@@ -282,42 +282,41 @@ body.site-not-found.windows10-desktop .win-window-launcher{height:42px;min-width
 @media(max-width:760px){body.site-not-found.windows10-desktop .portfolio-window{left:5px;right:5px;top:5px;bottom:64px}body.site-not-found.windows10-desktop .not-found-layout{grid-template-columns:1fr;margin:25px auto}body.site-not-found.windows10-desktop .not-found-mark{display:none}body.site-not-found.windows10-desktop .not-found{padding:26px 18px}body.site-not-found.windows10-desktop .win-window-launcher{min-width:42px;width:42px;padding:0;font-size:0}}
 
 
-/* Community directory: real GitHub profile-page screenshot previews. */
-.portfolio-window .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.portfolio-window .person-card{
-  min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;
-  padding:0;overflow:hidden;text-decoration:none;
+/* Community directory: locally cached GitHub avatar assets. */
+.portfolio-window .people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.portfolio-window .person-card.person-card-avatar{
+  min-height:126px;display:flex;flex-direction:row;align-items:center;gap:16px;
+  padding:16px;overflow:hidden;text-decoration:none;
   background:linear-gradient(145deg,#102f4d,#071a2c);
 }
-.portfolio-window .person-card:hover{
-  background:linear-gradient(145deg,#16466c,#09223a);
-  border-color:#53b6ff;
+.portfolio-window .person-card.person-card-avatar:hover{
+  background:linear-gradient(145deg,#16466c,#09223a);border-color:#53b6ff;
 }
+.portfolio-window .person-avatar-shell{
+  width:94px;height:94px;flex:none;display:grid;place-items:center;
+  padding:3px;border:1px solid rgba(112,194,249,.42);border-radius:50%;
+  background:linear-gradient(145deg,rgba(0,120,215,.3),rgba(28,197,239,.12));
+  box-shadow:0 0 22px rgba(0,120,215,.18);
+}
+.portfolio-window .person-card img.person-avatar{
+  display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;
+  border:2px solid rgba(138,207,255,.7);box-shadow:0 0 16px rgba(0,120,215,.26);
+}
+.portfolio-window .person-card-content{display:grid;flex:1;gap:9px;min-width:0}
 .portfolio-window .person-card-heading{
-  min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 15px;
+  min-height:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;
 }
-.portfolio-window .person-card-heading>span{display:grid;gap:5px;min-width:0}
+.portfolio-window .person-card-heading>span{display:grid;gap:6px;min-width:0}
 .portfolio-window .person-card-heading strong{color:#f0f7ff;font-size:15px;line-height:1.2}
 .portfolio-window .person-card-heading small,
-.portfolio-window .person-card-heading>b{
-  color:#9fc8e8;font:9px Consolas,monospace;letter-spacing:.08em
-}
+.portfolio-window .person-card-heading>b{color:#9fc8e8;font:9px Consolas,monospace;letter-spacing:.07em}
 .portfolio-window .person-card-heading>b{flex:none;color:#68caff}
-.portfolio-window .person-profile-shot-frame{
-  display:block;width:100%;height:620px;max-height:72vh;min-height:320px;
-  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
-  scrollbar-color:#367bf5 #071321;
-  border-top:1px solid rgba(134,194,237,.25);background:#0d1117;
-}
-.portfolio-window .person-card img.person-profile-shot{
-  display:block;width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:contain;
-  margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#0d1117;
-}
+.portfolio-window .person-card-handle{color:#7fa8c9;font:10px Consolas,monospace}
 @media(max-width:720px){
   .portfolio-window .people-grid{grid-template-columns:1fr}
+  .portfolio-window .person-card.person-card-avatar{min-height:112px;padding:13px}
+  .portfolio-window .person-avatar-shell{width:82px;height:82px}
 }
-
 
 /* BadgeMaxxer project attribution and official Discord community. */
 .portfolio-window .badgemaxxer-project-bar{
