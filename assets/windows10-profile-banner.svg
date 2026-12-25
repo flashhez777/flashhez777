@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<title id="title">FLASH — Windows 10-inspired developer desktop</title>
+<desc id="desc">A deep blue desktop wallpaper with a luminous four-pane window motif, taskbar geometry and a developer portfolio title.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061326"/><stop offset=".48" stop-color="#0b3e78"/><stop offset="1" stop-color="#061326"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#4ca9ff" stop-opacity=".65"/><stop offset="1" stop-color="#4ca9ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfe7ff" stop-opacity=".95"/><stop offset=".5" stop-color="#5ab0ff" stop-opacity=".68"/><stop offset="1" stop-color="#1b6ab8" stop-opacity=".28"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#c6e4ff" stroke-opacity=".06"/></pattern>
+  <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+<rect width="1600" height="520" fill="url(#bg)"/><rect width="1600" height="520" fill="url(#grid)"/>
+<ellipse cx="1240" cy="250" rx="360" ry="250" fill="url(#light)" filter="url(#blur)"/>
+<g transform="translate(1040 87) skewY(-6)" fill="url(#pane)" stroke="#d7efff" stroke-opacity=".45" stroke-width="2">
+  <path d="M0 48L204 7V169L0 202Z"/><path d="M224 3L470 -44V156L224 166Z"/><path d="M0 224L204 190V352L0 390Z"/><path d="M224 187L470 177V370L224 344Z"/>
+</g>
+<g fill="none" stroke="#8ac9ff" stroke-opacity=".18"><path d="M970 0V520M1528 0V520M0 420H1600"/></g>
+<g transform="translate(104 95)" font-family="'Segoe UI',Arial,sans-serif">
+  <text y="0" fill="#9ccfff" font-size="16" letter-spacing="5">FLASH / DEVELOPER PORTFOLIO</text>
+  <text y="142" fill="#fff" font-size="92" font-weight="700" letter-spacing="-5">FLASH</text>
+  <text y="196" fill="#d5eaff" font-size="28" font-weight="400">SYSTEMS · SOFTWARE · PERFORMANCE</text>
+  <text y="246" fill="#9bc5eb" font-size="16" letter-spacing="3">WINDOWS / LINUX / ANDROID / AI VISUAL COMPUTING</text>
+  <rect x="0" y="300" width="400" height="1" fill="#8fc8ff" fill-opacity=".4"/>
+  <text y="340" fill="#b9d8f4" font-size="14" letter-spacing="2">INSPECT  →  BUILD  →  MEASURE  →  VERIFY</text>
+</g>
+<rect x="0" y="492" width="1600" height="28" fill="#06101f" fill-opacity=".72"/>
+<rect x="0" y="492" width="1600" height="1" fill="#86c7ff" fill-opacity=".3"/>
+<g transform="translate(30 500)" fill="#9dcdf8"><rect width="15" height="12" rx="1"/><rect x="18" width="15" height="12" rx="1"/></g>
+</svg>
