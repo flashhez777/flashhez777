@@ -57,6 +57,7 @@ class LinuxDesktopPortfolioTests(unittest.TestCase):
         self.assertIn('localStorage.setItem("flash-oled-mode"', self.ui)
         self.assertIn('kind==="oled"', self.ui)
         self.assertIn("html.oled-dark,html.oled-dark body{background:#000", self.theme)
+        self.assertIn('themeMeta?.setAttribute("content",enabled?"#000000":"#1797d2")', self.ui)
 
     def test_platform_icons_match_their_operating_systems(self) -> None:
         self.assertIn('src="assets/windows10-mark.svg"', self.home)
