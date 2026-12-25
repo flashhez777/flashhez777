@@ -7,7 +7,8 @@
   const launcher=byId("win-window-launcher"), search=byId("win-start-search");
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const oledToggle=document.querySelector('[data-ui-toggle="oled"]');
-  const applyOled=enabled=>{document.documentElement.classList.toggle("oled-dark",enabled);oledToggle?.setAttribute("aria-pressed",String(enabled));try{localStorage.setItem("flash-oled-mode",enabled?"on":"off");}catch(_){}};
+  const themeMeta=document.querySelector('meta[name="theme-color"]');
+  const applyOled=enabled=>{document.documentElement.classList.toggle("oled-dark",enabled);oledToggle?.setAttribute("aria-pressed",String(enabled));themeMeta?.setAttribute("content",enabled?"#000000":"#1797d2");try{localStorage.setItem("flash-oled-mode",enabled?"on":"off");}catch(_){}};
   applyOled(document.documentElement.classList.contains("oled-dark"));
   const setExpanded=(button,open)=>button?.setAttribute("aria-expanded",String(open));
   const closePanels=()=>{if(appsMenu)appsMenu.hidden=true;if(quickPanel)quickPanel.hidden=true;setExpanded(appsButton,false);setExpanded(panelButton,false);};
