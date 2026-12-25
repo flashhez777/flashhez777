@@ -214,7 +214,7 @@ def render_managed_section(
             safe_url = html.escape(item["source_url"], quote=True)
             lines.append(f'- **{item["date"]} · {kind} · {area}: <a href="{safe_url}">{title}</a>** — {summary}')
     else:
-        lines.append("No public research notes have been added yet. New public-safe discoveries, completed project milestones, and research outcomes can be recorded in [`profile/updates.json`](profile/updates.json).")
+        lines.append("No public research notes have been added yet. New public-safe discoveries, completed project milestones, and research outcomes can be recorded in <code>profile/updates.json</code>.")
 
     lines.extend([
         "",
