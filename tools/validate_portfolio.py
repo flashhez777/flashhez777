@@ -66,6 +66,8 @@ def main() -> int:
     kali_css_path = ROOT / "assets" / "kali-windows.css"
     js_path = ROOT / "assets" / "site.js"
     windows_js_path = ROOT / "assets" / "windows10-ui.js"
+    linux_css_path = ROOT / "assets" / "linux-desktop.css"
+    linux_js_path = ROOT / "assets" / "linux-desktop.js"
     readme_path = ROOT / "README.md"
     sync_path = ROOT / "tools" / "sync_github_activity.py"
     state_path = ROOT / "data" / "activity-state.json"
@@ -74,7 +76,7 @@ def main() -> int:
 
     for path in (
         home_path, codex_path, not_found_path, css_path, windows_css_path, kali_css_path, js_path,
-        windows_js_path, readme_path, sync_path, state_path, test_path,
+        windows_js_path, linux_css_path, linux_js_path, readme_path, sync_path, state_path, test_path,
         design_test_path, windows_test_path, deploy_path,
     ):
         check(path.is_file(), f"Required file is missing: {path.relative_to(ROOT)}", failures)
@@ -90,6 +92,8 @@ def main() -> int:
     kali_css = kali_css_path.read_text(encoding="utf-8")
     js = js_path.read_text(encoding="utf-8")
     windows_js = windows_js_path.read_text(encoding="utf-8")
+    linux_css = linux_css_path.read_text(encoding="utf-8")
+    linux_js = linux_js_path.read_text(encoding="utf-8")
     readme = readme_path.read_text(encoding="utf-8")
     sync_script = sync_path.read_text(encoding="utf-8")
     deploy = deploy_path.read_text(encoding="utf-8")
@@ -148,7 +152,7 @@ def main() -> int:
     check("github-readme-stats.vercel.app" not in readme,
           "README should not depend on third-party stat-card images", failures)
     check(all(term in readme for term in ("Windows 10", "Linux", "Android")),
-          "Profile README must describe the Windows desktop identity and cross-platform engineering interests", failures)
+          "Profile README must retain cross-platform engineering interests", failures)
     check("XI — Platform engineering in practice" in readme and
           "XII — Products, community and long-term direction" in readme,
           "Profile README must include the final two book volumes", failures)
@@ -156,15 +160,15 @@ def main() -> int:
           "Homepage must identify the Arch / Kali / Mint Linux desktop portfolio", failures)
     check('class="site-page site-home windows10-desktop linux-desktop kali-arch-mint"' in home and
           'class="portfolio-window" id="portfolio-window"' in home,
-          "Homepage must use the shared Windows 10 desktop shell", failures)
+          "Homepage must use the shared Linux desktop workspace shell", failures)
     check("assets/windows10.css" in home and "assets/linux-desktop.js" in home and "assets/linux-desktop.css" in home,
           "Homepage must load the retained window layout and Linux desktop controls", failures)
     check('class="site-page site-codex windows10-desktop linux-desktop kali-arch-mint"' in codex and
           "../assets/windows10.css" in codex and "../assets/linux-desktop.js" in codex and "../assets/linux-desktop.css" in codex,
-          "Codex must use the same Windows 10 desktop design system", failures)
+          "Codex must use the same Linux desktop design system", failures)
     check('class="site-page site-not-found windows10-desktop linux-desktop kali-arch-mint"' in not_found and
           "noindex" in not_found and "assets/windows10.css" in not_found and "assets/linux-desktop.css" in not_found,
-          "404 page must use the Windows desktop design system and noindex metadata", failures)
+          "404 page must use the Linux desktop design system and noindex metadata", failures)
 
     check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex,
           "Codex must include accessible mobile navigation", failures)
@@ -185,7 +189,7 @@ def main() -> int:
           "JavaScript must include the ambient animation loop", failures)
     check("IntersectionObserver" in js,
           "JavaScript must include scroll-reveal observation", failures)
-    check("reducedMotion" in js and "linux-reduce-motion" in (ROOT / "assets" / "linux-desktop.js").read_text(encoding="utf-8"),
+    check("reducedMotion" in linux_js and "linux-reduce-motion" in linux_js and "aria-expanded" in linux_js,
           "JavaScript must disable continuous motion when reduced motion is requested", failures)
     check("pointer-glow" in css and "pointer-glow" in js,
           "Pointer lighting should be implemented in both CSS and JS", failures)
@@ -195,9 +199,12 @@ def main() -> int:
     check("win-mark-breathe" in windows_css and "win-boot-load" in windows_css and
           "win-panel-open" in windows_css,
           "Windows desktop needs animated wallpaper, boot and panel states", failures)
-    check("--kali-blue:#367bf5" in kali_css and "--kali-cyan:#20c5ef" in kali_css and
-          "body.kali-windows-desktop .mr-desktop-panel" in kali_css,
-          "Hybrid theme must include Kali blue/cyan palette and Linux panel styling", failures)
+    check("--linux-arch:#1797d2" in linux_css and "--linux-kali:#45c8e8" in linux_css and
+          "--linux-mint:#9bcf55" in linux_css and ".linux-dock" in linux_css,
+          "Linux workspace must include Arch/Kali/Mint palette and a dock", failures)
+    check("Applications" in home and "Workspace settings" in home and
+          'class="linux-dock"' in home and 'class="linux-dock"' in codex,
+          "Linux shell must include the Applications launcher, quick settings and dock", failures)
 
     required_activity_ids = {
         "activity", "activity-status", "activity-updated", "activity-refresh",
