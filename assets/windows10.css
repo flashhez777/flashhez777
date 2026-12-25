@@ -82,7 +82,7 @@ body.windows10-desktop .skip-link{background:#fff;color:#09213a;z-index:300}
 .portfolio-window .research-entry summary{padding:18px;cursor:pointer;list-style:none}.portfolio-window .research-entry summary::-webkit-details-marker{display:none}.portfolio-window .research-entry[open] summary{background:rgba(18,87,136,.22)}.portfolio-window .research-content{padding:0 18px 18px}
 .portfolio-window .method-step{background:linear-gradient(145deg,#12395d,#0b233d);border:1px solid rgba(131,194,238,.22);border-radius:4px}.portfolio-window .method-step h3{color:#f0f8ff}
 .portfolio-window .collab-card{padding:25px}.portfolio-window .provider-mark{border-radius:4px;background:linear-gradient(145deg,#0d5f9b,#112e49);color:#fff}
-.portfolio-window .community-heading{align-items:end}.portfolio-window .people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.portfolio-window .community-heading{align-items:end}.portfolio-window .people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .portfolio-window .person-card{min-height:94px;display:flex;align-items:center;gap:14px;padding:16px;background:linear-gradient(145deg,#153b5c,#0b2139);border:1px solid rgba(134,194,237,.25);border-radius:4px;transition:transform .2s,border-color .2s,background .2s}
 .portfolio-window .person-card:hover{transform:translateY(-3px);border-color:#53b6ff;background:#16466c}.portfolio-window .person-card img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid rgba(138,207,255,.7);box-shadow:0 0 16px rgba(0,120,215,.26)}
 .portfolio-window .person-card strong{color:#f0f7ff}.portfolio-window .person-card small{color:#9fc8e8;font:9px Consolas,monospace;letter-spacing:.08em}
