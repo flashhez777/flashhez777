@@ -371,3 +371,120 @@ body.kali-windows-desktop .footer-links a:hover{
     transform:none!important;
   }
 }
+
+
+/* Navigation and external destinations use designed tabs rather than default text links. */
+body.kali-windows-desktop .primary-nav{gap:6px}
+body.kali-windows-desktop .primary-nav .nav-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:34px;padding:7px 11px;
+  border:1px solid rgba(115,183,235,.18);border-radius:999px;
+  background:linear-gradient(145deg,rgba(18,42,68,.76),rgba(8,21,38,.78));
+  color:#aec9e1;font:700 9px/1 "Segoe UI",Arial,sans-serif;
+  letter-spacing:.075em;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter:blur(16px);
+  transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;
+}
+body.kali-windows-desktop .primary-nav .nav-tab>span:not([aria-hidden]){
+  color:inherit;font:inherit;letter-spacing:inherit;
+}
+body.kali-windows-desktop .primary-nav .nav-tab:not(.nav-github){
+  color:#9bbbd8;
+}
+body.kali-windows-desktop .primary-nav .nav-tab:not(.nav-github)>span{
+  color:#e7f2ff;
+}
+body.kali-windows-desktop .primary-nav .nav-tab:hover,
+body.kali-windows-desktop .primary-nav .nav-tab:focus-visible,
+body.kali-windows-desktop .primary-nav .nav-tab.active,
+body.kali-windows-desktop .primary-nav .nav-tab[aria-current="page"]{
+  border-color:rgba(95,197,247,.58);
+  background:linear-gradient(120deg,rgba(39,102,183,.8),rgba(17,128,165,.65));
+  color:#fff;
+  box-shadow:0 6px 20px rgba(0,120,215,.18),inset 0 1px 0 rgba(255,255,255,.1);
+  transform:translateY(-1px);
+}
+body.kali-windows-desktop .primary-nav .nav-github{
+  border-color:rgba(91,204,245,.38);
+  background:linear-gradient(120deg,rgba(54,123,245,.23),rgba(32,197,239,.13));
+  color:#c8f2ff;
+}
+body.kali-windows-desktop .primary-nav .nav-github>span{color:#eafaff}
+body.kali-windows-desktop .portfolio-window .shelf-links{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;
+  align-content:stretch;
+}
+body.kali-windows-desktop .portfolio-window .shelf-links .resource-tab{
+  min-height:78px;display:flex;align-items:center;gap:11px;
+  padding:12px 13px;border:1px solid rgba(112,185,238,.2);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(17,42,69,.9),rgba(7,20,36,.96));
+  color:#eaf5ff;text-decoration:none;
+  box-shadow:0 10px 26px rgba(0,0,0,.13);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+body.kali-windows-desktop .portfolio-window .shelf-links .resource-tab:hover{
+  transform:translateY(-3px);border-color:rgba(92,207,249,.56);
+  background:linear-gradient(145deg,rgba(25,65,101,.96),rgba(8,28,47,.98));
+  box-shadow:0 15px 32px rgba(0,0,0,.23),0 0 20px rgba(32,197,239,.07);
+}
+body.kali-windows-desktop .resource-tab-icon{
+  width:31px;height:31px;flex:none;display:grid;place-items:center;
+  border:1px solid rgba(109,196,244,.28);border-radius:10px;
+  background:linear-gradient(145deg,rgba(54,123,245,.24),rgba(32,197,239,.12));
+  color:#8ee4ff;font:700 9px/1 Consolas,monospace;
+}
+body.kali-windows-desktop .resource-tab-copy{display:grid;gap:5px;min-width:0}
+body.kali-windows-desktop .resource-tab-copy strong{
+  color:#eaf5ff;font-size:10px;line-height:1.2;letter-spacing:.045em;
+}
+body.kali-windows-desktop .resource-tab-copy small{
+  color:#88a9c7;font:8px/1.35 Consolas,monospace;letter-spacing:.04em;
+}
+body.kali-windows-desktop .resource-tab>b{
+  margin-left:auto;align-self:flex-start;color:#63d5f6;font-size:12px;font-weight:600;
+}
+body.kali-windows-desktop .portfolio-window .inline-link-tab,
+body.kali-windows-desktop .portfolio-window .badgemaxxer-project-actions a{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:34px;padding:8px 13px;
+  border:1px solid rgba(111,185,237,.25);border-radius:999px;
+  background:linear-gradient(145deg,rgba(21,51,81,.86),rgba(8,23,41,.92));
+  color:#bdeaff;text-decoration:none;font:700 9px/1.2 Consolas,monospace;
+  letter-spacing:.07em;
+  transition:transform .18s ease,border-color .18s ease,color .18s ease,background .18s ease;
+}
+body.kali-windows-desktop .portfolio-window .inline-link-tab:hover,
+body.kali-windows-desktop .portfolio-window .badgemaxxer-project-actions a:hover{
+  transform:translateY(-2px);border-color:rgba(87,207,248,.58);
+  background:linear-gradient(125deg,rgba(39,91,145,.9),rgba(9,43,65,.95));color:#fff;
+  text-decoration:none;
+}
+body.kali-windows-desktop .portfolio-window .inline-link-tab b{color:#65dafa}
+body.kali-windows-desktop .portfolio-window .collab-card a.inline-link-tab{
+  margin-top:10px;width:fit-content;
+}
+body.kali-windows-desktop .portfolio-window .badgemaxxer-project-actions{
+  flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px;
+}
+@media(max-width:1180px){
+  body.kali-windows-desktop .primary-nav{gap:4px}
+  body.kali-windows-desktop .primary-nav .nav-tab{padding:7px 8px;font-size:8px}
+}
+@media(max-width:980px){
+  body.kali-windows-desktop .portfolio-window .shelf-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body.kali-windows-desktop .portfolio-window .shelf-links{grid-template-columns:1fr}
+  body.kali-windows-desktop .portfolio-window .shelf-links .resource-tab{min-height:68px}
+  body.kali-windows-desktop .portfolio-window .badgemaxxer-project-actions{justify-content:flex-start}
+  body.kali-windows-desktop .primary-nav .nav-tab{min-height:32px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.kali-windows-desktop .primary-nav .nav-tab,
+  body.kali-windows-desktop .portfolio-window .resource-tab,
+  body.kali-windows-desktop .portfolio-window .inline-link-tab{
+    transition:none!important;transform:none!important;
+  }
+}
