@@ -317,3 +317,68 @@ body.site-not-found.windows10-desktop .win-window-launcher{height:42px;min-width
 @media(max-width:720px){
   .portfolio-window .people-grid{grid-template-columns:1fr}
 }
+
+
+/* BadgeMaxxer project attribution and official Discord community. */
+.portfolio-window .badgemaxxer-project-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  margin:22px 0 15px;padding:20px 22px;
+  border:1px solid rgba(89,177,232,.28);border-left:3px solid #367bf5;
+  background:linear-gradient(120deg,rgba(16,54,86,.94),rgba(7,25,43,.96));
+}
+.portfolio-window .badgemaxxer-project-copy{min-width:0}
+.portfolio-window .badgemaxxer-project-copy .kicker{margin:0 0 8px;color:#65cafa}
+.portfolio-window .badgemaxxer-project-copy>strong{
+  display:block;color:#f0f8ff;font-size:16px;letter-spacing:.02em
+}
+.portfolio-window .badgemaxxer-project-copy>p:last-child{
+  max-width:720px;margin:7px 0 0;color:#a8c4dc;font-size:12px;line-height:1.65
+}
+.portfolio-window .badgemaxxer-project-actions{
+  display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none
+}
+.portfolio-window .badgemaxxer-project-actions a{
+  color:#8ed8ff;font:10px Consolas,monospace;letter-spacing:.07em;
+  text-decoration:none;white-space:nowrap
+}
+.portfolio-window .badgemaxxer-project-actions a:hover{color:#fff;text-decoration:underline}
+.portfolio-window .badgemaxxer-discord-card{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin:18px 0;padding:20px 22px;
+  border:1px solid rgba(88,174,229,.3);
+  background:linear-gradient(115deg,rgba(18,43,72,.98),rgba(9,24,42,.98));
+}
+.portfolio-window .badgemaxxer-discord-copy{min-width:0}
+.portfolio-window .badgemaxxer-discord-copy .kicker{
+  margin:0 0 7px;color:#65cafa
+}
+.portfolio-window .badgemaxxer-discord-copy h3{
+  margin:0;color:#f4f9ff;font-size:19px;letter-spacing:.01em
+}
+.portfolio-window .badgemaxxer-discord-copy p{
+  margin:6px 0 0;color:#a8c4dc;font-size:12px;line-height:1.6
+}
+.portfolio-window .badgemaxxer-discord-join{
+  display:flex;flex:none;flex-direction:column;align-items:center;gap:5px;
+  min-width:190px;padding:13px 18px;
+  border:1px solid rgba(132,207,255,.4);
+  background:linear-gradient(120deg,#2467bd,#1b8fc1);
+  color:#fff;text-decoration:none;text-align:center;
+  box-shadow:0 8px 22px rgba(0,92,170,.2);
+  transition:transform .18s,filter .18s;
+}
+.portfolio-window .badgemaxxer-discord-join:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.portfolio-window .badgemaxxer-discord-join span{
+  font:9px Consolas,monospace;letter-spacing:.12em;opacity:.82
+}
+.portfolio-window .badgemaxxer-discord-join strong{
+  font-size:12px;letter-spacing:.08em
+}
+@media(max-width:760px){
+  .portfolio-window .badgemaxxer-project-bar,
+  .portfolio-window .badgemaxxer-discord-card{
+    align-items:stretch;flex-direction:column;padding:17px
+  }
+  .portfolio-window .badgemaxxer-project-actions{align-items:flex-start}
+  .portfolio-window .badgemaxxer-discord-join{width:100%;min-width:0}
+}

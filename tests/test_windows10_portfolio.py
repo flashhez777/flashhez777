@@ -51,6 +51,29 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertNotIn("https://github.com/wingednasa.png?size=256", community)
         self.assertIn("full-page screenshots of the public GitHub profiles", community)
 
+    def test_badgemaxxer_contributors_and_official_discord_are_linked(self):
+        html = read("index.html")
+        start = html.index('id="community"')
+        end = html.index("</section>", start)
+        community = html[start:end]
+
+        self.assertIn("https://github.com/ItzMeShadow999/BadgeMaxxer", community)
+        self.assertIn("https://github.com/ItzMeShadow999/BadgeMaxxer/graphs/contributors", community)
+        for username, commits in (
+            ("ItzMeShadow999", 141),
+            ("Rockykln", 115),
+            ("wingednasa", 8),
+        ):
+            self.assertIn(f'href="https://github.com/{username}"', community)
+            self.assertIn(f'data-badgemaxxer-commits="{commits}"', community)
+            self.assertIn(f"{commits} COMMITS", community)
+
+        self.assertIn("BADGEMAXXER CONTRIBUTORS", community)
+        self.assertIn("https://discord.gg/badgemaxxer", community)
+        self.assertIn("BadgeMaxxer Inc.", community)
+        self.assertIn("The official server for BadgeMaxxer", community)
+        self.assertNotIn("discord.gg/DTEBqvv9fb", community)
+
     def test_profile_readme_uses_github_profile_page_screenshots(self):
         readme = read("README.md")
         start = readme.index("## / COMMUNITY")
