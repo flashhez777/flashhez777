@@ -41,14 +41,15 @@ class Windows10PortfolioTests(unittest.TestCase):
         community = html[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
             screenshot = (
-                "https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/"
-                f"https://github.com/{username}"
+                "https://pageshot.site/v1/screenshot?url=https%3A%2F%2Fgithub.com%2F"
+                f"{username}&amp;full_page=true&amp;dark_mode=true&amp;width=1440&amp;delay=2000&amp;format=png"
             )
             self.assertIn(screenshot, community)
             self.assertIn(f'href="https://github.com/{username}"', community)
         self.assertEqual(community.count('class="person-profile-shot"'), 4)
+        self.assertEqual(community.count('class="person-profile-shot-frame"'), 4)
         self.assertNotIn("https://github.com/wingednasa.png?size=256", community)
-        self.assertIn("public GitHub profile-page screenshots", community)
+        self.assertIn("full-page screenshots of the public GitHub profiles", community)
 
     def test_profile_readme_uses_github_profile_page_screenshots(self):
         readme = read("README.md")
@@ -57,12 +58,14 @@ class Windows10PortfolioTests(unittest.TestCase):
         community = readme[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
             screenshot = (
-                "https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/"
-                f"https://github.com/{username}"
+                "https://pageshot.site/v1/screenshot?url=https%3A%2F%2Fgithub.com%2F"
+                f"{username}&amp;full_page=true&amp;dark_mode=true&amp;width=1440&amp;delay=2000&amp;format=png"
             )
             self.assertIn(screenshot, community)
-        self.assertEqual(community.count("https://image.thum.io/get/"), 4)
-        self.assertIn("Thum.io", community)
+        self.assertEqual(community.count("https://pageshot.site/v1/screenshot?"), 4)
+        self.assertIn("full_page=true", community)
+        self.assertIn("dark_mode=true", community)
+        self.assertIn("PageShot", community)
         self.assertNotIn("github.com/wingednasa.png?size=160", community)
 
     def test_readme_has_120_chapters_and_preserves_generated_region(self):
