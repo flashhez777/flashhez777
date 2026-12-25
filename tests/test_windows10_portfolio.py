@@ -34,27 +34,25 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertNotIn('root@kali', html.lower())
         self.assertNotIn('fsociety', html.lower())
 
-    def test_homepage_community_only_uses_wept_github_avatar(self):
+    def test_homepage_community_has_avatars_for_every_profile(self):
         html = read("index.html")
         start = html.index('id="community"')
         end = html.index("</section>", start)
         community = html[start:end]
-        self.assertEqual(community.count("github.com/wingednasa.png"), 1)
-        self.assertNotIn("cdn.discordapp.com/avatars", community)
-        self.assertNotIn("ItzMeShadow999.png", community)
-        self.assertNotIn("Rockykln.png", community)
-        self.assertIn("https://github.com/ItzMeShadow999", community)
-        self.assertIn("https://github.com/Rockykln", community)
+        for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
+            self.assertIn(f"https://github.com/{username}.png?size=256", community)
+        self.assertEqual(community.count("<img "), 4)
+        self.assertNotIn("Only wept's card uses a profile image", community)
 
-    def test_profile_community_has_only_wept_profile_picture(self):
+    def test_profile_community_has_avatars_for_every_profile(self):
         readme = read("README.md")
         start = readme.index("## / COMMUNITY")
         end = readme.index("## / LIVE PUBLIC REPOSITORY INDEX", start)
         community = readme[start:end]
-        self.assertEqual(community.count("github.com/wingednasa.png"), 1)
-        self.assertNotIn("cdn.discordapp.com/avatars", community)
-        self.assertNotIn("ItzMeShadow999.png", community)
-        self.assertNotIn("Rockykln.png", community)
+        for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
+            self.assertIn(f"https://github.com/{username}.png?size=160", community)
+        self.assertEqual(community.count('<img src="https://github.com/'), 4)
+        self.assertIn("Each picture is served directly by GitHub", community)
 
     def test_readme_has_120_chapters_and_preserves_generated_region(self):
         readme = read("README.md")

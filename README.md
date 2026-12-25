@@ -231,19 +231,25 @@ The BadgeMaxxer community is part of the wider development environment. The card
       <strong>wept</strong><br />
       <sub><a href="https://github.com/wingednasa">GITHUB PROFILE ↗</a></sub>
     </td>
-    <td valign="middle">
-      <strong>Community members</strong>
-      <br /><br />
-      <strong>literally.shadow</strong> — <a href="https://github.com/ItzMeShadow999">GitHub</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a>
-      <br />
-      <strong>rockykln</strong> — <a href="https://github.com/Rockykln">GitHub</a> · <a href="https://discord.com/users/722068753617125466">Discord</a>
-      <br />
-      <strong>flash</strong> — <a href="https://github.com/flashhez777">GitHub</a> · Profile owner
+    <td align="center" width="140">
+      <a href="https://github.com/ItzMeShadow999"><img src="https://github.com/ItzMeShadow999.png?size=160" width="92" height="92" alt="literally.shadow GitHub profile picture" /></a><br />
+      <strong>literally.shadow</strong><br />
+      <sub><a href="https://github.com/ItzMeShadow999">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/Rockykln"><img src="https://github.com/Rockykln.png?size=160" width="92" height="92" alt="rockykln GitHub profile picture" /></a><br />
+      <strong>rockykln</strong><br />
+      <sub><a href="https://github.com/Rockykln">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/722068753617125466">Discord</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/flashhez777"><img src="https://github.com/flashhez777.png?size=160" width="92" height="92" alt="flash GitHub profile picture" /></a><br />
+      <strong>flash</strong><br />
+      <sub><a href="https://github.com/flashhez777">GITHUB PROFILE ↗</a> · Profile owner</sub>
     </td>
   </tr>
 </table>
 
-The website uses only wept's GitHub profile image in this community section. Other entries remain text-and-link cards; the image is served by GitHub from the account's own profile picture.
+Each picture is served directly by GitHub from that account's public profile avatar. These entries identify community members and the profile owner; they do not imply a verified code-author, maintainer or endorsement role.
   
 ## / LIVE PUBLIC REPOSITORY INDEX
 
