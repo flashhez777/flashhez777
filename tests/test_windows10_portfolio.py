@@ -13,7 +13,7 @@ class Windows10PortfolioTests(unittest.TestCase):
     def test_homepage_has_one_complete_windows_desktop_shell(self):
         html = read("index.html")
         for marker in (
-            'class="windows10-desktop"',
+            'class="site-page site-home windows10-desktop"',
             'class="portfolio-window" id="portfolio-window"',
             'id="window-titlebar"',
             'id="win-start-button"',
