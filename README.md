@@ -1219,6 +1219,8 @@ The short profile introduces the work. The chapters explain the technical intere
 
 This repository includes a responsive, animated, Windows 10-inspired desktop portfolio. Open source surfaces through the file tabs:
 
+<p align="center"><strong>FILE TABS</strong></p>
+
 <p align="center">
   <a href="index.html"><img src="https://img.shields.io/badge/HOMEPAGE-OPEN-367BF5?style=flat-square&logo=html5&logoColor=white" alt="Open homepage source" /></a>
   <a href="assets/windows10.css"><img src="https://img.shields.io/badge/WINDOWS%20DESKTOP-CSS-367BF5?style=flat-square&logo=css3&logoColor=white" alt="Open Windows desktop styles" /></a>
