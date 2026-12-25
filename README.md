@@ -37,16 +37,17 @@
 
 <p align="center"><sub>WINDOWS SYSTEMS · LINUX ENGINEERING · ANDROID TOOLING · AUTOMATION · PERFORMANCE · AI / VISUAL COMPUTING</sub></p>
 
+<p align="center"><strong>PROFILE NAVIGATION TABS</strong></p>
 <p align="center">
-  <a href="#what-i-code">WHAT I BUILD</a>　·　
-  <a href="#selected-projects">PROJECTS</a>　·　
-  <a href="#research-and-learning">RESEARCH</a>　·　
-  <a href="#engineering-method">METHOD</a>　·　
-  <a href="#ai-collaboration">AI</a>　·　
-  <a href="#community">COMMUNITY</a>　·　
-  <a href="#github-activity">ACTIVITY</a>　·　
-  <a href="#the-120-chapter-book">THE 120-CHAPTER BOOK</a>　·　
-  <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX ↗</a>
+  <a href="#what-i-code"><img src="https://img.shields.io/badge/01-BUILD-19375C?style=for-the-badge&logo=github&logoColor=white" alt="01 BUILD section tab" /></a>
+  <a href="#selected-projects"><img src="https://img.shields.io/badge/02-PROJECTS-24527A?style=for-the-badge&logo=github&logoColor=white" alt="02 PROJECTS section tab" /></a>
+  <a href="#research-and-learning"><img src="https://img.shields.io/badge/03-RESEARCH-276D88?style=for-the-badge&logo=github&logoColor=white" alt="03 RESEARCH section tab" /></a>
+  <a href="#engineering-method"><img src="https://img.shields.io/badge/04-METHOD-245B70?style=for-the-badge&logo=github&logoColor=white" alt="04 METHOD section tab" /></a>
+  <a href="#ai-collaboration"><img src="https://img.shields.io/badge/05-AI-41537C?style=for-the-badge&logo=github&logoColor=white" alt="05 AI section tab" /></a>
+  <a href="#community"><img src="https://img.shields.io/badge/06-COMMUNITY-385F89?style=for-the-badge&logo=github&logoColor=white" alt="06 COMMUNITY section tab" /></a>
+  <a href="#github-activity"><img src="https://img.shields.io/badge/07-ACTIVITY-236B8E?style=for-the-badge&logo=github&logoColor=white" alt="07 ACTIVITY section tab" /></a>
+  <a href="#the-120-chapter-book"><img src="https://img.shields.io/badge/08-120-CHAPTER%20BOOK-3D4F86?style=for-the-badge&logo=github&logoColor=white" alt="08 120-CHAPTER BOOK section tab" /></a>
+  <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/09-OPEN%20CODEX-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Open interactive Codex" /></a>
 </p>
 
 ---
@@ -85,12 +86,12 @@ The repositories below are public work or active project areas. Their source his
 
 | Project | Focus | Public evidence |
 |---|---|---|
-| [FLASH Linux Tools](https://github.com/flashhez777/linux-tools) | Linux utilities, Android setup and maintenance workflows, system diagnostics, device configuration and reversible automation | Public repository |
-| [ComfyUI Latent Nodes](https://github.com/flashhez777/comfyui-latent-nodes) | Custom nodes, latent-space processing, tensor-aware operations, tiling and AI image/video workflows | Public repository |
-| [Discord API Trace](https://github.com/flashhez777/discord-api-trace) | API and service observation, DNS/TLS checks, HTTP and WebSocket diagnostics, latency and change tracking | Public repository |
-| [BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer) | Python-oriented desktop and Discord community tooling; review its own disclaimer and account-risk notes before use | Public repository |
+| **FLASH Linux Tools** | Linux utilities, Android setup and maintenance workflows, system diagnostics, device configuration and reversible automation | <a href="https://github.com/flashhez777/linux-tools"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open FLASH Linux Tools" /></a> |
+| **ComfyUI Latent Nodes** | Custom nodes, latent-space processing, tensor-aware operations, tiling and AI image/video workflows | <a href="https://github.com/flashhez777/comfyui-latent-nodes"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-20A6C7?style=flat-square&logo=github&logoColor=white" alt="Open ComfyUI Latent Nodes" /></a> |
+| **Discord API Trace** | API and service observation, DNS/TLS checks, HTTP and WebSocket diagnostics, latency and change tracking | <a href="https://github.com/flashhez777/discord-api-trace"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-3C779C?style=flat-square&logo=github&logoColor=white" alt="Open Discord API Trace" /></a> |
+| **BadgeMaxxer** | Python-oriented desktop and Discord community tooling; review its own disclaimer and account-risk notes before use | <a href="https://github.com/flashhez777/BadgeMaxxer"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-5865F2?style=flat-square&logo=github&logoColor=white" alt="Open BadgeMaxxer" /></a> |
 | Windows platform work | System configuration, processor topology, power policy, process/thread behavior and low-level Windows research | Active workstream; do not assume every experiment is a released product |
-| VAIN Tools | Windows system and performance tooling, configuration, diagnostics and workload-aware processor research | Development direction; see [vain.zone](https://vain.zone/) for project information |
+| VAIN Tools | Windows system and performance tooling, configuration, diagnostics and workload-aware processor research | Development direction; <a href="https://vain.zone/"><img src="https://img.shields.io/badge/PROJECT-INFO-647C9C?style=flat-square" alt="VAIN project information" /></a> |
 
 I also maintain a source and reference shelf containing upstream and mirrored graphics, operating-system and developer-tool projects. Their presence under my account does not imply authorship of every upstream line. Check repository history and licenses before reuse.
 
@@ -173,26 +174,39 @@ My public account contains a mixture of original tools, experiments, forks, mirr
 
 ### Kali Linux and Linux system references
 
-- [Kali Linux documentation](https://www.kali.org/docs/) — installation, configuration, desktop, package management and system workflows.
-- [Kali Linux tools](https://www.kali.org/tools/) — official catalogue of security and administration tools.
-- [Debian documentation](https://www.debian.org/doc/) — the distribution foundation, package management and system administration.
-- [Linux kernel documentation](https://docs.kernel.org/) — kernel interfaces, subsystems and driver documentation.
-- [systemd documentation](https://www.freedesktop.org/wiki/Software/systemd/) — service management, boot and system components.
+<p align="center">
+  <a href="https://www.kali.org/docs/"><img src="https://img.shields.io/badge/KALI%20LINUX%20DOCS-OPEN-367BF5?style=flat-square&logo=kalilinux&logoColor=white" alt="Open KALI LINUX DOCS" /></a>
+  <a href="https://www.kali.org/tools/"><img src="https://img.shields.io/badge/KALI%20TOOLS-OPEN-2B85A8?style=flat-square&logo=kalilinux&logoColor=white" alt="Open KALI TOOLS" /></a>
+  <a href="https://www.debian.org/doc/"><img src="https://img.shields.io/badge/DEBIAN%20DOCS-OPEN-A80030?style=flat-square&logo=debian&logoColor=white" alt="Open DEBIAN DOCS" /></a>
+  <a href="https://docs.kernel.org/"><img src="https://img.shields.io/badge/LINUX%20KERNEL-OPEN-D8A600?style=flat-square&logo=linux&logoColor=white" alt="Open LINUX KERNEL" /></a>
+  <a href="https://www.freedesktop.org/software/systemd/man/latest/"><img src="https://img.shields.io/badge/SYSTEMD%20MANUAL-OPEN-54718B?style=flat-square&logo=linux&logoColor=white" alt="Open SYSTEMD MANUAL" /></a>
+</p>
 
-These are upstream documentation references. They are not a claim that I maintain or author those projects.
+These upstream documentation references cover installation, system administration, packages, kernel interfaces, services and boot behavior. They are not a claim that I maintain or author those projects.
 
 ### Graphics and GPU technology references
 
-- [PhysX](https://github.com/flashhez777/PhysX)
-- [DLSS](https://github.com/flashhez777/DLSS)
-- [Streamline](https://github.com/flashhez777/Streamline)
-- [DLSS-Enabler](https://github.com/flashhez777/DLSS-Enabler)
-- [OptiScaler](https://github.com/flashhez777/OptiScaler)
-- [FidelityFX-FSR2](https://github.com/flashhez777/FidelityFX-FSR2)
-- [XeSS](https://github.com/flashhez777/xess)
-- [NVIDIAImageScaling](https://github.com/flashhez777/NVIDIAImageScaling)
+<p align="center">
+  <a href="https://github.com/flashhez777/PhysX"><img src="https://img.shields.io/badge/PHYSX-OPEN-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open PHYSX" /></a>
+  <a href="https://github.com/flashhez777/DLSS"><img src="https://img.shields.io/badge/DLSS-OPEN-2B6DAD?style=flat-square&logo=github&logoColor=white" alt="Open DLSS" /></a>
+  <a href="https://github.com/flashhez777/Streamline"><img src="https://img.shields.io/badge/STREAMLINE-OPEN-315A82?style=flat-square&logo=github&logoColor=white" alt="Open STREAMLINE" /></a>
+  <a href="https://github.com/flashhez777/DLSS-Enabler"><img src="https://img.shields.io/badge/DLSS%20ENABLER-OPEN-406B9E?style=flat-square&logo=github&logoColor=white" alt="Open DLSS ENABLER" /></a>
+  <a href="https://github.com/flashhez777/OptiScaler"><img src="https://img.shields.io/badge/OPTISCALER-OPEN-315A82?style=flat-square&logo=github&logoColor=white" alt="Open OPTISCALER" /></a>
+  <a href="https://github.com/flashhez777/FidelityFX-FSR2"><img src="https://img.shields.io/badge/FIDELITYFX%20FSR2-OPEN-C44E3B?style=flat-square&logo=github&logoColor=white" alt="Open FIDELITYFX FSR2" /></a>
+  <a href="https://github.com/flashhez777/xess"><img src="https://img.shields.io/badge/XESS-OPEN-1F78A8?style=flat-square&logo=github&logoColor=white" alt="Open XESS" /></a>
+  <a href="https://github.com/flashhez777/NVIDIAImageScaling"><img src="https://img.shields.io/badge/NVIDIA%20NIS-OPEN-76A82B?style=flat-square&logo=github&logoColor=white" alt="Open NVIDIA NIS" /></a>
+</p>
 
-Other public repositories include [discord-api-docs](https://github.com/flashhez777/discord-api-docs), [discord-open-source](https://github.com/flashhez777/discord-open-source), [github-mcp-server](https://github.com/flashhez777/github-mcp-server) and [claude-code](https://github.com/flashhez777/claude-code). Their presence represents a source, documentation or tooling interest and should not be read as a claim of authorship of the upstream projects.
+### Additional public source and tool repositories
+
+<p align="center">
+  <a href="https://github.com/flashhez777/discord-api-docs"><img src="https://img.shields.io/badge/DISCORD%20API%20DOCS-OPEN-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open DISCORD API DOCS" /></a>
+  <a href="https://github.com/flashhez777/discord-open-source"><img src="https://img.shields.io/badge/DISCORD%20OPEN%20SOURCE-OPEN-416B8C?style=flat-square&logo=github&logoColor=white" alt="Open DISCORD OPEN SOURCE" /></a>
+  <a href="https://github.com/flashhez777/github-mcp-server"><img src="https://img.shields.io/badge/GITHUB%20MCP%20SERVER-OPEN-24364B?style=flat-square&logo=github&logoColor=white" alt="Open GITHUB MCP SERVER" /></a>
+  <a href="https://github.com/flashhez777/claude-code"><img src="https://img.shields.io/badge/CLAUDE%20CODE-OPEN-9A8067?style=flat-square&logo=github&logoColor=white" alt="Open CLAUDE CODE" /></a>
+</p>
+
+These repositories represent source, documentation or tooling interests. Their presence under my account should not be read as a claim of authorship of upstream projects.
 
 <a id="engineering-method"></a>
 ## / ENGINEERING METHOD
@@ -251,14 +265,14 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
       <strong>wept</strong><br />
       <sub>@wingednasa</sub><br />
       <img src="https://img.shields.io/badge/CONTRIBUTOR-8_COMMITS-20C5EF?style=flat-square" alt="8 BadgeMaxxer commits" />
-      <br /><a href="https://github.com/wingednasa">GITHUB PROFILE ↗</a>
+      <br /><a href="https://github.com/wingednasa"><img src="https://img.shields.io/badge/OPEN-GITHUB%20PROFILE-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open wingednasa GitHub profile" /></a>
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/ItzMeShadow999"><img src="assets/community/ItzMeShadow999.png" width="104" height="104" alt="literally.shadow GitHub profile picture" /></a><br />
       <strong>literally.shadow</strong><br />
       <sub>@ItzMeShadow999</sub><br />
       <img src="https://img.shields.io/badge/CONTRIBUTOR-141_COMMITS-367BF5?style=flat-square" alt="141 BadgeMaxxer commits" />
-      <br /><a href="https://github.com/ItzMeShadow999">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a>
+      <br /><a href="https://github.com/ItzMeShadow999"><img src="https://img.shields.io/badge/OPEN-GITHUB%20PROFILE-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open ItzMeShadow999 GitHub profile" /></a> · <a href="https://discord.com/users/1065604516399026176"><img src="https://img.shields.io/badge/OPEN-DISCORD%20PROFILE-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Open Discord profile for ItzMeShadow999" /></a>
     </td>
   </tr>
   <tr>
@@ -267,14 +281,14 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
       <strong>rockykln</strong><br />
       <sub>@Rockykln</sub><br />
       <img src="https://img.shields.io/badge/CONTRIBUTOR-115_COMMITS-367BF5?style=flat-square" alt="115 BadgeMaxxer commits" />
-      <br /><a href="https://github.com/Rockykln">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/722068753617125466">Discord</a>
+      <br /><a href="https://github.com/Rockykln"><img src="https://img.shields.io/badge/OPEN-GITHUB%20PROFILE-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open Rockykln GitHub profile" /></a> · <a href="https://discord.com/users/722068753617125466"><img src="https://img.shields.io/badge/OPEN-DISCORD%20PROFILE-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Open Discord profile for Rockykln" /></a>
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/flashhez777"><img src="assets/community/flashhez777.png" width="104" height="104" alt="flash GitHub profile picture" /></a><br />
       <strong>flash</strong><br />
       <sub>@flashhez777 · Profile owner</sub><br />
       <img src="https://img.shields.io/badge/PROFILE-OWNER-8B7BFF?style=flat-square" alt="Profile owner" />
-      <br /><a href="https://github.com/flashhez777">GITHUB PROFILE ↗</a>
+      <br /><a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/OPEN-GITHUB%20PROFILE-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open flashhez777 GitHub profile" /></a>
     </td>
   </tr>
 </table>
@@ -353,14 +367,14 @@ GitHub Actions refreshes this generated section daily and when profile data or t
 ## / GITHUB ACTIVITY — PUBLIC TELEMETRY
 
 <p align="center">
-  <a href="https://flashhez777.github.io/flashhez777/#activity"><strong>OPEN THE LIVE GITHUB ACTIVITY DASHBOARD ↗</strong></a>
+  <a href="https://flashhez777.github.io/flashhez777/#activity"><img src="https://img.shields.io/badge/OPEN-LIVE%20ACTIVITY%20DASHBOARD-367BF5?style=for-the-badge&logo=github&logoColor=white" alt="Open the live GitHub activity dashboard" /></a>
 </p>
 
 The portfolio website now contains a first-party activity dashboard for the public `flashhez777` GitHub profile. It presents public repository, star, fork and follower totals; recent public activity; a rolling fourteen-day activity chart; primary-language counts; and leading public repositories.
 
 **Synchronization design:** GitHub Actions refreshes the snapshot on a five-minute schedule and on supported events in this profile repository. The website checks the published snapshot every 90 seconds while the page is visible. The event collector uses GitHub's ETag and `X-Poll-Interval` mechanisms and stores its event cache in GitHub Actions cache between runs. Telemetry refreshes do not create source commits or expose a token in the browser.
 
-**Data boundary:** this dashboard uses public GitHub profile, repository and public-event data only. It does not read private repositories, private events, private conversations, browser credentials or personal access tokens. GitHub documents that public Events API visibility can lag by 30 seconds to 6 hours and that its event timeline contains up to 300 events from the past 30 days. It is therefore a near-real-time public activity view, not second-by-second tracking or a complete private contribution record. See the [GitHub Events API documentation](https://docs.github.com/en/rest/activity/events).
+**Data boundary:** this dashboard uses public GitHub profile, repository and public-event data only. It does not read private repositories, private events, private conversations, browser credentials or personal access tokens. GitHub documents that public Events API visibility can lag by 30 seconds to 6 hours and that its event timeline contains up to 300 events from the past 30 days. It is therefore a near-real-time public activity view, not second-by-second tracking or a complete private contribution record. See the <a href="https://docs.github.com/en/rest/activity/events"><img src="https://img.shields.io/badge/GITHUB-EVENTS%20API%20DOCS-5B7187?style=flat-square&logo=github&logoColor=white" alt="GitHub Events API documentation" /></a>.
 
 **Visual system:** the dashboard uses the same pitch-black, black, charcoal, graphite, silver and soft-white palette as the rest of the FLASH portfolio and interactive Codex. Counters, activity traces, data bars and the event feed animate in monochrome; reduced-motion preferences are respected.
 
@@ -370,7 +384,7 @@ The portfolio website now contains a first-party activity dashboard for the publ
 
 **A long-form record of the systems I build, the technologies I investigate, the methods I value, and the ideas I am still working toward.**
 
-This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion [interactive Codex](https://flashhez777.github.io/flashhez777/dossier/) presents the same 120-chapter structure in a Windows 10-inspired desktop reading experience.
+This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion Codex presents the same 120-chapter structure in a Windows 10-inspired desktop reading experience. <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/OPEN-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open the interactive Codex" /></a>
 
 **A note about scope:** this is a public-facing portrait of a developing body of work, not a claim that every subject is mastered or every idea has shipped. The projects linked here, their source histories, releases, tests, and current documentation remain authoritative. Where a subject is research, a prototype direction, an upstream reference, or a future architecture, the text says so. The aim is breadth with technical honesty—not a list of inflated credentials.
 
@@ -1192,12 +1206,12 @@ The same standard applies to technical claims. Official documentation, source co
 
 The short profile introduces the work. The chapters explain the technical interests and engineering approach. The repositories provide the implementation evidence. The interactive Codex provides a companion reading experience.
 
-**[Return to the interactive 120-chapter Codex →](https://flashhez777.github.io/flashhez777/dossier/)**
+<p align="center"><a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/RETURN-TO%20INTERACTIVE%20CODEX-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Return to the interactive 120-chapter Codex" /></a></p>
 
 
 ## / THE PORTFOLIO WEBSITE
 
-**Website:** [https://flashhez777.github.io/flashhez777/](https://flashhez777.github.io/flashhez777/)
+<a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/OPEN-PORTFOLIO%20WEBSITE-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Open the FLASH portfolio website" /></a>
 
 This repository includes a responsive, animated, Windows 10-inspired desktop portfolio:
 
@@ -1224,10 +1238,12 @@ To publish the website, open this repository's **Settings → Pages**, set **Bui
 
 The profile automation refreshes public repository metadata on a schedule and when its source data changes. Curated biography and research descriptions remain under manual control.
 
-- **Automation:** [tools/update_profile.py](tools/update_profile.py)
-- **Research log input:** [profile/updates.json](profile/updates.json)
-- **Automation guide:** [docs/PROFILE-AUTOMATION.md](docs/PROFILE-AUTOMATION.md)
-- **Profile data guide:** [profile/README.md](profile/README.md)
+<p align="center">
+  <a href="tools/update_profile.py"><img src="https://img.shields.io/badge/PROFILE-AUTOMATION-367BF5?style=flat-square&logo=python&logoColor=white" alt="Open profile automation source" /></a>
+  <a href="profile/updates.json"><img src="https://img.shields.io/badge/RESEARCH-LOG%20INPUT-20A6C7?style=flat-square&logo=json&logoColor=white" alt="Open research log input" /></a>
+  <a href="docs/PROFILE-AUTOMATION.md"><img src="https://img.shields.io/badge/AUTOMATION-GUIDE-526D8A?style=flat-square&logo=readthedocs&logoColor=white" alt="Open profile automation guide" /></a>
+  <a href="profile/README.md"><img src="https://img.shields.io/badge/PROFILE-DATA%20GUIDE-526D8A?style=flat-square&logo=markdown&logoColor=white" alt="Open profile data guide" /></a>
+</p>
 
 The public workflow reads public GitHub repository metadata. It does not read private repositories, private conversations, local work or another AI provider's memory. A new research note becomes public only after a public-safe summary and supporting URL are deliberately added.
 
