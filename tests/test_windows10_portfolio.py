@@ -47,6 +47,7 @@ class Windows10PortfolioTests(unittest.TestCase):
             self.assertIn(screenshot, community)
             self.assertIn(f'href="https://github.com/{username}"', community)
         self.assertEqual(community.count('class="person-profile-shot"'), 4)
+        self.assertEqual(community.count('class="person-profile-shot-frame"'), 4)
         self.assertNotIn("https://github.com/wingednasa.png?size=256", community)
         self.assertIn("public GitHub profile-page screenshots", community)
 
