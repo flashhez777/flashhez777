@@ -1,0 +1,70 @@
+name: Export community GitHub avatars (bootstrap)
+
+on:
+  push:
+    branches:
+      - fix/community-github-avatar-assets-20261225
+    paths:
+      - .github/workflows/export-community-avatars.yml
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the portfolio branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download and validate public GitHub avatars
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/community
+
+          for username in wingednasa ItzMeShadow999 Rockykln flashhez777; do
+            output="assets/community/${username}.png"
+            source="https://github.com/${username}.png?size=512"
+            echo "Exporting @${username} from ${source}"
+            curl --fail --location --silent --show-error \
+              --retry 3 --retry-all-errors --max-time 60 \
+              --user-agent "flashhez777-portfolio-avatar-export/1.0" \
+              "${source}" --output "${output}"
+
+            python3 - "${output}" "${username}" <<'PY'
+          import pathlib
+          import struct
+          import sys
+
+          path = pathlib.Path(sys.argv[1])
+          username = sys.argv[2]
+          data = path.read_bytes()
+          if len(data) < 1024:
+              raise SystemExit(f"{username}: image is unexpectedly small ({len(data)} bytes)")
+          if data[:8] != b"\x89PNG\r\n\x1a\n":
+              raise SystemExit(f"{username}: downloaded content is not a PNG")
+          width, height = struct.unpack(">II", data[16:24])
+          if not (64 <= width <= 2048 and 64 <= height <= 2048 and width == height):
+              raise SystemExit(f"{username}: unexpected avatar dimensions {width}x{height}")
+          print(f"VALID PNG: {username} {width}x{height}, {len(data)} bytes")
+          PY
+            file "${output}"
+          done
+
+      - name: Commit exported avatar assets to the feature branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/community/*.png
+          if git diff --cached --quiet; then
+            echo "Avatar assets are already current."
+            exit 0
+          fi
+          git commit -m "Add exported GitHub community avatar images"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
