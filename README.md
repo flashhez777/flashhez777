@@ -7,7 +7,7 @@
 <p align="center">I build, investigate and refine software across operating systems, devices, networks and AI workflows — with a focus on understanding the subsystem that owns the behavior.</p>
 
 <p align="center">
-  <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/PORTFOLIO-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/PORTFOLIO-367BF5?style=for-the-badge&logo=linux&logoColor=white" alt="Portfolio" /></a>
   <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/badge/BADGEMAXXER-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="BadgeMaxxer Discord" /></a>
 </p>
@@ -23,7 +23,7 @@
 ## / TECH STACK
 
 <p align="center">
-  <img src="https://img.shields.io/badge/WINDOWS-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/WINDOWS-0078D6?style=for-the-badge&logo=linux&logoColor=white" alt="Windows" />
   <img src="https://img.shields.io/badge/LINUX-FCC624?style=for-the-badge&logo=linux&logoColor=111827" alt="Linux" />
   <img src="https://img.shields.io/badge/ANDROID-3DDC84?style=for-the-badge&logo=android&logoColor=111827" alt="Android" />
   <img src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
@@ -48,7 +48,7 @@
   <a href="#community"><img src="https://img.shields.io/badge/06-COMMUNITY-385F89?style=for-the-badge&logo=github&logoColor=white" alt="06 COMMUNITY section tab" /></a>
   <a href="#github-activity"><img src="https://img.shields.io/badge/07-ACTIVITY-236B8E?style=for-the-badge&logo=github&logoColor=white" alt="07 ACTIVITY section tab" /></a>
   <a href="#the-120-chapter-book"><img src="https://img.shields.io/badge/08-120-CHAPTER%20BOOK-3D4F86?style=for-the-badge&logo=github&logoColor=white" alt="08 120-CHAPTER BOOK section tab" /></a>
-  <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/09-OPEN%20CODEX-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Open interactive Codex" /></a>
+  <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/09-OPEN%20CODEX-367BF5?style=for-the-badge&logo=linux&logoColor=white" alt="Open interactive Codex" /></a>
 </p>
 
 ---
@@ -392,7 +392,7 @@ The portfolio website now contains a first-party activity dashboard for the publ
 
 **A long-form record of the systems I build, the technologies I investigate, the methods I value, and the ideas I am still working toward.**
 
-This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion Codex presents the same 120-chapter structure in a Linux desktop-inspired desktop reading experience. <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/OPEN-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open the interactive Codex" /></a>
+This edition brings the complete book directly into the profile README. It is intentionally much larger than a conventional profile introduction: twelve volumes, one hundred and twenty chapters, a technical glossary, project-status notes, and an index for deeper reading. The companion Codex presents the same 120-chapter structure in a Linux desktop-inspired desktop reading experience. <a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/OPEN-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=linux&logoColor=white" alt="Open the interactive Codex" /></a>
 
 **A note about scope:** this is a public-facing portrait of a developing body of work, not a claim that every subject is mastered or every idea has shipped. The projects linked here, their source histories, releases, tests, and current documentation remain authoritative. Where a subject is research, a prototype direction, an upstream reference, or a future architecture, the text says so. The aim is breadth with technical honesty—not a list of inflated credentials.
 
@@ -982,15 +982,15 @@ Knowledge also needs maintenance. A driver or API can change, a model can be sup
 
 ## Chapter 091 — The Linux desktop design language
 
-The portfolio now uses a Linux desktop-inspired desktop as its visual framework: a blue desktop wallpaper, taskbar, Start menu, window chrome, quick settings and pinned sections. This layout gives a long technical portfolio a familiar desktop metaphor while keeping the content accessible inside a browser window.
+The portfolio now uses an original Linux workspace as its visual framework: a graphite mountain wallpaper, compact top panel, Applications launcher, quick settings, floating window chrome and centered dock. Arch Linux informs the minimal structure, Kali contributes the blue/cyan technical palette, and Linux Mint informs the accessible layout and restrained green accent. The entire experience remains inside a browser window.
 
-This is an independent browser experience, not a native Windows desktop, an operating-system replacement or an official Microsoft product. The site's controls affect only the website and do not change settings on the visitor's computer.
+This is an independent browser experience, not a native Linux desktop, an operating-system replacement or an official distribution product. The site's controls affect only the website and do not change settings on the visitor's computer.
 
-## Chapter 092 — Fluent-inspired surfaces and blue accents
+## Chapter 092 — Arch minimalism, Kali blue and Mint green
 
-The visual system uses a Windows blue accent, translucent dark surfaces, square panel geometry, Start-style tiles, restrained gradients and Segoe UI-style typography. The goal is a coherent desktop language rather than a collection of unrelated cards. Window borders, taskbar highlights and focus states should help visitors understand what is interactive.
+The visual system combines restrained graphite surfaces, cyan-blue interaction states, subtle Mint-green status accents, compact monospace labels and rounded application surfaces. The goal is a coherent desktop language rather than a collection of unrelated cards. Window borders, panel highlights and keyboard focus states should help visitors understand what is interactive.
 
-Third-party names and marks remain the property of their respective owners. The portfolio is independently designed and does not claim Microsoft endorsement, affiliation or ownership of Windows assets.
+Arch Linux, Kali Linux and Linux Mint are referenced as visual inspirations. Their names and marks remain the property of their respective owners. The portfolio is independently designed and is not an official product or endorsed distribution spin.
 
 ## Chapter 093 — Animated interface and terminal simulation
 
@@ -1214,12 +1214,12 @@ The same standard applies to technical claims. Official documentation, source co
 
 The short profile introduces the work. The chapters explain the technical interests and engineering approach. The repositories provide the implementation evidence. The interactive Codex provides a companion reading experience.
 
-<p align="center"><a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/RETURN-TO%20INTERACTIVE%20CODEX-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Return to the interactive 120-chapter Codex" /></a></p>
+<p align="center"><a href="https://flashhez777.github.io/flashhez777/dossier/"><img src="https://img.shields.io/badge/RETURN-TO%20INTERACTIVE%20CODEX-367BF5?style=for-the-badge&logo=linux&logoColor=white" alt="Return to the interactive 120-chapter Codex" /></a></p>
 
 
 ## / THE PORTFOLIO WEBSITE
 
-<a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/OPEN-PORTFOLIO%20WEBSITE-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Open the FLASH portfolio website" /></a>
+<a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/OPEN-PORTFOLIO%20WEBSITE-367BF5?style=for-the-badge&logo=linux&logoColor=white" alt="Open the FLASH portfolio website" /></a>
 
 This repository includes a responsive, animated, Linux desktop-inspired portfolio. Open source surfaces through the file tabs:
 
@@ -1234,7 +1234,7 @@ This repository includes a responsive, animated, Linux desktop-inspired portfoli
   <a href="assets/linux-wallpaper.svg"><img src="https://img.shields.io/badge/LINUX-WALLPAPER-168FC6?style=flat-square&logo=linux&logoColor=white" alt="Open Linux wallpaper" /></a>
   <a href="assets/flash-profile-banner.svg"><img src="https://img.shields.io/badge/PROFILE-BANNER-20A6C7?style=flat-square&logo=svg&logoColor=white" alt="Open profile banner" /></a>
   <a href="assets/linux-mark.svg"><img src="https://img.shields.io/badge/APP-MARK-526D8A?style=flat-square&logo=svg&logoColor=white" alt="Open app mark" /></a>
-  <a href="dossier/index.html"><img src="https://img.shields.io/badge/120%20CHAPTERS-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open interactive 120-chapter Codex source" /></a>
+  <a href="dossier/index.html"><img src="https://img.shields.io/badge/120%20CHAPTERS-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=linux&logoColor=white" alt="Open interactive 120-chapter Codex source" /></a>
   <a href="404.html"><img src="https://img.shields.io/badge/CUSTOM-404%20PAGE-526D8A?style=flat-square&logo=html5&logoColor=white" alt="Open custom 404 page" /></a>
 </p>
 
