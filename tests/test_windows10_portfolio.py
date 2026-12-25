@@ -50,6 +50,7 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertNotIn("pageshot.site/v1/screenshot", community)
         self.assertNotIn("person-profile-shot", community)
         self.assertIn("locally stored copies", community)
+        self.assertIn('</div>\n      <div class="badgemaxxer-discord-card">', community)
 
     def test_badgemaxxer_contributors_and_official_discord_are_linked(self):
         html = read("index.html")
