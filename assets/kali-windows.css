@@ -1,0 +1,129 @@
+/* FLASH Kali Linux × Windows 10 hybrid desktop layer.
+   This stylesheet only changes the portfolio UI; it does not theme the host OS. */
+:root{
+  --kali-blue:#367bf5;--kali-cyan:#20c5ef;--kali-deep:#050a14;
+  --win-blue:#367bf5;--win-blue-bright:#4b9fff;--win-blue-light:#77e1ff;
+  --win-navy:#050d1a;--win-desktop:#050b16;--win-window:#071322;
+  --win-panel:#091a2c;--win-panel-2:#10243a;
+  --win-line:rgba(78,168,237,.24);--win-line-strong:rgba(90,194,245,.5);
+  --void:#050a14;--ink:#edf7ff;--panel:#081627;--panel-2:#0b1c31;
+  --panel-3:#122a45;--line:rgba(78,168,237,.22);--line-strong:rgba(90,194,245,.45);
+}
+body.kali-windows-desktop{background:#050a14;color:#edf7ff}
+body.kali-windows-desktop .win-wallpaper{
+  background:
+    radial-gradient(ellipse at 76% 32%,rgba(31,130,247,.28),transparent 36%),
+    radial-gradient(ellipse at 23% 78%,rgba(20,191,225,.12),transparent 33%),
+    linear-gradient(132deg,rgba(2,7,15,.88),rgba(4,17,34,.5) 52%,rgba(2,8,18,.9)),
+    url("windows10-wallpaper.svg") center/cover no-repeat,#050a14;
+}
+body.kali-windows-desktop .win-wallpaper:before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,transparent 0 49.8%,rgba(68,160,243,.12) 50%,transparent 50.2%),
+    linear-gradient(0deg,transparent 0 49.8%,rgba(68,160,243,.1) 50%,transparent 50.2%),
+    repeating-linear-gradient(135deg,transparent 0 58px,rgba(36,123,218,.055) 59px 60px,transparent 61px 118px);
+  opacity:.56;pointer-events:none;
+}
+body.kali-windows-desktop .win-wallpaper:after{background:linear-gradient(180deg,rgba(0,5,14,.14),rgba(0,5,14,.58))}
+body.kali-windows-desktop .win-wallpaper-mark{opacity:.14;filter:drop-shadow(0 0 72px rgba(32,197,239,.5))}
+body.kali-windows-desktop .site-header{
+  background:rgba(4,11,22,.94);border-bottom:1px solid rgba(32,197,239,.32);
+  box-shadow:0 8px 26px rgba(0,0,0,.24);backdrop-filter:blur(18px);
+}
+body.kali-windows-desktop .brand small{color:#65d9fa;letter-spacing:.13em}
+body.kali-windows-desktop .primary-nav a{color:#bad1e7}
+body.kali-windows-desktop .primary-nav a:hover,
+body.kali-windows-desktop .primary-nav a:focus-visible,
+body.kali-windows-desktop .primary-nav .nav-github{color:#7de5ff}
+body.kali-windows-desktop .win-start-button,
+body.kali-windows-desktop .taskbar-action{color:#dff7ff}
+body.kali-windows-desktop .win-start-button:hover,
+body.kali-windows-desktop .taskbar-action:hover{background:rgba(32,197,239,.16)}
+body.kali-windows-desktop .win-start-menu,
+body.kali-windows-desktop .win-action-center{
+  background:rgba(5,15,28,.97);border:1px solid rgba(32,197,239,.34);
+  box-shadow:0 22px 65px rgba(0,0,0,.48);backdrop-filter:blur(24px);
+}
+body.kali-windows-desktop .start-menu-heading small,
+body.kali-windows-desktop .start-tiles-label,
+body.kali-windows-desktop .action-center-top small{color:#63cdeb}
+body.kali-windows-desktop .start-menu-item:hover,
+body.kali-windows-desktop .start-menu-item:focus-visible,
+body.kali-windows-desktop .start-tile:hover,
+body.kali-windows-desktop .action-toggle:hover{
+  background:rgba(42,130,224,.2);border-color:rgba(68,189,239,.32);
+}
+body.kali-windows-desktop .portfolio-window{
+  background:rgba(5,12,23,.97);border:1px solid rgba(56,158,224,.36);
+  box-shadow:0 24px 85px rgba(0,0,0,.52),0 0 45px rgba(20,119,218,.09);
+}
+body.kali-windows-desktop .window-titlebar{
+  background:linear-gradient(100deg,#08192b,#0d2138 58%,#081629);
+  border-bottom:1px solid rgba(32,197,239,.32);
+}
+body.kali-windows-desktop .window-titlebar-subtitle{color:#70dff9}
+body.kali-windows-desktop .window-control:hover{background:rgba(32,197,239,.17)}
+body.kali-windows-desktop .window-control.close:hover{background:#c43b58}
+body.kali-windows-desktop .tray-clock time,
+body.kali-windows-desktop .tray-clock small{color:#e4f5ff}
+body.kali-windows-desktop .mr-desktop-panel{
+  background:linear-gradient(90deg,#061321,#0a1e34 54%,#061321);
+  border:1px solid rgba(32,197,239,.32);color:#c8e5f8;box-shadow:0 8px 24px rgba(0,0,0,.32);
+}
+body.kali-windows-desktop .mr-menu-trigger{
+  color:#071321;background:linear-gradient(135deg,#3b86f7,#20c5ef);
+  border-radius:3px;padding:4px 10px;font-weight:700;
+}
+body.kali-windows-desktop .mr-panel-active{color:#e6f8ff;border-bottom:2px solid #20c5ef}
+body.kali-windows-desktop .mr-panel-session{
+  padding:4px 7px;border:1px solid rgba(32,197,239,.35);border-radius:3px;
+  color:#69dff7;font:700 9px/1.2 Consolas,"Cascadia Mono",monospace;letter-spacing:.11em;
+}
+body.kali-windows-desktop .mr-desktop-wallpaper{
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(20,141,241,.22),transparent 34%),
+    repeating-linear-gradient(135deg,transparent 0 54px,rgba(42,149,225,.05) 55px 56px,transparent 57px 110px),
+    linear-gradient(145deg,#06101d,#0a2542 53%,#06101b);
+}
+body.kali-windows-desktop .mr-window{
+  border:1px solid rgba(51,170,222,.48);
+  box-shadow:0 18px 52px rgba(0,0,0,.48),0 0 24px rgba(30,139,220,.12);
+}
+body.kali-windows-desktop .mr-window-titlebar{background:linear-gradient(90deg,#0d2238,#112b46)}
+body.kali-windows-desktop .mr-terminal-screen{background:#02070d;color:#d8eaf5}
+body.kali-windows-desktop .mr-terminal-muted{color:#6f94ad}
+body.kali-windows-desktop .mr-prompt-top{color:#3cc7ef}
+body.kali-windows-desktop .mr-terminal-output{color:#9ad9ef}
+body.kali-windows-desktop .mr-terminal-hint{color:#6dcff0}
+body.kali-windows-desktop .mr-terminal-form{background:#050e19;border-top:1px solid rgba(32,197,239,.24)}
+body.kali-windows-desktop .mr-terminal-form label{color:#45d0ee}
+body.kali-windows-desktop .mr-terminal-form input{color:#e5f8ff;caret-color:#20c5ef}
+body.kali-windows-desktop .mr-terminal-form button{background:#1b70c9;color:#fff}
+body.kali-windows-desktop .mr-terminal-foot,
+body.kali-windows-desktop .mr-desktop-taskbar{background:#071321;border-color:rgba(32,197,239,.22);color:#79a8c9}
+body.kali-windows-desktop .section-index span,
+body.kali-windows-desktop .kicker,
+body.kali-windows-desktop .hero-year{color:#54c9ed}
+body.kali-windows-desktop .section-index b{color:#8caec8}
+body.kali-windows-desktop .hero h1,
+body.kali-windows-desktop .section-wrap h2 em{text-shadow:0 0 34px rgba(36,144,236,.16)}
+body.kali-windows-desktop .button-light{
+  background:linear-gradient(120deg,#367bf5,#178ecb);
+  border-color:rgba(91,204,245,.55);color:#fff;box-shadow:0 8px 22px rgba(22,111,205,.24);
+}
+body.kali-windows-desktop .button-light:hover{background:linear-gradient(120deg,#4b91ff,#20b8e4)}
+body.kali-windows-desktop .project-card,
+body.kali-windows-desktop .research-card,
+body.kali-windows-desktop .mr-quote-console{
+  border-color:rgba(66,160,222,.28);
+  background:linear-gradient(145deg,rgba(10,27,46,.95),rgba(5,15,27,.96));
+}
+body.kali-windows-desktop .site-footer{border-top-color:rgba(32,197,239,.24)}
+body.kali-windows-desktop :focus-visible{outline-color:#65dfff;box-shadow:0 0 0 4px rgba(32,197,239,.2)}
+@media(max-width:720px){body.kali-windows-desktop .mr-panel-session{display:none}}
+@media(prefers-reduced-motion:reduce){
+  body.kali-windows-desktop *,
+  body.kali-windows-desktop *:before,
+  body.kali-windows-desktop *:after{scroll-behavior:auto!important}
+}

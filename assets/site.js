@@ -25,13 +25,13 @@
   // A deliberately limited browser terminal: safe commands, no shell execution.
   if (terminalForm && terminalInput && terminalOutput) {
     const commands = {
-      help: 'Available: help, whoami, Get-ComputerInfo, uname, pwd, ls, date, about, projects, research, book, community, codex, activity, quotes, clear. Commands are local portfolio navigation only.',
+      help: 'Available: help, whoami, neofetch, uname, pwd, ls, date, Get-ComputerInfo, hostname, about, projects, research, book, community, codex, activity, quotes, clear. Browser-only commands; no host shell.',
       whoami: 'flash / independent developer / browser-only session',
-      uname: 'Windows 10-inspired portfolio shell · browser environment · no host operating-system access',
-      pwd: 'C:\\Users\\flash',
+      uname: 'Kali-style terminal facade · browser environment · no host operating-system access',
+      pwd: '~',
       ls: 'Desktop  Documents  Downloads  Projects  Tools  Research',
-      neofetch: 'OS: Windows 10-inspired portfolio\\nRuntime: browser sandbox\\nShell: simulated PowerShell console\\nDesktop: FLASH / Windows 10 UI\\nUser: flash',
-      'get-computerinfo': 'FLASH portfolio desktop / Windows 10-inspired interface / browser sandbox only',
+      neofetch: 'OS: Kali-inspired portfolio desktop (simulation) · Runtime: browser sandbox · Shell: safe local command router · Desktop: Windows 10-style window manager · Host access: none',
+      'get-computerinfo': 'FLASH portfolio desktop / Windows 10 interface simulation / browser sandbox only',
       hostname: 'FLASH-PORTFOLIO',
       ver: 'Windows 10-inspired portfolio shell · not a host OS query',
       date: () => new Date().toString(),
@@ -57,7 +57,7 @@
       event.preventDefault();
       const raw = terminalInput.value.trim();
       if (!raw) return;
-      appendTerminalLine('└─# ' + raw, 'mr-terminal-command-line');
+      appendTerminalLine('flash@kali:~$ ' + raw, 'mr-terminal-command-line');
       const command = raw.toLowerCase().split(/\s+/)[0];
       if (command === 'clear') {
         terminalOutput.replaceChildren();

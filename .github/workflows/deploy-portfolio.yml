@@ -75,7 +75,7 @@ jobs:
           mkdir -p _site/assets _site/dossier _site/data
           cp index.html 404.html site.webmanifest _site/
           cp -R dossier/. _site/dossier/
-          cp assets/angelcore-banner.svg assets/angelcore-mark.svg assets/site.css assets/site.js _site/assets/
+          cp -R assets/. _site/assets/
           cp _build/data/activity.json _site/data/activity.json
 
       - name: Upload Pages artifact

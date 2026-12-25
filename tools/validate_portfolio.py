@@ -63,6 +63,7 @@ def main() -> int:
     windows_test_path = ROOT / "tests" / "test_windows10_portfolio.py"
     css_path = ROOT / "assets" / "site.css"
     windows_css_path = ROOT / "assets" / "windows10.css"
+    kali_css_path = ROOT / "assets" / "kali-windows.css"
     js_path = ROOT / "assets" / "site.js"
     windows_js_path = ROOT / "assets" / "windows10-ui.js"
     readme_path = ROOT / "README.md"
@@ -72,7 +73,7 @@ def main() -> int:
     deploy_path = ROOT / ".github" / "workflows" / "deploy-portfolio.yml"
 
     for path in (
-        home_path, codex_path, not_found_path, css_path, windows_css_path, js_path,
+        home_path, codex_path, not_found_path, css_path, windows_css_path, kali_css_path, js_path,
         windows_js_path, readme_path, sync_path, state_path, test_path,
         design_test_path, windows_test_path, deploy_path,
     ):
@@ -86,6 +87,7 @@ def main() -> int:
     not_found, not_found_doc = parse(not_found_path)
     css = css_path.read_text(encoding="utf-8")
     windows_css = windows_css_path.read_text(encoding="utf-8")
+    kali_css = kali_css_path.read_text(encoding="utf-8")
     js = js_path.read_text(encoding="utf-8")
     windows_js = windows_js_path.read_text(encoding="utf-8")
     readme = readme_path.read_text(encoding="utf-8")
@@ -150,18 +152,18 @@ def main() -> int:
     check("XI — Platform engineering in practice" in readme and
           "XII — Products, community and long-term direction" in readme,
           "Profile README must include the final two book volumes", failures)
-    check("WINDOWS / SYSTEMS PORTFOLIO" in home and "WINDOWS DESKTOP / 2026" in home,
-          "Homepage must identify the Windows-inspired desktop portfolio", failures)
-    check('class="site-page site-home windows10-desktop"' in home and
+    check("KALI LINUX × WINDOWS 10 / SYSTEMS PORTFOLIO" in home and "KALI × WINDOWS 10 / 2026" in home,
+          "Homepage must identify the Kali Linux and Windows 10 hybrid portfolio", failures)
+    check('class="site-page site-home windows10-desktop kali-windows-desktop"' in home and
           'class="portfolio-window" id="portfolio-window"' in home,
           "Homepage must use the shared Windows 10 desktop shell", failures)
-    check("assets/windows10.css" in home and "assets/windows10-ui.js" in home,
+    check("assets/windows10.css" in home and "assets/windows10-ui.js" in home and "assets/kali-windows.css" in home,
           "Homepage must load the Windows 10 design system and desktop controls", failures)
-    check('class="site-page site-codex windows10-desktop"' in codex and
-          "../assets/windows10.css" in codex and "../assets/windows10-ui.js" in codex,
+    check('class="site-page site-codex windows10-desktop kali-windows-desktop"' in codex and
+          "../assets/windows10.css" in codex and "../assets/windows10-ui.js" in codex and "../assets/kali-windows.css" in codex,
           "Codex must use the same Windows 10 desktop design system", failures)
-    check('class="site-page site-not-found windows10-desktop"' in not_found and
-          "noindex" in not_found and "assets/windows10.css" in not_found,
+    check('class="site-page site-not-found windows10-desktop kali-windows-desktop"' in not_found and
+          "noindex" in not_found and "assets/windows10.css" in not_found and "assets/kali-windows.css" in not_found,
           "404 page must use the Windows desktop design system and noindex metadata", failures)
 
     check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex,
@@ -193,6 +195,9 @@ def main() -> int:
     check("win-mark-breathe" in windows_css and "win-boot-load" in windows_css and
           "win-panel-open" in windows_css,
           "Windows desktop needs animated wallpaper, boot and panel states", failures)
+    check("--kali-blue:#367bf5" in kali_css and "--kali-cyan:#20c5ef" in kali_css and
+          "body.kali-windows-desktop .mr-desktop-panel" in kali_css,
+          "Hybrid theme must include Kali blue/cyan palette and Linux panel styling", failures)
 
     required_activity_ids = {
         "activity", "activity-status", "activity-updated", "activity-refresh",
@@ -209,7 +214,7 @@ def main() -> int:
           "Legacy content styles must keep image filtering explicitly scoped", failures)
 
     manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
-    check(manifest.get("theme_color") == "#0078d7" and
+    check(manifest.get("theme_color") == "#367bf5" and
           manifest.get("background_color") == "#061326",
           "Installed web app colors must match the Windows desktop palette", failures)
     check('id="portfolio-terminal-form"' in home and
@@ -252,6 +257,8 @@ def main() -> int:
           "Portfolio deployment must schedule five-minute telemetry refreshes", failures)
     check('      - "**"' in deploy,
           "Any push to main should trigger a public activity refresh", failures)
+    check("cp -R assets/. _site/assets/" in deploy,
+          "Pages artifact must include every referenced site asset", failures)
     check("python tools/sync_github_activity.py" in deploy and
           "actions/deploy-pages@v4" in deploy,
           "Deployment must build telemetry and publish the Pages artifact", failures)
