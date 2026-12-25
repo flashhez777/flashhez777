@@ -49,7 +49,7 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertEqual(community.count('class="person-profile-shot"'), 4)
         self.assertEqual(community.count('class="person-profile-shot-frame"'), 4)
         self.assertNotIn("https://github.com/wingednasa.png?size=256", community)
-        self.assertIn("public GitHub profile-page screenshots", community)
+        self.assertIn("full-page screenshots of the public GitHub profiles", community)
 
     def test_profile_readme_uses_github_profile_page_screenshots(self):
         readme = read("README.md")
