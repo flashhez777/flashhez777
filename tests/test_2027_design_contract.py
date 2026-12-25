@@ -85,6 +85,15 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", self.windows_css)
         self.assertIn("pointermove", (ROOT / "assets" / "windows10-ui.js").read_text(encoding="utf-8"))
 
+    def test_every_community_profile_has_its_own_github_avatar(self) -> None:
+        start = self.home.index('id="community"')
+        end = self.home.index("</section>", start)
+        community = self.home[start:end]
+        for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
+            self.assertIn(f"https://github.com/{username}.png?size=256", community)
+        self.assertEqual(community.count("<img "), 4)
+        self.assertNotIn("Only wept's card uses a profile image", community)
+
     def test_terminal_is_a_safe_local_simulation(self) -> None:
         self.assertIn('id="portfolio-terminal-form"', self.home)
         self.assertIn("Object.prototype.hasOwnProperty.call(commands, command)", self.js)
