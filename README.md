@@ -56,7 +56,7 @@
 
 I am a project-driven developer focused on the parts of computing that are easy to overlook: operating-system behavior, runtimes, system services, APIs, device interfaces, performance policy and the hardware underneath an application. I like understanding how the layers connect, why a particular feature behaves the way it does, and which component is actually responsible when something fails.
 
-My work spans **Windows system tooling and platform research, Linux desktop and systems administration, Android device workflows, Python and shell automation, networking diagnostics, AI inference and visual computing**. These areas are connected by one practical interest: making software and systems behave predictably on real machines.
+My work spans **Windows 10/11 system tooling and platform research, Linux desktop and systems administration, Android device workflows, Python and shell automation, networking diagnostics, AI inference and visual computing**. These areas are connected by one practical interest: making software and systems behave predictably on real machines.
 
 I do not treat every topic in this profile as equal-depth expertise. Some subjects are represented by public repositories and repeatable tests; others are active development threads, source-level research or skills I am building. The distinction matters. A source mirror is not an original implementation, an experiment is not a finished release, and a passing unit test is not proof of behavior on every device.
 
@@ -78,7 +78,7 @@ I am drawn to problems where a visible symptom hides a deeper contract. A deskto
 
 I prefer practical artifacts: scripts that can be rerun, utilities that explain what they changed, tests that reproduce a regression, installers that verify downloads, and documentation that describes the actual requirements. I value automation, but I do not equate automation with removing every approval or ignoring platform security boundaries.
 
-I also care about the presentation layer. I also care about the presentation layer. Arch Linux provides a useful reference for minimal structure and keyboard-oriented workflow; Kali Linux contributes the blue/cyan technical identity; Linux Mint informs the readable layout and restrained green accent. The portfolio combines those cues in an original browser-based Linux workspace. It does not pretend to be an actual Linux installation or an official distribution product.
+I also care about the presentation layer. Arch Linux provides a useful reference for minimal structure and keyboard-oriented workflow; Kali Linux contributes the blue/cyan technical identity; Linux Mint informs the readable layout and restrained green accent. The portfolio combines those cues in an original browser-based Linux workspace. It does not pretend to be an actual Linux installation or an official distribution product.
 
 <a id="selected-projects"></a>
 ## / SELECTED PROJECTS
