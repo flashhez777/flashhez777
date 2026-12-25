@@ -152,18 +152,18 @@ def main() -> int:
     check("XI — Platform engineering in practice" in readme and
           "XII — Products, community and long-term direction" in readme,
           "Profile README must include the final two book volumes", failures)
-    check("KALI LINUX × WINDOWS 10 / SYSTEMS PORTFOLIO" in home and "KALI × WINDOWS 10 / 2026" in home,
-          "Homepage must identify the Kali Linux and Windows 10 hybrid portfolio", failures)
-    check('class="site-page site-home windows10-desktop kali-windows-desktop"' in home and
+    check("ARCH LINUX × KALI LINUX × MINT / SYSTEMS PORTFOLIO" in home and "ARCH × KALI × MINT / 2026" in home,
+          "Homepage must identify the Arch / Kali / Mint Linux desktop portfolio", failures)
+    check('class="site-page site-home windows10-desktop linux-desktop kali-arch-mint"' in home and
           'class="portfolio-window" id="portfolio-window"' in home,
           "Homepage must use the shared Windows 10 desktop shell", failures)
-    check("assets/windows10.css" in home and "assets/windows10-ui.js" in home and "assets/kali-windows.css" in home,
-          "Homepage must load the Windows 10 design system and desktop controls", failures)
-    check('class="site-page site-codex windows10-desktop kali-windows-desktop"' in codex and
-          "../assets/windows10.css" in codex and "../assets/windows10-ui.js" in codex and "../assets/kali-windows.css" in codex,
+    check("assets/windows10.css" in home and "assets/linux-desktop.js" in home and "assets/linux-desktop.css" in home,
+          "Homepage must load the retained window layout and Linux desktop controls", failures)
+    check('class="site-page site-codex windows10-desktop linux-desktop kali-arch-mint"' in codex and
+          "../assets/windows10.css" in codex and "../assets/linux-desktop.js" in codex and "../assets/linux-desktop.css" in codex,
           "Codex must use the same Windows 10 desktop design system", failures)
-    check('class="site-page site-not-found windows10-desktop kali-windows-desktop"' in not_found and
-          "noindex" in not_found and "assets/windows10.css" in not_found and "assets/kali-windows.css" in not_found,
+    check('class="site-page site-not-found windows10-desktop linux-desktop kali-arch-mint"' in not_found and
+          "noindex" in not_found and "assets/windows10.css" in not_found and "assets/linux-desktop.css" in not_found,
           "404 page must use the Windows desktop design system and noindex metadata", failures)
 
     check('class="menu-toggle"' in codex and 'id="primary-nav"' in codex,
@@ -185,7 +185,7 @@ def main() -> int:
           "JavaScript must include the ambient animation loop", failures)
     check("IntersectionObserver" in js,
           "JavaScript must include scroll-reveal observation", failures)
-    check("reducedMotion" in js and "win-reduce-motion" in windows_js,
+    check("reducedMotion" in js and "linux-reduce-motion" in (ROOT / "assets" / "linux-desktop.js").read_text(encoding="utf-8"),
           "JavaScript must disable continuous motion when reduced motion is requested", failures)
     check("pointer-glow" in css and "pointer-glow" in js,
           "Pointer lighting should be implemented in both CSS and JS", failures)
@@ -214,9 +214,9 @@ def main() -> int:
           "Legacy content styles must keep image filtering explicitly scoped", failures)
 
     manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
-    check(manifest.get("theme_color") == "#367bf5" and
-          manifest.get("background_color") == "#061326",
-          "Installed web app colors must match the Windows desktop palette", failures)
+    check(manifest.get("theme_color") == "#1797d2" and
+          manifest.get("background_color") == "#09111a",
+          "Installed web app colors must match the Linux workspace palette", failures)
     check('id="portfolio-terminal-form"' in home and
           "Object.prototype.hasOwnProperty.call(commands, command)" in js,
           "Portfolio terminal must use a fixed safe command allowlist", failures)
@@ -278,7 +278,7 @@ def main() -> int:
         f"Portfolio validation passed: {home_doc.image_count} home images, "
         f"{codex_doc.image_count} codex images, {not_found_doc.image_count} error-page images, "
         f"{chapters} chapters, twelve volumes, six live activity metrics, "
-        "Windows 10 desktop design contracts, ETag-backed public telemetry."
+        "Arch / Kali / Mint Linux desktop contracts, ETag-backed public telemetry."
     )
     return 0
 
