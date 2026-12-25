@@ -200,7 +200,7 @@ def render_managed_section(
                 f'<img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" '
                 f'alt="{badge_alt}" /></a>'
             )
-            lines.append(f"  language: {language} · {repo['stars']} stars · last pushed {pushed}{archived}")
+            lines.append(f"  <code>{language}</code> · {repo['stars']} stars · last pushed {pushed}{archived}")
     else:
         lines.append("No public repositories were returned by GitHub at the time of this refresh.")
 
@@ -212,7 +212,7 @@ def render_managed_section(
             summary = _clean_inline(item["summary"], 600)
             kind = _clean_inline(item["kind"], 20)
             safe_url = html.escape(item["source_url"], quote=True)
-            lines.append(f'- **{item["date"]} · {kind} · {area}: <a href="{safe_url}">{title}</a>** — {summary}')
+            lines.append(f'- **{item["date"]} · {kind} · {area}:** <a class="profile-project-tab" href="{safe_url}"><img src="https://img.shields.io/badge/OPEN-RESEARCH-20C5EF?style=flat-square&logo=readthedocs&logoColor=071326" alt="Open research note: {html.escape(title, quote=True)}" /></a> — {summary}')
     else:
         lines.append("No public research notes have been added yet. New public-safe discoveries, completed project milestones, and research outcomes can be recorded in <code>profile/updates.json</code>.")
 
