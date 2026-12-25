@@ -262,3 +262,21 @@ body.site-codex.windows10-desktop .portfolio-window .footer-meta{width:100%;marg
  body.site-codex.windows10-desktop .taskbar-tray small,body.site-codex.windows10-desktop .tray-locale{display:none}
 }
 @media(prefers-reduced-motion:reduce){body.site-codex.windows10-desktop .codex-entry,body.site-codex.windows10-desktop .codex-volume{animation:none!important;transition:none!important}}
+
+
+/* Windows 10 desktop 404 route. */
+body.site-not-found.windows10-desktop .portfolio-window{position:fixed;z-index:10;left:8vw;right:8vw;top:7vh;bottom:72px;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:rgba(7,22,40,.965);border:1px solid rgba(203,233,255,.34);box-shadow:0 24px 80px rgba(0,0,0,.48),0 0 30px rgba(13,112,192,.16)}
+body.site-not-found.windows10-desktop .not-found{flex:1;min-height:0;overflow:auto;padding:clamp(25px,6vw,76px);background:linear-gradient(145deg,rgba(7,24,43,.98),rgba(5,17,31,.99));color:#f2f7fc}
+body.site-not-found.windows10-desktop .not-found-code{color:#7ec8ff;font:11px Consolas,monospace;letter-spacing:.1em}
+body.site-not-found.windows10-desktop .not-found-code span{color:#8eabc5}
+body.site-not-found.windows10-desktop .not-found-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr);align-items:center;gap:40px;max-width:1000px;margin:55px auto}
+body.site-not-found.windows10-desktop .not-found h1{color:#f2f8ff;font:700 clamp(46px,7vw,82px)/.98 "Segoe UI Variable","Segoe UI",Arial,sans-serif;letter-spacing:-.06em}
+body.site-not-found.windows10-desktop .not-found h1 em{color:#5bb8ff;font-style:normal}
+body.site-not-found.windows10-desktop .not-found-copy{max-width:510px;color:#a9c5de;line-height:1.8}
+body.site-not-found.windows10-desktop .not-found-mark{justify-self:center;display:grid;justify-items:center;gap:12px;padding:35px;background:linear-gradient(145deg,#12395d,#0a2038);border:1px solid rgba(144,199,237,.25);border-radius:4px;box-shadow:0 15px 40px rgba(0,0,0,.26)}
+body.site-not-found.windows10-desktop .not-found-mark img{width:clamp(100px,13vw,180px);height:auto;filter:drop-shadow(0 0 24px rgba(0,120,215,.3))}
+body.site-not-found.windows10-desktop .not-found-mark span{color:#82c3f1;font:11px Consolas,monospace;letter-spacing:.12em}
+body.site-not-found.windows10-desktop .portfolio-window .site-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;background:#091b30;border-top:1px solid rgba(145,197,235,.21)}
+body.site-not-found.windows10-desktop .portfolio-window .footer-meta{width:100%;margin:0;color:#708eaa}
+body.site-not-found.windows10-desktop .win-window-launcher{height:42px;min-width:105px;display:flex;align-items:center;justify-content:center;padding:0 10px;margin-left:5px;border:0;border-top:2px solid #2e9ce8;background:rgba(26,69,105,.7);color:#e8f5ff;font-size:10px;cursor:pointer}
+@media(max-width:760px){body.site-not-found.windows10-desktop .portfolio-window{left:5px;right:5px;top:5px;bottom:64px}body.site-not-found.windows10-desktop .not-found-layout{grid-template-columns:1fr;margin:25px auto}body.site-not-found.windows10-desktop .not-found-mark{display:none}body.site-not-found.windows10-desktop .not-found{padding:26px 18px}body.site-not-found.windows10-desktop .win-window-launcher{min-width:42px;width:42px;padding:0;font-size:0}}
