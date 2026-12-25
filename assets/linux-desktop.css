@@ -257,3 +257,22 @@ html.oled-dark .linux-wallpaper-mark{opacity:.13}
 html.oled-dark .section-index,html.oled-dark .section-heading,html.oled-dark .intro-main p{color:#d5e0e8}
 @media(max-width:680px){.platform-strip{grid-template-columns:1fr}.platform-chip{grid-template-columns:28px 1fr}}
 @media(prefers-reduced-motion:reduce){.platform-chip,.win-boot-logo-image{animation:none!important;transition:none!important}}
+
+
+/* Editorial refinement: sharper hierarchy, quieter surfaces and consistent depth. */
+body.linux-desktop .portfolio-window{border:1px solid rgba(126,180,210,.25);border-radius:16px;box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 0 1px rgba(69,200,232,.035);}
+body.linux-desktop .hero--editorial{position:relative;isolation:isolate;}
+body.linux-desktop .hero--editorial:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 32%,rgba(23,151,210,.13),transparent 42%),linear-gradient(135deg,rgba(8,19,29,.22),transparent 62%);}
+body.linux-desktop .hero-content .eyebrow{letter-spacing:.16em;color:#9bb4c3;}
+body.linux-desktop .hero-content h1{letter-spacing:-.075em;text-shadow:0 12px 50px rgba(0,0,0,.32);}
+body.linux-desktop .hero-subtitle{line-height:1.04;letter-spacing:-.045em;}
+body.linux-desktop .hero-copy{max-width:62ch;color:#b1c2cd;line-height:1.85;}
+body.linux-desktop .project-card,body.linux-desktop .research-card,body.linux-desktop .craft-item,body.linux-desktop .identity-panel{border:1px solid rgba(157,190,211,.17);border-radius:14px;box-shadow:0 14px 42px rgba(0,0,0,.16);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;}
+body.linux-desktop .project-card:hover,body.linux-desktop .research-card:hover,body.linux-desktop .craft-item:hover{transform:translateY(-3px);border-color:rgba(69,200,232,.42);box-shadow:0 22px 54px rgba(0,0,0,.26);}
+body.linux-desktop .button{border-radius:8px;letter-spacing:.075em;}
+body.linux-desktop .section-index{letter-spacing:.12em;}
+body.linux-desktop .section-heading h2,body.linux-desktop .intro-main h2{letter-spacing:-.045em;}
+html.oled-dark body.linux-desktop .portfolio-window{border-color:rgba(115,170,205,.2);box-shadow:0 30px 100px rgba(0,0,0,.9),0 0 0 1px rgba(69,200,232,.025);}
+html.oled-dark body.linux-desktop .project-card,html.oled-dark body.linux-desktop .research-card,html.oled-dark body.linux-desktop .craft-item,html.oled-dark body.linux-desktop .identity-panel{background:linear-gradient(145deg,#07090c,#020304)!important;border-color:rgba(140,180,210,.18)!important;}
+@media(max-width:760px){body.linux-desktop .portfolio-window{border-radius:10px;}body.linux-desktop .hero-copy{line-height:1.7;}body.linux-desktop .project-card,body.linux-desktop .research-card,body.linux-desktop .craft-item{transition:none;}}
+@media(prefers-reduced-motion:reduce){body.linux-desktop .project-card,body.linux-desktop .research-card,body.linux-desktop .craft-item{transition:none!important;}}
