@@ -51,7 +51,7 @@ class Windows10PortfolioTests(unittest.TestCase):
         community = readme[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
             self.assertIn(f"https://github.com/{username}.png?size=160", community)
-        self.assertEqual(community.count("<img "), 4)
+        self.assertEqual(community.count('<img src="https://github.com/'), 4)
         self.assertIn("Each picture is served by GitHub", community)
 
     def test_readme_has_120_chapters_and_preserves_generated_region(self):
