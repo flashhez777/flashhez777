@@ -20,39 +20,48 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
 
-      - name: Download and validate public GitHub avatars
+      - name: Prepare image validation
+        run: python3 -m pip install --disable-pip-version-check --quiet Pillow
+
+      - name: Download canonical avatar URLs and export verified PNG files
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p assets/community
 
-          for username in wingednasa ItzMeShadow999 Rockykln flashhez777; do
+          for entry in "wingednasa:291999167" "ItzMeShadow999:206858308" "Rockykln:152386049" "flashhez777:292569028"; do
+            username="${entry%%:*}"
+            avatar_id="${entry##*:}"
+            source="https://avatars.githubusercontent.com/u/${avatar_id}?v=4"
+            raw_file="/tmp/${username}.avatar"
             output="assets/community/${username}.png"
-            source="https://github.com/${username}.png?size=512"
-            echo "Exporting @${username} from ${source}"
+            echo "Exporting @${username} from canonical avatar ${source}"
             curl --fail --location --silent --show-error \
               --retry 3 --retry-all-errors --max-time 60 \
               --user-agent "flashhez777-portfolio-avatar-export/1.0" \
-              "${source}" --output "${output}"
+              "${source}" --output "${raw_file}"
 
-            python3 - "${output}" "${username}" <<'PY'
-          import pathlib
-          import struct
+            python3 - "${raw_file}" "${output}" "${username}" <<'PY'
+          from pathlib import Path
           import sys
+          from PIL import Image
 
-          path = pathlib.Path(sys.argv[1])
-          username = sys.argv[2]
-          data = path.read_bytes()
-          if len(data) < 1024:
-              raise SystemExit(f"{username}: image is unexpectedly small ({len(data)} bytes)")
-          if data[:8] != b"\x89PNG\r\n\x1a\n":
-              raise SystemExit(f"{username}: downloaded content is not a PNG")
-          width, height = struct.unpack(">II", data[16:24])
-          if not (64 <= width <= 2048 and 64 <= height <= 2048 and width == height):
-              raise SystemExit(f"{username}: unexpected avatar dimensions {width}x{height}")
-          print(f"VALID PNG: {username} {width}x{height}, {len(data)} bytes")
+          raw_path, output_path, username = map(str, sys.argv[1:])
+          with Image.open(raw_path) as source:
+              source.verify()
+          with Image.open(raw_path) as source:
+              if source.format not in {"PNG", "JPEG"}:
+                  raise SystemExit(f"{username}: unexpected image format {source.format}")
+              width, height = source.size
+              if not (64 <= width <= 2048 and 64 <= height <= 2048 and width == height):
+                  raise SystemExit(f"{username}: unexpected avatar dimensions {width}x{height}")
+              source.convert("RGBA").save(output_path, format="PNG", optimize=True)
+          with Image.open(output_path) as exported:
+              exported.verify()
+          print(f"VALID EXPORTED PNG: {username}, {width}x{height}")
           PY
             file "${output}"
+            rm -f "${raw_file}"
           done
 
       - name: Commit exported avatar assets to the feature branch
