@@ -1217,18 +1217,20 @@ The short profile introduces the work. The chapters explain the technical intere
 
 <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/OPEN-PORTFOLIO%20WEBSITE-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Open the FLASH portfolio website" /></a>
 
-This repository includes a responsive, animated, Windows 10-inspired desktop portfolio:
+This repository includes a responsive, animated, Windows 10-inspired desktop portfolio. Open source surfaces through the file tabs:
 
-- **Homepage:** [index.html](index.html)
-- **Windows desktop styles:** [assets/windows10.css](assets/windows10.css)
-- **Base content styles:** [assets/site.css](assets/site.css)
-- **Portfolio interactions and telemetry:** [assets/site.js](assets/site.js)
-- **Desktop controls:** [assets/windows10-ui.js](assets/windows10-ui.js)
-- **Windows-inspired wallpaper:** [assets/windows10-wallpaper.svg](assets/windows10-wallpaper.svg)
-- **Profile banner:** [assets/windows10-profile-banner.svg](assets/windows10-profile-banner.svg)
-- **App mark:** [assets/windows10-mark.svg](assets/windows10-mark.svg)
-- **Interactive 120-chapter Codex:** [dossier/index.html](dossier/index.html)
-- **Custom 404 page:** [404.html](404.html)
+<p align="center">
+  <a href="index.html"><img src="https://img.shields.io/badge/HOMEPAGE-OPEN-367BF5?style=flat-square&logo=html5&logoColor=white" alt="Open homepage source" /></a>
+  <a href="assets/windows10.css"><img src="https://img.shields.io/badge/WINDOWS%20DESKTOP-CSS-367BF5?style=flat-square&logo=css3&logoColor=white" alt="Open Windows desktop styles" /></a>
+  <a href="assets/site.css"><img src="https://img.shields.io/badge/BASE-CSS-526D8A?style=flat-square&logo=css3&logoColor=white" alt="Open base content styles" /></a>
+  <a href="assets/site.js"><img src="https://img.shields.io/badge/PORTFOLIO-JAVASCRIPT-526D8A?style=flat-square&logo=javascript&logoColor=white" alt="Open portfolio interactions and telemetry" /></a>
+  <a href="assets/windows10-ui.js"><img src="https://img.shields.io/badge/DESKTOP-CONTROLS-526D8A?style=flat-square&logo=javascript&logoColor=white" alt="Open desktop controls" /></a>
+  <a href="assets/windows10-wallpaper.svg"><img src="https://img.shields.io/badge/WINDOWS-WALLPAPER-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open Windows wallpaper" /></a>
+  <a href="assets/flash-profile-banner.svg"><img src="https://img.shields.io/badge/PROFILE-BANNER-20A6C7?style=flat-square&logo=svg&logoColor=white" alt="Open profile banner" /></a>
+  <a href="assets/windows10-mark.svg"><img src="https://img.shields.io/badge/APP-MARK-526D8A?style=flat-square&logo=svg&logoColor=white" alt="Open app mark" /></a>
+  <a href="dossier/index.html"><img src="https://img.shields.io/badge/120%20CHAPTERS-INTERACTIVE%20CODEX-367BF5?style=flat-square&logo=windows&logoColor=white" alt="Open interactive 120-chapter Codex source" /></a>
+  <a href="404.html"><img src="https://img.shields.io/badge/CUSTOM-404%20PAGE-526D8A?style=flat-square&logo=html5&logoColor=white" alt="Open custom 404 page" /></a>
+</p>
 
 The site is presented as a Windows 10-style desktop: blue wallpaper, desktop shortcuts, taskbar, Start menu, pinned tiles, quick settings, window chrome and minimize/maximize/close controls. The main portfolio and Codex share the same window and taskbar language. The homepage retains the project archive, cross-platform biography, research sections, safe simulated PowerShell console, engineering-note carousel, community links and public GitHub activity dashboard. The Codex now contains twelve volumes and 120 chapters, matching the expanded profile README.
 
