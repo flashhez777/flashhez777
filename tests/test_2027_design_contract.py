@@ -85,19 +85,18 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", self.windows_css)
         self.assertIn("pointermove", (ROOT / "assets" / "windows10-ui.js").read_text(encoding="utf-8"))
 
-    def test_every_community_profile_uses_a_github_page_screenshot(self) -> None:
+    def test_every_community_profile_uses_exported_github_avatar_assets(self) -> None:
         start = self.home.index('id="community"')
         end = self.home.index("</section>", start)
         community = self.home[start:end]
         for username in ("wingednasa", "ItzMeShadow999", "Rockykln", "flashhez777"):
-            screenshot = (
-                "https://pageshot.site/v1/screenshot?url=https%3A%2F%2Fgithub.com%2F"
-                f"{username}&amp;full_page=true&amp;dark_mode=true&amp;width=1440&amp;delay=2000&amp;format=png"
-            )
-            self.assertIn(screenshot, community)
+            asset = f"assets/community/{username}.png"
+            self.assertIn(f'src="{asset}"', community)
             self.assertIn(f'href="https://github.com/{username}"', community)
-        self.assertEqual(community.count('class="person-profile-shot"'), 4)
-        self.assertNotIn("github.com/wingednasa.png?size=256", community)
+            self.assertTrue((ROOT / asset).is_file(), f"Missing exported avatar: {asset}")
+        self.assertEqual(community.count('class="person-avatar"'), 4)
+        self.assertNotIn("pageshot.site/v1/screenshot", community)
+        self.assertIn("locally stored copies", community)
 
     def test_terminal_is_a_safe_local_simulation(self) -> None:
         self.assertIn('id="portfolio-terminal-form"', self.home)
