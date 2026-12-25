@@ -1,0 +1,103 @@
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path: str) -> str:
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+class Windows10PortfolioTests(unittest.TestCase):
+    def test_homepage_has_one_complete_windows_desktop_shell(self):
+        html = read("index.html")
+        for marker in (
+            'class="windows10-desktop"',
+            'class="portfolio-window" id="portfolio-window"',
+            'id="window-titlebar"',
+            'id="win-start-button"',
+            'id="win-start-menu"',
+            'id="win-action-center"',
+            'id="win-window-launcher"',
+            'id="win-boot-screen"',
+        ):
+            self.assertIn(marker, html)
+        self.assertEqual(html.count('id="portfolio-window"'), 1)
+        self.assertEqual(html.count('id="window-titlebar"'), 1)
+        self.assertEqual(html.count('id="win-boot-screen"'), 1)
+        self.assertEqual(html.count('class="win-wallpaper"'), 1)
+        self.assertEqual(html.count('class="desktop-shortcuts"'), 1)
+        self.assertIn('assets/windows10.css', html)
+        self.assertIn('assets/windows10-ui.js', html)
+        self.assertNotIn('mr-robot-kali-theme', html)
+        self.assertNotIn('root@kali', html.lower())
+        self.assertNotIn('fsociety', html.lower())
+
+    def test_homepage_community_only_uses_wept_github_avatar(self):
+        html = read("index.html")
+        start = html.index('id="community"')
+        end = html.index("</section>", start)
+        community = html[start:end]
+        self.assertEqual(community.count("github.com/wingednasa.png"), 1)
+        self.assertNotIn("cdn.discordapp.com/avatars", community)
+        self.assertNotIn("ItzMeShadow999.png", community)
+        self.assertNotIn("Rockykln.png", community)
+        self.assertIn("https://github.com/ItzMeShadow999", community)
+        self.assertIn("https://github.com/Rockykln", community)
+
+    def test_profile_community_has_only_wept_profile_picture(self):
+        readme = read("README.md")
+        start = readme.index("## / COMMUNITY")
+        end = readme.index("## / LIVE PUBLIC REPOSITORY INDEX", start)
+        community = readme[start:end]
+        self.assertEqual(community.count("github.com/wingednasa.png"), 1)
+        self.assertNotIn("cdn.discordapp.com/avatars", community)
+        self.assertNotIn("ItzMeShadow999.png", community)
+        self.assertNotIn("Rockykln.png", community)
+
+    def test_readme_has_120_chapters_and_preserves_generated_region(self):
+        readme = read("README.md")
+        chapters = re.findall(r"^## Chapter (\d{3}) —", readme, re.MULTILINE)
+        self.assertEqual(len(chapters), 120)
+        self.assertEqual(chapters, [f"{number:03d}" for number in range(1, 121)])
+        self.assertEqual(readme.count("<!-- FLASH_PROFILE_AUTO_START -->"), 1)
+        self.assertEqual(readme.count("<!-- FLASH_PROFILE_AUTO_END -->"), 1)
+        self.assertIn("XI — Platform engineering in practice", readme)
+        self.assertIn("XII — Products, community and long-term direction", readme)
+        self.assertIn("/main/assets/windows10-profile-banner.svg", readme)
+
+    def test_codex_has_twelve_volumes_and_120_chapters(self):
+        codex = read("dossier/index.html")
+        chapters = re.findall(r'id="book-(\d{3})"', codex)
+        volumes = re.findall(r'id="volume-(\d{2})"', codex)
+        self.assertEqual(chapters, [f"{number:03d}" for number in range(1, 121)])
+        self.assertEqual(volumes, [f"{number:02d}" for number in range(1, 13)])
+        self.assertIn("120<span>CHAPTERS</span>", codex)
+        self.assertIn("<strong>12</strong><span>VOLUMES</span>", codex)
+        self.assertIn('class="site-page site-codex windows10-desktop"', codex)
+        self.assertIn("../assets/windows10.css", codex)
+        self.assertIn("../assets/windows10-ui.js", codex)
+        self.assertNotIn("mr-robot-kali-theme", codex)
+        self.assertNotIn("ROOT@KALI", codex)
+        self.assertNotIn("angelcore-mark.svg", codex)
+        self.assertNotIn("angelcore-banner.svg", codex)
+
+    def test_windows_assets_include_motion_controls_and_reduced_motion_support(self):
+        css = read("assets/windows10.css")
+        ui = read("assets/windows10-ui.js")
+        self.assertIn("@media(prefers-reduced-motion:reduce)", css)
+        self.assertIn("win-reduce-motion", css)
+        self.assertIn("win-high-contrast", css)
+        self.assertIn("data-window-control", ui)
+        self.assertIn("data-window-target", ui)
+        self.assertIn("win-start-search", ui)
+        self.assertIn("taskbar-clock", ui)
+        self.assertIn("pointermove", ui)
+        self.assertTrue((ROOT / "assets/windows10-wallpaper.svg").is_file())
+        self.assertTrue((ROOT / "assets/windows10-mark.svg").is_file())
+        self.assertTrue((ROOT / "assets/windows10-profile-banner.svg").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
