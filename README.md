@@ -22,7 +22,7 @@
     <a href="#ai-collaboration">AI COLLABORATION</a>　·　
     <a href="#community">COMMUNITY</a>　·　
     <a href="#github-activity">GITHUB ACTIVITY</a>　·　
-    <a href="#the-100-chapter-book">THE 120-CHAPTER BOOK</a>　·　
+    <a href="#the-120-chapter-book">THE 120-CHAPTER BOOK</a>　·　
     <a href="https://flashhez777.github.io/flashhez777/dossier/">INTERACTIVE CODEX</a>
   </p>
 
@@ -1158,22 +1158,29 @@ The same standard applies to technical claims. Official documentation, source co
 
 The short profile introduces the work. The chapters explain the technical interests and engineering approach. The repositories provide the implementation evidence. The interactive Codex provides a companion reading experience.
 
-**[Return to the interactive 100-chapter Codex →](https://flashhez777.github.io/flashhez777/dossier/)**
+**[Return to the interactive 120-chapter Codex →](https://flashhez777.github.io/flashhez777/dossier/)**
 
 
 ## / THE PORTFOLIO WEBSITE
 
 **Website:** [https://flashhez777.github.io/flashhez777/](https://flashhez777.github.io/flashhez777/)
 
-This repository now includes a standalone responsive website:
+This repository includes a responsive, animated, Windows 10-inspired desktop portfolio:
 
-- **Website source:** [index.html](index.html)
-- **Visual system:** [assets/site.css](assets/site.css)
-- **Accessible interactions and motion:** [assets/site.js](assets/site.js)
-- **Fallen Angel banner:** [assets/angelcore-banner.svg](assets/angelcore-banner.svg)
-- **Sigil and favicon:** [assets/angelcore-mark.svg](assets/angelcore-mark.svg)
+- **Homepage:** [index.html](index.html)
+- **Windows desktop styles:** [assets/windows10.css](assets/windows10.css)
+- **Base content styles:** [assets/site.css](assets/site.css)
+- **Portfolio interactions and telemetry:** [assets/site.js](assets/site.js)
+- **Desktop controls:** [assets/windows10-ui.js](assets/windows10-ui.js)
+- **Windows-inspired wallpaper:** [assets/windows10-wallpaper.svg](assets/windows10-wallpaper.svg)
+- **Profile banner:** [assets/windows10-profile-banner.svg](assets/windows10-profile-banner.svg)
+- **App mark:** [assets/windows10-mark.svg](assets/windows10-mark.svg)
+- **Interactive 120-chapter Codex:** [dossier/index.html](dossier/index.html)
+- **Custom 404 page:** [404.html](404.html)
 
-The 2027 Kali / Mr. Robot-inspired redesign uses a terminal-first Linux desktop language: midnight surfaces, restrained slate-blue XFCE-style panel chrome, Hack monospace terminal text at 12px, muted grey output, scanline texture, animated terminal boot, quote transitions and responsive system panels. The homepage, Codex and 404 page share the same dark Linux workstation palette and visual rules. The page includes the interactive local terminal simulation, short episode-attributed quote fragments, public project cards, the 100-chapter Codex and the live public GitHub telemetry dashboard. Motion includes staggered reveals, slow environmental drift, terminal typing, desktop movement, subtle scanlines, card depth and activity chart transitions. Continuous canvas motion is capped at 30 frames per second; the terminal simulation uses an explicit safe command allowlist and never executes shell input. Keyboard dismissal, touch targets, focus visibility and reduced-motion preferences remain supported.
+The site is presented as a Windows 10-style desktop: blue wallpaper, desktop shortcuts, taskbar, Start menu, pinned tiles, quick settings, window chrome and minimize/maximize/close controls. The main portfolio and Codex share the same window and taskbar language. The homepage retains the project archive, cross-platform biography, research sections, safe simulated PowerShell console, engineering-note carousel, community links and public GitHub activity dashboard. The Codex now contains twelve volumes and 120 chapters, matching the expanded profile README.
+
+Motion includes the desktop boot sequence, window entrance, wallpaper lighting, hover feedback, section reveals, quote transitions and activity-chart animation. The taskbar clock uses local browser time. Start-menu search filters its local navigation entries. Window dragging is available on pointer devices. Quick settings can reduce motion or increase contrast. The site honors `prefers-reduced-motion`, preserves keyboard focus indicators and adapts to narrow screens. The simulated console uses an explicit command allowlist and never runs a shell or accesses the visitor's host system.
 
 The GitHub README itself remains static because GitHub strips arbitrary page CSS and JavaScript from README rendering. The full animated experience lives in the website source.
 
@@ -1193,7 +1200,7 @@ The public workflow reads public GitHub repository metadata. It does not read pr
 ---
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/angelcore-mark.svg" width="64" alt="FLASH angel sigil" />
+  <img src="https://raw.githubusercontent.com/flashhez777/flashhez777/main/assets/windows10-mark.svg" width="64" alt="FLASH Windows 10-inspired mark" />
   <p><strong>BUILD WITH PURPOSE. UNDERSTAND THE SYSTEM. MEASURE WHAT MATTERS. VERIFY THE RESULT.</strong></p>
   <sub>†　FLASH / flashhez777　†</sub>
   <p><sub>An evolving overview of my public work, engineering interests and learning path. Project repositories, source history, tests and release notes remain the source of truth for implementation status and supported behavior.</sub></p>
