@@ -37,6 +37,7 @@
 
 <p align="center"><sub>WINDOWS SYSTEMS · LINUX ENGINEERING · ANDROID TOOLING · AUTOMATION · PERFORMANCE · AI / VISUAL COMPUTING</sub></p>
 
+<a id="profile-navigation-tabs"></a>
 <p align="center"><strong>PROFILE NAVIGATION TABS</strong></p>
 <p align="center">
   <a href="#what-i-code"><img src="https://img.shields.io/badge/01-BUILD-19375C?style=for-the-badge&logo=github&logoColor=white" alt="01 BUILD section tab" /></a>
@@ -81,6 +82,8 @@ I also care about the presentation layer. The Windows 10 desktop, Start menu, ta
 
 <a id="selected-projects"></a>
 ## / SELECTED PROJECTS
+
+<p align="center"><strong>PROJECT TABS</strong></p>
 
 The repositories below are public work or active project areas. Their source history, licenses, tests and current documentation remain authoritative for implementation status.
 
@@ -174,6 +177,7 @@ My public account contains a mixture of original tools, experiments, forks, mirr
 
 ### Kali Linux and Linux system references
 
+<p align="center"><strong>REFERENCE TABS</strong></p>
 <p align="center">
   <a href="https://www.kali.org/docs/"><img src="https://img.shields.io/badge/KALI%20LINUX%20DOCS-OPEN-367BF5?style=flat-square&logo=kalilinux&logoColor=white" alt="Open KALI LINUX DOCS" /></a>
   <a href="https://www.kali.org/tools/"><img src="https://img.shields.io/badge/KALI%20TOOLS-OPEN-2B85A8?style=flat-square&logo=kalilinux&logoColor=white" alt="Open KALI TOOLS" /></a>
@@ -306,54 +310,54 @@ The section below is maintained by this repository's profile automation. It list
 
 This list is refreshed from public GitHub repository metadata. Private repositories and platform-specific projects outside this Linux/Kali profile are excluded. The profile text above remains curated separately.
 
-- [claude\-code](https://github.com/flashhez777/claude-code) — Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows \- all through natura  
+- **claude-code** — Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows \- all through natura <a class="profile-project-tab" href="https://github.com/flashhez777/claude-code"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open claude-code repository" /></a>
   `TypeScript` · 0 stars · last pushed 2026-12-24
-- [discord\-api\-docs](https://github.com/flashhez777/discord-api-docs) — Official Discord Developer Docs  
+- **discord-api-docs** — Official Discord Developer Docs <a class="profile-project-tab" href="https://github.com/flashhez777/discord-api-docs"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open discord-api-docs repository" /></a>
   `MDX` · 1 stars · last pushed 2026-12-23
-- [OptiScaler](https://github.com/flashhez777/OptiScaler) — OptiScaler bridges upscaling/frame gen across GPUs\. Supports DLSS2\+/XeSS/FSR2\+ inputs, replaces native upscalers, enables FSR\-FG/XeFG on non\-FG titles\. Supports Nukem mod for DLSSG\-to\-FSR3 FG\.  
+- **OptiScaler** — OptiScaler bridges upscaling/frame gen across GPUs\. Supports DLSS2\+/XeSS/FSR2\+ inputs, replaces native upscalers, enables FSR\-FG/XeFG on non\-FG titles\. Supports Nukem mod for DLSSG\-to\-FSR3 FG\. <a class="profile-project-tab" href="https://github.com/flashhez777/OptiScaler"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open OptiScaler repository" /></a>
   `C\+\+` · 0 stars · last pushed 2026-12-23
-- [\.well\-known](https://github.com/flashhez777/.well-known)  
+- **.well-known** <a class="profile-project-tab" href="https://github.com/flashhez777/.well-known"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open .well-known repository" /></a>
   `Not specified` · 0 stars · last pushed 2026-12-23
-- [BadgeMaxxer](https://github.com/flashhez777/BadgeMaxxer) — Discord badge leveling tool, fabricates game time, game variety and Go Live stream activity\!  
+- **BadgeMaxxer** — Discord badge leveling tool, fabricates game time, game variety and Go Live stream activity\! <a class="profile-project-tab" href="https://github.com/flashhez777/BadgeMaxxer"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open BadgeMaxxer repository" /></a>
   `Python` · 1 stars · last pushed 2026-12-22
-- [comfyui\-latent\-nodes](https://github.com/flashhez777/comfyui-latent-nodes) — ComfyUI Latent Nodes  
+- **comfyui-latent-nodes** — ComfyUI Latent Nodes <a class="profile-project-tab" href="https://github.com/flashhez777/comfyui-latent-nodes"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open comfyui-latent-nodes repository" /></a>
   `Python` · 1 stars · last pushed 2026-12-22
-- [rea](https://github.com/flashhez777/rea) — Reverse engineer anything, Reimagine everything\. RE anything from app behavior down to native binaries\. Discord: https://discord\.gg/reatools  
+- **rea** — Reverse engineer anything, Reimagine everything\. RE anything from app behavior down to native binaries\. Discord: https://discord\.gg/reatools <a class="profile-project-tab" href="https://github.com/flashhez777/rea"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open rea repository" /></a>
   `TypeScript` · 1 stars · last pushed 2026-12-22
-- [github\-mcp\-server](https://github.com/flashhez777/github-mcp-server) — GitHub's official MCP Server  
+- **github-mcp-server** — GitHub's official MCP Server <a class="profile-project-tab" href="https://github.com/flashhez777/github-mcp-server"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open github-mcp-server repository" /></a>
   `Go` · 0 stars · last pushed 2026-12-22
-- [discord\-api\-trace](https://github.com/flashhez777/discord-api-trace) — \.discord\-api\-trace  
+- **discord-api-trace** — \.discord\-api\-trace <a class="profile-project-tab" href="https://github.com/flashhez777/discord-api-trace"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open discord-api-trace repository" /></a>
   `Python` · 1 stars · last pushed 2026-12-22
-- [Streamline](https://github.com/flashhez777/Streamline) — Streamline Integration Framework  
+- **Streamline** — Streamline Integration Framework <a class="profile-project-tab" href="https://github.com/flashhez777/Streamline"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open Streamline repository" /></a>
   `C` · 0 stars · last pushed 2026-12-22
-- [NVIDIAImageScaling](https://github.com/flashhez777/NVIDIAImageScaling) — NVIDIA Image Scaling SDK  
+- **NVIDIAImageScaling** — NVIDIA Image Scaling SDK <a class="profile-project-tab" href="https://github.com/flashhez777/NVIDIAImageScaling"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open NVIDIAImageScaling repository" /></a>
   `C` · 0 stars · last pushed 2026-12-22
-- [xess](https://github.com/flashhez777/xess) — Intel XeSS SDK  
+- **xess** — Intel XeSS SDK <a class="profile-project-tab" href="https://github.com/flashhez777/xess"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open xess repository" /></a>
   `C` · 0 stars · last pushed 2026-12-22
-- [DLSS](https://github.com/flashhez777/DLSS) — NVIDIA DLSS is a new and improved deep learning neural network that boosts frame rates and generates beautiful, sharp images for your games  
+- **DLSS** — NVIDIA DLSS is a new and improved deep learning neural network that boosts frame rates and generates beautiful, sharp images for your games <a class="profile-project-tab" href="https://github.com/flashhez777/DLSS"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open DLSS repository" /></a>
   `C` · 0 stars · last pushed 2026-12-22
-- [discord\-open\-source](https://github.com/flashhez777/discord-open-source) — List of open source communities living on Discord  
+- **discord-open-source** — List of open source communities living on Discord <a class="profile-project-tab" href="https://github.com/flashhez777/discord-open-source"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open discord-open-source repository" /></a>
   `JavaScript` · 0 stars · last pushed 2026-12-22
-- [FidelityFX\-FSR2](https://github.com/flashhez777/FidelityFX-FSR2) — FidelityFX Super Resolution 2  
+- **FidelityFX-FSR2** — FidelityFX Super Resolution 2 <a class="profile-project-tab" href="https://github.com/flashhez777/FidelityFX-FSR2"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open FidelityFX-FSR2 repository" /></a>
   `C` · 0 stars · last pushed 2026-12-22
-- [chiptool](https://github.com/flashhez777/chiptool) — low\-level modification tool  
+- **chiptool** — low\-level modification tool <a class="profile-project-tab" href="https://github.com/flashhez777/chiptool"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open chiptool repository" /></a>
   `C\#` · 0 stars · last pushed 2026-12-22
-- [DLSS\-Enabler](https://github.com/flashhez777/DLSS-Enabler) — Simulate DLSS Upscaler and DLSS\-G Frame Generation features on any DirectX 12 compatible GPU in any DirectX 12 game that supports DLSS2 and DLSS3 natively\.  
+- **DLSS-Enabler** — Simulate DLSS Upscaler and DLSS\-G Frame Generation features on any DirectX 12 compatible GPU in any DirectX 12 game that supports DLSS2 and DLSS3 natively\. <a class="profile-project-tab" href="https://github.com/flashhez777/DLSS-Enabler"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open DLSS-Enabler repository" /></a>
   `Rich Text Format` · 0 stars · last pushed 2026-12-22
-- [PhysX](https://github.com/flashhez777/PhysX) — NVIDIA PhysX SDK  
+- **PhysX** — NVIDIA PhysX SDK <a class="profile-project-tab" href="https://github.com/flashhez777/PhysX"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open PhysX repository" /></a>
   `C\+\+` · 0 stars · last pushed 2026-12-22
-- [MathLib](https://github.com/flashhez777/MathLib) — Cross\-platform SSE/AVX/NEON\-accelerated math library, coming with a common library to be used in HLSL/C\+\+ code  
+- **MathLib** — Cross\-platform SSE/AVX/NEON\-accelerated math library, coming with a common library to be used in HLSL/C\+\+ code <a class="profile-project-tab" href="https://github.com/flashhez777/MathLib"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open MathLib repository" /></a>
   `Not specified` · 0 stars · last pushed 2026-11-23
-- [NVIGI\-Plugins](https://github.com/flashhez777/NVIGI-Plugins) — Plugins repo for NVIDIA In\-Game Inference SDK  
+- **NVIGI-Plugins** — Plugins repo for NVIDIA In\-Game Inference SDK <a class="profile-project-tab" href="https://github.com/flashhez777/NVIGI-Plugins"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open NVIGI-Plugins repository" /></a>
   `Not specified` · 0 stars · last pushed 2026-11-18
-- [RTXDI](https://github.com/flashhez777/RTXDI)  
+- **RTXDI** <a class="profile-project-tab" href="https://github.com/flashhez777/RTXDI"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open RTXDI repository" /></a>
   `Not specified` · 0 stars · last pushed 2026-11-13
-- [RTXGI](https://github.com/flashhez777/RTXGI) — RTXGI v2\.0 Update including Neural Radiance Cache and Spatial Hash Radiance Cache  
+- **RTXGI** — RTXGI v2\.0 Update including Neural Radiance Cache and Spatial Hash Radiance Cache <a class="profile-project-tab" href="https://github.com/flashhez777/RTXGI"><img src="https://img.shields.io/badge/OPEN-REPOSITORY-367BF5?style=flat-square&logo=github&logoColor=white" alt="Open RTXGI repository" /></a>
   `Not specified` · 0 stars · last pushed 2026-11-12
 
 #### Research and development notes
 
-No public research notes have been added yet. New public-safe discoveries, completed project milestones, and research outcomes can be recorded in [`profile/updates.json`](profile/updates.json).
+No public research notes have been added yet. New public-safe discoveries, completed project milestones, and research outcomes can be recorded in <code>profile/updates.json</code>.
 
 #### Synchronization status
 
