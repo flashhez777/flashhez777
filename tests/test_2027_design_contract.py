@@ -33,7 +33,7 @@ class ModernDesignContractTests(unittest.TestCase):
         cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     def test_homepage_uses_the_windows_desktop_shell_and_compact_navigation(self) -> None:
-        self.assertRegex(self.home, r'<body class="[^"]*\\bwindows10-desktop\\b[^"]*">')
+        self.assertRegex(self.home, r'<body class="[^"]*\bwindows10-desktop\b[^"]*">')
         self.assertIn('class="hero-layout"', self.home)
         self.assertIn('class="portfolio-window" id="portfolio-window"', self.home)
         self.assertIn('id="window-titlebar"', self.home)
@@ -45,14 +45,14 @@ class ModernDesignContractTests(unittest.TestCase):
 
     def test_home_and_codex_share_the_windows_design_system(self) -> None:
         for name, source in (("home", self.home), ("Codex", self.codex)):
-            self.assertRegex(source, r'<body class="[^"]*\\bwindows10-desktop\\b[^"]*">', name)
+            self.assertRegex(source, r'<body class="[^"]*\bwindows10-desktop\b[^"]*">', name)
             self.assertIn("windows10.css", source, name)
             self.assertIn("windows10-ui.js", source, name)
         self.assertIn("--win-blue:#0078d7", self.windows_css)
         self.assertIn('"Segoe UI"', self.windows_css)
         self.assertIn(".site-codex.windows10-desktop", self.windows_css)
         self.assertIn(".win-start-menu", self.windows_css)
-        self.assertIn(".windows-taskbar", self.windows_css)
+        self.assertIn(".taskbar-tray", self.windows_css)
 
     def test_mobile_navigation_is_keyboard_dismissible(self) -> None:
         self.assertIn("event.key === 'Escape'", self.js)
@@ -146,7 +146,7 @@ class ModernDesignContractTests(unittest.TestCase):
         self.assertIn("https://flashhez777.github.io/flashhez777/", self.readme)
         self.assertIn("## Chapter 120", self.readme)
         self.assertIn("https://flashhez777.github.io/flashhez777/#activity", self.readme)
-        chapters = re.findall(r"^## Chapter (\\d{3}) —", self.readme, re.MULTILINE)
+        chapters = re.findall(r"^## Chapter (\d{3}) —", self.readme, re.MULTILINE)
         self.assertEqual(chapters, [f"{number:03d}" for number in range(1, 121)])
 
 
