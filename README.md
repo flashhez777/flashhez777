@@ -5,7 +5,7 @@
   <p><strong>INDEPENDENT DEVELOPER · SYSTEMS ENGINEERING</strong></p>
   <p>Software, operating systems, automation and visual computing — built by tracing behavior to the component that owns it.</p>
   <p>
-    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/PORTFOLIO-367BF5?style=for-the-badge&logo=windows&logoColor=white" alt="Portfolio" /></a>
+    <a href="https://flashhez777.github.io/flashhez777/"><img src="https://img.shields.io/badge/PORTFOLIO-367BF5?style=for-the-badge&logo=github&logoColor=white" alt="Portfolio website hosted on GitHub Pages" /></a>
     <a href="https://github.com/flashhez777"><img src="https://img.shields.io/badge/GITHUB-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
     <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/badge/BADGEMAXXER-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="BadgeMaxxer Discord" /></a>
   </p>
