@@ -179,5 +179,34 @@ class Windows10PortfolioTests(unittest.TestCase):
         self.assertNotIn("github-readme-stats.vercel.app", readme)
         self.assertTrue((ROOT / "assets" / "flash-profile-banner.svg").is_file())
 
+    def test_primary_navigation_uses_modern_tabs_not_plain_links(self):
+        html = read("index.html")
+        css = read("assets/modern-portfolio.css")
+        nav = html.split('<nav class="primary-nav"', 1)[1].split("</nav>", 1)[0]
+        self.assertIn('class="nav-tab"', nav)
+        self.assertIn(".primary-nav .nav-tab", css)
+        self.assertIn("aria-current", css)
+        self.assertIn("backdrop-filter:", css)
+
+    def test_reference_links_use_modern_resource_tabs(self):
+        html = read("index.html")
+        css = read("assets/modern-portfolio.css")
+        self.assertIn('class="shelf-links"', html)
+        self.assertGreaterEqual(html.count('class="resource-tab"'), 12)
+        self.assertIn(".shelf-links .resource-tab", css)
+        self.assertIn("resource-tab-icon", html)
+
+    def test_readme_navigation_and_quick_links_are_badge_tabs(self):
+        readme = read("README.md")
+        self.assertNotIn('<a href="#what-i-code">WHAT I BUILD</a>', readme)
+        self.assertIn("NAVIGATION TABS", readme)
+        self.assertIn("shields.io/badge/01", readme)
+        self.assertIn("PROJECT TABS", readme)
+        self.assertIn("REFERENCE TABS", readme)
+        self.assertIn("FILE TABS", readme)
+        self.assertNotIn("- **Homepage:** [index.html](index.html)", readme)
+        self.assertIn("shields.io/badge/OPEN", readme)
+        self.assertIn("profile-navigation-tabs", readme)
+
 if __name__ == "__main__":
     unittest.main()

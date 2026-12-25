@@ -93,5 +93,18 @@ class ProfileUpdateTests(unittest.TestCase):
         self.assertIn("2026-12-20 00:00 UTC", rendered)
 
 
+
+
+    def test_generated_repository_links_render_as_badge_tabs(self):
+        repos = [{
+            "full_name": "flashhez777/sample", "name": "sample", "url": "https://github.com/flashhez777/sample",
+            "description": "A sample project", "language": "Python", "pushed_at": "2026-12-19T10:00:00Z",
+            "stars": 2, "archived": False,
+        }]
+        rendered = render_managed_section(repos, [])
+        self.assertIn('img.shields.io/badge/OPEN-REPOSITORY', rendered)
+        self.assertIn('alt="Open sample repository"', rendered)
+        self.assertNotIn("- [sample](https://github.com/flashhez777/sample)", rendered)
+
 if __name__ == "__main__":
     unittest.main()
