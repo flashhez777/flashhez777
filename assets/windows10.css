@@ -161,3 +161,104 @@ body.win-high-contrast{--win-line:rgba(255,255,255,.5);--win-muted:#e4f3ff;--win
 }
 @media(max-width:420px){.window-titlebar-subtitle{display:none}.window-control{width:35px}.portfolio-window main#main{padding:0 14px}.portfolio-window .hero h1{font-size:56px}.portfolio-window .mr-terminal-screen{font-size:9px}.start-menu-list{grid-template-columns:1fr}.taskbar-tray .tray-clock{justify-items:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.portfolio-window .reveal{opacity:1;transform:none}}
+
+
+/* Windows 10 desktop polish and in-window scrolling. */
+html,body{min-height:100%}
+body.windows10-desktop{position:relative;isolation:isolate}
+.win-wallpaper{z-index:-1}
+body.windows10-desktop #ambient-canvas,body.windows10-desktop .pointer-glow{display:none!important}
+body.windows10-desktop [hidden]{display:none!important}
+body.windows10-desktop .win-window-launcher{height:42px;min-width:170px;max-width:230px;display:flex;align-items:center;gap:10px;padding:0 12px;margin-left:5px;border:0;border-top:2px solid #2e9ce8;background:rgba(26,69,105,.7);color:#e8f5ff;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background .16s}
+body.windows10-desktop .win-window-launcher:hover,body.windows10-desktop .win-window-launcher[aria-pressed=false]{background:rgba(0,120,215,.3)}
+body.windows10-desktop .win-window-launcher .window-title-icon{flex:0 0 16px}
+body.windows10-desktop .site-header .win-window-launcher .window-title-icon i{background:#75c7ff}
+body.windows10-desktop .portfolio-window{isolation:isolate}
+body.windows10-desktop .portfolio-window main#main{scrollbar-gutter:stable}
+body.windows10-desktop .portfolio-window .hero-foot{margin-top:24px}
+body.windows10-desktop .mr-terminal-screen{white-space:normal}
+body.windows10-desktop .mr-terminal-screen p{overflow-wrap:anywhere}
+body.windows10-desktop .mr-quote-credit{font-family:Consolas,monospace}
+body.windows10-desktop .win-start-menu,.win-action-center{max-height:calc(100vh - 82px);overflow:auto}
+body.windows10-desktop .book-volume-label{position:relative}
+body.windows10-desktop .book-entry summary:focus-visible{outline-offset:-3px}
+@media(max-width:760px){
+ body.windows10-desktop .win-window-launcher{min-width:42px;width:42px;max-width:42px;padding:0;justify-content:center;font-size:0}
+ body.windows10-desktop .win-window-launcher .window-title-icon{margin:0}
+}
+
+/* The long-form Codex uses the same desktop shell, window chrome and taskbar. */
+body.site-codex.windows10-desktop{overflow:hidden;background:#061326;color:#f2f7fc}
+body.site-codex.windows10-desktop .site-header{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;height:56px;min-height:56px;padding:0;background:rgba(5,17,31,.94);border-top:1px solid rgba(156,208,248,.22);border-bottom:0}
+body.site-codex.windows10-desktop .header-inner{height:56px;max-width:none;margin:0;padding:0 12px;display:flex;gap:9px}
+body.site-codex.windows10-desktop .brand{gap:8px;padding:0 9px;border-right:1px solid rgba(142,196,238,.13);height:40px}
+body.site-codex.windows10-desktop .brand img{width:24px;height:24px}
+body.site-codex.windows10-desktop .brand strong{font-size:12px;letter-spacing:.06em;color:#f1f8ff}
+body.site-codex.windows10-desktop .brand small{font:8px Consolas,monospace;color:#8eabc5}
+body.site-codex.windows10-desktop .primary-nav{display:flex;align-items:stretch;gap:2px;margin-left:4px;flex:1;min-width:0;overflow:hidden}
+body.site-codex.windows10-desktop .primary-nav a{height:55px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:0;border-top:2px solid transparent;color:#b7cde1;font:10px "Segoe UI",Arial,sans-serif;white-space:nowrap}
+body.site-codex.windows10-desktop .primary-nav a:hover,body.site-codex.windows10-desktop .primary-nav a.active{color:#fff;background:rgba(42,121,181,.24);border-top-color:#42b2ff}
+body.site-codex.windows10-desktop .primary-nav .nav-github{margin-left:auto;color:#8acbfa}
+body.site-codex.windows10-desktop .menu-toggle{display:none}
+body.site-codex.windows10-desktop .taskbar-tray{display:flex;align-items:center;gap:9px;padding-left:12px;margin-left:7px;border-left:1px solid rgba(145,197,235,.16);color:#d8eaff;white-space:nowrap}
+body.site-codex.windows10-desktop .taskbar-tray time{font-size:12px}
+body.site-codex.windows10-desktop .taskbar-tray small{font-size:9px;color:#96b6d2}
+body.site-codex.windows10-desktop .win-window-launcher{height:42px;min-width:150px;display:flex;align-items:center;gap:8px;padding:0 10px;margin-left:5px;border:0;border-top:2px solid #2e9ce8;background:rgba(26,69,105,.7);color:#e8f5ff;font-size:10px;cursor:pointer}
+body.site-codex.windows10-desktop .portfolio-window.codex-window{position:fixed;z-index:10;left:5px;right:5px;top:5px;bottom:68px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:rgba(7,22,40,.965);border:1px solid rgba(203,233,255,.34);box-shadow:0 24px 80px rgba(0,0,0,.48),0 0 30px rgba(13,112,192,.16)}
+body.site-codex.windows10-desktop .codex-page{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 clamp(16px,4vw,48px);background:linear-gradient(145deg,rgba(7,24,43,.98),rgba(5,17,31,.99));scrollbar-color:#28628e #09192b;scrollbar-width:thin}
+body.site-codex.windows10-desktop .codex-page::-webkit-scrollbar{width:10px}
+body.site-codex.windows10-desktop .codex-page::-webkit-scrollbar-track{background:#09192b}
+body.site-codex.windows10-desktop .codex-page::-webkit-scrollbar-thumb{background:#24577f;border:2px solid #09192b;border-radius:8px}
+body.site-codex.windows10-desktop .codex-hero{padding:64px clamp(4px,2vw,25px) 48px;background:radial-gradient(ellipse at 82% 18%,rgba(0,120,215,.2),transparent 42%),linear-gradient(145deg,#102d4b,#081a2e);border-bottom:1px solid var(--win-line)}
+body.site-codex.windows10-desktop .codex-hero-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);align-items:center;gap:35px;max-width:1120px;margin:0 auto}
+body.site-codex.windows10-desktop .codex-hero h1{font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif;color:#f2f8ff;font-size:clamp(38px,6vw,72px);letter-spacing:-.05em}
+body.site-codex.windows10-desktop .codex-hero h1 em{color:#63bcff;font-style:normal}
+body.site-codex.windows10-desktop .codex-hero p,body.site-codex.windows10-desktop .codex-intro p{color:#abc4dc}
+body.site-codex.windows10-desktop .codex-count{color:#f3f9ff;text-shadow:0 0 35px rgba(0,120,215,.3)}
+body.site-codex.windows10-desktop .codex-count span,body.site-codex.windows10-desktop .codex-label{color:#80c8ff;font-family:Consolas,monospace}
+body.site-codex.windows10-desktop .codex-meta-grid{border-color:var(--win-line)}
+body.site-codex.windows10-desktop .codex-meta-grid strong{color:#e6f4ff}
+body.site-codex.windows10-desktop .codex-meta-grid span{color:#8eafd0}
+body.site-codex.windows10-desktop .codex-intro{max-width:1120px;margin:0 auto;padding:48px 0}
+body.site-codex.windows10-desktop .codex-intro h2,body.site-codex.windows10-desktop .codex-volume-head h2,body.site-codex.windows10-desktop .codex-end h2{color:#eff7ff;font-family:"Segoe UI Variable","Segoe UI",Arial,sans-serif;letter-spacing:-.035em}
+body.site-codex.windows10-desktop .codex-intro h2 em{color:#57b8ff}
+body.site-codex.windows10-desktop .codex-warning,body.site-codex.windows10-desktop .codex-toc,body.site-codex.windows10-desktop .codex-volume{background:linear-gradient(145deg,#102d49,#081d32);border:1px solid rgba(144,199,237,.24);border-radius:4px}
+body.site-codex.windows10-desktop .codex-toc{max-width:1120px;margin:0 auto 34px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.site-codex.windows10-desktop .codex-toc a{padding:12px;background:rgba(8,28,47,.75);border:1px solid rgba(138,196,238,.18);border-radius:3px}
+body.site-codex.windows10-desktop .codex-toc a:hover{background:#0d4c7b;border-color:#4caeff}
+body.site-codex.windows10-desktop .codex-toc span{color:#7ec7ff;font:10px Consolas,monospace}
+body.site-codex.windows10-desktop .codex-toc strong{display:block;color:#e5f3ff;font-size:12px}
+body.site-codex.windows10-desktop .codex-volume{max-width:1120px;margin:0 auto 25px;padding:25px}
+body.site-codex.windows10-desktop .codex-volume-head{border-color:var(--win-line)}
+body.site-codex.windows10-desktop .codex-volume-head h2{font-size:30px}
+body.site-codex.windows10-desktop .codex-volume-head p:last-child{color:#92b1cd}
+body.site-codex.windows10-desktop .codex-entry{background:rgba(5,21,37,.62);border:1px solid rgba(144,199,237,.2);border-radius:3px;margin:7px 0}
+body.site-codex.windows10-desktop .codex-entry summary{color:#eaf5ff;cursor:pointer}
+body.site-codex.windows10-desktop .codex-entry[open] summary{background:rgba(0,120,215,.18)}
+body.site-codex.windows10-desktop .codex-entry-title{color:#eaf5ff}
+body.site-codex.windows10-desktop .codex-status,body.site-codex.windows10-desktop .codex-chapter{color:#7cc6ff;font-family:Consolas,monospace}
+body.site-codex.windows10-desktop .codex-entry-body p{color:#abc4dc;line-height:1.75}
+body.site-codex.windows10-desktop .codex-back,body.site-codex.windows10-desktop .codex-end a{color:#8bcfff}
+body.site-codex.windows10-desktop .codex-end{max-width:1120px;margin:35px auto;padding:42px;background:#102d49;border:1px solid var(--win-line);border-radius:4px}
+body.site-codex.windows10-desktop .codex-end p{color:#a9c5de}
+body.site-codex.windows10-desktop .portfolio-window .site-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:16px 24px;background:#091b30;border-top:1px solid rgba(145,197,235,.21)}
+body.site-codex.windows10-desktop .portfolio-window .footer-meta{width:100%;margin:0;color:#708eaa}
+@media(max-width:900px){body.site-codex.windows10-desktop .codex-hero-layout{grid-template-columns:1fr}body.site-codex.windows10-desktop .primary-nav a{padding:0 7px;font-size:9px}}
+@media(max-width:760px){
+ body.site-codex.windows10-desktop .site-header,body.site-codex.windows10-desktop .header-inner{height:54px;min-height:54px}
+ body.site-codex.windows10-desktop .header-inner{padding:0 8px;gap:4px}
+ body.site-codex.windows10-desktop .primary-nav{display:none}
+ body.site-codex.windows10-desktop .menu-toggle{display:grid;width:38px;height:42px;place-items:center;margin-left:auto;border:1px solid rgba(140,193,234,.2);background:transparent}
+ body.site-codex.windows10-desktop .menu-toggle span{width:14px;height:2px;background:#cbe9ff}
+ body.site-codex.windows10-desktop .primary-nav.is-open{position:absolute;bottom:60px;left:8px;right:8px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(7,25,45,.98);border:1px solid var(--win-line)}
+ body.site-codex.windows10-desktop .primary-nav.is-open a{height:44px}
+ body.site-codex.windows10-desktop .brand small{display:none}
+ body.site-codex.windows10-desktop .win-window-launcher{min-width:42px;width:42px;padding:0;justify-content:center;font-size:0}
+ body.site-codex.windows10-desktop .portfolio-window.codex-window{left:5px;right:5px;top:5px;bottom:64px}
+ body.site-codex.windows10-desktop .codex-page{padding:0 13px}
+ body.site-codex.windows10-desktop .codex-hero{padding:40px 5px 30px}
+ body.site-codex.windows10-desktop .codex-volume{padding:14px}
+ body.site-codex.windows10-desktop .codex-toc{grid-template-columns:1fr}
+ body.site-codex.windows10-desktop .taskbar-tray small,body.site-codex.windows10-desktop .tray-locale{display:none}
+}
+@media(prefers-reduced-motion:reduce){body.site-codex.windows10-desktop .codex-entry,body.site-codex.windows10-desktop .codex-volume{animation:none!important;transition:none!important}}
