@@ -240,7 +240,7 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
   <p><strong>BADGEMAXXER / COMMUNITY CONTRIBUTORS</strong></p>
   <p>Four profiles from the shared development circle. Each avatar is a locally exported GitHub profile image and links to its canonical account.</p>
   <a href="https://github.com/ItzMeShadow999/BadgeMaxxer"><img src="https://img.shields.io/badge/BADGEMAXXER-SOURCE-367BF5?style=for-the-badge&logo=github&logoColor=white" alt="BadgeMaxxer source" /></a>
-  <a href="https://github.com/ItzMeShadow999/BadgeMaxxer/graphs/contributors"><img src="https://img.shields.io/badge/CONTRIBUTORS-GRAPH-20C5EF?style=for-the-badge&logo=github&logoColor=111827" alt="BadgeMaxxer contributor graph" /></a>
+  <a href="https://github.com/ItzMeShadow999/BadgeMaxxer/graphs/contributors"><img src="https://img.shields.io/badge/CONTRIBUTORS-GRAPH-20C5EF?style=for-the-badge&logo=github&logoColor=111827" alt="BadgeMaxxer CONTRIBUTOR GRAPH" /></a>
   <a href="https://discord.gg/badgemaxxer"><img src="https://img.shields.io/badge/DISCORD-BADGEMAXXER-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Official BadgeMaxxer Discord" /></a>
 </div>
 
