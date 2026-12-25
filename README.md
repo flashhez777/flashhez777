@@ -218,7 +218,7 @@ ChatGPT is a separate assistant from OpenAI. The current README and website rebu
 <a id="community"></a>
 ## / COMMUNITY
 
-The BadgeMaxxer community is part of the wider development environment. The cards below link to public GitHub profiles already listed in the community directory. Names and links are shown without assigning unverified maintainer or code-author roles.
+The BadgeMaxxer community is part of the wider development environment. The previews below are screenshots of the public GitHub profile pages. Each image links to the corresponding live profile; names and links are shown without assigning unverified maintainer or code-author roles.
 
 <div align="center">
   <a href="https://discord.gg/DTEBqvv9fb"><img src="https://img.shields.io/discord/1573044682051551262?style=for-the-badge&logo=discord&logoColor=white&label=JOIN%20BADGEMAXXER&color=0078D7" alt="Join the BadgeMaxxer Discord community" /></a>
@@ -226,30 +226,33 @@ The BadgeMaxxer community is part of the wider development environment. The card
 
 <table>
   <tr>
-    <td align="center" width="140">
-      <a href="https://github.com/wingednasa"><img src="https://github.com/wingednasa.png?size=160" width="92" height="92" alt="wept GitHub profile picture" /></a><br />
+    <td align="center" width="50%">
+      <a href="https://github.com/wingednasa"><img src="https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/https://github.com/wingednasa" width="100%" alt="Screenshot of wept's public GitHub profile page" /></a><br />
       <strong>wept</strong><br />
       <sub><a href="https://github.com/wingednasa">GITHUB PROFILE ↗</a></sub>
     </td>
-    <td align="center" width="140">
-      <a href="https://github.com/ItzMeShadow999"><img src="https://github.com/ItzMeShadow999.png?size=160" width="92" height="92" alt="literally.shadow GitHub profile picture" /></a><br />
+    <td align="center" width="50%">
+      <a href="https://github.com/ItzMeShadow999"><img src="https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/https://github.com/ItzMeShadow999" width="100%" alt="Screenshot of literally.shadow's public GitHub profile page" /></a><br />
       <strong>literally.shadow</strong><br />
       <sub><a href="https://github.com/ItzMeShadow999">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/1065604516399026176">Discord</a></sub>
     </td>
-    <td align="center" width="140">
-      <a href="https://github.com/Rockykln"><img src="https://github.com/Rockykln.png?size=160" width="92" height="92" alt="rockykln GitHub profile picture" /></a><br />
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/Rockykln"><img src="https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/https://github.com/Rockykln" width="100%" alt="Screenshot of rockykln's public GitHub profile page" /></a><br />
       <strong>rockykln</strong><br />
       <sub><a href="https://github.com/Rockykln">GITHUB PROFILE ↗</a> · <a href="https://discord.com/users/722068753617125466">Discord</a></sub>
     </td>
-    <td align="center" width="140">
-      <a href="https://github.com/flashhez777"><img src="https://github.com/flashhez777.png?size=160" width="92" height="92" alt="flash GitHub profile picture" /></a><br />
+    <td align="center" width="50%">
+      <a href="https://github.com/flashhez777"><img src="https://image.thum.io/get/width/1200/crop/1200/maxAge/24/noanimate/https://github.com/flashhez777" width="100%" alt="Screenshot of flash's public GitHub profile page" /></a><br />
       <strong>flash</strong><br />
       <sub><a href="https://github.com/flashhez777">GITHUB PROFILE ↗</a> · Profile owner</sub>
     </td>
   </tr>
 </table>
 
-Each picture is served directly by GitHub from that account's public profile avatar. These entries identify community members and the profile owner; they do not imply a verified code-author, maintainer or endorsement role.
+The screenshot images are served by Thum.io and requested with a 24-hour refresh threshold. They may reflect cached public profile content rather than an instant live view.
+
   
 ## / LIVE PUBLIC REPOSITORY INDEX
 
