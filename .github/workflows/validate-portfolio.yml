@@ -1,4 +1,4 @@
-name: Validate FLASH portfolio
+name: Validate FLASH Linux portfolio
 
 on:
   push:
