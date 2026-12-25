@@ -216,12 +216,12 @@
       </div>
       <div class="project-grid">
         <article class="project-card project-feature reveal project-card-linux">
-          <div class="project-top"><span class="project-number">PROJECT 01</span><span class="project-tag">LINUX SYSTEMS · REBUILD IN PROGRESS</span></div>
+          <div class="project-top"><span class="project-number">PROJECT 01</span><span class="project-tag">LINUX / ANDROID TOOLING · PUBLIC REPOSITORY</span></div>
           <div class="project-symbol symbol-linux" aria-hidden="true"><span>$_</span></div>
           <h3>FLASH Linux Tools</h3>
           <p class="project-problem">A Linux workstation should be inspectable, reproducible and recoverable.</p>
-          <p>The canonical home for rebuilding the project as Linux-native administration tooling. Planned areas include Bash utilities, package and service workflows, networking diagnostics, workstation configuration and recovery.</p>
-          <div class="project-stack"><span>Bash</span><span>APT / dpkg</span><span>systemd</span><span>Linux</span></div>
+          <p>A public collection of Linux workstation and Android workflows. Current tooling includes Linux administration scripts, Termux-based Android setup, device diagnostics, Windows 10-inspired Android wallpaper and reversible configuration profiles. Each script documents its own permissions, platform limits and recovery steps.</p>
+          <div class="project-stack"><span>Bash</span><span>Python</span><span>APT / dpkg</span><span>Termux</span><span>Android 11</span></div>
           <a class="project-link" href="https://github.com/flashhez777/linux-tools" target="_blank" rel="noreferrer" aria-label="Open the FLASH Linux Tools repository on GitHub">OPEN LINUX-TOOLS REPOSITORY <b>↗</b></a>
         </article>
         <article class="project-card reveal">
@@ -300,37 +300,37 @@
         <h2>Questions worth<br><em>investigating.</em></h2>
         <p>These are active interests and learning areas, not claims that every subject is already mastered. I learn by reading documentation, examining source, testing behavior and building small experiments.</p>
       </div>
-      <div class="research-list"><details class="research-entry reveal" open><summary><span>02</span><strong>Windows platform architecture & system behavior</strong><b>＋</b></summary><div class="research-content"><p>Process and thread lifecycle, Win32 and NT boundaries, services, processor topology, power policy, memory, device interfaces, driver models and system diagnostics. I want to trace which subsystem owns each behavior and test it against a specific Windows version and hardware configuration.</p><div class="research-tags"><span>Win32 / NT concepts</span><span>Services</span><span>CPU topology</span><span>Power policy</span><span>Drivers</span><span>Diagnostics</span></div></div></details>
+      <div class="research-list"><details class="research-entry reveal" open><summary><span>01</span><strong>Windows platform architecture & system behavior</strong><b>＋</b></summary><div class="research-content"><p>Process and thread lifecycle, Win32 and NT boundaries, services, processor topology, power policy, memory, device interfaces, driver models and system diagnostics. I want to trace which subsystem owns each behavior and test it against a specific Windows version and hardware configuration.</p><div class="research-tags"><span>Win32 / NT concepts</span><span>Services</span><span>CPU topology</span><span>Power policy</span><span>Drivers</span><span>Diagnostics</span></div></div></details>
         <details class="research-entry reveal" open>
-          <summary><span>03</span><strong>Linux, kernel & userspace internals</strong><b>＋</b></summary>
+          <summary><span>02</span><strong>Linux, kernel & userspace internals</strong><b>＋</b></summary>
           <div class="research-content"><p>How Linux manages processes, threads, scheduling, virtual memory, drivers, I/O, systemd, permissions and power. I am particularly interested in the boundary between documented interfaces, kernel behavior and hardware-specific implementation details.</p><div class="research-tags"><span>Kernel / userspace</span><span>systemd</span><span>cgroups</span><span>udev</span><span>procfs / sysfs</span><span>Permissions</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>04</span><strong>CPU, GPU, memory & platform performance</strong><b>＋</b></summary>
+          <summary><span>03</span><strong>CPU, GPU, memory & platform performance</strong><b>＋</b></summary>
           <div class="research-content"><p>Processor performance states, core parking, memory pressure, scheduling latency, GPU utilization, shared memory, hardware decoding and the trade-offs between power, thermals and responsiveness.</p><div class="research-tags"><span>CPU P-states</span><span>Core parking</span><span>GPU / iGPU</span><span>VRAM</span><span>Latency measurement</span><span>Intel UHD</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>05</span><strong>ComfyUI, AI inference & model execution</strong><b>＋</b></summary>
+          <summary><span>04</span><strong>ComfyUI, AI inference & model execution</strong><b>＋</b></summary>
           <div class="research-content"><p>Node graphs, tensor shapes, latent-space operations, tiled processing, model loading, inference backends and memory-aware execution. A current point of investigation is making AI workflows behave reliably on constrained integrated graphics hardware, including Intel UHD and OpenVINO environments.</p><div class="research-tags"><span>ComfyUI</span><span>PyTorch</span><span>OpenVINO</span><span>Latent tensors</span><span>Inference</span><span>Memory planning</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>06</span><strong>Rendering, image quality & game technology</strong><b>＋</b></summary>
+          <summary><span>05</span><strong>Rendering, image quality & game technology</strong><b>＋</b></summary>
           <div class="research-content"><p>Upscaling and reconstruction pipelines, image scaling, temporal stability, frame pacing, neural rendering and the engineering behind real-time graphics. I explore technologies and source ecosystems such as DLSS, FSR, XeSS, Streamline, PhysX and OptiScaler.</p><div class="research-tags"><span>DLSS</span><span>FSR</span><span>XeSS</span><span>PhysX</span><span>OptiScaler</span><span>Image scaling</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>07</span><strong>Networking, APIs & service observability</strong><b>＋</b></summary>
+          <summary><span>06</span><strong>Networking, APIs & service observability</strong><b>＋</b></summary>
           <div class="research-content"><p>DNS resolution, DHCP, TCP/IP, TLS, HTTP semantics, WebSockets, API contracts, rate limits and service availability. The goal is to turn connectivity problems into measurable signals rather than guess at a fix.</p><div class="research-tags"><span>DNS / DHCP</span><span>TCP / TLS</span><span>HTTP</span><span>WebSockets</span><span>API tracing</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>08</span><strong>AI agents, MCP & developer automation</strong><b>＋</b></summary>
+          <summary><span>07</span><strong>AI agents, MCP & developer automation</strong><b>＋</b></summary>
           <div class="research-content"><p>How agents use tools, preserve project context, coordinate work, enforce permissions and verify changes. I am interested in auditable workflows where tool access is explicit and results are checked against source code, tests and real behavior.</p><div class="research-tags"><span>MCP</span><span>Tool permissions</span><span>Agent workflows</span><span>Memory systems</span><span>CI automation</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>09</span><strong>Native Linux development & low-level software</strong><b>＋</b></summary>
+          <summary><span>08</span><strong>Native Linux development & low-level software</strong><b>＋</b></summary>
           <div class="research-content"><p>Linux syscalls, libc, C/C++, device interfaces, driver architecture and the relationship between userspace applications and kernel components. I use source repositories as learning material and distinguish study from original implementation.</p><div class="research-tags"><span>POSIX</span><span>syscalls</span><span>udev</span><span>C / C++</span><span>Kernel concepts</span></div></div>
         </details>
         <details class="research-entry reveal">
-          <summary><span>10</span><strong>Visual design & creative technology</strong><b>＋</b></summary>
+          <summary><span>09</span><strong>Visual design & creative technology</strong><b>＋</b></summary>
           <div class="research-content"><p>Photorealistic image generation, visual reference consistency, lighting, materials, composition, game environments, UI presentation and the relationship between technical controls and visual quality.</p><div class="research-tags"><span>Image generation</span><span>Visual references</span><span>Lighting</span><span>Composition</span><span>Game art direction</span></div></div>
         </details>
 <details class="research-entry reveal"><summary><span>10</span><strong>Android device configuration & privilege boundaries</strong><b>＋</b></summary><div class="research-content"><p>Application permissions, Android shell identity, protected Settings Provider values, Package Manager, Shizuku, Magisk, verified boot and device-specific boot images. My tooling distinguishes ordinary access from authorized shell and UID-zero root, with backups and explicit checks for system-changing operations.</p><div class="research-tags"><span>Android 11</span><span>Termux</span><span>Shizuku</span><span>Magisk</span><span>Package Manager</span><span>Recovery</span></div></div></details>      </div>
